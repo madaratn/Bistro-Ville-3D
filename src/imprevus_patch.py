@@ -21,7 +21,7 @@ RX("""cook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 5.
    """cook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2l2.300 6.400 6.700 1.600-6.700 2.100L11 18.700l-2.300-6.600L2 10l6.700-1.600z"/><path d="M19 14.500l1 2.700 2.600.8-2.600.9-1 2.700-.9-2.700-2.600-.9 2.600-.8z"/></svg>'""")
 # missions du jour : régler des imprévus, décrocher l'or (jamais tirées en mode détente)
 RX("{k:'help',n:8,t:'Donne 8 coups de main',e:'👆',r:160}","{k:'help',n:8,t:'Donne 8 coups de main',e:'👆',r:160},{k:'inc',n:6,t:'Règle 6 imprévus',e:'🧯',r:180},{k:'inc',n:12,t:'Règle 12 imprévus',e:'🧯',r:320},{k:'gold',n:1,t:'Décroche une médaille d’or en service',e:'🥇',r:260}")
-RX("if(keys.has(MISSIONS[i].k)) continue;","if(keys.has(MISSIONS[i].k)) continue; if((MISSIONS[i].k==='inc'||MISSIONS[i].k==='gold')&&incDiff()===0) continue;")
+RX("if(keys.has(MISSIONS[i].k)) continue;","if(keys.has(MISSIONS[i].k)) continue; if((MISSIONS[i].k==='inc'||MISSIONS[i].k==='gold')&&(incDiff()===0||dayOf().n<3)) continue;")
 # réglages : la difficulté, et une aide à jour
 RX("html+=optGameHTML(); html+=`<h3>Comment jouer</h3>","html+=optGameHTML(); html+=incDiffHTML(); html+=`<h3>Comment jouer</h3>")
 RX("Ton équipe s’en occupe, mais tu peux donner un coup de main (1 d’énergie) :","Ton équipe s’en occupe, mais les imprévus (une poêle qui flambe, une panne, une flaque, un client qui se plaint ou qui file sans payer) n’attendent que toi : touche leur bulle avant que son cercle se vide. Chacun réglé te rend 1 d’énergie, et à chaque fin de service une médaille juge ton accueil, tes réflexes et le régal des clients. Tu peux aussi donner un coup de main (1 d’énergie) :")

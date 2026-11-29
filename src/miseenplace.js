@@ -1,5 +1,5 @@
 // ===================== LA MISE EN PLACE (v0.99.7) =====================
-// Chaque matin (à partir du jour 2), le bistrot ne peut pas ouvrir tant que la mise en place n'est pas faite :
+// Chaque matin (à partir du jour 4), le bistrot ne peut pas ouvrir tant que la mise en place n'est pas faite :
 // descendre les chaises, ranger la livraison, balayer, allumer les fourneaux, remplir le frigo…
 // Les tâches changent chaque jour. L'horloge tourne pendant ce temps, et un compte à rebours donne un bonus de ponctualité.
 
@@ -18,7 +18,7 @@ const mepWin=()=>[90,60,45][mepD()];                       // secondes (réelles
 let mepEls=new Map(), mepBox=null, mepBar=null, mepFxT=0, mepBuilt=null;
 
 // ---------- état (dans la journée : il est sauvegardé avec elle) ----------
-function mepWanted(){ return !!state.tuto&&dayOf().n>=2&&!(typeof visit!=='undefined'&&visit.on); }
+function mepWanted(){ return !!state.tuto&&dayOf().n>=4&&!(typeof visit!=='undefined'&&visit.on); }
 function mepCur(){ const d=dayOf(), P=d.prep; return P&&P.n===d.n&&!P.opened&&!d.night&&!d.closing?P:null; }
 const mepOn=()=>!!mepCur();
 // l'horloge avance pendant la mise en place, mais pas pendant qu'on décore ou qu'on lit un menu ; à 11 h, elle attend (on ne perd pas toute la journée)
@@ -68,13 +68,28 @@ function mepGate(fresh){ const d=dayOf(); if(d.night) return false; let P=d.prep
 function mepNag(P){ const L=mepLeft(P), ks=[...new Set(L.map(s=>s.k))]; toast('Pas encore ! Il reste : '+ks.map(k=>MEP_K[k].n.toLowerCase()).join(', ')+'.'); sfx('pop'); vib([20,30,20]);
  const b=document.getElementById('mepBar'); if(b){ b.classList.remove('nag'); void b.offsetWidth; b.classList.add('nag'); } mepGoNext(); }
 function mepGoNext(k){ const P=mepCur(); if(!P) return; const L=mepLeft(P).filter(s=>!k||s.k===k); if(!L.length) return; const c=[cam.tx,cam.tz]; L.sort((a,b)=>{ const A=mepAnchor(a), B=mepAnchor(b); return Math.hypot(A[0]-c[0],A[2]-c[1])-Math.hypot(B[0]-c[0],B[2]-c[1]); }); const a=mepAnchor(L[0]); incPan=[a[0],a[2]]; }
-function mepOpened(P){ P.opened=1; const s=Math.round(P.el), W=mepWin(), full=s<=W, half=!full&&s<=W*2, L=state.level||1, D=mepD();
+function mepOpened(P){ P.opened=1; { const Q=mepQL(); P.qOk=Q.length; for(const c of Q) c.pat=Math.min(100,c.pat+20); } const s=Math.round(P.el), W=mepWin(), full=s<=W, half=!full&&s<=W*2, L=state.level||1, D=mepD();
  const co=full?Math.round((20+6*L)*(D===2?1.5:1)):half?Math.round((10+3*L)*(D===2?1.5:1)):0, en=full?3:half?1:0; P.om=Math.round(dayOf().t/4); P.bon=co;
  if(co){ earn(co); dayAdd('tip',co); dailyAdd('earned',co); } if(en){ try{ energyTick(); state.en.v=Math.min(EN_MAX,state.en.v+en); }catch(e){} }
  setTimeout(()=>{ toast(full?'Ouvert à '+mepHour(P.om)+', pile à l’heure ! +'+co+' pièces, +'+en+' d’énergie.':half?'Ouvert à '+mepHour(P.om)+', juste à temps : +'+co+' pièces.':'Ouvert à '+mepHour(P.om)+'. Les clients du matin sont allés ailleurs…'); },900);
  try{ stAdd('mep'); if(full) stAdd('mepFast'); if(s<=20) achSecret('s_dawn'); }catch(e){}
  try{ sfx(full?'level':'coin'); vib(full?[15,30,15]:12); addXP(full?6:3); }catch(e){ console.warn(e); } }
 const mepHour=m=>{ const h=8+Math.floor(m/60), mm=m%60; return h+' h '+String(mm).padStart(2,'0'); };
+
+// ---------- la file devant la porte (v0.99.8) ----------
+// pendant la mise en place, des clients arrivent et attendent dehors ; ils s'impatientent et repartent si on traîne
+const mepQPat=()=>mepLive()?[.45,.55,.65][mepD()]:0;        // impatience dans la file, porte fermée (0 quand le jeu attend : menu, déco…)
+const mepQL=()=>custs.filter(c=>c.mepQ&&!c.dead&&c.st==='queue');
+function mepQSpawn(P){ const sx=Math.random()<.5?0:S-1, ex=Math.random()<.5?0:S-1, gs=Math.random()<.3&&maxTableCap()>=2?2:1, qT=qSeq++, g=gs>1?{id:uid++,m:[]}:null, sp=rnd(.95,1.1);
+ for(let i=0;i<gs;i++){ const c=mkAgent({id:uid++,kind:'cust',look:randLook(),x:sx,y:S+1,fx:sx,fy:S+1,speed:sp,ex,pat:100}); c.mepQ=1; if(g){ c.grp=g; g.m.push(c); c.pause=i*.6; c.spawnWait=i>0; } custs.push(c); joinQueue(c,qT); }
+ if(g) g.lead=g.m[0]; P.qIn=(P.qIn||0)+gs;
+ if(!P.qMsg){ P.qMsg=1; setTimeout(()=>{ if(mepCur()) toast('Des clients attendent déjà devant la porte ! Ne les fais pas trop attendre.'); },300); sfx('bell'); } }
+function mepTick(dt){ const P=mepCur(); if(!P) return;
+ for(const c of custs) if(c.mepQ&&!c.mepL&&c.st==='leave'){ c.mepL=1; P.qLost=(P.qLost||0)+1; }
+ if(!mepLive()||dayOf().t>=MEP_TMAX) return;
+ if(P.qT===undefined) P.qT=rnd(6,10);
+ P.qT-=dt; if(P.qT>0) return; P.qT=rnd(10,16)/(mepD()===2?1.3:1);
+ if(mepQL().length<[3,4,5][mepD()]) mepQSpawn(P); }
 
 // ---------- toucher une bulle ----------
 function mepTap(id){ const P=mepCur(); if(!P||!mepLive()) return; const s=P.L.find(x=>x.id===id); if(!s||s.done) return;
@@ -181,10 +196,11 @@ function mepBarDraw(P,vis){ let b=mepBar;
  if(!b){ b=mepBar=document.createElement('div'); b.id='mepBar'; document.body.appendChild(b); b.addEventListener('click',e=>{ const c=e.target.closest('[data-mk]'); try{ audioInit(); }catch(_){} if(c) mepGoNext(c.dataset.mk); else mepGoNext(); }); }
  const show=vis&&!!P; b.classList.toggle('on',show); if(!show){ if(!P){ b.classList.remove('ready'); b._k=''; } return; }
  const W=mepWin(), left=Math.max(0,Math.ceil(W-P.el)), left2=Math.max(0,Math.ceil(W*2-P.el)), cnt=P.ks.map(k=>{ const L=P.L.filter(s=>s.k===k); return [k,L.filter(s=>s.done).length,L.length]; });
- const key=cnt.map(c=>c[1]).join()+'|'+(P.ready?1:0)+'|'+left+'|'+left2;
+ const Q=mepQL(), qn=Q.length, imp=Q.some(c=>c.pat<45)?1:0, key=cnt.map(c=>c[1]).join()+'|'+(P.ready?1:0)+'|'+left+'|'+left2+'|'+qn+imp;
  if(b._k===key) return; b._k=key;
  const clk=left>0?`<em class="mT"><i>${deEmo('⏰')}</i>Bonus ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</em>`:left2>0?`<em class="mT half"><i>${deEmo('⏰')}</i>Demi-bonus ${Math.floor(left2/60)}:${String(left2%60).padStart(2,'0')}</em>`:`<em class="mT late">Plus de bonus</em>`;
- b.innerHTML=`<div class="mH"><b>${P.ready?'Tout est prêt !':'Mise en place'}</b>${P.ready?'<em class="mT ok">Ouvre vite !</em>':clk}</div><div class="mC">${cnt.map(([k,d,n])=>`<button data-mk="${k}" class="${d>=n?'ok':''}" aria-label="${MEP_K[k].n}"><i>${deEmo(MEP_K[k].i)}</i><span>${d>=n?'✓':d+'/'+n}</span></button>`).join('')}</div>`;
+ const qh=qn?`<em class="mQ${imp?' imp':''}" aria-label="${qn} client${qn>1?'s':''} attend${qn>1?'ent':''} dehors"><i>${deEmo('👥')}</i>${qn}</em>`:'';
+ b.innerHTML=`<div class="mH"><b>${P.ready?'Tout est prêt !':'Mise en place'}</b>${P.ready?'<em class="mT ok">Ouvre vite !</em>':clk}${qh}</div><div class="mC">${cnt.map(([k,d,n])=>`<button data-mk="${k}" class="${d>=n?'ok':''}" aria-label="${MEP_K[k].n}"><i>${deEmo(MEP_K[k].i)}</i><span>${d>=n?'✓':d+'/'+n}</span></button>`).join('')}</div>`;
  b.classList.toggle('ready',!!P.ready); }
 // la pancarte du bas : fermée pendant la mise en place, elle invite à ouvrir quand tout est prêt
 function mepBtn(bo,o){ const P=mepCur(), d=dayOf(); bo.classList.remove('mepL','mepR'); if(o) return;
@@ -200,10 +216,15 @@ function mepIntro(P){ queueModal(()=>({title:'La mise en place',html:`<div class
 
 // ---------- le bilan du soir ----------
 function mepDayHTML(d){ const P=d.prep; if(!P||P.n!==d.n) return ''; const r=(l,v)=>`<div class="bl"><span>${l}</span><b>${v}</b></div>`;
- if(!P.opened) return r('Ouverture','pas ouvert aujourd’hui'); return r('Ouverture',mepHour(P.om||0)+(P.bon?' · +'+fmt(P.bon)+' pièces':'')); }
+ if(!P.opened) return r('Ouverture','pas ouvert aujourd’hui');
+ const q=P.qIn?r('File du matin',(P.qOk||0)+' entré'+((P.qOk||0)>1?'s':'')+(P.qLost?' · '+P.qLost+' reparti'+(P.qLost>1?'s':'')+', fâché'+(P.qLost>1?'s':''):'')):'';
+ return r('Ouverture',mepHour(P.om||0)+(P.bon?' · +'+fmt(P.bon)+' pièces':''))+q; }
 
 // ---------- succès ----------
 try{ ACH.push({k:'mep',c:'srv',i:'🧹',n:'Mise en place',d:'ouvertures préparées',t:[5,30,100,365],v:()=>aS('mep')},{k:'mepFast',c:'srv',i:'⏰',n:'Pile à l’heure',d:'ouvertures avec le bonus complet',t:[3,20,75,250],v:()=>aS('mepFast')});
  ACH_SEC.push({k:'s_dawn',i:'☀',n:'Lève-tôt',d:'Ouvrir moins de 20 secondes après le début de la mise en place',h:'Le premier café de la ville…'});
  for(const a of ACH.slice(-2)) ACHM[a.k]=a; ACHM.s_dawn=ACH_SEC[ACH_SEC.length-1]; }catch(e){ console.warn(e); }
+// v0.99.8 : les demandes spéciales
+try{ ACH.push({k:'bday',c:'inc',i:'🎂',n:'Joyeux anniversaire',d:'anniversaires fêtés',t:[3,15,50,150],v:()=>aS('bday')},{k:'alg',c:'inc',i:'🔔',n:'Bonne mémoire',d:'allergies signalées à la cuisine',t:[5,25,80,250],v:()=>aS('alg')});
+ for(const a of ACH.slice(-2)) ACHM[a.k]=a; }catch(e){ console.warn(e); }
 try{ INC_HUD.push('#mepBar'); }catch(e){}

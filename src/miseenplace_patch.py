@@ -13,3 +13,11 @@ RX('<button class="b green" data-a="daygo">Ouvrir pour le jour ${n+1}</button>',
 RX("ne commence que quand tu ouvres (ce bouton, ou la pancarte de la porte).","ne commence que quand tu le décides (ce bouton, ou la pancarte de la porte). Au matin, la mise en place t’attend avant d’ouvrir.")
 # l'aide
 RX("Ton équipe s’en occupe, sauf la caisse","Chaque matin, la mise en place se fait avant d’ouvrir (chaises, livraison, ménage, fourneaux…) : touche les bulles dans la salle, la porte reste fermée tant que tout n’est pas prêt, et l’horloge tourne. Ensuite, ton équipe s’occupe du service, sauf la caisse")
+# v0.99.8 : la file devant la porte pendant la mise en place
+RX("function update(dt){ momTick(dt); try{ incTick(dt); }catch(e){ console.warn(e); }","function update(dt){ momTick(dt); try{ incTick(dt); }catch(e){ console.warn(e); } try{ mepTick(dt); }catch(e){ console.warn(e); }")
+RX("c.tt=.6; if(!entranceBusy()){","c.tt=.6; if(!entranceBusy()&&isOpen()){")      # porte fermée : on attend dehors
+RX("c.pat-=dt*(c.sitting?(c.wspot&&c.wspot.inside?.5:.8):1.4)*incPatMul();","c.pat-=dt*(c.sitting?(c.wspot&&c.wspot.inside?.5:.8):1.4)*incPatMul()*(c.mepQ&&!isOpen()?mepQPat():1);")
+RX("const w=freeWaitSpot(c);","const w=(c.mepQ&&!isOpen())?null:freeWaitSpot(c);")   # pas de banc à l'intérieur tant que c'est fermé
+RX("const inHouse=()=>custs.filter(c=>c.st!=='pass'&&c.st!=='leave').length;","const inHouse=()=>custs.filter(c=>c.st!=='pass'&&c.st!=='leave'&&!(c.mepQ&&c.st==='queue'&&!isOpen())).length;")
+# v0.99.8 : les demandes spéciales dans l'aide
+RX("un client qui se plaint ou qui file sans payer) n’attendent que toi","un client qui se plaint ou qui file sans payer) et les demandes spéciales (un client allergique, une table qui change d’avis, un anniversaire) n’attendent que toi")

@@ -1071,3 +1071,16 @@ body.showroom #mepBar,body.visit #mepBar,body.scn #mepBar,body.cine #mepBar,body
 .mepCh span>i{display:flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(180deg,#fffaf0,#f3dfb6);color:#7a4a22}
 .mepCh svg,.mepCh img{width:17px;height:17px}
 .mepCh i.coin{width:17px!important;height:17px!important;margin:0!important}
+#mepBar .mQ{display:flex;align-items:center;gap:2px;font-style:normal;font-weight:800;font-size:12px;color:#5a3216;background:#fff;border-radius:10px;padding:1px 7px 1px 4px;border:1.5px solid #ecd6ae}
+#mepBar .mQ>i{display:flex}
+#mepBar .mQ svg,#mepBar .mQ img{width:15px;height:15px}
+#mepBar .mQ.imp{color:#c0392b;border-color:#f0c1b9;animation:mepQi 1s ease-in-out infinite}
+@keyframes mepQi{50%{transform:scale(1.12)}}
+/* ===== v0.99.8 : demandes spéciales ===== */
+.inc.allergy,.incA.allergy{--g:linear-gradient(180deg,#4fd1c5,#1a9488)}
+.inc.change,.incA.change{--g:linear-gradient(180deg,#6aa8ff,#2f62cf)}
+.inc.bday,.incA.bday{--g:linear-gradient(180deg,#ff8ac6,#d93d8f)}
+.incI.allergy{background:linear-gradient(180deg,#4fd1c5,#1a9488)}
+.incI.change{background:linear-gradient(180deg,#6aa8ff,#2f62cf)}
+.incI.bday{background:linear-gradient(180deg,#ff8ac6,#d93d8f)}
+.incI.bday svg,.incI.allergy svg,.incI.change svg{width:24px;height:24px}

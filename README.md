@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.7
+# Chez Odette — prototype v0.99.8
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, gains hors-ligne (jusqu'à 8 h), sons, tutoriel, réglages |
+
+### v0.99.8 : la file devant la porte, les demandes spéciales
+- **La file du matin** : pendant la mise en place, des clients arrivent et font la queue sur le trottoir, porte fermée. Ils s’impatientent (sablier au-dessus de la tête), et repartent fâchés si on traîne. Ceux qui ont tenu bon entrent dès l’ouverture, un peu soulagés. La barre de mise en place montre combien attendent dehors (en rouge quand quelqu’un perd patience), et le bilan du soir dit combien sont entrés et combien sont repartis. Le temps s’arrête pour eux quand on décore ou qu’on lit un menu.
+- **Trois demandes spéciales** rejoignent les imprévus pendant le service :
+  - *Allergie* (bulle turquoise) : un client prévient qu’il est allergique. Un toucher pour prévenir la cuisine avant que son plat arrive ; sinon il ne peut pas le manger et part fâché.
+  - *Changement de commande* (bulle bleue) : un client change d’avis. Un toucher avant que le plat soit prêt, et la cuisine recommence avec le nouveau ; sinon il aura l’ancien, en ronchonnant.
+  - *Anniversaire* (bulle rose) : une tablée fête un anniversaire. Deux touchers pour apporter un gâteau à bougie sur la table : pourboire, réputation, confettis. L’oublier ne coûte rien, à part un peu de bonne humeur.
+- **Les premiers jours s’étalent** : la caisse arrive au jour 2, les imprévus, les heures de pointe et les médailles au jour 3, la mise en place au jour 4. Odette présente chaque nouveauté le jour où elle arrive. Les parties déjà avancées ne changent pas.
+- Deux nouveaux succès : « Joyeux anniversaire » et « Bonne mémoire » (allergies signalées).
 
 ### v0.99.7 : la mise en place
 - **Le bistrot ne s’ouvre plus tout seul.** À partir du jour 2, chaque matin commence porte fermée : tant que la mise en place n’est pas faite, la pancarte refuse de s’ouvrir (elle dit ce qu’il reste et la caméra file vers la tâche la plus proche). Si on ne fait rien, on n’ouvre pas.
