@@ -1,8 +1,12 @@
 {
-  "appId": "com.madaratn.chezodette",
+  "appId": "com.fargati.chezodette",
   "appName": "Chez Odette",
   "webDir": "www",
   "backgroundColor": "#8fd37a",
-  "android": { "allowMixedContent": false },
-  "ios": { "contentInset": "never" }
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  }
 }

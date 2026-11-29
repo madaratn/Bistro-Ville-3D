@@ -27,7 +27,14 @@ const SOUV=[
  ['candle','#fff1d0','La bougie de la veille','Allumée quand on a frappé au carreau. On ne l’a pas soufflée.'],
  ['cup','#e2b13c','La coupe du duel','Deux cuisines, une rue. Elle est un peu à tout le monde.'],
  ['book','#9c3b34','Le carnet relié','Toutes les pages, enfin ensemble, recousues au fil de cuisine.'],
- ['pot','#fbf7ee','La soupière du dimanche','Assez grande pour la rue entière. On a vérifié.']];
+ ['pot','#fbf7ee','La soupière du dimanche','Assez grande pour la rue entière. On a vérifié.'],
+ ['frame','#8a3a5a','La lettre de Jeanne','Postée de Lyon, d’une écriture penchée. Une main qui a beaucoup pétri.'],
+ ['cup','#7a2a3a','Le verre du bouchon','Épais comme un pouce. Il a vu passer des milliers de « santé ».'],
+ ['pan','#4a4a52','La poêle de la Croix-Rousse','Noire comme un tableau d’école, lourde comme un souvenir.'],
+ ['frame','#c8a24a','La photo de 1971','Deux filles en tablier devant un bouchon. Odette fait une grimace. Jeanne aussi.'],
+ ['candle','#e8c25a','La bougie du concours','Celle de 1971. Jeanne l’a rallumée le soir de l’égalité.'],
+ ['toque','#e2b13c','La toque dorée de 1971','Elle a fait deux fois Lyon-Paris. Elle reste ici, maintenant.']
+];
 const souvN=()=>Math.min(SOUV.length,(state&&state.story&&state.story.pages)||0);
 const souvPlaced=()=>state.furn.some(f=>f.t==='odette');
 const souvTip=()=>souvPlaced()?1+.02*souvN():1;
@@ -62,7 +69,7 @@ function souvBuild(g,ud){ const n=souvN(), wood=M('#7a4a2a',{roughness:.55}), dk
  for(const x of [-.455,.455]) g.add(mesh(B(.035,.98,.2),wood,x,1.02,Z-.07));
  const ys=[.535,.79,1.03,1.27]; for(let r=1;r<4;r++) g.add(mesh(B(.9,.022,.2),wood,0,ys[r]-.011,Z-.07,false));
  g.add(mesh(RB(1,.07,.26,.02),dk,0,1.535,Z-.06)); g.add(mesh(RB(.3,.09,.03,.012),brass,0,1.6,Z-.02,false));   // la corniche et sa plaque
- const objs=[]; for(let i=0;i<n;i++){ const S=SOUV[i], r=Math.floor(i/7), c=i%7; objs.push(souvObj(g,S[0],S[1],-.36+c*.12,ys[3-r],Z-.06+(r===3?.08:0))); }
+ const objs=[]; for(let i=0;i<n;i++){ const S=SOUV[i], r=Math.floor(i/7), c=i%7; objs.push(souvObj(g,S[0],S[1],-.36+c*.12,r<4?ys[3-r]:1.572,Z-.06+(r===3?.08:r>=4?.05:0))); }
  for(const o of objs) o.scale.setScalar(1.12);
  ud.souvLast=objs[n-1]||null;
  try{ bakeByMat(g,new Set(ud.souvLast?[ud.souvLast]:[]),null); }catch(e){ console.warn('bake',e); } ud.anim=(T)=>{ const o=ud.souvLast; if(o){ const k=1.12*(1+.1*Math.max(0,Math.sin(T*2.4))); o.scale.setScalar(k); } };

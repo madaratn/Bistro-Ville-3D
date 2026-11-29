@@ -1,0 +1,53 @@
+name: Clé d'envoi Play Store (une seule fois)
+
+# Crée la clé qui signe les fichiers envoyés au Play Store (la « clé d'envoi »).
+# Avant de lancer : ajoute le secret ANDROID_KEYSTORE_PASSWORD (Settings → Secrets and variables → Actions),
+# un mot de passe d'au moins 16 caractères que toi seul connais. La clé est chiffrée avec ce mot de passe
+# puis rangée dans store/upload-key.jks.gpg. Sans le mot de passe, ce fichier est illisible.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Vérifications
+        env:
+          PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -f store/upload-key.jks.gpg ]; then echo "::error::Une clé existe déjà (store/upload-key.jks.gpg). On ne la remplace jamais : le Play Store refuserait les prochaines mises à jour."; exit 1; fi
+          if [ -z "$PW" ]; then echo "::error::Ajoute d'abord le secret ANDROID_KEYSTORE_PASSWORD (Settings → Secrets and variables → Actions)."; exit 1; fi
+          if [ ${#PW} -lt 16 ]; then echo "::error::Le mot de passe doit faire au moins 16 caractères."; exit 1; fi
+      - name: Créer la clé et la chiffrer
+        env:
+          PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/upload.jks" -storetype PKCS12 -alias upload \
+            -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Fargati Production, O=Fargati Production" \
+            -storepass "$PW" -keypass "$PW"
+          {
+            echo "### Clé d'envoi créée"
+            echo ""
+            echo "Empreinte SHA-256 (publique, utile dans la Play Console) :"
+            echo '```'
+            keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" -storepass "$PW" -alias upload | grep -E "SHA256|SHA-256" | head -1
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PW" --symmetric --cipher-algo AES256 -o store/upload-key.jks.gpg "$RUNNER_TEMP/upload.jks"
+          shred -u "$RUNNER_TEMP/upload.jks"
+      - name: Ranger la clé chiffrée dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/upload-key.jks.gpg
+          git commit -m "Clé d'envoi Play Store (chiffrée)"
+          git push

@@ -1,0 +1,112 @@
+name: AAB Play Store
+
+# Construit le fichier .aab signé à envoyer dans la Play Console (Production, Test fermé…).
+# Clé : store/upload-key.jks.gpg (créée par « Clé d'envoi Play Store ») + secret ANDROID_KEYSTORE_PASSWORD,
+# ou bien une clé faite à part : secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
+
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : construire avec une clé jetable, sans produire de fichier à envoyer"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Clé de signature
+        env:
+          PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KPW: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ "${{ inputs.essai }}" = "true" ]; then
+            T=$(openssl rand -hex 16); echo "::add-mask::$T"
+            keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/upload.jks" -storetype PKCS12 -alias essai \
+              -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Essai" -storepass "$T" -keypass "$T"
+            echo "ESSAI_PW=$T" >> "$GITHUB_ENV"; echo "KEY_ALIAS=essai" >> "$GITHUB_ENV"; echo "KEY_PW_SAME=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          if [ -z "$PW" ]; then echo "::error::Il manque le secret ANDROID_KEYSTORE_PASSWORD. Voir store/LISEZ-MOI.md."; exit 1; fi
+          if [ -f store/upload-key.jks.gpg ]; then
+            gpg --batch --yes --pinentry-mode loopback --passphrase "$PW" -o "$RUNNER_TEMP/upload.jks" -d store/upload-key.jks.gpg
+            echo "KEY_ALIAS=upload" >> "$GITHUB_ENV"; echo "KEY_PW_SAME=1" >> "$GITHUB_ENV"
+          elif [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "KEY_ALIAS=${ALIAS:-upload}" >> "$GITHUB_ENV"
+          else
+            echo "::error::Aucune clé : lance d'abord « Clé d'envoi Play Store », ou ajoute le secret ANDROID_KEYSTORE_BASE64. Voir store/LISEZ-MOI.md."; exit 1
+          fi
+      - name: Version du jeu
+        id: v
+        run: |
+          V=$(grep -o 'prototype v[0-9.]*' README.md | head -1 | sed 's/prototype v//')
+          echo "name=${V:-0.0}" >> "$GITHUB_OUTPUT"
+          echo "code=$((1000 + ${{ github.run_number }}))" >> "$GITHUB_OUTPUT"
+      - name: Projet Android (Capacitor)
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+      - name: Icône
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          cp resources/icon.png assets/icon-only.png
+          cp resources/icon.png assets/icon-foreground.png
+          cp resources/icon.png assets/icon-background.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#8fd37a' --iconBackgroundColorDark '#8fd37a'
+      - name: Réglages (version, portrait)
+        run: |
+          sed -i "s/versionCode 1$/versionCode ${{ steps.v.outputs.code }}/; s/versionName \"1.0\"/versionName \"${{ steps.v.outputs.name }}\"/" android/app/build.gradle
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
+          grep -n "versionCode\|versionName\|applicationId" android/app/build.gradle
+          grep -n "targetSdkVersion\|compileSdkVersion" android/variables.gradle
+      - name: Construction de l'AAB signé
+        env:
+          PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KPW: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ESSAI_PW" ]; then PW="$ESSAI_PW"; fi
+          KP="$PW"; if [ -z "$KEY_PW_SAME" ] && [ -n "$KPW" ]; then KP="$KPW"; fi
+          cd android && chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
+            -Pandroid.injected.signing.store.password="$PW" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KP"
+          shred -u "$RUNNER_TEMP/upload.jks"
+      - name: Vérifier la signature
+        run: |
+          F=android/app/build/outputs/bundle/release/app-release.aab
+          jarsigner -verify "$F" > "$RUNNER_TEMP/js.txt" || true; tail -2 "$RUNNER_TEMP/js.txt"
+          grep -q "jar verified" "$RUNNER_TEMP/js.txt" || { echo "::error::Le fichier .aab n'est pas signé."; exit 1; }
+          cp "$F" "chez-odette-${{ steps.v.outputs.name }}.aab"
+          if [ "${{ inputs.essai }}" = "true" ]; then
+            echo "### Essai réussi : la construction et la signature marchent. Aucun fichier à envoyer n'a été produit." >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "### AAB prêt : version ${{ steps.v.outputs.name }} (code ${{ steps.v.outputs.code }})"
+              echo "Télécharge l'artefact « chez-odette-aab » ci-dessous, puis envoie le fichier .aab dans la Play Console."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.essai }}
+        with:
+          name: chez-odette-aab
+          path: chez-odette-*.aab
+          retention-days: 30

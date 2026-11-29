@@ -352,7 +352,7 @@ function storyEpilogue(){ const f=state.fl||{}, a=state.ax||{h:0,p:0}; let heart
   ['#','Victor Belmont','Le lundi, un chef trois étoiles fait la plonge dans un bistrot de quartier. Il chante faux. Personne n’ose le lui dire.'],
   ['#','Mamie Odette','Table trois, à côté d’Albert. Elle goûte tout, ne dit rien, et sourit quand elle croit qu’on ne la regarde pas.'],
   ['#',meN()||'Et toi',a.h>a.p?'Dans le quartier, on dit « le bistrot de tout le monde ». Tu n’as jamais refusé une chaise à personne.':a.p>a.h?'Dans le quartier, on dit « la grande table ». Tu n’as jamais baissé la tête, ni la qualité.':'Dans le quartier, on dit simplement « chez nous ». C’est le plus beau nom qu’un bistrot puisse porter.'],
-  ['#','Ton histoire',`${(n=>n+' journée'+(n>1?'s':''))(Math.max(1,dayOf().n-1))} de service · ${fmt(state.served||0)} clients servis · ${SAGA.length} pages retrouvées · ${hearts} cœur${hearts>1?'s':''} d’amitié · ${(n=>fmt(n)+' étoile'+(n>1?'s':''))((state.stars&&state.stars.t)||0)} de service`],
+  ['#','Ton histoire',`${(n=>n+' journée'+(n>1?'s':''))(Math.max(1,dayOf().n-1))} de service · ${fmt(state.served||0)} clients servis · ${Math.min(28,(state.story&&state.story.pages)||28)} pages retrouvées · ${hearts} cœur${hearts>1?'s':''} d’amitié · ${(n=>fmt(n)+' étoile'+(n>1?'s':''))((state.stars&&state.stars.t)||0)} de service`],
   ['#','Chez Odette','Une histoire de Fargati Production. Merci d’avoir joué, et d’avoir pris ton temps.'],
   ['#','Rajoute toujours une chaise.','Le bistrot reste ouvert. Les voisins continueront de venir, et le carnet a encore des pages blanches.']];
  return L; }

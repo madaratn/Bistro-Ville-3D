@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.9
+# Chez Odette — prototype v0.99.10
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, gains hors-ligne (jusqu'à 8 h), sons, tutoriel, réglages |
+
+### v0.99.10 : la lettre de Lyon (saison 5), en route vers le Play Store
+- **Saison 5, « La lettre de Lyon »** : six chapitres après « Le grand dimanche ». Une enveloppe postée de Lyon, une écriture qu’Odette n’a pas vue depuis cinquante ans… Jeanne Morel, son amie de jeunesse, descend du train avec son petit-fils Mathis et prend possession de la cuisine. Odette raconte enfin ce qui s’est passé la veille du grand concours de 1971, Jeanne exige sa revanche des bouchons, et un télégramme de Marseille annonce la suite.
+- Trois choix (la lettre, les quenelles, le pardon), deux nouveaux personnages, six pages lyonnaises pour le carnet (cervelle de canut, salade lyonnaise, quenelles, saucisson brioché, tarte aux pralines, la page de Jeanne) et six souvenirs de plus sur l’étagère (34 en tout).
+- **Préparation du Play Store** :
+  - identifiant définitif `com.fargati.chezodette`. L’APK de test s’installe donc comme une nouvelle application : pour garder sa partie, copier le code de sauvegarde de l’ancienne (Réglages → Partie) et le coller dans la nouvelle ;
+  - Capacitor 8 : le jeu vise Android 16 (API 36), comme l’exige Google, et s’installe dès Android 7 ;
+  - workflow « Clé d’envoi Play Store (une seule fois) » : crée la vraie clé de signature, chiffrée avec un mot de passe que seul le propriétaire connaît (secret GitHub `ANDROID_KEYSTORE_PASSWORD`). La clé de test reste réservée à l’APK de test ;
+  - workflow « AAB Play Store » : fabrique le fichier .aab signé à envoyer à Google ;
+  - dossier `store/` : textes de la fiche, icône, bannière, six captures et le guide pas à pas `store/LISEZ-MOI.md` ;
+  - page de confidentialité `privacy.html` : le jeu ne collecte aucune donnée.
 
 ### v0.99.9 : Noël chez Odette
 - **Du 1er décembre au 6 janvier**, le bistrot se met à l’heure de Noël, tout seul, selon la date du téléphone. Odette ouvre la saison avec un petit mot.
@@ -201,7 +212,7 @@ Les personnages sont dessinés par le code dans `src/chars_cozy.js`, à partir d
 
 ## Créer les applis Android et iOS (Capacitor)
 
-Prérequis : Node 20+, Android Studio (pour Android), un Mac avec Xcode (pour iOS).
+Prérequis : Node 22+ et Java 21, Android Studio (pour Android), un Mac avec Xcode (pour iOS).
 
 ```bash
 npm install
@@ -214,8 +225,8 @@ npm run ios              # ouvre Xcode, puis ▶ Run ou Product > Archive
 
 Après chaque modification de `www/index.html`, relance `npx cap sync`.
 
-Pour publier : compte Google Play Console (25 $ une fois) et Apple Developer Program (99 $/an).
-Change aussi `appId` dans `capacitor.config.json` pour un identifiant à toi.
+Pour publier sur le Play Store, suis le guide [store/LISEZ-MOI.md](store/LISEZ-MOI.md) : clé d'envoi, fichier AAB signé fabriqué par GitHub, fiche du jeu, test fermé. L'identifiant de l'application est `com.fargati.chezodette` (définitif une fois publié).
+Pour l'App Store : Apple Developer Program (99 $/an).
 
 ## Feuille de route proposée
 
