@@ -1084,3 +1084,42 @@ body.showroom #mepBar,body.visit #mepBar,body.scn #mepBar,body.cine #mepBar,body
 .incI.change{background:linear-gradient(180deg,#6aa8ff,#2f62cf)}
 .incI.bday{background:linear-gradient(180deg,#ff8ac6,#d93d8f)}
 .incI.bday svg,.incI.allergy svg,.incI.change svg{width:24px;height:24px}
+/* ===== v0.99.9 : Noël chez Odette ===== */
+#sNoel{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 358px);z-index:5;display:flex;align-items:center;justify-content:center;gap:4px;height:42px;min-width:46px;padding:0 10px;border-radius:999px;border:2.5px solid #8f1d1d;background:linear-gradient(180deg,#ff7a6b,#d42a2a);color:#fff;font:700 13px Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 rgba(120,20,20,.45);text-shadow:0 1px 0 rgba(0,0,0,.25);cursor:pointer}
+#sNoel svg{width:20px;height:20px}
+#sNoel i{position:absolute;right:-6px;top:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:#2fbf71;color:#fff;border:2px solid #fff;font:800 11px/15px Fredoka,system-ui,sans-serif;font-style:normal;text-align:center;text-shadow:none}
+#sNoel i.hide,#sNoel.hide,body.showroom #sNoel,body.visit #sNoel,body.scn #sNoel,body.cine #sNoel,body.watch #sNoel{display:none}
+#sNoel.glow{animation:acSide 1.6s ease-in-out infinite}
+#sNoel:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(120,20,20,.45)}
+.nlHd{display:flex;align-items:center;gap:10px;margin:2px 0 10px;padding:10px 12px;border-radius:16px;background:linear-gradient(180deg,#2f7d4a,#1f5e36);color:#fff;box-shadow:0 3px 0 #164628}
+.nlHd .nlTr{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.nlHd .nlTr svg,.nlHd .nlTr img{width:32px;height:32px}
+.nlHd .nlT{display:flex;flex-direction:column;gap:2px}
+.nlHd .nlT b{font:800 17px Fredoka,system-ui,sans-serif}
+.nlHd .nlT span{font-size:13px;opacity:.92}
+.nlG{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.nlC{position:relative;aspect-ratio:1;border-radius:12px;border:2.5px solid #c9a46a;background:linear-gradient(180deg,#fffaf0,#f3e3c3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;font-family:Fredoka,system-ui,sans-serif;color:#7a4a22;cursor:pointer;box-shadow:0 3px 0 #b48a4e}
+.nlC b{font-size:17px;font-weight:800;line-height:1}
+.nlC.big{border-color:#d42a2a;background:linear-gradient(180deg,#fff2ef,#f8d6cf);box-shadow:0 3px 0 #a8231f}
+.nlC.big b{color:#c0392b}
+.nlC u{width:14px;height:14px;border-radius:4px;background:rgba(122,74,34,.28);text-decoration:none}
+.nlC em{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#2fbf71;border-radius:8px;padding:1px 6px}
+.nlC.can{animation:nlCan 1.4s ease-in-out infinite}
+.nlC.today{border-color:#2fbf71;box-shadow:0 3px 0 #1f8f55,0 0 0 3px rgba(47,191,113,.35)}
+@keyframes nlCan{50%{transform:translateY(-2px) rotate(-2deg)}}
+.nlC.got{background:linear-gradient(180deg,#e9f7ee,#d3efdd);border-color:#8fd3a8;box-shadow:0 3px 0 #6bb98a}
+.nlC.got b{font-size:12px;opacity:.7}
+.nlC.got i{display:flex;width:26px;height:26px;align-items:center;justify-content:center}
+.nlC.got i img,.nlC.got i svg{max-width:26px;max-height:26px;border-radius:6px}
+.nlC.got i.coin,.nlC.got i .coin{width:20px!important;height:20px!important}
+.nlC:disabled{cursor:default}
+.nlC:not(.can):not(.got){opacity:.75}
+.nlM{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.nlM>div{display:flex;align-items:center;gap:8px;padding:8px;border-radius:14px;background:#fff;border:2px solid #ecd6ae}
+.nlM span{flex:none;width:44px;height:44px;border-radius:10px;background:#fdf3e1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nlM img{width:44px;height:44px;object-fit:contain}
+.nlM p{margin:0;font-size:12px;line-height:1.25;color:#6a3d1c;display:flex;flex-direction:column}
+.nlM b{font-size:13px}
+.incI.nlI{background:linear-gradient(180deg,#fff2ef,#f8d6cf);border:2px solid #e5a49a}
+.incI.nlI svg,.incI.nlI img{width:26px;height:26px;object-fit:contain}
+@media (max-width:370px){ .nlG{gap:4px} .nlC b{font-size:14px} .nlC em{font-size:9px;padding:1px 4px} }

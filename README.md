@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.8
+# Chez Odette — prototype v0.99.9
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, gains hors-ligne (jusqu'à 8 h), sons, tutoriel, réglages |
+
+### v0.99.9 : Noël chez Odette
+- **Du 1er décembre au 6 janvier**, le bistrot se met à l’heure de Noël, tout seul, selon la date du téléphone. Odette ouvre la saison avec un petit mot.
+- **Le calendrier de l’Avent** (bouton rouge « Noël » à gauche, et dans « Plus ») : une case par jour jusqu’au 24, chacune ouverte dans un coffre à récompenses. Pièces (selon ton niveau), énergie, ingrédients, et cinq décos de Noël introuvables le reste de l’année : la couronne (le 6), la guirlande lumineuse (le 12), le tapis de Noël (le 18), les chaussettes (le 20) et le sapin décoré avec ses cadeaux (le 24). Les cases oubliées s’ouvrent encore jusqu’au 6 janvier, et les décos restent à toi pour toujours.
+- **La carte de fête** : la bûche de Noël (dessert, ajoutée au menu s’il reste une place) et le chocolat chaud (au frigo à boissons, les enfants aussi y ont droit, et il part beaucoup).
+- **La neige** : le quartier se couvre de blanc (sol, herbes, buissons, arbres) et des flocons tombent dehors (jamais dans la salle).
+- **Les bonnets rouges** : ton équipe et un bon tiers des clients sortent le bonnet de Père Noël.
+- Un succès saisonnier : « Calendrier de l’Avent ».
+- Aperçu : en novembre, Réglages → Noël → « Fêter Noël en avance ». L’aperçu s’arrête tout seul le 1er décembre, quand la vraie fête commence.
 
 ### v0.99.8 : la file devant la porte, les demandes spéciales
 - **La file du matin** : pendant la mise en place, des clients arrivent et font la queue sur le trottoir, porte fermée. Ils s’impatientent (sablier au-dessus de la tête), et repartent fâchés si on traîne. Ceux qui ont tenu bon entrent dès l’ouverture, un peu soulagés. La barre de mise en place montre combien attendent dehors (en rouge quand quelqu’un perd patience), et le bilan du soir dit combien sont entrés et combien sont repartis. Le temps s’arrête pour eux quand on décore ou qu’on lit un menu.
