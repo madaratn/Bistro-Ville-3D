@@ -2,11 +2,19 @@
   "appId": "com.fargati.chezodette",
   "appName": "Chez Odette",
   "webDir": "www",
-  "backgroundColor": "#8fd37a",
+  "backgroundColor": "#0d0806",
   "android": {
     "allowMixedContent": false
   },
   "ios": {
     "contentInset": "never"
+  },
+  "plugins": {
+    "App": {
+      "disableBackButtonHandler": true
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
   }
 }

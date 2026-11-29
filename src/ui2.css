@@ -1123,3 +1123,7 @@ body.showroom #mepBar,body.visit #mepBar,body.scn #mepBar,body.cine #mepBar,body
 .incI.nlI{background:linear-gradient(180deg,#fff2ef,#f8d6cf);border:2px solid #e5a49a}
 .incI.nlI svg,.incI.nlI img{width:26px;height:26px;object-fit:contain}
 @media (max-width:370px){ .nlG{gap:4px} .nlC b{font-size:14px} .nlC em{font-size:9px;padding:1px 4px} }
+
+/* v0.99.11 : bouton retour Android, « Appuie encore pour quitter » au-dessus de tout */
+#appQ{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%) translateY(10px);background:linear-gradient(180deg,#8a5730,#5e3719);border:2.5px solid #3e2210;color:#fff6e6;padding:9px 18px;border-radius:16px;font:600 14px Fredoka,system-ui,sans-serif;text-shadow:0 1.5px 0 #3e2210;z-index:2147483000;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+#appQ.on{opacity:1;transform:translateX(-50%)}

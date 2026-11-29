@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.10
+# Chez Odette — prototype v0.99.11
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -22,7 +22,19 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Progression | Pièces, XP et niveaux avec déblocages, note ★ du resto (déco + menu + satisfaction − saleté) qui fait varier l'affluence et la patience |
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
-| Divers | Sauvegarde automatique, gains hors-ligne (jusqu'à 8 h), sons, tutoriel, réglages |
+| Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.11 : finitions Android, des débuts plus courts
+- **Le bouton retour du téléphone** ferme ce qui est ouvert : fenêtre, coffre, menu des mini-jeux, mode déco, mode « Regarder », visite, conseil d’Odette. S’il n’y a rien à fermer : « Appuie encore sur retour pour quitter le jeu », et la partie est sauvegardée avant de quitter.
+- **Quitter l’appli** (ou changer d’onglet) sauvegarde tout de suite et met le son en pause ; il reprend au retour.
+- **L’écran de démarrage** est aux couleurs du jeu (fond sombre et icône) au lieu du logo de Capacitor. Les vibrations marchent dans l’appli (il manquait l’autorisation), et la taille de police du téléphone ne déforme plus l’interface : le jeu a son propre réglage de taille du texte.
+- **Les premières minutes** :
+  - une nouvelle partie ne reçoit plus les annonces « Du nouveau au bistrot » ni « Tes succès sont arrivés », faites pour les joueurs qui reviennent (elles se superposaient au tutoriel) ;
+  - le chapitre 1 et le registre passent avant le tour, et le tour passe de 18 bulles à 5 : on joue dès la fin ;
+  - le reste arrive en conseils d’Odette, un à la fois, au moment où ça sert : les pièces au premier client payé, puis la vitesse, la note, l’heure, le coup de feu à midi, le niveau 2, le menu, l’équipe, la déco, et le lendemain les mini-jeux et le quartier ;
+  - avant de pouvoir jouer : environ 3 minutes de lecture au lieu de 6, et deux fois moins de touchers (prologue compris, qu’on peut toujours passer) ;
+  - à Noël, un nouveau joueur sert ses cinq premiers clients avant l’annonce de la fête ;
+  - « Revoir le tour » (dans Plus) montre toujours le tour complet. Les parties en cours ne changent pas.
 
 ### v0.99.10 : la lettre de Lyon (saison 5), en route vers le Play Store
 - **Saison 5, « La lettre de Lyon »** : six chapitres après « Le grand dimanche ». Une enveloppe postée de Lyon, une écriture qu’Odette n’a pas vue depuis cinquante ans… Jeanne Morel, son amie de jeunesse, descend du train avec son petit-fils Mathis et prend possession de la cuisine. Odette raconte enfin ce qui s’est passé la veille du grand concours de 1971, Jeanne exige sa revanche des bouchons, et un télégramme de Marseille annonce la suite.

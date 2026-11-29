@@ -163,7 +163,7 @@ function noelFx(dt){
  const now=performance.now(); if(now>nlWT&&typeof scene!=='undefined'&&scene&&city&&city.ready){ nlWT=now+2500; try{ noelWhiten(); }catch(e){ console.warn(e); } }   // en vraies secondes
  try{ noelSnowFx(dt); }catch(e){}
  noelBtnT-=dt; if(noelBtnT<=0){ noelBtnT=.5; try{ noelBtn(); }catch(e){} }
- if(state.tuto&&mode==='play'&&!ui.panel&&!scOn&&!cine&&!titleOn&&!(typeof visit!=='undefined'&&visit.on)&&noelS().intro!==noelYear()) noelIntro(); }
+ if(state.tuto&&!tutS&&mode==='play'&&!ui.panel&&!scOn&&!cine&&!titleOn&&!(typeof visit!=='undefined'&&visit.on)&&(state.served>=5||dayOf().n>=2)&&noelS().intro!==noelYear()) noelIntro(); }   // (un nouveau joueur sert d'abord ses premiers clients)
 
 // ---------- réglages : l'aperçu de Noël ----------
 function noelOptHTML(){ let ov=null; try{ ov=localStorage.getItem('bv_noel'); if(ov&&!(new Date(ov+'T12:00:00')>new Date())) ov=null; }catch(e){}

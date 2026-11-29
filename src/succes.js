@@ -80,7 +80,7 @@ function achUnclaimed(cat){ const A=achS(); let n=0; for(const a of ACH){ if(cat
 let achT0=0, achQ=[], achBusy=false, achNudT=0;
 function achTick(force){ if(warming||!state) return; const now=performance.now(); if(!force&&now-achT0<700) return; achT0=now; const A=achS(); try{ achBtn(); }catch(e){}
  stMax('coinsMax',Math.floor(state.coins||0)); if(mode==='play'&&!(typeof visit!=='undefined'&&visit.on)) stMax('ratMax',Math.round((rating||0)*10)/10);
- if(!A.v){ A.v=1; let n=0; for(const a of ACH){ const v=a.v(); let u=0; while(u<4&&v>=a.t[u]) u++; A.u[a.k]=u; n+=u; } if(n) achCatchup(n); return; }
+ if(!A.v){ A.v=1; let n=0; for(const a of ACH){ const v=a.v(); let u=0; while(u<4&&v>=a.t[u]) u++; A.u[a.k]=u; n+=u; } if(n&&state.tuto) achCatchup(n); return; }   // (une nouvelle partie découvre ses succès en jouant)
  for(const a of ACH){ const u=A.u[a.k]||0; if(u>=4) continue; let v=0; try{ v=a.v(); }catch(e){ continue; } if(v>=a.t[u]){ let w=u; while(w<4&&v>=a.t[w]) w++; for(let t=u;t<w;t++) achBanner(a,t); A.u[a.k]=w; try{ badgeUpd(); }catch(e){} continue; }
   // presque ! (une fois par palier, une minute au moins entre deux)
   const T=a.t[u]; if(!force&&mode==='play'&&v>=T*.9&&T-v>=(a.dec?.05:1)&&!A.nud[a.k+u]&&now-achNudT>60000&&!achBusy){ A.nud[a.k+u]=1; achNudT=now; achNudge(a,u,v); } }

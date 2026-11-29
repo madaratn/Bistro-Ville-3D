@@ -70,6 +70,8 @@ jobs:
           cp resources/icon.png assets/icon-foreground.png
           cp resources/icon.png assets/icon-background.png
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#8fd37a' --iconBackgroundColorDark '#8fd37a'
+      - name: Finitions Android (écran de démarrage, vibrations, taille du texte)
+        run: python3 tools/android_finish.py
       - name: Réglages (version, portrait)
         run: |
           sed -i "s/versionCode 1$/versionCode ${{ steps.v.outputs.code }}/; s/versionName \"1.0\"/versionName \"${{ steps.v.outputs.name }}\"/" android/app/build.gradle
