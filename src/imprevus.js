@@ -52,8 +52,8 @@ function incTick(dt){
  if(warming) return;
  if(incDiff()===0){ if(incs.length) incClear(); return; }
  const on=incOn(), live=on&&incLive(), rt=dt/gameSpeed();
- if(on&&live&&!incS().intro){ incS().intro=1; incS().intro2=1; incIntro('La salle a besoin de toi'); }
- else if(on&&live&&!incS().intro2){ incS().intro2=1; incIntro('La caisse, c’est toi'); }
+ if(on&&live&&isOpen()&&!incS().intro){ incS().intro=1; incS().intro2=1; incIntro('La salle a besoin de toi'); }
+ else if(on&&live&&isOpen()&&!incS().intro2){ incS().intro2=1; incIntro('La caisse, c’est toi'); }
  if(live&&isOpen()) state.rep=Math.max(0,(state.rep||0)-rt*(.08/60));
  { const pk=incPeak(); if(pk&&!incPkOn&&live&&isOpen()){ incPkOn=true; toast('Heure de pointe ! Les clients arrivent en masse : ouvre l’œil.'); incSfx('alarm'); vib([20,30,20]); } else if(!pk) incPkOn=false; }
  incCashTick(rt,live);

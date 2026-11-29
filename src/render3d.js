@@ -756,7 +756,7 @@ function updFx(dt){
  for(const p of parts){ p.t-=dt; p.sp.position.x+=p.vx*dt; p.sp.position.y+=p.vy*dt; p.sp.position.z+=p.vz*dt; p.vy-=p.grow?-.1*dt:3*dt; const k=p.t/p.T; p.sp.material.opacity=Math.min(1,k*2)*(p.grow?.6:1); p.sp.scale.setScalar(p.size*(p.grow?1+(1-k)*p.grow:1)); if(p.t<=0){ fxRoot.remove(p.sp); p.sp.material.dispose(); } }
  parts=parts.filter(p=>p.t>0);
  steamAcc+=dt; if(steamAcc>.22){ steamAcc=0; for(const a of crew) if(a.job&&a.job.s==='work'&&a.job.st){ const S2=a.job.st, o=fObjs.get(S2.id); if(o&&o.g.userData.steamAt){ const v=o.g.localToWorld(_sv.copy(o.g.userData.steamAt)); spawnPart(GLOW,'#ffffff',v.x+rnd(-.04,.04),v.y,v.z+rnd(-.04,.04),rnd(-.05,.05),.45,rnd(-.05,.05),1.1,.18,2.2,false); } } }
- try{ incFx(dt); }catch(e){} updCars(dt);
+ try{ incFx(dt); }catch(e){} try{ mepFx(dt); }catch(e){} updCars(dt);
 }
 
 /* --- synchronisation scène / jeu --- */
@@ -1023,7 +1023,7 @@ function render(){
  for(const c of custs) if(c.sitting&&c.table&&c.drinkOn&&(c.st==='wait'||c.st==='eat'||c.st==='done')){ const a=tableItems.get(c.table.id)||[]; const dx=c.x-c.table.x, dz=c.y-c.table.y; a.push({e:c.drinkOn,dr:1,dx:(dx*.22-dz*.2)/.24,dz:(dz*.22+dx*.2)/.24}); tableItems.set(c.table.id,a); }
  for(const a of crew) if(a.job&&a.job.s==='work'&&a.job.st){ const j=a.job, o=j.o, sp=o.steps&&o.steps[o.si]; cookAt.set(j.st.id,o.dish); cookInfo.set(j.st.id,{k:j.T?Math.min(1,Math.max(0,1-j.t/j.T)):0,fin:!!(sp&&sp.f),last:!!(o.steps&&o.si>=o.steps.length-1)}); }
  for(const a of crew) if(a.job&&(a.job.s==='mix'||a.job.s==='wash')&&a.job.st) cookAt.set(a.job.st.id,true);
- syncFurn(T,n); syncAgents(dt,T); agentRoot.visible=mode!=='edit'&&mode!=='show'; syncSmall(T); updEditVis(T);
+ syncFurn(T,n); try{ mepChairs(); }catch(e){} syncAgents(dt,T); agentRoot.visible=mode!=='edit'&&mode!=='show'; syncSmall(T); updEditVis(T);
  const vis=visit.on; staticRoot.visible=furnRoot.visible=cityRoot.visible=fxRoot.visible=!vis; agentRoot.visible=!vis&&mode!=='edit'; belRoot.visible=vis; if(vis) belUpdate(dt,T);
  for(const t of statAnim){ t.rotation.z=Math.sin(T*.8+t.userData.seed)*.015; }
  // jour / nuit
@@ -1035,7 +1035,7 @@ function render(){
  for(const l of streetLights){ l.userData.L.intensity=n*10; l.userData.head.material.emissiveIntensity=n*2.5; }
  headMat.emissiveIntensity=.2+n*2.5;
  if(vis){ scene.background.set('#120f1a'); scene.fog.color.copy(scene.background); hemi.intensity=.42; hemi.color.set('#ffe2c0'); sun.intensity=.9; sun.color.set('#ffd9a8'); scene.environmentIntensity=.4; inLight.intensity=0; belLight.intensity=75; } else belLight.intensity=0;
- edgePan(dt); viewShift(dt); watchCam(dt); updCam(); doorSign(T); viewUpdate(); gfxRender(); updOverlay(); wallMarks(); momDraw(); try{ incDraw(); }catch(e){ console.warn(e); } cineTick(); try{ evFxTick(dt); lifeTick(dt,T); }catch(e){ console.warn(e); } if(vis) belHot(); updRail(dt); updHandle(); kdsT-=dt; if(kdsT<=0){ kdsT=.4; drawKDS(); }
+ edgePan(dt); viewShift(dt); watchCam(dt); updCam(); doorSign(T); viewUpdate(); gfxRender(); updOverlay(); wallMarks(); momDraw(); try{ incDraw(); }catch(e){ console.warn(e); } try{ mepDraw(); }catch(e){ console.warn(e); } cineTick(); try{ evFxTick(dt); lifeTick(dt,T); }catch(e){ console.warn(e); } if(vis) belHot(); updRail(dt); updHandle(); kdsT-=dt; if(kdsT<=0){ kdsT=.4; drawKDS(); }
 }
 
 /* --- entrées --- */

@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.6
+# Chez Odette — prototype v0.99.7
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, gains hors-ligne (jusqu'à 8 h), sons, tutoriel, réglages |
+
+### v0.99.7 : la mise en place
+- **Le bistrot ne s’ouvre plus tout seul.** À partir du jour 2, chaque matin commence porte fermée : tant que la mise en place n’est pas faite, la pancarte refuse de s’ouvrir (elle dit ce qu’il reste et la caméra file vers la tâche la plus proche). Si on ne fait rien, on n’ouvre pas.
+- **Neuf tâches, tirées au sort chaque jour** : descendre les chaises (elles dorment à l’envers sur les tables et redescendent d’un toucher), ranger la livraison (cagettes de légumes près de l’entrée), balayer la salle (tas de poussière et de miettes), allumer les fourneaux, éplucher les légumes, remplir le frigo, arroser les plantes, faire les vitres, préparer la caisse. Certaines demandent plusieurs touchers.
+- **Selon la difficulté** : 3 types de tâches en Détente (6 à 8 endroits), 4 en Normale (10 à 14), 5 en Chef (13 à 21).
+- Des bulles crème apparaissent au-dessus de chaque tâche, avec une flèche au bord de l’écran pour celles qui sont hors champ (une seule par type de tâche). En haut, une petite barre fait la liste : chaque pastille montre où on en est, et la toucher emmène la caméra vers la suivante. Quand tout est fait, la barre et la pancarte deviennent vertes : « Ouvrir ! ».
+- **L’horloge tourne pendant la mise en place** (pas pendant qu’on décore ou qu’on lit un menu) : plus on traîne, plus on ouvre tard. À 9 h, un message prévient que les clients du matin passent leur chemin ; à 11 h, l’horloge s’arrête et attend, pour ne jamais perdre toute la journée.
+- **Bonus de ponctualité**, compté en vraies secondes (en pause dès qu’une fenêtre est ouverte) : tout fini en moins de 90 s (Détente), 60 s (Normale) ou 45 s (Chef), c’est un bonus de pièces qui grandit avec le niveau, plus 3 d’énergie ; jusqu’au double de ce temps, un demi-bonus.
+- La première fois, Odette explique la mise en place. Le bilan du soir donne l’heure d’ouverture et le bonus. Deux nouveaux succès (« Mise en place », « Pile à l’heure ») et un nouveau secret.
+- Le bouton du bilan devient « Commencer le jour N ». La présentation des imprévus attend maintenant l’ouverture, pour ne pas s’ajouter aux fenêtres du matin.
+- Mesuré en simulation : un joueur moyen ouvre vers 8 h 06–8 h 08 (25 secondes de mise en place), un joueur lent vers 8 h 10–8 h 13 ; le reste de la journée ne change pas.
 
 ### v0.99.6 : les voisins paient leur addition
 - **Corrigé** : depuis la v0.99.4 (le joueur tient la caisse), les voisins et les invités des chapitres n’avaient pas de bulle d’addition. Ils restaient assis trois minutes, repartaient sans payer, et revenaient sans cesse : le serveur les accueillait et leur resservait à boire en boucle. Les chapitres « La table de Monsieur Albert », « La première échéance », « La critique » et « La veille » ne pouvaient plus se terminer en difficulté normale ou chef, et l’amitié des voisins n’avançait plus.
