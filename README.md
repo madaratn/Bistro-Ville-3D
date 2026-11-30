@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.16
+# Chez Odette — prototype v0.99.17
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,11 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.17 : la langue, première étape de la version anglaise
+- **Réglages → Jeu → Langue** : Français ou English (bêta). En anglais, les textes du jeu sont traduits à la volée : la barre du bas, les boutons de côté, l’horloge, le menu Plus, les titres des fenêtres et des réglages, le tutoriel, tous les conseils d’Odette, les annonces les plus fréquentes et les nouveautés des dernières versions (avis, photo, rappels, fêtes, terrasse, météo).
+- L’histoire et une partie des textes restent en français pour l’instant ; le jeu le dit une fois, en anglais. La traduction continue dans les prochaines versions.
+- **La fiche du Play Store en anglais** est prête (`store/fiche-en.md`), à ajouter dans la Play Console une fois la traduction terminée.
 
 ### v0.99.16 : la météo du jour et la terrasse
 - **La météo du jour** (un petit badge à gauche de l’horloge) : soleil, nuages ou pluie, tirés selon la saison réelle (plus de soleil l’été, plus de pluie l’hiver).

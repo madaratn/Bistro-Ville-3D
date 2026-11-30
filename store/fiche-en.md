@@ -1,0 +1,40 @@
+# Chez Odette · Play Store listing (English)
+
+To add in the Play Console (Grow → Store presence → Store listings → Add a translation → English) **once the game is fully translated**. Until then, keep the French listing only: English-speaking players would find a game that is still partly in French.
+
+## App name (11/30)
+Chez Odette
+
+## Short description (73/80)
+Take over Grandma Odette’s bistro: cook, serve, decorate, live her story.
+
+## Full description
+Grandma Odette hands you her neighbourhood bistro… along with her debts, her regulars and a recipe notebook missing every single page. Time to run the place!
+
+THE SERVICE IS YOU
+• Greet customers, send orders to the kitchen and collect the bill before they leave.
+• Every morning, the prep: chairs, delivery, stoves… The door stays shut until everything is ready, and customers queue outside.
+• Surprises in the middle of the rush: a pan on fire, a puddle, a queue-jumper, an allergic customer, a birthday to celebrate.
+• On sunny days, open your terrace on the pavement.
+
+A REAL STORY
+• 6 seasons and 40 chapters, with dialogue and choices that matter.
+• A starred chef wants to buy up the street, shop by shop. Your neighbours are counting on you.
+• Find the pages of Odette’s notebook and uncover the secret of 1971.
+
+YOUR BISTRO, YOUR WAY
+• Nearly 400 pieces of furniture, floors, walls, rugs and wall decorations in nine styles.
+• Expand the dining room, hire your team, grow the vegetable garden and visit the market.
+• Level every recipe up to mastery.
+
+SOMETHING NEW EVERY DAY
+• Daily missions, a streak chest and five mini-games between services.
+• Over 40 achievements, secrets to find, a chef rank and exclusive decorations.
+• Seasonal festivals: Christmas, king cake in January, crêpes at Candlemas.
+
+MADE FOR YOU
+• Plays offline, no account needed.
+• No ads, no in-app purchases.
+• Three difficulty levels.
+
+Always add one more chair.
