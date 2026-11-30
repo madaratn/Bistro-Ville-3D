@@ -7,9 +7,14 @@
    Aperçu dans les Réglages (le jeu fait comme si on y était), comme pour Noël.
    ========================================================= */
 function feteNow(){ const now=new Date(); try{ const o=localStorage.getItem('bv_fete'); if(o){ const d=new Date(o+'T12:00:00'); if(!isNaN(d)&&d>now) return d; } }catch(e){} return now; }
-function feteK(d){ d=d||feteNow(); const m=d.getMonth(), j=d.getDate(); return m===0&&j>=2?'galette':m===1&&j<=9?'chandeleur':null; }
+function paquesDate(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }   // le dimanche de Pâques (calendrier grégorien)
+function feteK(d){ d=d||feteNow(); const m=d.getMonth(), j=d.getDate();
+ if(m===0&&j>=2) return 'galette'; if(m===1&&j<=9) return 'chandeleur'; if(m===1&&j>=10&&j<=16) return 'valentin';
+ const dd=Math.round((new Date(d.getFullYear(),m,j)-paquesDate(d.getFullYear()))/864e5); if(dd>=-6&&dd<=1) return 'paques';
+ if(m===5&&j>=18&&j<=24) return 'musique'; if(m===6&&j>=10&&j<=16) return 'juillet'; if((m===9&&j>=25)||(m===10&&j===1)) return 'halloween';
+ return null; }
 const FETE=feteK();
-function feteS(){ const s=state.fete||(state.fete={}), y=feteNow().getFullYear(); if(s.y!==y){ s.y=y; s.intro={}; s.rois=0; s.gn=0; } if(!s.intro) s.intro={}; if(!s.feves) s.feves={}; return s; }   // les fèves et les crêpes réussies restent d'une année à l'autre
+function feteS(){ const s=state.fete||(state.fete={}), y=feteNow().getFullYear(); if(s.y!==y){ s.y=y; s.intro={}; s.rois=0; s.gn=0; s.p2={}; } if(!s.intro) s.intro={}; if(!s.feves) s.feves={}; return s; }   // les fèves et les crêpes réussies restent d'une année à l'autre
 const feteGive=k=>{ const n=noelS(); n.items[k]=1; };
 
 // ---------- la galette ----------
@@ -142,11 +147,14 @@ setInterval(()=>{ try{
  const S=feteS();
  if(!S.intro[FETE]&&state.tuto&&!tutS&&mode==='play'&&!ui.panel&&!modalQ.length&&!scOn&&!cine&&!titleOn&&!(typeof visit!=='undefined'&&visit.on)&&(state.served>=5||dayOf().n>=2)) feteIntro(FETE);
 }catch(e){ console.warn(e); } },500);
+const FETE_N={galette:'de la galette des rois',chandeleur:'de la Chandeleur',valentin:'de la Saint-Valentin',paques:'de Pâques',musique:'de la fête de la musique',juillet:'du 14 juillet',halloween:'d’Halloween'};
 function feteOptHTML(){ let ov=null; try{ ov=localStorage.getItem('bv_fete'); if(ov&&!(new Date(ov+'T12:00:00')>new Date())) ov=null; }catch(e){}
- if(ov) return `<h3>Fêtes d’hiver</h3><div class="row col"><div class="info"><div class="t">Aperçu ${FETE==='galette'?'de la galette des rois':'de la Chandeleur'} activé</div><div class="sub">Le jeu fait comme si on était le ${feteNow().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}.</div></div><button class="b" data-a="fetereal">Revenir à la date du jour</button></div>`;
+ if(ov) return `<h3>Fêtes de l’année</h3><div class="row col"><div class="info"><div class="t">Aperçu ${FETE_N[FETE]||'de la fête'} activé</div><div class="sub">Le jeu fait comme si on était le ${feteNow().toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}.</div></div><button class="b" data-a="fetereal">Revenir à la date du jour</button></div>`;
  if(FETE) return '';
- return `<h3>Fêtes d’hiver</h3><div class="row col"><div class="info"><div class="t">La galette des rois (janvier) et la Chandeleur (début février)</div><div class="sub">Envie d’y goûter tout de suite ? Le jeu fera comme si on y était.</div></div><div class="avB"><button class="b" data-a="fetepre" data-v="galette">Voir la galette</button><button class="b" data-a="fetepre" data-v="chandeleur">Voir la Chandeleur</button></div></div>`; }
-ACT.fetepre=v=>{ const now=new Date(); let d=v==='galette'?new Date(now.getFullYear(),0,10):new Date(now.getFullYear(),1,2); if(d<=now) d.setFullYear(d.getFullYear()+1); const p=n=>String(n).padStart(2,'0'); try{ localStorage.setItem('bv_fete',d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())); save(); }catch(e){} location.reload(); };
+ const B=(k,l)=>`<button class="b sm" data-a="fetepre" data-v="${k}">${l}</button>`;
+ return `<h3>Fêtes de l’année</h3><div class="row col"><div class="info"><div class="t">La galette, la Chandeleur, la Saint-Valentin, Pâques, la fête de la musique, le 14 juillet et Halloween</div><div class="sub">Envie d’y goûter tout de suite ? Le jeu fera comme si on y était.</div></div><div class="avB f2Pre">${B('galette','Galette')}${B('chandeleur','Chandeleur')}${B('valentin','Saint-Valentin')}${B('paques','Pâques')}${B('musique','Musique')}${B('juillet','14 juillet')}${B('halloween','Halloween')}</div></div>`; }
+ACT.fetepre=v=>{ const now=new Date(), y=now.getFullYear(); const at=Y=>v==='galette'?new Date(Y,0,10):v==='chandeleur'?new Date(Y,1,2):v==='valentin'?new Date(Y,1,14):v==='paques'?paquesDate(Y):v==='musique'?new Date(Y,5,21):v==='juillet'?new Date(Y,6,14):v==='halloween'?new Date(Y,9,31):null;
+ let d=at(y); if(!d) return; if(d<=now) d=at(y+1); const p=n=>String(n).padStart(2,'0'); try{ localStorage.setItem('bv_fete',d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())); save(); }catch(e){} location.reload(); };
 ACT.fetereal=()=>{ try{ localStorage.removeItem('bv_fete'); save(); }catch(e){} location.reload(); };
 try{ ACH.push({k:'rois',c:'qrt',i:'👑',n:'Vive le roi !',d:'clients couronnés par la fève',t:[1,5,12,25],v:()=>aS('rois')}); ACHM.rois=ACH[ACH.length-1];
      ACH.push({k:'crepes',c:'qrt',i:'🥞',n:'Crêpes qui sautent',d:'crêpes retournées à la Chandeleur',t:[1,5,10,20],v:()=>aS('crepes')}); ACHM.crepes=ACH[ACH.length-1]; }catch(e){ console.warn(e); }

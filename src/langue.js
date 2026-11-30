@@ -56,13 +56,15 @@ const LG_NUM=/\d+(?:[ .,]\d+)*/g;
 const EN_VAL=new Set(); for(const v of EN.values()) EN_VAL.add(lgN(v).replace(LG_NUM,'#'));
 const LG_FOR={'mon club de bridge':'my bridge club','mes ouvriers du fournil':'my bakery workers','les gens du marché':'the market folks',"l'équipage":'my crew','la réunion de la banque':'the bank meeting','la rédaction de la Gazette':'the Gazette newsroom','un dîner que je ne peux pas rater':'a dinner I can’t miss','le goûter de ma classe':'my class’s snack time','mes vieilles copines':'my old friends','ma brigade. Ne le répétez pas':'my brigade. Don’t tell anyone'};
 const lgFor=x=>LG_FOR[x]||x, lgDish=x=>lgName(x);
+const LG_MOIS={janvier:'January','février':'February',mars:'March',avril:'April',mai:'May',juin:'June',juillet:'July','août':'August',septembre:'September',octobre:'October',novembre:'November','décembre':'December'};
 const EN_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici demain soir, pour (.+)\. (?:Tu peux|Vous pouvez) me faire ça \?$/,(m,n,d,f)=>`Tell me… I’d need ${n} “${lgDish(d)}” by tomorrow evening, for ${lgFor(f)}. Can you do that for me?`],
  [/^J'ai un service à (?:te|vous) demander : (\d+) « (.+?) », à livrer demain soir au plus tard\. C'est pour (.+)\.$/,(m,n,d,f)=>`I have a favour to ask: ${n} “${lgDish(d)}”, to deliver by tomorrow evening at the latest. It’s for ${lgFor(f)}.`],
  [/^C'est pour (.+)\. (\d+) « (.+?) », d'ici demain soir : c'est faisable \?$/,(m,f,n,d)=>`It’s for ${lgFor(f)}. ${n} “${lgDish(d)}” by tomorrow evening: can you do it?`],
  [/^Presque ! (.+)$/,(m,a)=>'Almost! '+lgAny(a)],
  [/^(.+?) (\d+) clients? servis? en terrasse(?:, dont (\d+) aujourd'hui)?\.$/,(m,w,n,t)=>`${lgAny(w)} ${n} customer${n==='1'?'':'s'} served on the terrace${t?`, ${t} of them today`:''}.`],
  [/^(.+) adore ! \+(\d+)$/,(m,a,n)=>`${lgName(a)} loves it! +${n}`],
- [/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'Today\u2019s weather: '+({'grand soleil':'sunny','quelques nuages':'a few clouds','pluie':'rain'})[a]+'. '+(EN.get(lgN(b))||b)]];
+ [/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'Today\u2019s weather: '+({'grand soleil':'sunny','quelques nuages':'a few clouds','pluie':'rain'})[a]+'. '+(EN.get(lgN(b))||b)],
+ [/^Le jeu fait comme si on était le (\d+)(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\.$/,(m,n,mo)=>`The game pretends it’s ${LG_MOIS[mo]} ${n}.`]];
 // une phrase connue, ou connue à des nombres près (# dans le dictionnaire)
 // les noms (plats, ingrédients, voisins) deviennent @ : « @ a adoré : +# pièces, +# @. »
 let LG_NRE=null;

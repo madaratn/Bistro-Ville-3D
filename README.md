@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.22
+# Chez Odette — prototype v0.99.23
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.23 : sauvegarde automatique, fêtes de toute l’année
+- **La partie suit le joueur d’un téléphone à l’autre.** Sur Android, elle est aussi copiée dans les réglages de l’appli (`@capacitor/preferences`), que la sauvegarde Google du téléphone emporte (`allowBackup`). Sur un nouveau téléphone (même compte Google, sauvegarde activée), le jeu la retrouve tout seul au premier lancement et le dit. « Nouvelle partie » efface aussi cette copie. Réglages → Partie l’explique, et la politique de confidentialité le précise (l’éditeur n’y a pas accès).
+- **Cinq nouvelles fêtes**, en plus de Noël, de la galette et de la Chandeleur : la Saint-Valentin (10-16 février), Pâques (la semaine de Pâques, date calculée chaque année), la fête de la musique (18-24 juin), le 14 juillet (10-16 juillet) et Halloween (25 octobre-1er novembre). Chacune a son annonce d’Odette, son plat de saison (cœur coulant, nid de Pâques, hot-dog de la fête, coupe tricolore, soupe de potiron), ses bulles à attraper en salle (cœurs, œufs cachés, notes, étincelles du feu d’artifice le soir, bonbons) et une déco murale à gagner.
+- Un bouton de fête à gauche de l’écran pendant la fête, un succès « Toute l’année » (décos de fête gagnées) et, dans Réglages → Jeu → Fêtes de l’année, un aperçu de chaque fête.
+- Tout est traduit en anglais. Le garde-fou de traduction rejoue maintenant chaque fête et Noël en aperçu : il a repéré les étiquettes du bouton de fête (« Rois », « Crêpes ») et la date de l’aperçu, restées en français depuis la v0.99.19.
+- « Quoi de neuf ? » présente les fêtes (et, sur Android, la copie de la partie) aux joueurs qui mettent à jour.
+- Petit correctif : quand le car de touristes repart sans qu’aucun n’ait mangé, le message ne parle plus de « 0 pourboires doublés ».
+- Fiches Play Store (français et anglais) : la ligne des fêtes mentionne toute l’année.
 
 ### v0.99.22 : saison 7, « La carte postale de Bretagne »
 - **Six nouveaux chapitres** après « La Saint-Jean du Cabanon ». Annick, chez qui Odette a passé l’été 1973 à Douarnenez, trouve sa crêpière trop grande depuis qu’elle est seule ; sa petite-fille Maëlle monte à Paris avec le billig (trente kilos de fonte). Au programme : le blé noir, le tour de main, Belmont qui ouvre une crêperie à la truffe, et un fest-noz dans la rue.

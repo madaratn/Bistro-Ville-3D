@@ -22,7 +22,7 @@ function evEnd(why){ const E=ev; if(!E) return; ev=null; document.body.classList
   else { state.sat=Math.max(0,state.sat-3); calcRating(); toast(n<2?'Mme Fourchette repart sans avoir vu grand-chose. Elle reviendra.':'Mme Fourchette fait la moue : « Peut mieux faire. » La note baisse un peu.'); } }
  else if(E.k==='hygiene'){ if(trash.length<=2){ earn(40); state.sat=Math.min(100,state.sat+3); calcRating(); rewardShow({chest:false,title:'Contrôle réussi',sub:'Salle impeccable. L’inspecteur te félicite.',items:[{coin:1,n:'+40 pièces'},{xp:1,n:'Note en hausse'}]}); } else { state.coins-=30; sfx('bad'); toast('L’inspecteur compte '+trash.length+' déchets : 30 pièces d’amende.'); } }
  else if(E.k==='panne'&&why!=='fix') toast('Le courant est revenu tout seul.');
- else if(E.k==='car') toast('Le car repart. Les touristes ont laissé '+(E.n||0)+' pourboires doublés.');
+ else if(E.k==='car') toast(!E.n?'Le car repart : les touristes n’ont pas eu le temps de passer à table.':E.n===1?'Le car repart. Les touristes ont laissé 1 pourboire doublé.':'Le car repart. Les touristes ont laissé '+E.n+' pourboires doublés.');
  const b=$('#evb'); if(b) b.classList.add('hide'); hud(); }
 function evBanner(){ let b=$('#evb'); if(!b){ b=document.createElement('div'); b.id='evb'; document.body.appendChild(b); } const E=EVS[ev.k];
  b.className=''; b.style.setProperty('--ec',E.c); b.innerHTML=`${E.who?`<span class="evP"><img src="${foodThumbs['who:'+E.who]||''}" alt=""></span>`:''}<div><b>${E.n}</b><span>${E.t}</span><i class="evBar"><u></u></i></div>`; }

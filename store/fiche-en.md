@@ -30,7 +30,7 @@ YOUR BISTRO, YOUR WAY
 SOMETHING NEW EVERY DAY
 • Daily missions, a streak chest and five mini-games between services.
 • Over 40 achievements, secrets to find, a chef rank and exclusive decorations.
-• Seasonal festivals: Christmas, king cake in January, crêpes at Candlemas.
+• Festivals all year round: Advent and snow at Christmas, king cake, Candlemas, Valentine’s Day, Easter, the music festival, Bastille Day and Halloween, each with its own dish and decoration to win.
 
 MADE FOR YOU
 • Plays offline, no account needed.

@@ -63,6 +63,15 @@ if 'SCHEDULE_EXACT_ALARM' not in s:
     s = s.replace(k, k + '\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />')
 open(p, 'w').write(s)
 
+# 2 ter) sauvegarde Google d'Android : la partie (copiée dans les préférences natives) suit le joueur sur un nouveau téléphone
+s = open(p).read()
+if 'android:allowBackup="false"' in s:
+    s = s.replace('android:allowBackup="false"', 'android:allowBackup="true"')
+elif 'android:allowBackup=' not in s:
+    s = s.replace('<application', '<application\n        android:allowBackup="true"', 1)
+assert 'android:allowBackup="true"' in s, 'AndroidManifest.xml : allowBackup introuvable'
+open(p, 'w').write(s)
+
 # 3) taille du texte
 app_id = json.load(open('capacitor.config.json'))['appId']
 m = A + '/java/' + app_id.replace('.', '/') + '/MainActivity.java'

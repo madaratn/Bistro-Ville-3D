@@ -1,0 +1,144 @@
+0|Game restored from your phone’s backup.
+1|Your game is also copied into your phone’s Google backup. On a new phone (same Google account, backup turned on in Android settings), the game finds it on its own.
+2|the king cake
+3|the music festival
+4|Festivals of the year
+5|Preview of # on
+6|King cake, Candlemas, Valentine’s Day, Easter, the music festival, Bastille Day and Halloween
+7|Valentine’s Day
+8|February 10 to 16
+9|The heart garland
+10|“Valentine’s Day, {{N}}! This bistro has seen more marriage proposals than the town hall. This week, we put a candle on every table for two.”
+11|The molten heart.
+12|On the menu until February 16. The lovers’ dessert, to share or not.
+13|The hearts.
+14|A heart sometimes floats up above a table: tap it, and the lovers leave an extra tip.
+15|The heart garland.
+16|Fourteen hearts caught, and it’s yours, as a wall decoration.
+17|Hearts caught
+18|The molten heart is on the menu.
+19|See the hearts
+20|Easter week
+21|The egg basket
+22|“Easter, {{N}}! When I was little, my mother hid chocolate eggs all over the dining room, even in the flower pots. We were still finding them in June.”
+23|The Easter nest.
+24|On the menu until Easter Monday. Chocolate, with three little eggs inside.
+25|The egg hunt.
+26|Chocolate eggs are hiding in the dining room: tap them before a customer finds them.
+27|The egg basket.
+28|Twenty eggs found, and it’s yours, as a wall decoration.
+29|Eggs found
+30|The Easter nest is on the menu.
+31|See the eggs
+32|The music festival
+33|June 18 to 24
+34|The festival poster
+35|“On June 21st, the whole street plays something, {{N}}. Even Albert brings out his harmonica. He only knows one tune, but he plays it with great conviction.”
+36|The festival hot dog.
+37|On the menu until June 24. You eat it standing up, between two songs.
+38|The notes.
+39|Notes float up from the tables: catch them, and customers sing as they leave a tip.
+40|The festival poster.
+41|Twenty-one notes, like June 21st, and it’s yours, as a wall decoration.
+42|Notes caught
+43|The festival hot dog is on the menu.
+44|See the notes
+45|Bastille Day
+46|July 10 to 16
+47|The tricolour bunting
+48|“On July 14th, we bring the tables out into the street and watch the fireworks from the terrace, {{N}}. The Captain says you see them better from a boat. He says it every year.”
+49|The tricolour sundae.
+50|On the menu until July 16. Blueberry, vanilla, strawberry: the only ice cream you eat standing to attention.
+51|The sparks.
+52|In the evening, fireworks light up the neighbourhood, and sparks fall on the tables: catch them!
+53|The tricolour bunting.
+54|Fourteen sparks, and it’s yours, as a wall decoration.
+55|Sparks caught
+56|The tricolour sundae is on the menu.
+57|See the sparks
+58|October 25 to November 1
+59|The carved pumpkin
+60|“Halloween, {{N}}! The neighbourhood kids come by in costume, and Zoé promised to scare them. She dressed up as Belmont. It works very well.”
+61|The pumpkin soup.
+62|On the menu until November 1. Served in its pumpkin, piping hot.
+63|Trick or treat!
+64|Little monsters ask the tables for sweets: tap their bubble to hand them out.
+65|The carved pumpkin.
+66|Thirty-one sweets, and it’s yours, as a wall decoration.
+67|Sweets handed out
+68|The pumpkin soup is on the menu.
+69|See the sweets
+70|Molten heart
+71|Easter nest
+72|Festival hot dog
+73|Pumpkin soup
+74|Heart garland
+75|Egg basket
+76|Music festival poster
+77|Music festival
+78|Carved pumpkin
+79|On the menu
+80|All year round
+81|festival decorations earned
+82|Festivals of the year
+83|King cake, Candlemas, Valentine’s Day, Easter, the music festival, Bastille Day (July #) and Halloween
+84|King cake
+85|Candlemas
+86|Valentine’s
+87|Easter
+88|Music
+89|July #
+90|=
+91|All year round
+92|Bronze: # festival decorations earned
+93|February # to #
+94|A heart sometimes floats up above a table: tap it, and the lovers leave an extra tip.
+95|Hearts caught: # / #
+96|On the menu until February #. The lovers’ dessert, to share or not.
+97|Chocolate eggs are hiding in the dining room: tap them before a customer finds them.
+98|Eggs found: # / #
+99|On the menu until Easter Monday. Chocolate, with three little eggs inside.
+100|June # to #
+101|Notes float up from the tables: catch them, and customers sing as they leave a tip.
+102|Notes caught: # / #
+103|Twenty-one notes, like June #st, and it’s yours, as a wall decoration.
+104|On the menu until June #. You eat it standing up, between two songs.
+105|Bastille Day (July #)
+106|July # to #
+107|In the evening, fireworks light up the neighbourhood, and sparks fall on the tables: catch them!
+108|Sparks caught: # / #
+109|On the menu until July #. Blueberry, vanilla, strawberry: the only ice cream you eat standing to attention.
+110|October # to November #
+111|Sweets handed out: # / #
+112|On the menu until November #. Served in its pumpkin, piping hot.
+X|Mettre au menu|Put on the menu
+X|La guirlande de cœurs est à toi ! Déco → Murs → Déco murale.|The heart garland is yours! Decor → Walls → Wall decor.
+X|Le panier d’œufs est à toi ! Déco → Murs → Déco murale.|The egg basket is yours! Decor → Walls → Wall decor.
+X|L’affiche de la fête est à toi ! Déco → Murs → Déco murale.|The festival poster is yours! Decor → Walls → Wall decor.
+X|Les fanions tricolores sont à toi ! Déco → Murs → Déco murale.|The tricolour bunting is yours! Decor → Walls → Wall decor.
+X|La citrouille sculptée est à toi ! Déco → Murs → Déco murale.|The carved pumpkin is yours! Decor → Walls → Wall decor.
+X|La guirlande de cœurs est à toi. Les suivants rapportent toujours des pièces.|The heart garland is yours. More catches still earn coins.
+X|Le panier d’œufs est à toi. Les suivants rapportent toujours des pièces.|The egg basket is yours. More finds still earn coins.
+X|L’affiche de la fête est à toi. Les suivants rapportent toujours des pièces.|The festival poster is yours. More catches still earn coins.
+X|Les fanions tricolores sont à toi. Les suivants rapportent toujours des pièces.|The tricolour bunting is yours. More catches still earn coins.
+X|La citrouille sculptée est à toi. Les suivants rapportent toujours des pièces.|The carved pumpkin is yours. More sweets still earn coins.
+X|Aperçu de la Saint-Valentin activé|Valentine’s Day preview on
+X|Aperçu de Pâques activé|Easter preview on
+X|Aperçu de la fête de la musique activé|Music festival preview on
+X|Aperçu du # juillet activé|Bastille Day (July #) preview on
+X|Aperçu d’Halloween activé|Halloween preview on
+X|Aperçu de la galette des rois activé|King cake preview on
+X|Aperçu de la Chandeleur activé|Candlemas preview on
+X|Cœurs|Hearts
+X|Œufs|Eggs
+X|Notes|Notes
+X|Feux|Sparks
+X|Bonbons|Sweets
+X|Rois|Kings
+X|Crêpes|Crêpes
+X|Le car repart : les touristes n’ont pas eu le temps de passer à table.|The coach leaves: the tourists didn’t have time to sit down to eat.
+X|Le car repart. Les touristes ont laissé 1 pourboire doublé.|The coach leaves. The tourists left 1 doubled tip.
+X|Des fêtes toute l’année|Festivals all year round
+X|La Saint-Valentin, Pâques, la fête de la musique, le 14 juillet et Halloween rejoignent Noël, la galette et la Chandeleur : chacune a son plat, ses bulles à attraper et sa déco à gagner. Un avant-goût dans Réglages → Jeu.|Valentine’s Day, Easter, the music festival, Bastille Day and Halloween join Christmas, king cake and Candlemas: each has its own dish, bubbles to catch and a decoration to win. Get a taste in Settings → Game.
+X|Ta partie te suit|Your game follows you
+X|Si la sauvegarde Google de ton téléphone est activée, ta partie y est aussi copiée : sur un nouveau téléphone, le jeu la retrouve tout seul.|If your phone’s Google backup is on, your game is copied there too: on a new phone, the game finds it on its own.

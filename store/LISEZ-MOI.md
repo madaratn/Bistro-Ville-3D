@@ -28,7 +28,7 @@ Tu préfères faire ta clé toi-même (Android Studio) ? Ajoute alors les secret
 3. **Contenu de l'application** :
    - Règles de confidentialité : https://madaratn.github.io/Bistro-Ville-3D/privacy.html
    - Publicités : non. Accès à l'application : aucun identifiant nécessaire.
-   - Sécurité des données : aucune donnée collectée, aucune donnée partagée (le jeu se joue hors ligne ; la Ville ne contacte un serveur que si le joueur en saisit l'adresse).
+   - Sécurité des données : aucune donnée collectée, aucune donnée partagée (le jeu se joue hors ligne ; la Ville ne contacte un serveur que si le joueur en saisit l'adresse). Pour la sauvegarde Google d'Android (la partie copiée dans le compte Google du joueur) : l'aide de la Play Console dit qu'une copie rangée par le joueur dans son propre stockage en ligne, que l'application ne lit jamais, n'a pas à être déclarée comme collecte, tout en précisant que « cela dépend de la mise en œuvre ». C'est notre cas (Android s'en charge, l'éditeur n'y accède pas), mais c'est toi qui réponds au formulaire.
    - Classification du contenu : remplis le questionnaire honnêtement (le jeu montre des boissons alcoolisées servies au bar, sans autre contenu sensible) ; la note est calculée automatiquement.
    - Public cible : 13 ans et plus conseillé (en dessous, les règles « Familles » s'appliquent).
 4. **Test fermé** : crée la piste, envoie l'AAB, ajoute la liste de tes testeurs (adresses Gmail), partage-leur le lien d'inscription, puis attends 14 jours avec au moins 12 inscrits.

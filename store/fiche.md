@@ -8,7 +8,7 @@ Chez Odette
 ## Description courte (78/80)
 Reprends le bistrot de Mamie Odette : cuisine, sers, décore, vis son histoire.
 
-## Description complète (1705/4000)
+## Description complète (1822/4000)
 Mamie Odette te confie son bistrot de quartier… avec ses dettes, ses habitués et un carnet de recettes dont il manque toutes les pages. À toi de faire tourner la maison !
 
 LE SERVICE, C’EST TOI
@@ -30,7 +30,7 @@ TON BISTROT, À TON GOÛT
 DE QUOI REVENIR CHAQUE JOUR
 • Missions du jour, coffre de série et cinq mini-jeux pour souffler entre deux services.
 • Plus de 40 succès à quatre paliers, des secrets à dénicher, un rang de chef et des décos exclusives.
-• Des fêtes de saison : à Noël, calendrier de l’Avent, neige, bûche et chocolat chaud.
+• Des fêtes toute l’année : l’Avent et la neige à Noël, la galette, la Chandeleur, la Saint-Valentin, Pâques, la fête de la musique, le 14 juillet et Halloween, chacune avec son plat et sa déco à gagner.
 
 PENSÉ POUR TOI
 • Se joue hors ligne, sans compte.
