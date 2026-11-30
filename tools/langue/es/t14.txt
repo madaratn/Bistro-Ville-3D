@@ -1,0 +1,260 @@
+3440|Todo hecho por hoy. La historia, en cambio, sigue cuando quieras.
+3441|Todo hecho por hoy. ¡Vuelve mañana para lo que sigue!
+3442|Cocina de Victor Belmont · tres estrellas
+3443|no está en tu carta
+3444|Ninguno de estos platos está todavía en tu carta. Por ahora.
+3445|La carta del Belmont
+3446|La historia empieza justo después del tutorial.
+3447|# de # · #
+3448|El barrio primero
+3449|Con la cabeza alta
+3450|Las dos cosas a la vez
+3451|Tu manera de hacer las cosas
+3452|♥ Corazón #
+3453|Has terminado «El telegrama de Marsella».
+3454|La olla canta en Marsella, el Cabanon reabre en septiembre y el azafrán está guardado al lado de la sal.
+3455|El epílogo de la abuela Odette
+3456|El epílogo de Lyon
+3457|El epílogo de Marsella
+3458|Ha llegado una postal de Bretaña… La temporada 7 está en preparación.
+3459|Lo que sigue te espera: no hay que esperar entre capítulos.
+3460|Empezar el capítulo
+3461|Siguiente etapa
+3462|Terminar el capítulo
+3463|El cuaderno de recetas de la abuela Odette. Cada capítulo terminado te devuelve una página, y cada página sube un 2 % el precio de todos tus platos
+3464|: vas por
+3465|Llena. Cada vez que echas una mano en el salón cuesta 1 ⚡. Se recarga sola, y los minijuegos te devuelven un poco.
+3466|2 minutos a tope: los clientes llegan en masa, echar una mano te sale gratis y hace subir tu racha. Cuesta # ⚡.
+3467|Cinco juegos pequeños, tres partidas de cada uno al día. Cada punto devuelve 1 ⚡ y algunas monedas.
+3468|Este equipo se coloca en la cocina (zona de azulejos). Cada plato pasa por la mesa de preparación 🔪, luego por la cocina de gas 🔥 o el horno ♨️, antes de dejarse en el pase 🛎️, al borde de la cocina, donde los camareros van a recogerlo.
+3469|Penalización: −# (clientes que se fueron enfadados o sin pagar, imprevistos fallidos). Vuelve a subir sola cuando el servicio va bien, y una medalla de oro borra una parte.
+3470|¿Quieres corregir el registro? Toma, coge mi bolígrafo. Mancha un poco.
+3471|El registro del bistró: el nombre del dueño en la primera página. Es la tradición.
+3472|Ya está. Firmado y oficial, {{N}}.
+3473|El barrio te da las gracias
+3474|¡Aaah, qué bien sienta! +3 de energía.
+3475|El lote de Rosa
+3476|Recién sacado del huerto
+3477|Plato realzado
+3478|Capítulo terminado
+3479|Has terminado la historia. Bravo, y gracias por haberte tomado tu tiempo.
+3480|Lo que sigue te espera:
+3481|+# monedas · +5 de energía ·
+3482|todos tus platos se venden un 2 % más caros
+3483|Este código no es un guardado de Chez Odette. Comprueba que esté completo.
+3484|No se puede guardar este código en este dispositivo.
+3485|Vista restablecida
+3486|¡La avalancha está en marcha!
+3487|Abre primero el restaurante para lanzar una avalancha.
+3488|¡Ya estás en casa! Te enseño el local en dos minutos. Puedes saltarlo cuando quieras y volver a verlo luego desde el botón Más.
+3489|Tu bistró está cerrado. Toca este botón para abrir: los clientes solo vienen si la puerta está abierta.
+3490|Tus monedas. Cada cliente servido te da algunas. Cada noche pagas los sueldos, la luz y la deuda de Odette.
+3491|La hora del juego. Un día dura una hora (veinte minutos a velocidad ×3): desayuno, mediodía, tarde y luego noche. A las 23:00 se cierra la puerta; el balance llega cuando se va el último cliente.
+3492|En el salón, tu camarero toma los pedidos y tu cocinero prepara. Tú toca las burbujas que aparecen: propina que recoger, cliente impaciente que tranquilizar, plato que salvar. Toca también la basura para limpiar.
+3493|Tu energía. Sirve para las avalanchas y para echar una mano. Se recarga sola (1 cada 20 segundos), cada imprevisto resuelto te devuelve 1 y se llena cada mañana.
+3494|La velocidad. Toca para pasar a ×2 o ×3 cuando quieras que el día avance más rápido.
+3495|El equipo. Tus dos veteranos no se quedarán mucho tiempo: aquí es donde contratas. Un aprendiz cuesta poco, un experto trabaja mejor pero su sueldo cae cada noche.
+3496|La deco. Mueve los muebles, cambia las paredes y el suelo, elige un estilo: puedes hacerlo incluso durante el servicio. Un salón bonito hace subir tu nota.
+3497|Tu objetivo del momento. Tócalo para ver la lista «Hoy». Durante el servicio aparecen justo encima retos exprés de un minuto.
+3498|Ya está, ya sabes lo esencial. El resto lo aprenderás sirviendo. Y no lo olvides: aquí nadie se va con el estómago vacío.
+3499|En modo
+3500|, elige tus muebles en el catálogo de abajo, deslízalos para moverlos y ajusta el espacio de cocina para subir tu
+3501|Bossa de la noche
+3502|Tu restaurante tiene ahora una
+3503|: cocinas de gas, horno, mesa de preparación, fregadero y pase.
+3504|Ver la cocina
+3505|Desayuno de 8:00 a 11:00, mediodía hasta las 14:00, carta libre por la tarde, noche y cócteles a partir de las 18:30. Nuevos platos de la mañana y una tabla de aperitivo te esperan en Menú → Recetas.
+3506|Cambia el ángulo de la vista
+3507|El botón ↻ de la derecha gira la vista un cuarto de vuelta (doble toque: vista por defecto). Con dos dedos: gíralos para rotar libremente, deslízalos hacia arriba o hacia abajo para inclinar la cámara.
+3508|Imágenes 3D de verdad
+3509|Los ingredientes, los platos con estrella del Belmont y los personajes de la historia ahora están modelados en 3D, tanto en los menús como en el salón.
+3510|Visita El Belmont
+3511|Toca el palace de al lado (o «Visitar» en 📖 Historia) para entrar en casa de tu rival: lámparas de araña, vivero de bogavantes, piano de cola, cocina de cobre… Toca los ✦ para descubrirlo todo.
+3512|Empieza la gran historia: 6 temporadas, 40 capítulos, vecinos nuevos y un cuaderno de recetas que reconstruir página a página. Cada capítulo se juega en tres etapas, a tu ritmo.
+3513|El jukebox cambia la música
+3514|Los clientes entran por el toldo rojo y salen por el toldo verde, a la derecha. Deja esa casilla libre: si está tapada, todos vuelven a salir por la entrada.
+3515|¡Te toca!
+3516|Toca a los clientes para recibirlos, tomar su pedido, servirlos y cobrar. Cada gesto cuesta 1 ⚡ (20 como máximo, 1 más cada 20 segundos, se llena cada mañana). Lanza una
+3517|avalancha
+3518|🔥 (3 al día) para dos minutos a tope, y completa tus
+3519|3 misiones del día
+3520|Echa una mano
+3521|Toca un plato listo en el pase y luego al cliente que lo espera, para servirlo tú. Toca una mesa sucia y vacía para recogerla. Cada gesto da 1 XP.
+3522|Tu salón pasa gratis a 9×9. También puedes girar todos los objetos, incluso antes de colocarlos.
+3523|Un barrio con vida
+3524|Un bar con terraza, un cine y una galería comercial rodean tu restaurante. Los transeúntes van y vienen, y tus clientes llegan del barrio y vuelven a él. En la entrada se recibe a un grupo a la vez: los demás esperan en los bancos.
+3525|Distribución reparada
+3526|Servicio en mesa
+3527|Los camareros reciben y sientan a los clientes, toman el pedido en una tableta (aparece en la pantalla de la cocina) y llevan la cuenta. Te espera un puesto más en el equipo.
+3528|Recogida y fregado
+3529|Cuando los clientes se van, la mesa se recoge con una bandeja, la vajilla va al retorno y un cocinero la friega.
+3530|Modo deco renovado
+3531|Catálogo en la parte de abajo de la pantalla, arrastrar y soltar, girar, reserva, deshacer, y cocina ajustable (esquina y tamaño).
+3532|El botón con forma de ojo oculta la interfaz: la cámara se pasea por tu restaurante.
+3533|Cubo de basura y retorno de vajilla
+3534|Cada uno espera a que pase el otro o se aparta en los pasillos estrechos. La nevera también se puede poner en el borde de la cocina.
+3535|· # objeto guardado en la reserva 📦
+3536|· # objetos guardados en la reserva 📦
+3537|🧹 # objeto bloqueaba el paso: guardado en tu reserva.
+3538|🧹 # objetos bloqueaban el paso: guardados en tu reserva.
+3539|Ha presentado su dimisión: se va dentro de # día
+3540|Ha presentado su dimisión: se va dentro de # días
+3541|Con cada capítulo terminado, un recuerdo del barrio llega al aparador de Odette.
+3542|El próximo recuerdo llega al final del capítulo #.
+3543|Fin del capítulo: # monedas, 5 de energía
+3544|Fin del capítulo: # monedas, 5 de energía y el recuerdo
+3545|Tus respuestas cuentan: el corazón te trae al barrio a casa, el estilo hace subir las propinas.
+3546|Solo entran los cocineros. Los camareros recogen los platos en el pase. Se te ha reembolsado el equipo antiguo.
+3547|Cinco ambientes con ritmos distintos: swing, bossa, vals musette, jazz lounge, tarantela. Toca el jukebox para pasar al siguiente.
+3548|Te regalamos una nevera. Agua, refrescos, jugos, cerveza… y luego cócteles en el nivel 5 con un barman.
+3549|El personal de limpieza tira las sobras al cubo de basura y luego deja la vajilla en el retorno, nunca en el pase.
+3550|Ya puedes volver a colocar tus muebles.
+3551|=
+3552|=
+3553|La postal
+3554|Una crepería, el mar y doce palabras en el dorso.
+3555|¡Una postal! Una crepería, un puerto, un cielo gris muy bonito. La he leído yo primero, lo sé, lo sé.
+3556|«Odette, mi crepera se me ha quedado demasiado grande. Annick». Annick Le Goff… La crepería Ty Annick, en el puerto de Douarnenez.
+3557|Después de Marsella, en el verano de 1973, seguí la costa hasta el final. Annick me enseñó el trigo sarraceno, el billig y la paciencia. Fue allí donde decidí que algún día abriría mi bistró.
+3558|«Escríbele que aquí tenemos sitio para una crepera demasiado grande.»
+3559|¿Una crepera en casa? ¿Por qué no? Una mesa más, una crepera más: siempre es la misma receta.
+3560|«¿Demasiado grande? Llámala. No es la crepera la que ha cambiado.»
+3561|Tienes razón. Annick nunca dice las cosas a la cara: las escribe en el dorso de las postales. La llamo esta noche.
+3562|Sirve a 170 clientes: Bretaña nos escucha
+3563|Douarnenez, 1973. Abríamos a las once y cerrábamos cuando se acababa la masa. Los pescadores comían de pie, en el muelle, una galette doblada en cuatro.
+3564|¿Douarnenez? El puerto de la sardina. Reparé una red allí en 1979. La crepería del muelle, la recuerdo: la mejor galette completa de la costa, y una dueña que nunca sonreía.
+3565|Cobra 4.800 monedas para recibir a la crepera
+3566|¿Una crepera, después de una olla? Abro una línea «Bretaña» en las cuentas, al lado de «Marsella». Empiezo a tener una bonita colección.
+3567|Annick perdió a su marido el invierno pasado. Era él quien llevaba la sala. Ella nunca hizo más que la cocina: sola, la crepería es demasiado grande. La crepera también.
+3568|Nos manda a su nieta con el billig. «Para ver», dice. Todavía no sé qué quiere ver.
+3569|La galette completa
+3570|«Jamón, huevo, queso, y el huevo a la plancha, nunca roto. Una galette que llora es una galette fallida. A.»
+3571|=
+3572|Una furgoneta amarilla aparca delante del bistró. Dentro: treinta kilos de hierro fundido y una joven con prisa.
+3573|¡Hola! Maëlle, nieta de Annick. El billig está en la furgoneta: treinta kilos de hierro fundido, ochenta años de vida. La abuela dijo: «Si lo dejas caer, lo llevas a pie hasta París».
+3574|¡La pequeña Maëlle! No habías nacido la última vez que vi a tu abuela.
+3575|Yo no quiero una crepería. Quiero un camión: crepes en la playa en verano, en los conciertos en invierno. La abuela dice que eso es «comer corriendo». Yo digo que es comer igualmente.
+3576|¿Un camión de crepes? ¿Puedo ir?
+3577|Haz una avalancha de 340 puntos: enséñale el ritmo del bistró
+3578|¡No está mal! En el camión hago cien crepes por hora, yo sola. Bueno, vale: ochenta. Y me como diez.
+3579|¿Ahora una bretona? Después de la quenelle y la bullabesa, la galette. La abuela Jeanne va a decir que la galette es una crepe sin mantequilla.
+3580|Sirve 45 bebidas: la sidra corre
+3581|La sidra se sirve en un cuenco, no en un vaso. Y se bebe comiendo, no antes. Antes es el aperitivo, y el aperitivo es cosa de Marsella.
+3582|Bueno. Su bistró es como la crepería de la abuela, pero más grande y con menos viento.
+3583|Pues quédate unos días. Enséñanos el billig. Y yo te enseñaré lo que me enseñó tu abuela.
+3584|El caramelo de mantequilla salada
+3585|«Primero el azúcar, solo, hasta que tome color avellana. Luego la mantequilla, y se da un paso atrás: escupe. A.»
+3586|El trigo sarraceno
+3587|Sin trigo sarraceno no hay galette. Y en París, el trigo sarraceno no crece solo.
+3588|Una galette es harina de trigo sarraceno, agua y sal. Punto. Pero hace falta la harina buena, molida a la piedra. ¿Tienen eso en París?
+3589|¿Trigo sarraceno? Crece en cualquier sitio, hasta entre las piedras. Es una planta testaruda. Ya me cae bien.
+3590|Hay un molino en Pont-Aven que todavía muele a la piedra. El molinero me debe una caja de cerveza desde 1979.
+3591|«Plantemos trigo sarraceno en el huerto. Rosa tiene razón: crece en todas partes.»
+3592|Tres surcos, al fondo, donde no crece nada. Dentro de dos meses, flores blancas y abejas por todas partes. La miel sabrá a pan de especias.
+3593|«Traigamos la harina del molino de Pont-Aven, en el tren nocturno.»
+3594|¿Otra vez el tren nocturno? Palabra que este bistró vive sobre raíles. Le escribo al molinero. Va a reclamar su cerveza.
+3595|Cosecha 12 veces en el huerto: hace falta algo para rellenar las galettes
+3596|Puerros, champiñones, cebollas dulces. Una galette es un plato que se dobla. Lo que va dentro tiene que estar tan bueno como la masa.
+3597|He probado la masa de galette. Se pega, se rompe, se ríe de mí. El pan, al menos, no discute.
+3598|Su salón funciona bien. En casa de la abuela era el abuelo el que servía. Conocía a cada cliente por su nombre y por su relleno. Desde que se fue, ella ya no sale de la cocina.
+3599|Por eso quiere deshacerse del billig. No porque sea demasiado grande. Porque la sala está vacía sin él.
+3600|Una crepería no cierra porque uno se haga mayor, Maëlle. Cierra cuando ya nadie viene a sentarse. Hay que encontrarle gente a la que sentar.
+3601|El kouign-amann
+3602|«Mantequilla, azúcar, masa y más mantequilla. Si crees que has puesto bastante, te equivocas. A.»
+3603|El tranquillo
+3604|Un rastrillo de madera, una espátula y un gesto que las manos no olvidan.
+3605|El rozell para extender, la spanell para dar la vuelta. Un cuarto de vuelta de muñeca, ni más. La abuela dice que se aprende en mil galettes.
+3606|¿Mil? Aquel verano me salieron mal al menos dos mil. Annick se las daba a las gaviotas. Las gaviotas de Douarnenez son las más gordas de Francia, y en parte es culpa mía.
+3607|¿Puedo probar? … Oh. Tiene un agujero. Tiene forma de Bretaña, ¿no?
+3608|«El billig se queda en el salón, delante de todo el mundo: que se vea hacer las galettes.»
+3609|Una galette hecha delante de ti sabe mejor. La abuela siempre lo dice. El abuelo decía que era porque esperas, y tienes hambre.
+3610|«Lo dejamos en la cocina y servimos las galettes impecables, como un gran restaurante.»
+3611|Como un gran restaurante… A la abuela no le gustaría, pero estaría orgullosa. Siempre es las dos cosas a la vez.
+3612|¿Ahora galettes? Las probaré. La última crepe que comí en París me recordó a una suela. Me gustaban mucho esos zapatos.
+3613|El billig canta, como la olla de Kader. La abuela dice que el hierro fundido se acuerda de todas las galettes que ha cocido.
+3614|Mis manos se acuerdan. El cuarto de vuelta, el borde que se dora, la mantequilla al final. Annick tenía razón: un gesto nunca se pierde. Solo se deja enfriar.
+3615|Ha llamado la abuela. Ha oído chisporrotear el billig por teléfono. Ha dicho: «Está contento». Luego ha colgado. Creo que lloraba.
+3616|Dile que venga. Un billig solo canta de verdad para quien lo ha domado.
+3617|El far bretón
+3618|«Con ciruelas pasas, o nada. Hay quien pone pasas: se les compadece, y no se dice nada. A.»
+3619|Belmont hace crepes
+3620|Abre una «crepería gastronómica» en la planta baja del palace. Galettes con trufa, crepes flambeadas al champán.
+3621|¡Crepes! Todo París habla de eso. Abro «La Crêpe Belmont»: galettes con trufa, crepes flambeadas al champán, servidas en platos calientes. El billig es rústico. Yo tengo placas de inducción.
+3622|¿Crepes en inducción? A la abuela le va a dar un ataque.
+3623|Su abuela me ha escrito. Propone vender su billig, ya que es «demasiado grande para ella». Casi me subo al primer tren. Luego leí el final: «… pero no a usted».
+3624|Pues hacemos como siempre: un duelo. Tus crepes flambeadas contra nuestras galettes, y la Sra. Fourchette de jurado.
+3625|Mi galette con trufa cuesta cuarenta monedas. La suya, cuatro. El cliente pagará la diferencia. Bueno, eso creo.
+3626|¡Lo flambea todo! Hasta la ensalada. En el camión, a eso lo llamaríamos un incendio.
+3627|Veredicto: la suya se fotografía, la de ustedes se come. Una crepe que necesita trufa para existir es una crepe que pide perdón. Lo escribiré.
+3628|He perdido. Otra vez. Pero he entendido una cosa: la galette es como la bullabesa. No se compra. Se transmite.
+3629|Aun así me quedo con las crepes al champán. A los turistas les encanta cuando arde.
+3630|La crepe de mantequilla y azúcar
+3631|«La más sencilla, y por eso la más difícil. Una nuez de mantequilla, una lluvia de azúcar y nada detrás de lo que esconderse. A.»
+3632|El fest-noz
+3633|Annick llega en el tren del mediodía. Esta noche se baila en la calle, y el billig calienta hasta medianoche.
+3634|Buenos días, París. Annick Le Goff. Nunca había subido. Es grande. Hace ruido. ¿Dónde está mi billig?
+3635|Annick… Cincuenta años, y no has cambiado. Siempre esa mirada que cuenta las galettes fallidas.
+3636|Y tú, siempre esa sonrisa que las hace olvidar. Maëlle me lo ha contado todo. El duelo, el molino, las gaviotas. Sobre todo las gaviotas.
+3637|Abuela, lo he decidido. Me quedo con Ty Annick. La crepería en invierno, el camión en verano. Y el billig…
+3638|El billig se queda aquí. Es demasiado grande para mí, pero justo del tamaño de esta mesa. Tú te llevarás el pequeño, el de mis comienzos. Una crepera se transmite. Como todo lo demás.
+3639|El fest-noz: sirve a 170 clientes
+3640|Titular de mañana: «El billig, la olla y el gorro: la gira de las abuelas». Estoy bastante orgullosa de este.
+3641|Sesenta años comiendo aquí, y he bailado la gavota con una bretona de ochenta y cuatro años. Me ha pisado. A propósito, creo.
+3642|Cobra 5.200 monedas: el fest-noz corre a cargo de la casa
+3643|Un fest-noz invitado para toda la calle. Lo he apuntado como «gastos de vecindad». Mi dirección no sabe qué es eso. Yo sí, ahora.
+3644|Gracias, {{N}}. Odette dice que siempre añades una silla. En casa decimos: «Siempre queda masa para una galette más». Es lo mismo, con mantequilla.
+3645|Maëlle se va mañana con el billig pequeño. Annick se queda una semana. Y el billig grande ya calienta para mañana por la mañana: todavía tiene muchas galettes por delante.
+3646|La página de Annick
+3647|«Odette, te fuiste una mañana de septiembre con mi delantal. Quédatelo. Yo me quedo con tu primera sonrisa delante de una galette fallida. A.»
+3648|Epílogo · La postal de Bretaña
+3649|La postal de Bretaña
+3650|Una crepera demasiado grande, una nieta con prisa y el verano de 1973 que Odette pasó en el fin del mundo.
+3651|En la barra, una postal de Bretaña: «Odette, mi crepera se me ha quedado demasiado grande. Annick».
+3652|El tren de Quimper salió a las 19:04. Maëlle dijo adiós desde la ventanilla, con una galette en la mano. Annick no le dijo adiós a nadie: se queda una semana más.
+3653|=
+3654|Llama los domingos, después de Jeanne y Nine. Las tres abuelas nunca se han visto juntas. El bistró ya ha reservado la mesa.
+3655|Ty Annick ha reabierto. En invierno, la crepería; en verano, el camión. Sirve las galettes impecables, como un gran restaurante. Su abuela hace como que no está orgullosa.
+3656|Cada mes llega una caja de harina de Pont-Aven en el tren nocturno. El molinero ha recibido su cerveza. Reclama otra.
+3657|Su libro tiene un capítulo más: «Sin trufa». Es el más corto. Dice que es el más nutritivo.
+3658|«La Crêpe Belmont» cerró al cabo de un mes. Las crepes al champán sobrevivieron: las flambea él mismo, los lunes, en el bistró. Nadie se atreve a decirle que les pone demasiado azúcar.
+3659|Mesa tres. El delantal de Annick cuelga detrás de su silla. Los martes hace ella misma las galettes, y le sale mal una a propósito, para las palomas de la plaza.
+3660|Has aprendido a leer las postales por el dorso. Lo que importa siempre está escrito en pequeño, abajo del todo.
+3661|En la pared
+3662|Un mapa de Francia está clavado junto al pase: Lyon, Marsella, Douarnenez. Queda mucho sitio. Y el bistró sigue abierto.
+3663|Has terminado «La postal de Bretaña».
+3664|El billig grande calienta cada mañana, Maëlle ha cogido las riendas de Ty Annick y el delantal de Annick cuelga detrás de la silla de Odette.
+3665|El epílogo de Bretaña
+3666|Lyon, Marsella, Douarnenez: el bistró siempre guarda una silla libre.
+3667|Temporada 7: La postal de Bretaña
+3668|Seis capítulos nuevos después de «La noche de San Juan del Cabanon»: una vieja amiga de Odette encuentra su crepera demasiado grande, y su nieta llega de Douarnenez con el billig.
+3669|Annick, de Douarnenez
+3670|Cobra 12.000 monedas para recibir a la crepera
+3671|Cobra 13.000 monedas: el fest-noz corre a cargo de la casa
+3672|Ha clavado la respuesta de Odette encima del billig pequeño: «Tenemos sitio para una crepera demasiado grande». La relee mientras extiende la masa.
+3673|El camión amarillo se llama «Ty Annick, en ruta». En la puerta, un billig pintado y una silla dibujada al lado: «Siempre hay sitio».
+3674|El trigo sarraceno ha florecido al fondo del huerto. La miel del barrio sabe a pan de especias, y las abejas tienen modales de bretonas.
+3675|El billig grande calienta cada mañana. Los habituales lo saludan al entrar, como a un viejo amigo.
+3676|La postal de Annick
+3677|La caja de Maëlle
+3678|Amarilla como su impermeable. Dentro, los planos del camión, dibujados en un mantel de papel.
+3679|El molino de Pont-Aven
+3680|Una maqueta de madera, regalo del molinero. Las aspas giran cuando se abre la puerta.
+3681|La spanell de Annick
+3682|La espátula de madera de las galettes, gastada de un solo lado. Annick es diestra desde hace ochenta años.
+3683|El tarro de caramelo
+3684|Mantequilla salada, claro. La Sra. Fourchette le robó una cucharada durante el duelo. Lo niega.
+3685|El cuenco del fest-noz
+3686|Un cuenco de sidra pintado a mano. Se brindó en él a la salud de tres abuelas.
+3687|Temporada #: La postal de Bretaña
+3688|Seis capítulos nuevos después de «La noche de San Juan del Cabanon»: una vieja amiga de Odette encuentra su crepera demasiado grande, y su nieta llega de Douarnenez con el billig.
+3689|Maëlle, su nieta
+3690|Partida recuperada gracias a la copia de seguridad de tu teléfono.
+3691|Tu partida también se copia en la copia de seguridad de Google de tu teléfono. En un teléfono nuevo (misma cuenta de Google, copia de seguridad activada en los ajustes de Android), el juego la recupera solo.
+3692|la galette de Reyes
+3693|la fiesta de la música
+3694|Fiestas del año
+3695|Vista previa de # activada
+3696|La galette, la Candelaria, San Valentín, Pascua, la fiesta de la música, el 14 de julio y Halloween
+3697|San Valentín
+3698|Del 10 al 16 de febrero
+3699|La guirnalda de corazones

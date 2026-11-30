@@ -1,0 +1,280 @@
+2600|nadie se fue enfadado
+2601|amigos
+2602|Un encargo
+2603|Encargo entregado
+2604|Encargo fallido
+2605|¡El duelo! La puntuación del Belmont aparece al lado de la tuya. Supérala antes del final.
+2606|Para el cursor en la zona verde.
+2607|El pedido de la mesa
+2608|Memoriza los platos y luego repite la secuencia.
+2609|El golpe de vista
+2610|Encuentra rápido el plato pedido.
+2611|La cuenta, por favor
+2612|Calcula el total de la mesa.
+2613|Fregado exprés
+2614|Toca los platos sucios, no los limpios.
+2615|Has jugado todas tus partidas de hoy. Los minijuegos vuelven mañana por la mañana.
+2616|Fallado…
+2617|Te toca: repite la secuencia en orden
+2618|¿Quién se ha vuelto a acabar los tomates?
+2619|¡Buena semana, cofradía! No aflojamos.
+2620|Servicio completo a mediodía, no he parado ni un segundo.
+2621|El barrio es nuestro si aguantamos hasta el domingo.
+2622|Una mano para quien la quiera, estoy en los fogones.
+2623|Mi plato del día se vende como churros.
+2624|Bienvenidos a los nuevos, la sopa está caliente.
+2625|¿Vamos a por el último nivel esta semana?
+2626|ahora mismo
+2627|🏙️ La Ciudad
+2628|Dado
+2629|Favorito
+2630|Ponle a tu cofradía un nombre de al menos tres letras.
+2631|Elige de dos a cuatro letras para el escudo.
+2632|Ese nombre ya está cogido.
+2633|Un segundo, el tablón no es una barra de bar.
+2634|Tu petición está colgada en el tablón de la cofradía.
+2635|Mano echada: +30 monedas, +10 puntos.
+2636|Conectando con el servidor…
+2637|Vuelta a los vecinos del juego.
+2638|Este guardado no se puede leer.
+2639|Tu ficha ha salido de la ciudad.
+2640|¡Se quema!
+2641|Queja
+2642|Cambio de pedido
+2643|¡Sin gluten, por favor!
+2644|¡Demasiado salado!
+2645|¡Se han olvidado de mi pan!
+2646|¡Mi tenedor está sucio!
+2647|¡No está bastante hecho!
+2648|¡Atrapado! +1 ⚡
+2649|¡Reparado! +1 ⚡
+2650|¡Secado! +1 ⚡
+2651|Gracias, muy amable
+2652|¡Disculpas aceptadas! +1 ⚡
+2653|¡Gracias, anotado!
+2654|¡Cocina avisada! +1 ⚡
+2655|¡Pedido cambiado! +1 ⚡
+2656|Nadie se ha acordado de mi cumpleaños…
+2657|12 pequeños gestos: +20 monedas. ¡A tus clientes les encanta!
+2658|El cliente con prisa ha esperado demasiado
+2659|nadie se fue enfadado
+2660|Alfombra recuperada de debajo de la cocina: +#
+2661|Disponible en el nivel #
+2662|No más de # alfombras en el salón.
+2663|# restos de basura: # monedas de multa.
+2664|@ ha venido # veces
+2665|¡El haba! Un cliente es el rey del día: +# monedas.
+2666|¡Uy, ha caído al lado! ¿Otro intento?
+2667|¡Uy, ha caído al lado! Vuelve a intentarlo mañana.
+2668|Racha: # seguidos, propinas ×#. Próximo nivel en #. Un cliente que se va enfadado rompe la racha.
+2669|Racha: # seguidos, propinas ×#. Un cliente que se va enfadado rompe la racha.
+2670|# cliente se fue enfadado (como mucho # para la estrella)
+2671|# clientes se fueron enfadados
+2672|# cliente se fue enfadado
+2673|# noches de tres estrellas seguidas
+2674|Encargo aceptado: # monedas en juego
+2675|+# monedas · + # energía
+2676|Encargo fallido: # de #
+2677|Los minijuegos vuelven dentro de #
+2678|Ya has jugado # veces a este juego hoy. Vuelve mañana.
+2679|¡Se ha fundado la cofradía «@»!
+2680|+# energía, ¡gracias, cofradía!
+2681|Nivel de cofradía: +#
+2682|¡Atrapado! +#
+2683|Racha ×#
+2684|# enfadado
+2685|Encargo aceptado
+2686|Reflejos
+2687|ningún imprevisto
+2688|Disfrute
+2689|Medalla de bronce
+2690|Medalla de plata
+2691|Medalla de oro
+2692|La caja es cosa tuya
+2693|El juego sigue lento en este teléfono: el modo ligero se activará la próxima vez que lo abras.
+2694|modo ligero
+2695|sin efectos
+2696|No hay errores registrados.
+2697|¡Recién llegado esta mañana!
+2698|Jaque mate.
+2699|En mis tiempos…
+2700|Limonada de Zoé
+2701|del día
+2702|¡Y esto marcha!
+2703|¡Coc coc cocoooc!
+2704|¡Pican!
+2705|Escucha… ¡La banda del pueblo cruza la calle!
+2706|¡La carrera ciclista pasa delante del bistró!
+2707|¡Una boda! El cortejo pita al pasar.
+2708|Efectos de imagen desactivados para que el juego vaya fluido.
+2709|Imagen aligerada para que el juego vaya fluido.
+2710|Se levanta la tormenta en el puerto. Todos se refugian en tu casa.
+2711|¡Vivan los novios!
+2712|¡Buenas, jefe! Todo recién salido del horno.
+2713|Un buen bistró empieza por una buena mantequilla.
+2714|Recogido esta mañana, ni un minuto antes.
+2715|Tienes mejor cara que mis lechugas.
+2716|El mar ha sido generoso.
+2717|Fresco, grumete. Nada más que fresco.
+2718|Te he guardado uno bonito.
+2719|Hm. ¿Al menos lee usted?
+2720|Un libro de cocina se mancha. Para eso está.
+2721|¡Los limones los exprimo yo!
+2722|Una moneda el vaso. Es barato, ¿eh?
+2723|Mamá dice que seré jefa, como tú.
+2724|un gran amigo
+2725|un amigo
+2726|Has saludado a todos tus vecinos hoy. ¡Te adoran!
+2727|Abierta: los transeúntes se sientan.
+2728|Cerrada: llueve.
+2729|Cerrada mientras dure el chaparrón.
+2730|Cerrada: abre de 10:00 a 21:00.
+2731|Cerrada: el bistró está cerrado.
+2732|Cerrada de momento.
+2733|¡Una mesa más en la terraza!
+2734|¡La terraza está instalada! Abre de 10:00 a 21:00, cuando no llueve.
+2735|Verduras
+2736|¡Ya hay clientes esperando delante de la puerta! No los hagas esperar demasiado.
+2737|Son las 9:00 y la puerta sigue cerrada: ¡los clientes de la mañana pasan de largo!
+2738|¡Las 11:00! El reloj te espera: termina la puesta a punto para abrir.
+2739|hoy no ha abierto
+2740|Esta ciudad está completa
+2741|No se ha podido guardar una ficha.
+2742|Se ha cortado la conexión con la ciudad: recarga la página para volver.
+2743|La ciudad está llena: no queda sitio para fichas nuevas.
+2744|La ciudad recibe demasiadas peticiones: nuevo intento dentro de unos minutos.
+2745|El servidor no responde por ahora.
+2746|La ciudad no responde por ahora.
+2747|Deco → Paredes → Deco de pared
+2748|Deco → Suelos → Alfombras
+2749|Deco → Deco (en tu reserva)
+2750|¡La casilla grande del 24!
+2751|¡Vuelve mañana para la casilla siguiente!
+2752|Brillos, colores más ricos
+2753|¡Copiado!
+2754|Copiar el código
+2755|🎬 Mis escenas
+2756|Anteriormente…
+2757|Tu huerto está listo
+2758|Abuela Odette: «Las verduras solo te esperan a ti. ¡Ven a recogerlas!»
+2759|Una casilla del calendario te espera
+2760|El bistró te espera
+2761|Abuela Odette: «Los habituales preguntan por ti. ¿Reabrimos?»
+2762|Pinson ha vuelto a la mesa. ¡Solo faltas tú!
+2763|Recordatorios de Chez Odette
+2764|Huerto listo, calendario de Adviento, el bistró te espera
+2765|Las notificaciones están bloqueadas: permítelas para Chez Odette en los ajustes del teléfono.
+2766|Los recordatorios no funcionan en este teléfono.
+2767|No se ha podido hacer la foto en este dispositivo.
+2768|Mi bistró en Chez Odette
+2769|Comparte tu foto
+2770|Espera un momento y vuelve a intentarlo.
+2771|Mantén pulsada la foto para guardarla.
+2772|=
+2773|Ese no es su pedido…
+2774|Todavía no han elegido…
+2775|Los clientes siguen en la mesa
+2776|Espera. El registro del bistró: aún no lo has firmado. Es la tradición, el nombre del dueño en la primera página.
+2777|Antes que nada: el registro del bistró. El nombre del dueño en la primera página es la tradición desde hace cuarenta años.
+2778|♥ El barrio lo recordará
+2779|★ Eso sí que es tener estilo
+2780|Jefe de sala
+2781|Chef con estrella
+2782|Leyenda del barrio
+2783|Leyenda de París
+2784|Apagar un fuego en menos de un segundo
+2785|Atrapar a un cliente escurridizo a menos de un segundo de la puerta
+2786|Limpieza general
+2787|Secar 3 charcos en 10 segundos
+2788|Caos bajo control
+2789|Resolver 6 imprevistos en 30 segundos
+2790|Cero enfadados
+2791|Terminar una jornada sin un solo cliente enfadado (80 servidos como mínimo, dificultad normal o chef)
+2792|Alcanzar una racha de 60 gestos
+2793|Conseguir una medalla de oro en dificultad chef
+2794|Como reyes
+2795|Dejar encantados a 3 clientes con prisa en el mismo servicio
+2796|Jornada de oro
+2797|Conseguir 4 medallas de oro el mismo día
+2798|El tesoro de la abuela
+2799|Tener 100.000 monedas en caja
+2800|Todas las plazas sentadas ocupadas a la vez (12 como mínimo)
+2801|¡Estás en lo más alto!
+2802|Paredes → Deco de pared
+2803|=
+2804|=
+2805|=
+2806|=
+2807|=
+2808|=
+2809|menos de una hora
+2810|Damero crema
+2811|Crema
+2812|=
+2813|¿De qué país es la paella?
+2814|¿Qué queso se pone en una pizza Margherita?
+2815|=
+2816|El guacamole está hecho a base de…
+2817|¿Cuál es la especia más cara del mundo (por peso)?
+2818|¿Con qué verdura se hacen las papas fritas?
+2819|¿De qué región es típico el ratatouille?
+2820|¿Qué significa «al dente» en la pasta?
+2821|Muy cocida
+2822|A la parrilla
+2823|El camembert es un queso de…
+2824|¿Qué hace subir la masa del pan?
+2825|La levadura
+2826|La sal
+2827|El azúcar
+2828|El tiramisú es un postre…
+2829|Francés
+2830|¿Qué ingrediente de base se usa para un risotto?
+2831|Arroz
+2832|Trigo
+2833|Cebada
+2834|Maíz
+2835|El chucrut se hace a partir de…
+2836|Apio
+2837|¿Con qué fruta se hace la sidra?
+2838|La manzana
+2839|La uva
+2840|La ciruela
+2841|La cereza
+2842|¿A qué temperatura hierve el agua a nivel del mar?
+2843|La bullabesa es una especialidad de…
+2844|¿De qué árbol viene el chocolate?
+2845|El cacao
+2846|El cafeto
+2847|La vainilla
+2848|La palmera
+2849|El hummus está hecho a base de…
+2850|Habas
+2851|Los macarons parisinos llevan polvo de…
+2852|¿Qué país produce más café en el mundo?
+2853|Brasil
+2854|Etiopía
+2855|La crema chantilly es nata…
+2856|Montada y azucarada
+2857|Cuajada
+2858|Salada
+2859|El pesto genovés se hace sobre todo con…
+2860|¿De qué país viene el sushi?
+2861|Corea
+2862|¿Qué verdura da su color al borsch?
+2863|La remolacha
+2864|El tomate
+2865|El pimiento
+2866|La col lombarda
+2867|La tarta Tatin es una tarta…
+2868|Invertida, de manzana
+2869|De fresas
+2870|De limón
+2871|De chocolate
+2872|📖 Un hueco más en el menú
+2873|👥 Un puesto más en el equipo
+2874|Casilla ocupada o fuera del restaurante.
+2875|¡Bloquearía el paso!
+2876|¡No tienes suficientes monedas!
+2877|Modo deco: toca un mueble para seleccionarlo
+2878|¡Necesitas al menos un fogón!
+2879|Mercado

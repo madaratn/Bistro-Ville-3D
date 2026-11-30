@@ -1,0 +1,132 @@
+3700|«¡San Valentín, {{N}}! Este bistró ha visto más peticiones de mano que el ayuntamiento. Esta semana ponemos una vela en cada mesa para dos.»
+3701|El corazón fundente.
+3702|En el menú hasta el 16 de febrero. El postre de los enamorados, para compartir o no.
+3703|Los corazones.
+3704|A veces un corazón sale volando sobre una mesa: tócalo, y los enamorados dejan una propina extra.
+3705|La guirnalda de corazones.
+3706|Catorce corazones atrapados, y es tuya, como decoración de pared.
+3707|Corazones atrapados
+3708|El corazón fundente está en el menú.
+3709|Ver los corazones
+3710|La semana de Pascua
+3711|La cesta de huevos
+3712|«¡Pascua, {{N}}! Cuando era pequeña, mi madre escondía huevos de chocolate por todo el salón, hasta en las macetas. Todavía encontrábamos alguno en junio.»
+3713|El nido de Pascua.
+3714|En el menú hasta el lunes de Pascua. Chocolate, con tres huevitos dentro.
+3715|La búsqueda de huevos.
+3716|Hay huevos de chocolate escondidos en el salón: tócalos antes de que los encuentre un cliente.
+3717|La cesta de huevos.
+3718|Veinte huevos encontrados, y es tuya, como decoración de pared.
+3719|Huevos encontrados
+3720|El nido de Pascua está en el menú.
+3721|Ver los huevos
+3722|La fiesta de la música
+3723|Del 18 al 24 de junio
+3724|El cartel de la fiesta
+3725|«El 21 de junio, toda la calle toca algo, {{N}}. Hasta Albert saca su armónica. Solo se sabe una canción, pero la toca con mucha convicción.»
+3726|El hot dog de la fiesta.
+3727|En el menú hasta el 24 de junio. Se come de pie, entre dos canciones.
+3728|Las notas.
+3729|De las mesas salen volando notas: atrápalas, y los clientes cantan al dejar propina.
+3730|El cartel de la fiesta.
+3731|Veintiuna notas, como el 21 de junio, y es tuyo, como decoración de pared.
+3732|Notas atrapadas
+3733|El hot dog de la fiesta está en el menú.
+3734|Ver las notas
+3735|El 14 de julio
+3736|Del 10 al 16 de julio
+3737|Los banderines tricolores
+3738|«El 14 de julio sacamos las mesas a la calle y vemos los fuegos artificiales desde la terraza, {{N}}. El Capitán dice que se ven mejor desde un barco. Lo dice todos los años.»
+3739|La copa tricolor.
+3740|En el menú hasta el 16 de julio. Arándano, vainilla, fresa: el único helado que se come en posición de firmes.
+3741|Las chispas.
+3742|Por la noche, los fuegos artificiales iluminan el barrio y caen chispas sobre las mesas: ¡atrápalas!
+3743|Los banderines tricolores.
+3744|Catorce chispas, y son tuyos, como decoración de pared.
+3745|Chispas atrapadas
+3746|La copa tricolor está en el menú.
+3747|Ver las chispas
+3748|Del 25 de octubre al 1 de noviembre
+3749|La calabaza tallada
+3750|«¡Halloween, {{N}}! Los niños del barrio pasan disfrazados, y Zoé ha prometido darles un susto. Se ha disfrazado de Belmont. Funciona de maravilla.»
+3751|La sopa de calabaza.
+3752|En el menú hasta el 1 de noviembre. Servida dentro de su calabaza, bien caliente.
+3753|¡Truco o trato!
+3754|Unos pequeños monstruos piden caramelos en las mesas: toca su burbuja para dárselos.
+3755|La calabaza tallada.
+3756|Treinta y un caramelos, y es tuya, como decoración de pared.
+3757|Caramelos repartidos
+3758|La sopa de calabaza está en el menú.
+3759|Ver los caramelos
+3760|Corazón fundente
+3761|Nido de Pascua
+3762|Hot dog de la fiesta
+3763|Sopa de calabaza
+3764|Guirnalda de corazones
+3765|Cesta de huevos
+3766|Cartel de la fiesta de la música
+3767|Fiesta de la música
+3768|Calabaza tallada
+3769|En el menú
+3770|Todo el año
+3771|decoraciones de fiesta ganadas
+3772|Fiestas del año
+3773|La galette, la Candelaria, San Valentín, Pascua, la fiesta de la música, el # de julio y Halloween
+3774|Galette
+3775|Candelaria
+3776|San Valentín
+3777|Pascua
+3778|Música
+3779|# de julio
+3780|=
+3781|Todo el año
+3782|Bronce: # decoraciones de fiesta ganadas
+3783|Del # al # de febrero
+3784|A veces un corazón sale volando sobre una mesa: tócalo, y los enamorados dejan una propina extra.
+3785|Corazones atrapados: # / #
+3786|En el menú hasta el # de febrero. El postre de los enamorados, para compartir o no.
+3787|Hay huevos de chocolate escondidos en el salón: tócalos antes de que los encuentre un cliente.
+3788|Huevos encontrados: # / #
+3789|En el menú hasta el lunes de Pascua. Chocolate, con tres huevitos dentro.
+3790|Del # al # de junio
+3791|De las mesas salen volando notas: atrápalas, y los clientes cantan al dejar propina.
+3792|Notas atrapadas: # / #
+3793|Veintiuna notas, como el # de junio, y es tuyo, como decoración de pared.
+3794|En el menú hasta el # de junio. Se come de pie, entre dos canciones.
+3795|El # de julio
+3796|Del # al # de julio
+3797|Por la noche, los fuegos artificiales iluminan el barrio y caen chispas sobre las mesas: ¡atrápalas!
+3798|Chispas atrapadas: # / #
+3799|En el menú hasta el # de julio. Arándano, vainilla, fresa: el único helado que se come en posición de firmes.
+3800|Del # de octubre al # de noviembre
+3801|Caramelos repartidos: # / #
+3802|En el menú hasta el # de noviembre. Servida dentro de su calabaza, bien caliente.
+3803|Poner en el menú
+3804|¡La guirnalda de corazones es tuya! Deco → Paredes → Deco de pared.
+3805|¡La cesta de huevos es tuya! Deco → Paredes → Deco de pared.
+3806|¡El cartel de la fiesta es tuyo! Deco → Paredes → Deco de pared.
+3807|¡Los banderines tricolores son tuyos! Deco → Paredes → Deco de pared.
+3808|¡La calabaza tallada es tuya! Deco → Paredes → Deco de pared.
+3809|La guirnalda de corazones es tuya. Los siguientes siguen dando monedas.
+3810|La cesta de huevos es tuya. Los siguientes siguen dando monedas.
+3811|El cartel de la fiesta es tuyo. Las siguientes siguen dando monedas.
+3812|Los banderines tricolores son tuyos. Las siguientes siguen dando monedas.
+3813|La calabaza tallada es tuya. Los siguientes siguen dando monedas.
+3814|Vista previa de San Valentín activada
+3815|Vista previa de Pascua activada
+3816|Vista previa de la fiesta de la música activada
+3817|Vista previa del # de julio activada
+3818|Vista previa de Halloween activada
+3819|Vista previa de la galette de Reyes activada
+3820|Vista previa de la Candelaria activada
+3821|Corazones
+3822|Huevos
+3823|Notas
+3824|Chispas
+3825|Caramelos
+3826|El autobús se va: los turistas no han tenido tiempo de sentarse a comer.
+3827|El autobús se va. Los turistas han dejado 1 propina doble.
+3828|Fiestas todo el año
+3829|San Valentín, Pascua, la fiesta de la música, el 14 de julio y Halloween se suman a la Navidad, la galette y la Candelaria: cada una tiene su plato, sus burbujas que atrapar y su decoración que ganar. Pruébalas en Ajustes → Juego.
+3830|Tu partida te sigue
+3831|Si la copia de seguridad de Google de tu teléfono está activada, tu partida también se copia allí: en un teléfono nuevo, el juego la recupera sola.

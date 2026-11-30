@@ -45,7 +45,6 @@ Chez Odette # · # Jour # · niveau # · # clients servis Appareil : # Écran : 
 A posé sa démission : part dans # jour#
 À chaque chapitre terminé, un souvenir du quartier se pose dans le vaisselier d’Odette. #
 Le prochain souvenir arrive à la fin du chapitre #.#
-Tes réponses comptent : le cœur ramène le quartier chez toi#, le panache fait grimper les pourboires#.
 Fin du chapitre : # pièces, 5 d’énergie#
 Seuls les cuisiniers y entrent. Les serveurs récupèrent les plats au passe-plat. L'ancien matériel t'a été remboursé#.
 Cinq ambiances à des tempos différents : swing, bossa, valse musette, jazz lounge, tarentelle. Touche le juke-box pour passer à la suivante#.
@@ -62,3 +61,108 @@ CAFÉ · LIQUEURS
 TROIS ÉTOILES
 // Morceaux de « Aperçu … activé » (les phrases complètes sont au dictionnaire)
 de la fête de la musique
+// Prénoms de l'équipe et des clients : ils restent tels quels
+Lucas
+Nathan
+Manon
+Yanis
+Camille
+Sarah
+Adam
+Jade
+Louis
+Rayan
+Lina
+Malik
+Emma
+Sami
+Lulu
+Paulette
+Fernand
+Suzon
+Ninon
+Achille
+Margot
+Odile
+Firmin
+Rosalie
+Basile
+Odette
+Belmont
+Belmont #
+// Morceaux de mots ou de phrases recollés (le texte entier est vérifié en jeu)
+Chez
+Ton
+Bon
+Compte
+Comptez
+Vendre +
+Restaurant agrandi
+Ligue
+👨‍🍳 Cuisine # · #×#
+Jour ## · # clients · recettes #, charges #
+Semaine : encore #
+# tenu par #
+# # clients servis en terrasse#.
+# # client servi en terrasse#.
+# de service · # clients servis · # pages retrouvées · # cœurs d'amitié · # de service
+# de service · # clients servis · # pages retrouvées · # cœur d'amitié · # de service
+// Ancien code jamais affiché (ancienne fenêtre de l'équipe)
+# · Niv. #/5 #
+# # 🔒 niv. #
+Niveau ###
+// Enseignes, ardoises et écrans peints dans le décor 3D : ils restent en français, comme dans une vraie rue de Paris
+MENU
+CUISINE
+COMMANDES
+Aucune commande
+• BISTROT •
+CAFÉ
+RIVIERA
+Soupe maison
+Quiche
+Tarte fine
+Galerie Soleil
+BILLETS
+Mangez c
+CHEZ ODETTE
+DIPLÔME
+JAZZ
+BURGERS
+MILKSHAKE
+COCKTAILS
+MARCHÉ
+BAR
+PARIS
+DINER
+VINS
+ODETTE 52
+MIAM 66
+BEAU
+PLUIE
+VARIABLE
+JUILLET
+BONJOUR
+CIEL
+TERRE
+LÉGENDE
+Jour # · note # · # clients servis
+// Noms techniques (touches, extensions, méthodes, balises)
+CANVAS
+INPUT
+SCRIPT
+STYLE
+Enter
+POST
+GET
+PUT
+DELETE
+CACHE
+App
+Filesystem
+Share
+Preferences
+- #/# #:# · jour # · ###
+// Nouveautés « Agencement réparé » : la phrase réelle se termine par « Tu peux de nouveau poser tes meubles. » (au dictionnaire)
+# objets qui bloquaient le passage ont été rangés dans ta réserve (Déco → Réserve).
+# objet qui bloquait le passage a été rangé dans ta réserve (Déco → Réserve).

@@ -1,0 +1,181 @@
+0|Cerrar
+1|Abrir
+2|ABIERTO
+3|CERRADO
+4|Menú
+5|Equipo
+6|Deco
+7|Más
+8|Juegos
+9|Ciudad
+10|Logros
+11|Mañana
+12|Mediodía
+13|Tarde
+14|Noche
+15|Hora punta
+16|Cierre
+17|Madrugada
+18|OBJETIVO
+19|Objetivo
+20|Reyes
+21|Crepes
+22|Navidad
+23|Ajustes
+24|⚙️ Ajustes
+25|Hoy
+26|Balance del día
+27|Jornada terminada
+28|Tienda
+29|Huerto
+30|Huerto y despensa
+31|Historia
+32|Misiones
+33|Misiones del día
+34|Las cuentas
+35|Quiz del día
+36|Quiz
+37|Mis habituales
+38|Los habituales
+39|Proyectos del barrio
+40|Los proyectos del barrio
+41|Plaza del mercado
+42|La plaza del mercado
+43|Volver a ver el tutorial
+44|Menú principal
+45|Ingredientes excepcionales
+46|Restaurantes de muestra
+47|Tu opinión
+48|Foto del bistró
+49|La terraza
+50|Calendario de Adviento
+51|La galette de Reyes
+52|La Candelaria
+53|Mi equipo
+54|Contratar
+55|El cuaderno de Odette
+56|Los recuerdos de Odette
+57|El aparador de Odette
+58|Cómo jugar
+59|Estadísticas
+60|Guardado
+61|Partida
+62|Opciones
+63|Dificultad
+64|Nombre del restaurante
+65|Recordatorios en el teléfono
+66|Fiestas de invierno
+67|¿Recordatorios?
+68|¡Subes de nivel!
+69|Misión cumplida
+70|¡Fin de la avalancha!
+71|¿Qué hay de nuevo?
+72|¡Qué alegría verte de nuevo!
+73|¡Gran día, chef!
+74|Cofre del día
+75|El registro
+76|Anteriormente
+77|Epílogo
+78|Paredes
+79|Suelos
+80|La Ciudad
+81|El Belmont
+82|La carta
+83|Volver
+84|Continuar
+85|Cancelar
+86|Rechazar
+87|Nueva partida
+88|¿Nueva partida?
+89|Sí, empezar de cero
+90|Multijugador
+91|Abuela Odette
+92|Imagen
+93|Sonido
+94|Comodidad
+95|Juego
+96|¡Ya estás en casa! Te enseño lo esencial en treinta segundos. El resto te lo iré mostrando a lo largo del día.
+97|Primero, abre la puerta: toca este botón. Los clientes solo vienen si está abierto.
+98|Toca «Abrir» para continuar
+99|Tu camarero toma los pedidos y tu cocinero prepara. Tú toca las burbujas que aparecen (una propina, un cliente impaciente, un plato que salvar) y la basura que hay que limpiar.
+100|Tu objetivo del momento. Tócalo cuando quieras para ver lo que te queda por hacer hoy.
+101|¡Allá vamos! Y no lo olvides: aquí nadie se va con el estómago vacío.
+102|Saltar el tutorial
+103|Siguiente
+104|¡Allá vamos!
+105|Entendido
+106|¡Tu primer cliente ha pagado! Tus monedas están aquí. Cada noche pagas los sueldos, la luz y un trozo de la deuda.
+107|La velocidad. Toca aquí para pasar a ×2 o ×3 cuando quieras que el día avance más rápido.
+108|Tu nota. Cuanto más alta, más clientes vienen. Depende del servicio, de la limpieza y de la decoración.
+109|La hora del juego: desayuno, mediodía, tarde y luego noche. A las 23:00 se cierra la puerta, y el balance llega cuando se va el último cliente.
+110|La avalancha: dos minutos a tope. Los clientes llegan en masa y echar una mano te sale gratis. Tienes tres al día, y cada una cuesta 4 de energía.
+111|Tu energía. Sirve para las avalanchas y para echar una mano. Se recarga sola, cada imprevisto resuelto te devuelve 1 y se llena cada mañana.
+112|Tu nivel. Sube sirviendo clientes y desbloquea platos, muebles y empleados.
+113|El menú. Elige los platos que sirves. A fuerza de servirlo, un plato gana estrellas de maestría y se vende más caro.
+114|El equipo. Mis dos veteranos no se quedarán mucho tiempo: aquí es donde contratas. Un aprendiz cuesta poco, un experto trabaja mejor pero su sueldo cae cada noche.
+115|La deco. Mueve los muebles, cambia las paredes y el suelo, elige un estilo, incluso durante el servicio. Un salón bonito hace subir tu nota.
+116|Los minijuegos. Cinco juegos pequeños, tres partidas de cada uno al día. Cada punto ganado devuelve energía y algunas monedas: perfecto cuando vas justo.
+117|Aquí: la historia, el huerto, la plaza del mercado donde tus vecinos tienen sus tiendas, tus habituales, los proyectos del barrio y las cuentas.
+118|Frente al bistró está la plaza del mercado. Desliza la vista para pasear por el barrio y toca a tus vecinos para saludarlos.
+119|La cámara. Este botón gira la vista. Con dos dedos también puedes girar, inclinar y hacer zoom.
+120|El tiempo de hoy. El sol hace que se vendan las bebidas frescas; la lluvia empuja a los transeúntes a tu local. Tócalo para ver tu terraza.
+121|¡Abierto! Llegan los primeros clientes.
+122|¡Un chaparrón! Todo el mundo saca el paraguas.
+123|Pulsa atrás otra vez para salir del juego
+124|¡Hora punta! Los clientes llegan en masa: no les quites ojo.
+125|Gráficos aligerados para que el juego vaya fluido. Puedes cambiarlos en Ajustes → Imagen.
+126|Recordatorios activados: como mucho uno al día, nunca de noche.
+127|Recordatorios desactivados.
+128|Foto guardada.
+129|¡Viva el rey!
+130|¡Servido!
+131|Se fue…
+132|Escribir en GitHub
+133|Opinión en Play Store
+134|Copiar el informe
+135|¡Informe copiado!
+136|Compartir
+137|Guardar
+138|Nueva foto
+139|Activar los recordatorios
+140|Recordatorios activados · desactivar
+141|Sí, avísame
+142|No, gracias
+143|Ver las habas
+144|Hacer saltar una crepe
+145|Poner la galette en el menú
+146|Poner las crepes en el menú
+147|Ver la galette
+148|Ver la Candelaria
+149|Volver a la fecha de hoy
+150|Sol radiante
+151|Algunas nubes
+152|Lluvia
+153|¡La terraza se va a llenar!
+154|Las bebidas frescas se van a vender rápido.
+155|Los transeúntes se van a refugiar en tu local.
+156|La terraza abre a las 10:00.
+157|Un tiempo propio de la estación.
+158|Saltar
+159|Diario
+160|Auto
+161|Diario de la escena
+162|Reanudar
+163|El registro del bistró
+164|Aún sin firmar: Odette te lo propondrá
+165|Recentrar la cámara
+166|Volver a la vista general del bistró
+167|Recentrar
+168|Aguantar hasta el balance de la noche
+169|Abrir el cofre del día
+170|Día #
+171|#:#
+172|#:00
+173|Nivel #
+174|+# moneda
+175|+# monedas
+176|# monedas
+177|# clientes servidos
+178|Capítulo #
+179|Temporada #
+180|Idioma · Langue

@@ -1,0 +1,280 @@
+2880|👥 Mi equipo
+2881|⭐ Nota del restaurante
+2882|¡Gana monedas sirviendo a tus clientes!
+2883|¡Bienvenido a Bistro Ville!
+2884|Medalla de plata
+2885|Medalla de oro
+2886|# imprevisto resuelto
+2887|# imprevistos resueltos
+2888|# clientes encantados a las #
+2889|Abre este enlace en tu navegador: @
+2890|@ ahora te considera un gran amigo
+2891|@ ahora te considera un amigo
+2892|Abierto a las #:#, justo a tiempo: +# monedas.
+2893|Abierto a las #:#. Los clientes de la mañana se han ido a otra parte…
+2894|# entró
+2895|# entraron, # enfadado
+2896|# entró, # enfadado
+2897|+# energía (deco de Navidad)
+2898|Una deco de Navidad te espera: @
+2899|Donde lo habías dejado:
+2900|Mantén el dedo # segundos sobre el cartel para abrir
+2901|Ahora toca al cliente que lo espera
+2902|Has encontrado: @
+2903|Este cliente espera: @
+2904|@ te aprecia más
+2905|♥ @ te aprecia más
+2906|¡# monedas recogidas!
+2907|¡@ añadido al menú!
+2908|Cosecha: +#
+2909|¡Todavía no! Falta:
+2910|España
+2911|Italia
+2912|=
+2913|México
+2914|Aguacate
+2915|Guisantes
+2916|Pepino
+2917|Calabacín
+2918|Canela
+2919|Pimienta
+2920|Batata
+2921|Nabo
+2922|Bretaña
+2923|Normandía
+2924|Cocida pero todavía firme
+2925|Cruda
+2926|Saboya
+2927|Córcega
+2928|El aceite
+2929|Italiano
+2930|Español
+2931|Griego
+2932|Col
+2933|Puerro
+2934|Garbanzos
+2935|Lentejas
+2936|Frijoles rojos
+2937|Coco
+2938|Colombia
+2939|Cocida
+2940|Perejil
+2941|Tomillo
+2942|Cilantro
+2943|Japón
+2944|China
+2945|Tailandia
+2946|Impecable
+2947|# día de servicio
+2948|# días de servicio
+2949|# página recuperada
+2950|# páginas recuperadas
+2951|# corazón de amistad
+2952|# corazones de amistad
+2953|# estrella de servicio
+2954|# estrellas de servicio
+2955|# página del cuaderno
+2956|# páginas del cuaderno
+2957|¡Estoy esperando mi bebida!
+2958|La cocina espera su turno: falta una placa de cocción. Deco → Cocina.
+2959|La cocina espera su turno: falta un puesto. Deco → Cocina.
+2960|Solo faltan #
+2961|mejor racha: # cliente contento (hacen falta #)
+2962|Tu nombre
+2963|Tu nombre (opcional)
+2964|Ave en vejiga
+2965|Suelo de mármol en damero
+2966|Pase de mármol con calientaplatos
+2967|Lámparas de araña de cristal
+2968|Tu rival
+2969|Todavía no está en tu tienda
+2970|Hace veinte años…
+2971|Escritura de propiedad
+2972|Firmado: Odette, hace tres años
+2973|Deuda que asumir
+2974|Esto es lo que queda. De toda la brigada, solo # y # siguen aquí. Ya no van muy rápido, y le prometieron a Odette aguantar un mes, no más. Después habrá que contratar.
+2975|A lo ancho
+2976|A lo largo
+2977|Sentido de la alfombra
+2978|No hay alfombras de este estilo.
+2979|Todavía no ha venido. Quizá algún plato de la carta lo atraiga…
+2980|¡Colección completa! La vitrina de las habas está en Deco → Paredes → Deco de pared.
+2981|Vuelve mañana para tres intentos nuevos
+2982|· faltan # para la sartén de oro
+2983|¡Volteada a la primera! +# monedas.
+2984|«En enero se parte la galette de Reyes, {{N}}. Hay un haba escondida dentro: quien la encuentra lleva la corona. Mi abuela metía habas de porcelana, las he guardado todas… bueno, casi.»
+2985|La galette de Reyes.
+2986|El haba.
+2987|Más o menos una porción de cada cinco la esconde: el cliente es el rey del día, con la corona en la cabeza, y te deja una buena propina.
+2988|La colección.
+2989|Doce habas por encontrar. Todas juntas te regalan la vitrina de las habas. El botón dorado, a la izquierda.
+2990|Las crepes causan furor.
+2991|Haz saltar la crepe.
+2992|Tres intentos al día: dale la vuelta en el momento justo para ganar monedas.
+2993|La sartén de oro.
+2994|Cinco crepes logradas, y es tuya, como decoración de pared.
+2995|de la galette de Reyes
+2996|Vista previa # activada
+2997|El juego hace como si fuera #.
+2998|La de ayer. Toca para cambiarla.
+2999|mi club de bridge
+3000|los panaderos de mi obrador
+3001|la gente del mercado
+3002|la reunión del banco
+3003|la redacción de la Gaceta
+3004|una cena que no me puedo perder
+3005|la merienda de mi clase
+3006|mi brigada. No se lo digas a nadie
+3007|¿Están listos los # «#»? Me salva usted la vida. Aquí tiene, y quédese con el cambio.
+3008|¿Están listos los # «#»? Me salvas la vida. Aquí tienes, y quédate con el cambio.
+3009|Para entregar antes de mañana por la noche
+3010|Para entregar antes de esta noche
+3011|Ronda ganada
+3012|¿Una pausa?
+3013|Cada punto ganado te devuelve 1 punto de energía, y algunas monedas.
+3014|# partidas por juego y por día.
+3015|Volver al servicio
+3016|No ha habido suerte esta vez.
+3017|Intento # de 3 · toca la pantalla en el momento justo
+3018|Ronda # de 3 · mira bien…
+3019|# de 6 · encuentra:
+3020|Mesa # de 3 · ¿cuánto debe?
+3021|Toca los platos
+3022|, deja los limpios.
+3023|La ciudad se despierta…
+3024|Nadie domina este barrio
+3025|ninguna cofradía suma puntos aquí
+3026|Tu bistró
+3027|Un vecino del juego
+3028|esta semana
+3029|favoritos
+3030|Recompensa recibida
+3031|La semana pasada: #
+3032|de #
+3033|Todavía no hay cofradías.
+3034|Cada semana, la cofradía que más puntos suma en un barrio lo domina la semana siguiente: sus miembros instalados allí cobran un 5 % más de propinas.
+3035|en juego
+3036|Nadie suma puntos aquí esta semana todavía.
+3037|Fundar una cofradía
+3038|Unirse a una cofradía
+3039|de las cofradías
+3040|Objetivo de la semana
+3041|Pide una mano: cada miembro que responde te devuelve 2 de energía.
+3042|Recoger +# ⚡
+3043|Pedir una mano
+3044|pide una mano
+3045|Nadie ha escrito nada todavía.
+3046|El tablón
+3047|Los miembros
+3048|¿Seguro? Toca otra vez para disolverla
+3049|Disolver la cofradía
+3050|¿Seguro? Toca otra vez para irte
+3051|Dejar la cofradía
+3052|¿Seguro? Toca otra vez
+3053|Recuperar mi partida
+3054|Te espera una partida guardada
+3055|Nivel #, guardada #. Recuperarla reemplaza la partida actual de este dispositivo.
+3056|Ya estás
+3057|300 monedas. Tus puntos de la semana te acompañan, pero ahora cuentan para tu nuevo barrio.
+3058|Juegas en la base compartida de esta página: las personas que invites viven en la misma ciudad.
+3059|Ves la ciudad, pero tu acceso a esta página no permite escribir en ella. Pide acceso de «colaborador» a su propietario.
+3060|¿Seguro? Tu ficha se borrará de la ciudad
+3061|Dejar la ciudad
+3062|«A partir de hoy, {{N}}, la caja es cosa tuya. Y un bistró nunca está tranquilo: una sartén en llamas, un vaso derramado, un cliente que protesta… Tu equipo no puede con todo.»
+3063|«A partir de hoy, {{N}}, la caja es cosa tuya. Tu equipo sirve y recoge, pero el dinero lo cobras tú.»
+3064|Cada cliente que se va enfadado o sin pagar baja tu nota. Vuelve a subir cuando el servicio va bien.
+3065|Mañana, el salón te tiene preparadas otras sorpresas…
+3066|«Un bistró, {{N}}, nunca está tranquilo: una sartén en llamas, un vaso derramado, un cliente que protesta… Tu equipo no puede con todo.»
+3067|Relajado: sin imprevistos, clientes pacientes. Tu equipo cobra y se encarga de todo, como antes.
+3068|Chef: caja con prisas, imprevistos en ráfaga, clientes impacientes, reputación frágil. Para quienes todavía lo encuentran demasiado fácil. Las medallas dan un 50 % más.
+3069|Errores recientes (#):
+3070|No se puede abrir el enlace aquí.
+3071|los últimos errores (ninguno por ahora)
+3072|El informe contiene la versión del juego, tu teléfono y #. No se envía nada solo: eres tú quien lo pega donde quieras, por ejemplo en un mensaje.
+3073|Mejor precio del barrio
+3074|¡Hola! +3 monedas por la visita del día.
+3075|Lo que ha llegado hoy
+3076|Cada nivel de amistad con un comerciante también baja un 1 % tus compras del día. Con los vecinos no hay intermediarios: es más barato que en la tienda, y va directo a tu reserva. Lo que llega cambia cada día.
+3077|El libro del día
+3078|Recetas anotadas: #
+3079|Tus cocineros progresan como si lo hubieran servido 6 veces más. Un libro al día.
+3080|Todos los platos de tu carta ya están dominados. Albert ya no tiene nada que enseñarte… por ahora.
+3081|Ya te la has tomado
+3082|Energía llena
+3083|La limonada casera
+3084|Un vaso grande bien fresquito
+3085|Devuelve 3 puntos de energía para echar una mano. Un vaso al día.
+3086|Los otros puestos
+3087|Saludado hoy
+3088|Ninguno de tus platos corresponde a este servicio: los clientes toman lo que hay, sin entusiasmo.
+3089|Añadir un plato
+3090|El tiempo de hoy: #.
+3091|La terraza sigue cerrada, pero los transeúntes se refugian en tu casa (+12 % de clientes) y piden sopa.
+3092|El tiempo de hoy: #
+3093|En el nivel #
+3094|Amplía el salón para una mesa más
+3095|Una mesa más en el nivel #
+3096|Una mesa más · # monedas
+3097|Sin más bonus
+3098|¡Todo listo!
+3099|«Un bistró, {{N}}, no se abre como una lata de sardinas. Cada mañana se prepara todo antes de dar la vuelta al cartel. ¡Sin puesta a punto, no hay clientes!»
+3100|Una mesa le espera en tu casa, para siempre.
+3101|vendrá a comer a tu casa a partir de ahora, hacia las
+3102|Ciudad en línea (claude.ai)
+3103|Ciudad en línea, solo de visita
+3104|Ciudad en línea (servidor)
+3105|Una casilla al día hasta el 24 de diciembre.
+3106|«¡Se acerca la Navidad, {{N}}! Sacamos las guirnaldas, ponemos a calentar el chocolate y cada mañana abrimos una casilla del calendario. Mi madre ya lo hacía así, aquí mismo.»
+3107|El calendario de Adviento.
+3108|Una casilla al día hasta el 24: monedas, energía, ingredientes y cinco decoraciones navideñas que no se consiguen el resto del año (el árbol el día 24). El botón rojo, a la izquierda.
+3109|La carta de fiesta.
+3110|La nieve y los gorros.
+3111|El barrio se cubre de blanco, y tu equipo saca el gorro rojo.
+3112|Abrir el calendario
+3113|Vista previa de Navidad activada
+3114|El juego hace como si fuera el # de diciembre.
+3115|Todo activado: sombras de contacto, reflejos, personajes detallados.
+3116|Un buen término medio: más fluido, casi igual de bonito.
+3117|Ajuste personalizado.
+3118|¿Seguro? Toca otra vez para reemplazar
+3119|¿Seguro? Toca otra vez para borrarlo todo
+3120|Las escenas de apertura de los capítulos que has vivido. Tus decisiones se repiten tal como las tomaste.
+3121|Todavía no hay escenas: la historia empieza con tu primer servicio.
+3122|¡Ya estás aquí otra vez, {{N}}! El bistró te esperaba. ¿Seguimos?
+3123|La casilla del # de diciembre está lista para abrirse en casa de Odette.
+3124|Odette te avisa cuando tu huerto está listo, cuando una casilla del calendario te espera o si el bistró te echa de menos. Como mucho un recordatorio al día, entre las 10:00 y las 20:00.
+3125|Abuela Odette: «¿Quieres que te avise cuando tu huerto esté listo, o cuando una casilla del calendario te espere? Como mucho una vez al día, y nunca de noche, prometido.»
+3126|Podrás cambiar de opinión en Ajustes → Juego.
+3127|Consejo: con el modo «Mirar» (el ojo, arriba), la vista se pasea sola. Espera un encuadre bonito y vuelve a hacer la foto.
+3128|Mi bistró en casa de Odette
+3129|Ya está. Firmado y oficial: el bistró está en tus manos, {{N}}.
+3130|Está instalado en tu salón. Puedes moverlo en modo Deco, y tocarlo para releer tus recuerdos.
+3131|Te espera en tu reserva: abre la Deco para colocarlo.
+3132|Con cada capítulo terminado, un recuerdo del barrio viene a posarse en él. Ya tienes
+3133|mientras el mueble esté en el salón.
+3134|Ver los recuerdos
+3135|Recuerdo # de #
+3136|Cobrar 6 mesas en 10 segundos
+3137|Una cofradía del juego, para medirte con alguien incluso jugando solo.
+3138|Te han expulsado de tu cofradía.
+3139|Tu cofradía se ha disuelto.
+3140|La ciudad tarda en responder: mientras tanto, aquí tienes a los vecinos del juego.
+3141|La ciudad ya no responde: recarga la página para volver.
+3142|Te espera una partida guardada: La Ciudad, pestaña Yo.
+3143|Tu acceso a esta página no permite instalarte: te quedas solo de visita.
+3144|Aquí estás solo de visita: pide acceso de «colaborador» para instalarte.
+3145|Este barrio está completo: elige otro.
+3146|Mudarse cuesta 300 monedas.
+3147|De visita en
+3148|Favorito dado
+3149|Instala primero tu bistró en la ciudad.
+3150|Cinco favoritos al día, no más: elige bien.
+3151|¡Favorito enviado! +3 puntos para tu semana.
+3152|¡Bravo, subes al nivel #!
+3153|Desbloqueado:
+3154|Toca una casilla para colocar:
+3155|— toca una casilla libre para moverlo
+3156|✔ En uso
+3157|No queda sitio para mesas y decoración
+3158|🎉 ¡Tu restaurante ha alcanzado su tamaño máximo!
+3159|Los cocineros preparan los platos en los fogones y luego los dejan en un mostrador donde los camareros van a recogerlos.

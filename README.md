@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.24
+# Chez Odette — prototype v0.99.25
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,14 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.25 : le jeu en espagnol
+- **Espagnol** : toute l’interface et toute l’histoire (7 saisons, épilogues, fêtes, mini-jeux, la Ville) existent en espagnol neutre, avec « tú » partout et « mi niño / mi niña » dans la bouche d’Odette. Réglages → Jeu → Langue propose Français, English et Español ; sur Android, le jeu et l’écran de chargement s’ouvrent en espagnol quand le téléphone est en espagnol. Nombres à l’espagnole (51.094 monedas). Le dictionnaire (`src/langue_es.js`, environ 4 300 entrées) est produit par `tools/langue/es/gen_es.py` à partir de `tools/langue/es/cles.json` et des fichiers `es/t*.txt`.
+- **Moteur de langue à trois langues** (`src/langue.js`) : règles de phrases propres à chaque langue (commandes des voisins, résumé « Précédemment… », retraite d’un employé, ligue de la Ville, rangs de chef…), pictogramme devant un texte connu, bonus en fin de texte (« Épongé ! +3 »), emblèmes de confrérie, et tous les nombres d’un texte sans lettres (« 5 311 / 20 000 » → 5,311 / 20,000 en anglais).
+- **Version anglaise complétée** : un garde-fou plus exigeant a trouvé environ 250 petits textes restés en français dans les deux traductions : boutons du mode déco (Copier, Ranger, Vendre, Tous, Classique…), bulles et petits mots en salle (Merci !, Cuisson parfaite !, Épongé !…), prologue sans 3D, titres de succès secrets, rangs de chef, morceaux de la Ville et anciennes nouveautés. Tous sont traduits.
+- **Garde-fou de traduction** (`tools/langue/verif.py [es]`) : il vérifie aussi les mots seuls, les exclamations et les accords (`${n>1?'s':''}` donne le singulier et le pluriel), et une 6e passe joue quelques journées en accéléré en relevant tout ce qui passe à l’écran, répliques des scènes comprises (`VERIF_PARTIE`, 90 s par défaut). Les exceptions voulues (prénoms, enseignes peintes dans le décor, noms techniques) sont listées dans `tools/langue/ignore.txt`.
+- **Français** : « +1 point face au Belmont » au singulier.
+- **Play Store** : fiche espagnole (`store/fiche-es.md`, pour es-ES et es-419), captures téléphone et tablettes, bannière ; captures anglaises du mode déco et des succès refaites avec les textes corrigés.
 
 ### v0.99.24 : version tablette
 - **Grands écrans** (tablettes en paysage, grandes tablettes, pliables ouverts, Chromebook ; à partir de 900 × 500) : fenêtres plus larges avec trois plats par rangée, catalogue du mode déco élargi, boîte de dialogue limitée en largeur et centrée, journal des dialogues centré. Les mini-jeux grandissent d’un quart sur les écrans d’au moins 700 × 700. Rien ne change sur téléphone (`src/tablette.css`).

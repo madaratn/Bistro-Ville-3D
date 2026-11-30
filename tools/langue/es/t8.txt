@@ -1,0 +1,260 @@
+1800|¡Y acuérdate de la pizarra! Cada mañana escribía en ella el plato del día. Se pide el doble, y se paga un poco mejor. La encontrarás en tu menú.
+1801|Sirve 8 bebidas a los madrugadores
+1802|¡Ah! Un café de verdad. Resucito. Llegan mis chicos, prepara mesas.
+1803|Vende 6 platos del día (elígelo en la pizarra, dentro del menú)
+1804|Todos han pedido el plato del día. Mañana te traigo el doble de pan.
+1805|Cobra 500 monedas
+1806|Pasaba por aquí. Anoto que la caja suena. Siga así.
+1807|¡Por cierto! Odette me dejó esto, encajado detrás de mi artesa. «Para los días en que sobra pan de ayer», decía.
+1808|Bueno, ¿y mis cafés de la semana? ¿Cuánto te debo?
+1809|«Nada de nada. El café va por la casa: guárdame tus mejores baguettes.»
+1810|¡Trato hecho! Tendrás la primera hornada, todavía caliente. Siempre.
+1811|«Hacemos cuentas a final de mes: tu pan a cambio de mi café.»
+1812|Un trato claro. Toma, aquí tienes ya un adelanto en harina.
+1813|¿Eres tú {{el nuevo|la nueva}} del bistró? Odette venía cada martes. Tocaba todos mis tomates y solo compraba tres. La adoraba.
+1814|Antes de venderte nada: ¿tú sabes reconocer un tomate maduro?
+1815|«¿Sinceramente? No. Pero aprendo rápido, si alguien quiere enseñarme.»
+1816|Por fin alguien honrado. Por el olor, {{muchacho|muchacha}}. Un tomate maduro se huele antes de verse.
+1817|«Pesa, huele a sol y no se ha bajado de un camión.»
+1818|Vaya, vaya. Te han criado bien. O has escuchado a Odette, que viene a ser lo mismo.
+1819|Te vendo mis verduras si me demuestras que sabes de dónde vienen. Planta, riega, cosecha. Luego ya veremos.
+1820|Cosecha 2 veces en el huerto
+1821|No está mal, para alguien con las manos limpias.
+1822|Sirve a 30 clientes
+1823|Platos que vuelven vacíos. Mis verduras están en buenas manos.
+1824|Haz subir tu racha a 10 clientes contentos seguidos (propinas ×1,2)
+1825|Rosa me ha llamado. Ha dicho «se las apaña». Viniendo de ella, es una declaración de amor.
+1826|Toma. La escribió en una bolsa de papel de mi puesto, un día de lluvia. La mandé plastificar.
+1827|Inès, de la Gaceta. ¿Lo ha visto? El chef con estrella Victor Belmont abre «El Belmont» a dos pasos de su casa. Alfombra roja, aparcacoches, bogavantes en vivero. ¿Alguna reacción?
+1828|Ah, así que es usted, la pequeña cantina de al lado. Encantadora. Rústica. Cuando todos sus clientes estén en mi casa, quizá {{lo|la}} contrate para fregar platos.
+1829|«Bienvenido al barrio, chef. Venga a comer un día: invito yo.»
+1830|… Me invita. A mí. Qué pintoresco.
+1831|«Quédese su fregadero. Ya veremos quién friega en casa de quién.»
+1832|Oh, tiene carácter. El carácter se paga. Le enviaré la cuenta.
+1833|… Victor. Así que ha vuelto. No te ocupes de él por ahora, {{N}}. Ocúpate de tu salón.
+1834|Sirve a 35 clientes a pesar de la competencia
+1835|Chef, hemos perdido a algunos curiosos que se fueron a ver las lámparas. Pero los habituales se han quedado.
+1836|Aguanta una avalancha de 120 puntos
+1837|Estaba en el salón. Todo el mundo corría y nadie esperó. Lo contaré.
+1838|Deja encantados a 20 clientes
+1839|Este plato… esta forma de emplatar… ¿De dónde ha sacado esta receta? No importa. Simple coincidencia.
+1840|Ha reconocido el plato, ¿verdad? Algún día te lo contaré. Hoy no. Toma, esta estaba en mi caja de botones.
+1841|Me llaman Capitán. Yo pesco, Odette cocinaba, y los viernes todo el puerto comía en su casa. Desde que colgó el delantal, mi pescado va a parar a gente que lo ahoga en nata.
+1842|El barco vuelve a mediodía en punto. Si tu salón aguanta cuando mis chicos desembarcan muertos de hambre, tendrás mi pesca.
+1843|Y por la noche, mira bien tu balance: yo puntuaba cada servicio con tres estrellas. El recibimiento, el disfrute, la racha. Tres estrellas, y se duerme como un lirón.
+1844|Lanza una avalancha para la vuelta de la pesca
+1845|Doce marineros servidos sin una queja. Eso es llevar bien el timón.
+1846|Sirve 12 bebidas
+1847|Un marinero con sed es un marinero de mal humor. Aprendes rápido.
+1848|Consigue 2 estrellas de servicio en el balance de la noche
+1849|¡Ha vuelto el viernes del puerto! Lo he olido desde mi casa.
+1850|La metió en una botella, de broma. La pesqué en mi bodega hace dos años.
+1851|Ya estamos. El banco quiere ver un pago serio, o cierro. Conocí a Odette, ¿sabe? No me daría ningún gusto.
+1852|Y… su café del otro día estaba muy bueno. Eso no figurará en el informe.
+1853|Usted me dijo que la casa no fiaba. Aprecié la franqueza. Mi dirección, menos.
+1854|Pinson no es mala persona. Le tiene miedo a su jefe, como todo el mundo. Enséñale un salón lleno y una buena nota, y encontrará las palabras para su banco.
+1855|Cobra 1.500 monedas para el pago
+1856|La cuenta cuadra. Yo… no me lo esperaba.
+1857|El Sr. Pinson se queda a almorzar: dale un buen plato
+1858|Le he dicho a ese banquero lo que pienso de su blanquette. Largo y tendido. Repitió pan.
+1859|Alcanza una nota de 3,2 ★
+1860|Pongo «establecimiento en recuperación» en mi informe. Es el mayor cumplido que sabe hacer el banco.
+1861|El primer pago está hecho. Y tome. Su abuela me lo dio el día que firmó su préstamo. «Para que sepa para qué sirve su dinero», decía.
+1862|Una temporada, y el bistró respira. Pero Victor todavía no ha intentado nada. Ten cuidado: no sabe perder. Lo sé mejor que nadie.
+1863|«¿Tan bien lo conoces? Cuéntamelo.»
+1864|Esta noche no, {{N}}. Pero haces bien en preguntar. Pronto.
+1865|«Ya me lo contarás cuando quieras, abuela.»
+1866|Siempre has sabido esperar. Eso es una cualidad de cocinero. Pronto, te lo prometo.
+1867|Belmont ha comprado mi edificio. El mes que viene mi alquiler se triplica. Treinta años de obrador… Ya solo me queda cerrar.
+1868|Está comprando la calle. Siempre ha querido eso: que todo sea suyo. Ayuda a Lucien a aguantar. Un barrio sin panadero ya no es un barrio.
+1869|«Toma esto para el alquiler. Me lo devolverás en brioches.»
+1870|Tú… no. ¿Sí? … Te haré brioches hasta el fin de mis días.
+1871|«Pongo tu nombre en grande en mi pizarra. Mis clientes serán los tuyos.»
+1872|¡Publicidad! Nadie le había hecho nunca publicidad a mi pan.
+1873|Sirve a 45 clientes con el pan de Lucien
+1874|¿Has escrito «Pan de Lucien» en la pizarra? ¿En grande? … Se me ha metido algo en el ojo.
+1875|Vende 10 platos del día, servidos con su pan
+1876|La gente pregunta dónde comprar el brioche. Mañana reabro, y que le den al alquiler.
+1877|Echa 12 manos en el salón
+1878|Chef, la cola llega hasta la panadería. ¡Compran el pan mientras esperan mesa!
+1879|Aguanto otro mes gracias a ti. Toma, esta me la dictó Odette por teléfono un domingo a las cinco de la mañana.
+1880|Y nunca me has cobrado un café. No olvido esas cosas.
+1881|Belmont quiere convertir la calle en una «galería gastronómica». Sin panadería, sin mercado. Lanzo una petición de firmas, pero necesito gente feliz de estar aquí para firmarla.
+1882|«Firmo yo primero. En grande, arriba del todo.»
+1883|Eso es una firma que se ve desde la acera de enfrente. Justo lo que hace falta.
+1884|«La haré firmar yo misma, mesa por mesa, con el café.»
+1885|♥ El barrio te paga # monedas de tu deuda
+1886|♥ El barrio te regala # monedas para el banquete
+1887|# corazones de amistad han contado
+1888|# corazón de amistad ha contado
+1889|Una petición servida con el café. Nadie dirá que no.
+1890|Llene usted su salón, yo me encargo de los bolígrafos.
+1891|Consigue la firma de 35 clientes encantados
+1892|Treinta y cinco firmas, y la señora del fondo ha firmado dos veces.
+1893|Sirve a 50 clientes
+1894|El ayuntamiento me ha devuelto la llamada. «Toman nota». Es un comienzo.
+1895|Aguanta una avalancha durante la reunión de vecinos
+1896|Tomé la palabra en la reunión. Hacía treinta y dos años que no lo hacía.
+1897|Trescientas doce firmas. Belmont está furioso. Ah, y una lectora me dejó esto en el periódico: lo tenía de Odette.
+1898|La quiche de la verbena
+1899|«Se come de pie, hablando demasiado alto.»
+1900|¡El lujo para todos! Menú degustación a precio de comedor. Pierdo dinero en cada plato, y me da igual: tengo más que usted.
+1901|Quiere desangrarte. No bajes tus precios: cuida a tus clientes. La gente sabe muy bien lo que vale una sonrisa.
+1902|«No bajo nada. Pero en mi casa, el café va incluido con la cuenta.»
+1903|Un café invitado se recuerda más que un descuento.
+1904|«No bajo nada, subo un peldaño: manteles planchados y platos calientes.»
+1905|Eso es. A un precio no se responde. Se responde con un plato.
+1906|Cobra 2.500 monedas sin bajar tus precios
+1907|Sus cifras aguantan. Las del Belmont, entre nosotros… mejor no hablar.
+1908|Haz subir tu racha a 18 clientes contentos seguidos (propinas ×1,3)
+1909|Vuelven clientes de su casa, chef. Dicen que allí se come bien pero no se atreven a reír.
+1910|Sirve 18 bebidas
+1911|Le he dicho al puerto: el que vaya a casa de Belmont pagará su pescado más caro. Curiosamente, están todos aquí.
+1912|«El Belmont sube sus precios por motivos técnicos». Lo puse en la página tres, en letra pequeñita. Aun así llamó al periódico para gritar.
+1913|Esta viene de mi hermana. La tenía enmarcada en su cocina.
+1914|El pot-au-feu
+1915|«No hay nada que hacer, y hay que hacerlo durante cuatro horas.»
+1916|¡Quieren asfaltar la plaza del mercado! ¡Cuarenta años montando mi puesto aquí! Si el mercado desaparece, tus verduras llegarán en camión, de quién sabe dónde.
+1917|El alcalde viene a almorzar el sábado. Dale a probar lo que la plaza le da.
+1918|«Le serviré tu ratatouille, y le diré de dónde viene cada verdura.»
+1919|Dile bien que los calabacines han crecido a trescientos metros de su ayuntamiento.
+1920|«Lo siento junto al escaparate, frente a la plaza. Que mire lo que quiere asfaltar.»
+1921|¡Ja! El mercado delante de las narices durante toda la comida. Tú eres {{astuto|astuta}}.
+1922|Cosecha 4 veces en el huerto
+1923|Esas sí que son cestas con estilo. Las pongo en el escaparate con tu nombre.
+1924|Deja encantados a 40 clientes
+1925|El alcalde repitió dos veces de ratatouille. Dos veces.
+1926|Aguanta una avalancha de 180 puntos, en día de mercado
+1927|El alcalde «reexamina el expediente del aparcamiento». En lenguaje de alcalde, eso quiere decir que está enterrado.
+1928|¡El mercado se queda! Toma, la guardaba para un gran día. Hoy lo es.
+1929|La sopa al pistou
+1930|«Solo en verano. En invierno, se espera al verano.»
+1931|El casco está partido. Sin barco no hay pesca; sin pesca, vendo. Y adivina quién ha hecho ya una oferta por mi pantalán.
+1932|Cuando se me rompió el horno, en 1987, todo el puerto hizo una colecta. Vamos a hacer lo mismo: una gran cena, y la recaudación para el barco.
+1933|«Esta noche, todo va para el barco. Hasta la última propina.»
+1934|¿Todo? … No sé qué decir. Nunca sé qué decir, pero esta vez es peor.
+1935|«La mitad para el barco, la mitad para el equipo, que hará horas esta noche.»
+1936|Es justo. A una tripulación hay que pagarle. Yo haría lo mismo.
+1937|Cena solidaria: sirve a 60 clientes
+1938|Ha venido gente a la que no veía desde hacía veinte años. Hasta el aduanero.
+1939|Recauda 3.000 monedas para el barco
+1940|Con eso se paga el casco y la pintura. Yo… yo no sé dar las gracias. Yo sé pescar.
+1941|Echa 15 manos en el salón
+1942|Chef, esta noche ha servido usted tanto como nosotros. Eso nos ha llegado.
+1943|El barco vuelve al mar el lunes. Lo he rebautizado «L’Odette». Y esto es para ti.
+1944|En el casco, en pequeño, he mandado pintar el nombre del bistró. Lo diste todo aquella noche. El mar no olvida.
+1945|La bullabesa de los días flojos
+1946|«Con lo que el mar haya querido dar. Al mar no se le dan órdenes.»
+1947|Estaba ordenando mis papeles. Mire: la cocina del bistró, hace veinticinco años. Odette, y a su lado, ese chico alto y flaco con delantal.
+1948|Ella lo llamaba «mi pequeño». Tenía talento, Dios mío, cuánto talento tenía. Y una mañana dejó de venir. Ella nunca volvió a hablar de él.
+1949|Deja encantados a 45 clientes
+1950|Ese chico hacía una salsa al vino… Nunca he probado otra igual. Hasta la semana pasada, en el Belmont.
+1951|Aguanta 2 avalanchas
+1952|Chef, lleva una hora mirando esa foto. Los clientes, en cambio, miran su plato vacío.
+1953|Consigue 4 estrellas de servicio en los balances de la noche
+1954|Has visto la foto. Así que ya lo sabes, ¿verdad? Ven a verme mañana.
+1955|Detrás de la foto hay una receta. Y un nombre, firmado con letra de niño aplicado: Victor.
+1956|La blanquette
+1957|«Blanca. Si ha tomado color, es otro plato, delicioso, pero ya no es una blanquette.»
+1958|Victor tenía diecisiete años cuando llamó a mi puerta. Ni un céntimo, y unas manos… unas manos como no he vuelto a ver. Se lo enseñé todo. Todo, menos una cosa.
+1959|La última página del cuaderno. La receta del domingo. La quería para presentarla en un concurso. Dije que no. Se fue esa misma noche.
+1960|Nunca me has obligado a hablar. Por eso te lo cuento hoy.
+1961|Le habrá contado su versión, me imagino. Me juzgó indigno. Así que construí un palace, justo enfrente, para que lo viera todas las mañanas.
+1962|«No le juzgó indigno. Todavía habla de usted en presente.»
+1963|… En presente.
+1964|Miente. La gente amable siempre miente.
+1965|«Usted construyó un palace para que ella lo viera. Ella alimentó una calle por nada. ¿Quién ha ganado?»
+1966|Nadie me había hablado así desde… desde ella.
+1967|Alcanza una nota de 3,6 ★
+1968|No lo juzgué indigno. Lo juzgué impaciente. No es lo mismo. Pero debería habérselo dicho.
+1969|Sirve a 65 clientes
+1970|Cocina como ella. Me saca de quicio.
+1971|Aguanta una avalancha de 220 puntos
+1972|Chef… Belmont estuvo delante del escaparate todo el servicio. No miraba el salón. Miraba la cocina.
+1973|Esa página la escribimos a cuatro manos, él y yo. Nunca he podido dársela a nadie. Guárdala tú.
+1974|La última página es mía. La conseguiré. Por cualquier medio.
+1975|La salsa al vino de Victor
+1976|«Receta de V., corregida por O. Tenía razón con la chalota. No se lo digan.»
+1977|Buenos días. Iré a su casa en hora punta, sin avisar. Puntúo la cocina, el salón y la manera de aguantar cuando aprieta. El señor Belmont me ha recomendado vivamente que venga. Parecía muy seguro de sí mismo.
+1978|Ha cerrado tres restaurantes con un solo adjetivo. Pero a mí me puso un dieciséis sobre veinte en 1994. Le gusta que no se haga trampa.
+1979|«No cambiamos nada. La misma carta, los mismos manteles de cuadros.»
+1980|Es lo que hice yo en 1994. Le pareció «relajante».
+1981|«Echamos el resto: flores en cada mesa y un servicio milimétrico.»
+1982|Mientras no toques la cocina. Las flores, las ve. El plato, lo juzga.
+1983|Aguanta una avalancha de 250 puntos
+1984|Interesante. Nadie ha corrido, y todo el mundo ha sido servido.
+1985|La Sra. Fourchette se sienta a una mesa: dale un buen plato
+1986|Volveré. Es mi costumbre cuando dudo entre dos palabras.
+1987|Alcanza una nota de 3,8 ★
+1988|He elegido mi palabra. La leerá el domingo.
+1989|«Volveremos». Ese es mi artículo. Una palabra. En cuanto al Belmont… la langosta estaba tibia. Ah, y tome: Odette me envió esto para disculparse por un suflé que se vino abajo. Nunca lo publiqué.
+1990|No ha cambiado nada por mí. Es raro, y queda anotado.
+1991|Había puesto flores. Detesto que me halaguen. Estaban bien elegidas.
+1992|Los huevos en cocotte
+1993|«Para los días en que se recibe a alguien importante y ya no queda nada.»
+1994|Buenos días. Quiero ser pastelera. Pregunté en casa del señor Belmont, dijo que no cogía «niños sin título». ¿Usted a quién coge?
+1995|«Empiezas mañana. Aquí, la primera regla es probarlo todo.»
+1996|¿TODO? ¿Hasta la crema? ¿Sobre todo la crema?
+1997|«Enséñamelo primero. Una crema inglesa, aquí, ahora mismo.»
+1998|¿Aquí? ¿Delante de usted? … ¡Ha cuajado! He temblado, ¡pero ha cuajado!
+1999|¿Cuántos años tiene, quince? Victor tenía diecisiete. Quédatela. Y amplía tu brigada: a una aprendiz se la enseña entre varios.
+2000|Ten al menos 5 empleados en el equipo
+2001|¡Tengo un delantal con mi nombre! Bueno, pone «Zoë» con diéresis, pero no pasa nada.
+2002|Sirve 25 bebidas con sus primeros postres
+2003|Una señora ha preguntado quién había hecho la isla flotante. He dicho «la casa». ¿He hecho bien?
+2004|Sirve a 70 clientes
+2005|Aprende rápido, chef. Y rompe menos huevos que el primer día.
+2006|¡La abuela Odette me ha dado una página! Ha dicho que era lo primero que le enseñó a alguien. Se la presto, pero me la devuelve.
+2007|La isla flotante
+2008|«No se remueve. Se espera. Es lo más difícil de aprender.»
+2009|Mis queridos pequeños: uniforme a medida, sueldo doble y nunca más manteles de cuadros. ¿Quién me sigue?
+2010|Chef… la oferta es tentadora, no vamos a mentir. Pero aquí estamos bien. Solo demuéstrenos que somos una brigada de verdad.
+2011|«No puedo doblarles el sueldo. Pero desde esta noche, repartimos las propinas.»
+2012|¿Las propinas? ¿Todas? … Chef, en el Belmont ni siquiera saben que existen.
+2013|«Vayan a verlo. Volverán: aquí los llaman por su nombre.»
+2014|Es verdad que allí somos «el ayudante número siete».
+2015|Trabaja con ellos: echa 20 manos en el salón
+2016|Ha recogido la doce {{usted mismo|usted misma}}. Dicen que en el Belmont el chef no se sabe el nombre de sus ayudantes.
+2017|Deja encantados a 55 clientes
+2018|Hemos votado, chef. Nos quedamos. Por unanimidad, menos Zoé, que no tiene edad para votar.
+2019|Cobra 4.000 monedas para subir el sueldo al equipo
+2020|¿Les sube el sueldo a sus empleados? ¿Sin que el banco {{lo|la}} obligue? Yo… voy a tener que crear una casilla nueva en mi tabla.
+2021|En el Belmont ni siquiera tenemos derecho a probar los platos. Aquí es obligatorio. Tome, chef, hemos encontrado esto detrás del pase al limpiar.
+2022|El buey a la borgoñona
+2023|«Mejor recalentado. Como ciertas amistades.»
+2024|He contrastado. Tres páginas nunca se le dieron a nadie. Y un antiguo friegaplatos del bistró se acuerda de un aprendiz que se fue una noche con un sobre bajo el brazo.
+2025|Se las llevó él. Siempre lo he sabido. No eran las recetas más bonitas. Eran aquellas en las que había escrito su nombre en el margen.
+2026|Sirve a 75 clientes
+2027|Un camarero del Belmont me ha hablado. Hay una caja fuerte en el despacho del chef. Nadie tiene derecho a tocarla.
+2028|Un hombre que guarda tres hojas de papel en una caja fuerte durante veinticinco años no es un ladrón. Es alguien que tiene pena.
+2029|Tengo todo lo necesario para el artículo. «El chef con estrella y las recetas robadas». Solo falta su visto bueno.
+2030|«No escriba nada. Es un asunto entre Odette y él.»
+2031|… De acuerdo. Guardo mis notas en un cajón. Cerrado con llave.
+2032|«Escríbalo. El barrio tiene derecho a saberlo.»
+2033|Entonces irá en portada, mañana por la mañana. Prepárese: va a gritar.
+2034|Rebuscando en el archivo del periódico he encontrado esta. Odette la envió a un concurso de lectores. Perdió.
+2035|Gracias por no entregarlo al periódico. Robó esas páginas, sí. Pero era mi pequeño.
+2036|Dejaste que saliera el artículo. No te lo reprocho, era la verdad. Pero esta mañana no ha abierto las persianas.
+2037|El gallo al vino
+2038|«Perdí el concurso con él. El jurado no tenía ni idea.»
+2039|¡La fiesta del barrio! Lucien hace el pan, yo las verduras, el Capitán la fritura. Y el bistró, como siempre, hace el resto. ¿Estás {{listo|lista}}?
+2040|Belmont ha pedido al ayuntamiento que prohíba las mesas en la calle. «Molestia visual». El alcalde le ha respondido que irá a la fiesta. Con su mujer.
+2041|«Guarden una silla para Belmont, al final de la mesa. Nunca se sabe.»
+2042|¿Para él? ¿Después de todo lo que ha hecho? … Bueno, Odette habría hecho lo mismo.
+2043|«La fiesta es para los que quieren a la calle. Si quiere venir, que baje.»
+2044|¡Bien dicho! Y si baja, hará cola como todo el mundo.
+2045|Cosecha 6 veces en el huerto para la fiesta
+2046|¡Cajas llenas! Vamos a alimentar a un regimiento.
+2047|Sirve a 80 clientes
+2048|Ni un mendrugo. He vendido hasta el pan de escaparate.
+2049|Aguanta una avalancha de 260 puntos, en plena fiesta
+2050|Vi a Belmont en su ventana, arriba del todo. Solo. Miraba los farolillos.
+2051|Y tu silla vacía, al final de la mesa. La estuvo mirando mucho rato.
+2052|Hemos encontrado esto clavado debajo de la vieja mesa de la fiesta. Servía el mismo postre cada año, y cada año no quedaba nada.
+2053|El clafoutis
+2054|«Con los huesos. Se avisa a los invitados, o no, según los invitados.»
+2055|Alguien ha enviado una carta anónima al periódico y al ayuntamiento. Una rata en su cocina. Es falso, lo sé, pero la gente primero lee y luego piensa.
+2056|No se parece a Victor. Es orgulloso, no rastrero. Pero alguien de su casa ha querido darle el gusto. Responde con tu cocina: un salón impecable y la puerta abierta de par en par.
+2057|Alcanza una nota de 4,0 ★
+2058|Me hablaron de una rata. He inspeccionado su cocina durante una hora. Comería en el suelo. Lo escribiré.
+2059|Racha de 28, con la puerta abierta de par en par (propinas ×1,4)

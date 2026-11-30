@@ -1,0 +1,280 @@
+3160|Huecos en el menú:
+3161|. Los clientes piden al azar entre estos platos.
+3162|➕ Añade platos desde la pestaña «Recetas».
+3163|✔ En el menú
+3164|Elige una semilla
+3165|para la parcela #:
+3166|Cosecha: # · #
+3167|Parcelas nuevas en el nivel #.
+3168|Algunos ingredientes no crecen en el huerto: cómpralos aquí (o gánalos en el quiz).
+3169|Tu despensa está vacía.
+3170|Consejo: a veces aparecen ingredientes en la acera ✨ — ¡tócalos para recogerlos!
+3171|. Los empleados ganan experiencia trabajando y se vuelven más rápidos.
+3172|Cambiar de puesto
+3173|Se libera un puesto nuevo en el nivel #.
+3174|🧹 El personal de limpieza recoge la basura y las mesas: un restaurante limpio tiene mejor nota.
+3175|¡Has respondido a todas las preguntas del día!
+3176|Vuelve mañana para ganar más ingredientes.
+3177|— cuanto más alta es la nota, más clientes vienen y más pacientes son.
+3178|Penalización: -# (basura y mesas sucias)
+3179|Sigue la hora real de tu teléfono
+3180|🎯 Recentrar la cámara
+3181|🪙 Monedas ganadas:
+3182|👥 Empleados:
+3183|Los clientes entran, se sientan y piden un plato de tu menú. Tus cocineros cocinan y tus camareros sirven. Gana monedas y XP, decora con la Tienda, cultiva ingredientes en el Huerto para mejorar tus recetas y haz subir la nota de tu restaurante. Desliza para moverte, pellizca (o usa la rueda) para hacer zoom.
+3184|Acabas de abrir tu primerísimo restaurante,
+3185|. Así funciona:
+3186|Los clientes llegan por la calle, se sientan y piden un plato de tu
+3187|prepara el plato en el fogón, tu
+3188|lo lleva a la mesa. ¡Sirve rápido antes de que los clientes pierdan la paciencia!
+3189|Cultiva ingredientes en el
+3190|(o gánalos en el
+3191|) para mejorar tus recetas.
+3192|Compra muebles y decora en modo
+3193|para subir tu
+3194|Desliza para moverte, pellizca para hacer zoom. Tu partida se guarda automáticamente.
+3195|Durante tu ausencia (#), tu equipo ha mantenido en marcha
+3196|y ha ganado
+3197|¡Gracias, equipo!
+3198|¡El haba! Un cliente es el rey del día, y ganas «@» (#/#).
+3199|· # reyes coronados este año
+3200|La tradición: se hace saltar la crepe con una moneda en la mano izquierda, para ser rico todo el año. Crepes logradas: #.
+3201|En el menú hasta el 31 de enero. A los clientes les encanta.
+3202|En el menú (ya añadida) hasta el 31 de enero. A los clientes les encanta.
+3203|En el menú (añádela desde el Menú) hasta el 31 de enero. A los clientes les encanta.
+3204|Están en el menú, y los clientes las piden mucho más hasta el 9 de febrero.
+3205|Ponlas en el menú: los clientes las piden mucho más hasta el 9 de febrero.
+3206|los clientes las piden mucho más hasta el 9 de febrero.
+3207|Están en el menú,
+3208|Ponlas en el menú:
+3209|(ya añadida)
+3210|(añádela desde el Menú)
+3211|de la Candelaria
+3212|# puntos sumados juntos
+3213|# puntos sumados juntos (objetivo alcanzado)
+3214|Tu petición sigue activa # min: # miembro te ha respondido.
+3215|Tu petición sigue activa # min: # miembros te han respondido.
+3216|los # últimos errores
+3217|el último error
+3218|el # último error
+3219|Tienes #
+3220|# cliente servido en la terraza hoy.
+3221|# clientes servidos en la terraza hoy.
+3222|Tu fachada solo tiene sitio para # mesa: amplía el salón para las demás.
+3223|Tu fachada solo tiene sitio para # mesas: amplía el salón para las demás.
+3224|El tronco de Navidad y el chocolate caliente, hasta el 6 de enero.
+3225|El tronco de Navidad (ya añadido a tu menú) y el chocolate caliente, hasta el 6 de enero.
+3226|El tronco de Navidad (añádelo desde el Menú) y el chocolate caliente, hasta el 6 de enero.
+3227|(ya añadido a tu menú)
+3228|Las casillas olvidadas se pueden abrir hasta el 6 de enero.
+3229|¡# por abrir!
+3230|¡Feliz Navidad!
+3231|# nivel ya conseguido
+3232|Próximo rango: @
+3233|El tiempo de hoy: lluvia
+3234|El tiempo de hoy: algunas nubes
+3235|La terraza sigue cerrada, pero los transeúntes se refugian en tu casa (+# % de clientes) y piden sopa.
+3236|Un tiempo propio de la estación: la terraza se va llenando poco a poco.
+3237|La terraza abre; de vez en cuando un chaparrón la cierra mientras pasa.
+3238|Todo el juego, historia incluida, existe en inglés. ¿Has visto un error? Dínoslo en «Tu opinión».
+3239|500 monedas. Tú eliges su nombre, sus tres letras y su escudo; los demás jugadores podrán unirse.
+3240|La casilla del # de diciembre está lista para abrirse en casa de Odette.
+3241|Casilla del # de diciembre
+3242|El juego hace como si fuera el # de diciembre.
+3243|Una casilla al día hasta el # de diciembre. ¡# por abrir!
+3244|Las casillas olvidadas se pueden abrir hasta el # de enero. ¡# por abrir!
+3245|Toca para abrir
+3246|Pimentón
+3247|=
+3248|=
+3249|=
+3250|Marsella
+3251|=
+3252|=
+3253|Burdeos
+3254|=
+3255|«ODETTE STOP EL CABANON CIERRA POR SAN JUAN STOP LA BULLABESA SE IRÁ CONMIGO STOP SALVO QUE STOP NINE»
+3256|La cocina no puede ser más pequeña.
+3257|La cocina no puede ser más grande.
+3258|La cocina no puede tapar la entrada.
+3259|El equipo de cocina va en la cocina.
+3260|El pase tiene que estar en el borde de la cocina, del lado del salón.
+3261|El retorno de vajilla tiene que estar en el borde de la cocina, del lado del salón.
+3262|La nevera se coloca en el salón o en el borde de la cocina, con la puerta hacia el salón.
+3263|El cubo de basura se coloca en el salón o en el borde de la cocina.
+3264|La cocina está reservada al equipo de cocina.
+3265|No hay sitio suficiente para una cocina de gas.
+3266|No hay sitio suficiente para el pase.
+3267|🧊 En la nevera
+3268|Pon una nevera de bebidas (Deco → Bar).
+3269|🍸 En la barra
+3270|No queda energía ⚡ Se recarga rápido (1 cada 20 segundos). Los retos y los minijuegos también te la devuelven.
+3271|Echa 8 manos
+3272|Consigue una medalla de oro en el servicio
+3273|Echa 15 manos
+3274|Haz 150 puntos en una avalancha
+3275|Haz 280 puntos en una avalancha
+3276|Gana 400 monedas
+3277|Abre primero el restaurante.
+3278|Ya has hecho tus 3 avalanchas del día. Vuelven en la próxima jornada del bistró.
+3279|🔥 ¡Avalancha! Recibe, toma pedidos, sirve y cobra tocando a los clientes.
+3280|racha ×#
+3281|😠 Clientes que se fueron enfadados:
+3282|Medalla #
+3283|👆 Manos echadas:
+3284|🔗 Mejor racha:
+3285|Recompensa:
+3286|⚠️ Colocado, pero ahora una silla es inaccesible: ningún cliente podrá sentarse en ella.
+3287|⚠️ Colocado, pero una mesa es inaccesible: no se podrá recoger.
+3288|⚠️ Colocado, pero la nevera, la barra o el cubo de basura son inaccesibles.
+3289|¡Taparía la entrada!
+3290|¡Partiría la cocina en dos!
+3291|El cocinero ya no podría llegar a uno de sus puestos.
+3292|Los camareros ya no podrían llegar al pase.
+3293|Una silla quedaría inaccesible.
+3294|Una mesa quedaría inaccesible.
+3295|La nevera, la barra o el cubo de basura quedarían inaccesibles.
+3296|Servido # veces. Tus cocineros se lo saben de memoria: se vende un # % más caro y se prepara un # % más rápido.
+3297|Consejo: pon un retorno de vajilla en el borde de la cocina para los platos sucios (Deco → Equipamiento).
+3298|Objetos deco
+3299|Junta dos mesas: forman una sola mesa grande, para los grupos.
+3300|Pega la silla a una mesa (no en diagonal). Los bancos sirven de sala de espera.
+3301|El equipo se coloca en la cocina (zona naranja). El pase y el retorno de vajilla van en su borde; el cubo de basura, en el salón o en el borde.
+3302|La nevera se coloca en el salón o en el borde de la cocina. La barra prepara los cócteles (nv. 5).
+3303|Toca una esquina del plano o desliza el tirador ⤡ en la escena.
+3304|La decoración hace subir la nota ★ de tu restaurante.
+3305|Toca un suelo o una pared para aplicarlo.
+3306|Los objetos guardados se vuelven a colocar gratis.
+3307|↶ Deshecho
+3308|¡Necesitas al menos una cocina de gas!
+3309|¡Necesitas al menos un pase!
+3310|Casilla ocupada
+3311|Son las 23:00: esta noche ya no se vuelve a abrir. El balance llega en cuanto el salón esté vacío.
+3312|Cerrado. El salón está vacío: puedes reorganizarlo.
+3313|El salón está vacío: te toca reorganizar.
+3314|Nuevo salón listo: las comidas en curso se cobran y el servicio continúa.
+3315|Todo el salón
+3316|Restablecer el suelo
+3317|Ventanas, letreros
+3318|Deco de pared
+3319|No hay papel pintado de este estilo.
+3320|Aquí no hay nada de este estilo.
+3321|📦 Tu reserva está vacía.
+3322|Selecciona un objeto y luego «Guardar» para apartarlo y volver a colocarlo gratis.
+3323|# · elige abajo lo que quieres aquí
+3324|# · toca una casilla para colocarlo
+3325|Un regalo de Navidad · deslízalo para moverlo
+3326|Un recuerdo por capítulo · deslízalo para moverlo
+3327|Deslízalo para moverlo
+3328|✔ Toca una mesa
+3329|⚠️ Tiene que tocar una mesa
+3330|Este trozo de pared lo ocupa la cocina.
+3331|El letrero ya ocupa este sitio.
+3332|Restaurante de muestra
+3333|La lista · #
+3334|Deslízalo o toca una casilla libre para moverlo.
+3335|Toca una casilla para colocarlo.
+3336|Toca un objeto del salón para seleccionarlo.
+3337|Elige abajo lo que quieres en este sitio.
+3338|Toca un círculo en la pared para poner o quitar.
+3339|Toca una ventana, un cuadro, el letrero o un + en la pared.
+3340|Toca una alfombra para recuperarla: te devuelven la mitad del precio.
+3341|Toca el suelo para desenrollar la alfombra. Los muebles van encima.
+3342|Elige una alfombra. Al tocar una alfombra colocada, gira.
+3343|Elige un suelo y luego toca las baldosas una por una.
+3344|Toca un suelo para aplicarlo a todo el salón.
+3345|El árbol de Navidad no se vende. Puedes guardarlo en tu reserva.
+3346|El aparador de Odette no se vende. Puedes guardarlo en tu reserva.
+3347|La ciudad se abre
+3348|Instálate en un barrio, {{N}}, y ve a ver a los vecinos. Una cofradía es una mesa de dueños que se apoyan entre ellos: únete a una o funda la tuya.
+3349|Novedades en el bistró
+3350|Ya está, {{N}}. Ahora es oficial.
+3351|Una historia nueva
+3352|La herencia de la abuela Odette
+3353|La historia se ha reescrito por completo: 28 capítulos para jugar a tu ritmo. Tus # victorias contra Belmont te dan
+3354|de compensación.
+3355|Toca el cartel «Cerrado» para abrir el bistró
+3356|¡La deuda está pagada!
+3357|El bistró es tuyo, de verdad.
+3358|«Cincuenta mil monedas… Nunca creí que vería este día. Se acabaron los banqueros y las letras: cada noche, todo lo que ganes se queda en la caja. Estoy orgullosa de ti, #.»
+3359|una encimera
+3360|una placa de cocción
+3361|Los pedidos se acumulan: un cocinero más vendría bien. Equipo → Contratar.
+3362|Los pedidos se acumulan. Un cocinero con más experiencia, o una carta más corta, aliviaría la cocina.
+3363|Los platos esperan en el pase: tus camareros no dan abasto.
+3364|Ya no hay nevera en el salón: no sale ni una bebida. Mira en Deco → Reserva.
+3365|Fregadero (agua caliente)
+3366|Iluminación y calefacción del salón
+3367|A punto de irse
+3368|Se va esta noche
+3369|# · habrá que contratar
+3370|Hoy descansa
+3371|Pronto se jubila
+3372|«Jefe, tengo que decírselo: dentro de tres días cuelgo el delantal. Le prometí a Odette aguantar hasta entonces. Busque a alguien para sustituirme y le enseñaré los trucos.»
+3373|Ver el equipo
+3374|«Pues ya está, es mi última noche. Veinte años en esta cocina… Cuide el bistró y salude a Odette de mi parte. Está en buenas manos: las suyas.»
+3375|«Ya se lo avisé. Que le vaya bien.»
+3376|«No puedo más, jefe. Demasiada gente, poca consideración. Le doy tres días para sustituirme.»
+3377|Todavía puedes retenerlo desde la pantalla Equipo, con una prima de # monedas.
+3378|«Llevo # días aquí. ¿Podríamos hablar de mi situación?»
+3379|La cuenta está en números rojos. Mientras siga así, no se puede comprar ni contratar. Reduce los gastos o llena el salón.
+3380|No perdemos dinero. Ya es algo, {{N}}. Mañana lo haremos mejor.
+3381|¡Buen día! La caja suena y todo el mundo cobra.
+3382|Compras y contrataciones
+3383|Retenerlo · prima de #
+3384|Equipo completo. Se libera un puesto en el nivel #.
+3385|Deuda pagada · el bistró es tuyo
+3386|· hazte amigo de los comerciantes del mercado para pagar menos
+3387|Día # · nivel # · # monedas
+3388|Empezar desde el principio
+3389|Descubre la historia del bistró
+3390|Próximamente
+3391|Se desbloquea al final de la historia
+3392|Monedas, servicio, botones
+3393|El ambiente del bistró
+3394|Día y noche
+3395|Brillos, desenfoque de profundidad, colores más ricos
+3396|Modo ligero
+3397|Para teléfonos antiguos: menos detalles, más fluidez
+3398|Solo hay una partida guardada. Tu partida actual (día #, nivel #) se borrará para siempre.
+3399|Has terminado la historia: el multijugador llegará en una próxima versión.
+3400|Termina primero la historia de la abuela Odette. Después podrás visitar los bistrós de tus amigos e invitarlos al tuyo.
+3401|Completo esta noche
+3402|En casa de Odette, la cola llegaba hasta el final de la calle. Treinta mesas, una brigada de doce y los mejores platos de la ciudad.
+3403|Los años buenos
+3404|Las bodas, los cumpleaños, los domingos en familia… Todo el barrio tiene un recuerdo en la mesa de la abuela Odette.
+3405|Sin ella en la cocina, el salón se vacía. Los cocineros se van uno a uno. Las estrellas caen, las luces se apagan.
+3406|El Sr. Pinson, del banco, se presenta con una orden de embargo. El bistró debe cincuenta mil monedas. Viene a llevarse las llaves.
+3407|Los últimos fieles
+3408|De toda la brigada, solo quedan # y #. Ya no van muy rápido, y le prometieron a Odette aguantar un mes más, no más. Después habrá que contratar.
+3409|Este bistró lo abrí hace cuarenta años, con un fogón de segunda mano y tres sillas desparejadas. Todo el barrio ha comido aquí algún día.
+3410|Pero mis rodillas ya no me siguen. Así que te lo confío a ti. Has pasado todos tus veranos en mi cocina: ya sabes lo esencial. Aquí nadie se va con el estómago vacío.
+3411|Cuando Odette anunció que se iba, casi toda la brigada se marchó. Solo quedamos nosotros dos: # en la cocina, # en el salón. Somos aprendices, no vamos muy rápido… pero nos quedamos.
+3412|Pinson, del banco. El bistró debe cincuenta mil monedas y la caja está casi vacía. Cada noche habrá que pagar los sueldos, la luz y la cuota del préstamo. Miraré las cuentas con lupa.
+3413|Contrata en cuanto puedas. Un aprendiz cuesta poco; alguien con experiencia trabaja mejor, pero su sueldo cae todas las noches. Y vigila tus máquinas: cada una encarece la factura.
+3414|Una última cosa. Mi cuaderno de recetas… sus páginas se las di a la gente del barrio, una a una. Encuéntralas. Entenderás por qué.
+3415|Venga. Abre la puerta. El resto lo aprenderás sirviendo.
+3416|Abrir el bistró
+3417|Historia: te espera un capítulo nuevo
+3418|Jornada terminada. ¡Hasta mañana!
+3419|Puedes seguir haciendo funcionar el bistró, pero hoy ya no quedan objetivos por cumplir.
+3420|Hasta mañana
+3421|Todo hecho
+3422|Lo has completado todo por hoy. Prima de fin de jornada: +50 monedas.
+3423|y un cofre nuevo
+3424|# avalanchas
+3425|para relanzar
+3426|Cada nivel de amistad con un comerciante también baja un 1 % tus compras del día. Con los vecinos no hay intermediarios: es más barato que en la tienda de comestibles, y va directo a tu despensa. Lo que llega cambia cada día.
+3427|En la pizarra
+3428|La abuela Odette te confiará el mueble al final del primer capítulo.
+3429|Tus propinas:
+3430|Coloca el mueble en tu salón
+3431|(Deco) para cobrar el bonus de propinas.
+3432|Elige el ingrediente excepcional que combinará con este plato. Épico: +15 % en su precio. Legendario: +30 %. La elección es definitiva para ese ingrediente.
+3433|Todavía no tienes ningún ingrediente épico o legendario.
+3434|Aún sin realzar
+3435|Todo lo necesario para esta decoración. Nivel recomendado: #.
+3436|Ya es tuyo
+3437|Decorar con este estilo
+3438|toca para seguir con la historia
+3439|Listo: toca para recoger

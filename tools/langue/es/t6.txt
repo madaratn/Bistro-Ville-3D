@@ -1,0 +1,290 @@
+1230|Copa al mejor bistró
+1231|Radio retro
+1232|Hiedra
+1233|Planta colgante
+1234|Jardín vertical
+1235|Corona de flores
+1236|Celosía con rosal
+1237|Casita para pájaros
+1238|Sombreros canotier
+1239|Regadera con flores
+1240|Ancla
+1241|Timón de barco
+1242|Remos cruzados
+1243|Red de pesca
+1244|Pez tallado
+1245|Maqueta de velero
+1246|Discos de vinilo
+1247|Guitarra
+1248|Matrículas
+1249|Bandera a cuadros
+1250|Teléfono antiguo
+1251|Esquís cruzados
+1252|Cornamenta de ciervo
+1253|Raquetas de nieve
+1254|Cencerro alpino
+1255|Tapiz tejido
+1256|Engranajes
+1257|Extintor
+1258|Conducto de ventilación
+1259|Válvula y manómetro
+1260|=
+1261|Tablillas de deseos
+1262|Ikebana de pared
+1263|Escudo de armas
+1264|Colgadura de terciopelo
+1265|Tapiz de lirios
+1266|Barómetro
+1267|Tablero de llaves
+1268|Calendario
+1269|Bordado «Bon appétit»
+1270|Diana de dardos
+1271|Tríptico
+1272|Pared de marcos
+1273|Diploma de aprendiz
+1274|Gorro de chef dorado
+1275|Extintor de oro
+1276|Placa de las tres estrellas
+1277|Neón «Leyenda»
+1278|Copa de París
+1279|Corona de Navidad
+1280|Calcetines de Navidad
+1281|Vitrina de las habas
+1282|La sartén de oro
+1283|clientes servidos
+1284|clientes encantados
+1285|mesas cobradas
+1286|cobros rápidos
+1287|gestos seguidos
+1288|clientes con prisa encantados
+1289|bebidas servidas
+1290|veces echando una mano en el salón
+1291|pequeños gestos
+1292|monedas ganadas
+1293|fuegos apagados
+1294|averías reparadas
+1295|charcos secados
+1296|quejas calmadas
+1297|clientes escurridizos atrapados
+1298|imprevistos resueltos
+1299|medallas de oro
+1300|medallas de oro seguidas
+1301|estrellas de fin de jornada
+1302|puntos en la mejor avalancha
+1303|platos dominados en oro
+1304|platos dominados
+1305|recetas en el nivel 10
+1306|platos del día vendidos
+1307|encargos especiales
+1308|cosechas en el huerto
+1309|muebles en el salón
+1310|suelos comprados
+1311|paredes compradas
+1312|objetos en las paredes
+1313|alfombras colocadas
+1314|de nota
+1315|nivel
+1316|El cuaderno de Odette
+1317|capítulos de la historia
+1318|habituales conquistados (tres corazones)
+1319|empleados
+1320|jornadas terminadas
+1321|comidas de vecinos
+1322|duelos
+1323|aperturas preparadas
+1324|aperturas con el bonus completo
+1325|cumpleaños celebrados
+1326|alergias avisadas a la cocina
+1327|Calendario de Adviento
+1328|casillas del calendario abiertas
+1329|clientes coronados por el haba
+1330|crepes volteadas en la Candelaria
+1331|La petición del barrio
+1332|Todas las firmas de la calle, y hasta la huella de un gato.
+1333|La olla del pot-au-feu
+1334|Ha alimentado a tres generaciones y aún no ha terminado.
+1335|La caja del mercado
+1336|Salvada de la plaza, con las verduras del día dentro.
+1337|El farol del puerto
+1338|Se quedó encendido toda la noche de la tormenta.
+1339|La foto amarillenta
+1340|El bistró, mucho antes. Se reconoce la barra, y una sonrisa.
+1341|El cazo de las salsas
+1342|De cobre, estañado diez veces. La salsa al vino se acuerda.
+1343|El artículo de la Sra. Fourchette
+1344|Recortado del periódico. Léelo cuando dudes.
+1345|El dibujo de Zoé
+1346|El bistró en rotulador, con un sol en la esquina y tú en la puerta.
+1347|El gorro de la brigada
+1348|El que no se deja por un sueldo mejor.
+1349|La caja de recetas
+1350|Fichas manchadas de mantequilla. Las mejores son las más sucias.
+1351|El farolillo de la fiesta
+1352|Colgó sobre la mesa más larga de la calle.
+1353|El certificado de la cocina
+1354|Limpia como una patena. Firmado, sellado, colgado.
+1355|La caja de lata de Odette
+1356|Todavía huele a galleta. Dentro había media página.
+1357|La carta con membrete dorado
+1358|Un desafío se guarda. Sobre todo este.
+1359|El molinillo de pimienta
+1360|Tres vueltas, ni una más. Odette aún las cuenta en voz alta.
+1361|La tetera de la brigada
+1362|Todo el barrio bebió de ella la semana del duelo.
+1363|La vela de la víspera
+1364|Encendida cuando llamaron al cristal. No la apagamos.
+1365|La copa del duelo
+1366|Dos cocinas, una calle. Es un poco de todos.
+1367|El cuaderno encuadernado
+1368|Todas las páginas, por fin juntas, cosidas con hilo de cocina.
+1369|La sopera del domingo
+1370|Lo bastante grande para toda la calle. Lo comprobamos.
+1371|La carta de Jeanne
+1372|Enviada desde Lyon, con letra inclinada. Una mano que ha amasado mucho.
+1373|El vaso del bouchon
+1374|Grueso como un pulgar. Ha visto pasar miles de «¡salud!».
+1375|La sartén de la Croix-Rousse
+1376|Negra como una pizarra de escuela, pesada como un recuerdo.
+1377|La foto de 1971
+1378|Dos chicas con delantal delante de un bouchon. Odette pone una mueca. Jeanne también.
+1379|La vela del concurso
+1380|La de 1971. Jeanne la volvió a encender la noche del empate.
+1381|El gorro dorado de 1971
+1382|Ha hecho dos veces el Lyon-París. Ahora se queda aquí.
+1383|El telegrama de Nine
+1384|Cuatro líneas, tres STOP y un olor a puerto.
+1385|La caja de recetas de Nine
+1386|De hierro, abollada, azul como la cala. Huele a azafrán cuando se abre.
+1387|El pointu de Kader
+1388|Una barquita de pesca de madera pintada. Kader la talló durante el viaje en tren.
+1389|El tarro de azafrán
+1390|Una pizca por olla, ni más. Nine pesa a ojo.
+1391|La foto del Cabanon, 1972
+1392|Odette, veinte años, con los pies en el agua y una olla más grande que ella.
+1393|La olla de la bullabesa
+1394|Cruzó Francia en tren nocturno, sobre las rodillas de Kader. Vuelve en primera clase.
+1395|La herencia
+1396|La abuela Odette te confía su bistró, sus deudas y un cuaderno de recetas al que le faltan todas las páginas.
+1397|El barrio
+1398|Belmont compra la calle, comercio tras comercio. Los vecinos cuentan contigo.
+1399|Los secretos del cuaderno
+1400|¿Por qué Victor Belmont tiene tanta manía a este pequeño bistró? La respuesta está en las páginas que faltan.
+1401|El gran domingo
+1402|Una última página, rota en dos. Y todo el barrio por alimentar.
+1403|La carta de Lyon
+1404|Una amiga de juventud de Odette, recetas de la Croix-Rousse y una historia de 1971 que nadie ha contado nunca.
+1405|El telegrama de Marsella
+1406|Una olla, una vieja amiga del puerto y el año 1971 que Odette nunca ha contado.
+1407|Las llaves del bistró
+1408|Cuarenta años de la vida de Odette, y ahora es tuyo.
+1409|La mesa del señor Albert
+1410|El cliente más antiguo del bistró vuelve para ver qué has hecho con él.
+1411|La panadería de Lucien
+1412|La panadería de al lado abre a las cuatro. Su café, en cambio, es imbebible.
+1413|El huerto de Rosa
+1414|En el mercado, una hortelana tiene verduras magníficas y un carácter de cardo.
+1415|Un palace enfrente
+1416|Camiones, lámparas de araña, una alfombra roja: alguien se instala al lado. A lo grande.
+1417|El Capitán
+1418|En el puerto, un viejo marinero vende su pescado a quien sepa cocinarlo.
+1419|El primer pago
+1420|El Sr. Pinson vuelve con su libreta. Hoy toca hacer cuentas.
+1421|El alquiler de Lucien
+1422|Una mañana, la persiana de la panadería sigue bajada.
+1423|La petición
+1424|La guerra de precios
+1425|El Belmont pone todos sus menús a mitad de precio.
+1426|El mercado en peligro
+1427|Un cartel en la plaza: «Futuro aparcamiento con aparcacoches del Belmont».
+1428|La tormenta
+1429|El barco del Capitán se llevó la ola de costado.
+1430|El señor Albert saca una vieja foto de su cartera.
+1431|El aprendiz
+1432|Odette por fin lo cuenta.
+1433|La crítica
+1434|La Sra. Fourchette, la pluma más temida de la región, está en la ciudad.
+1435|=
+1436|Una niña ronda el escaparate todas las tardes después del colegio.
+1437|El fichaje
+1438|En el Belmont están contratando. A tu gente, precisamente.
+1439|Las páginas robadas
+1440|Inès ha hecho la cuenta: faltan tres páginas que nadie en el barrio ha recibido nunca.
+1441|La fiesta del barrio
+1442|Una vez al año, la calle se llena de mesas. Este año, invitas tú.
+1443|El sabotaje
+1444|Una mañana corre un rumor por el barrio: se habría visto una rata en el bistró.
+1445|La página rota
+1446|Odette saca media hoja de una caja de lata.
+1447|El desafío
+1448|Llega al bistró una carta con membrete dorado.
+1449|El entrenamiento
+1450|Odette vuelve a ponerse el delantal. Solo unos días, dice.
+1451|La brigada del barrio
+1452|El duelo se acerca, y todo el mundo quiere participar.
+1453|La víspera
+1454|Al cerrar, alguien llama al cristal.
+1455|El duelo
+1456|Dos cocinas, una calle, y todo el barrio como jurado.
+1457|La receta del domingo
+1458|Las dos mitades de la página, por fin una al lado de la otra.
+1459|Último domingo del mes. Toda la calle está invitada.
+1460|La carta
+1461|Un sobre enviado desde Lyon, y una letra que Odette no ha visto desde hace cincuenta años.
+1462|Una señora menuda con abrigo color ciruela baja del tren de Lyon, con un bolso grande y un nieto.
+1463|Las quenelles de la Croix-Rousse
+1464|Jeanne toma posesión de la cocina. Nadie se ha atrevido a decir que no.
+1465|El secreto de 1971
+1466|La víspera del gran concurso de Lyon, Odette desapareció. Esta noche lo cuenta.
+1467|La revancha de los bouchons
+1468|Cincuenta años después, Jeanne exige el combate que nunca se celebró.
+1469|El tren de Lyon
+1470|Jeanne se va. Mathis se queda. Y el cuaderno gana una página.
+1471|El telegrama
+1472|=
+1473|Un mocetón con gorra baja del tren nocturno, con una olla en brazos.
+1474|El pescado de las seis
+1475|Para una verdadera bullabesa hace falta un pescado que esta mañana todavía nadaba. ¿En París?
+1476|La olla de Nine
+1477|Tres pescados, un caldo que canta y una receta que no se escribe.
+1478|Belmont pesca en aguas turbias
+1479|Victor Belmont quiere una «Bullabesa del Cabanon» en el palace. Con el nombre, y sin Nine.
+1480|La noche de San Juan del Cabanon
+1481|El 24 de junio, el Cabanon debía cerrar. Esa noche se celebra una fiesta en París y en Marsella a la vez.
+1482|Bajar las sillas
+1483|Guardar la entrega
+1484|Barrer el salón
+1485|Encender los fogones
+1486|Pelar las verduras
+1487|Llenar la nevera
+1488|Regar las plantas
+1489|Limpiar los cristales
+1490|Preparar la caja
+1491|=
+1492|Sra. Fourchette
+1493|=
+1494|Le encanta
+1495|no está en la carta
+1496|Maestría Bronce
+1497|Maestría Plata
+1498|Maestría Oro
+1499|Capítulo #/#
+1500|vecino del juego
+1501|Azúcar
+1502|aprendiz
+1503|cualificado
+1504|experto
+1505|# bronce
+1506|# clientes se fueron enfadados (como mucho # para la estrella)
+1507|# entraron
+1508|#:# · Noche y cócteles
+1509|A las #:00 se cierra la puerta. El balance llega cuando se hayan ido los # últimos clientes.
+1510|#:00 · Tarde, carta libre
+1511|#:00 · Servicio de mediodía
+1512|# aperturas con el bonus completo
+1513|# niveles ya conseguidos
+1514|# monedas ya · ánimo +#
+1515|# comidas de vecinos
+1516|+# al día, para siempre · ánimo +#
+1517|+# monedas · +# energía
+1518|+# monedas · +# energía · racha ×#
+1519|+# monedas · sus precios bajan en el mercado

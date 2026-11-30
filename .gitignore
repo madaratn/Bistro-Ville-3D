@@ -4,3 +4,4 @@ build/bundle.js
 build/main.js
 *.zip
 server/data/
+__pycache__/

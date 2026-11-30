@@ -8,7 +8,7 @@ Chez Odette
 ## Description courte (78/80)
 Reprends le bistrot de Mamie Odette : cuisine, sers, décore, vis son histoire.
 
-## Description complète (1822/4000)
+## Description complète (1864/4000)
 Mamie Odette te confie son bistrot de quartier… avec ses dettes, ses habitués et un carnet de recettes dont il manque toutes les pages. À toi de faire tourner la maison !
 
 LE SERVICE, C’EST TOI
@@ -36,6 +36,7 @@ PENSÉ POUR TOI
 • Se joue hors ligne, sans compte.
 • Pas de publicité, pas d’achat intégré.
 • Trois difficultés : Détente, Normale, Chef.
+• En français, en anglais et en espagnol.
 
 Rajoute toujours une chaise.
 

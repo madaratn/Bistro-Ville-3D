@@ -25,7 +25,8 @@ Tu préfères faire ta clé toi-même (Android Studio) ? Ajoute alors les secret
 1. **Créer l'application** : nom « Chez Odette », langue par défaut français, jeu, gratuit.
 2. **Fiche du Store** : textes et images de `store/fiche.md` et du dossier `store/`.
    - **Tablettes** (facultatif, mais conseillé : le jeu s'adapte aux grands écrans depuis la v0.99.24) : cases « Captures d'écran pour tablette 7 pouces » et « 10 pouces », avec `store/captures-tablette-7/` et `store/captures-tablette-10/` (1920 × 1080, en paysage). Google conseille au moins 4 captures pour les grands écrans ; il y en a 6.
-   - **Traduction anglaise** (Fiche du Store → Gérer les traductions → anglais) : textes de `store/fiche-en.md`, captures de `store/captures-en/`, `store/captures-tablette-7-en/` et `store/captures-tablette-10-en/`, et bannière `store/banniere-en-1024x500.png`. L'icône est la même dans les deux langues.
+   - **Traduction anglaise** (Fiche du Store → Gérer les traductions → anglais) : textes de `store/fiche-en.md`, captures de `store/captures-en/`, `store/captures-tablette-7-en/` et `store/captures-tablette-10-en/`, et bannière `store/banniere-en-1024x500.png`.
+   - **Traduction espagnole** (même endroit, à ajouter deux fois : « espagnol (Espagne) – es-ES » et « espagnol (Amérique latine) – es-419 ») : textes de `store/fiche-es.md`, captures de `store/captures-es/`, `store/captures-tablette-7-es/` et `store/captures-tablette-10-es/`, et bannière `store/banniere-es-1024x500.png`. L'icône est la même dans toutes les langues.
 3. **Contenu de l'application** :
    - Règles de confidentialité : https://madaratn.github.io/Bistro-Ville-3D/privacy.html
    - Publicités : non. Accès à l'application : aucun identifiant nécessaire.
@@ -50,5 +51,5 @@ Dans le jeu, « Ton avis » permet d'écrire sur GitHub, de laisser un avis priv
 ## Bon à savoir
 - Identifiant de l'application : `com.fargati.chezodette`. Il ne pourra plus jamais changer une fois publié.
 - Le jeu vise Android 16 (API 36), comme l'exige Google depuis le 31 août 2026 (Capacitor 8).
-- Le jeu est en français et en anglais : sur Android, il s'ouvre dans la langue du téléphone (français si le téléphone est en français, anglais sinon), et le joueur peut changer dans Réglages → Jeu → Langue.
+- Le jeu est en français, en anglais et en espagnol : sur Android, il s'ouvre dans la langue du téléphone (français ou espagnol si le téléphone est dans l'une de ces langues, anglais sinon), et le joueur peut changer dans Réglages → Jeu → Langue.
 - L'APK de test (onglet Releases) s'installe désormais comme une application à part : pour garder ta partie, copie ton code de sauvegarde dans l'ancienne (Réglages → Partie → Sauvegarde) et colle-le dans la nouvelle.

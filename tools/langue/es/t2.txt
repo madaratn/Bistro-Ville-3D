@@ -1,0 +1,219 @@
+181|Toca la pantalla para volver
+182|↶ Deshacer
+183|Terminar
+184|Seis capítulos nuevos después de «El tren de Lyon»: una vieja amiga de Odette va a cerrar su caseta en Marsella, y su sobrino nieto se presenta con la olla de la bullabesa.
+185|Seis capítulos nuevos después de «El gran domingo»: una vieja amiga de Odette llega de Lyon con su nieto, sus quenelles y un secreto de #.
+186|Allá vamos
+187|Una mesa quiere pagar: toca su burbuja verde antes de que se vacíe el círculo. Tu equipo no toca la caja: sin ti, se van sin pagar. Cuanto más rápido seas, mayor es la propina.
+188|‹ Mi bistró
+189|Vista desde arriba
+190|Pedidos
+191|Mirar el restaurante
+192|Abrir o cerrar el restaurante
+193|Plegar el catálogo
+194|Jornada y cuentas
+195|Energía
+196|Girar la vista
+197|Avalancha
+198|Racha del servicio
+199|Minijuegos
+200|Velocidad del juego
+201|El tiempo de hoy y la terraza
+202|La pizarra del día
+203|El plato del día se pide el doble y se paga más caro. Piensa en el que quieres subir de maestría, o en el encargo de un vecino.
+204|Omelette de queso
+205|Dominado
+206|Elegir
+207|Curry picante
+208|· no se sirve a esta hora
+209|Pastel de fresas
+210|Plato brunch
+211|Tabla de aperitivo
+212|Bandeja de sushi
+213|Pollo asado
+214|Con cada capítulo terminado, un recuerdo del barrio llega al aparador de Odette. Tus propinas:
+215|El llavero de Odette
+216|Cuarenta años en el mismo bolsillo del delantal. La llave grande es la de la bodega.
+217|El servilletero de Albert
+218|Grabado «A.». Tiene su mesa, tiene su servilletero. Así son las cosas.
+219|La panera de Lucien
+220|Llega llena a las seis y se va vacía a mediodía.
+221|Los tomates de Rosa
+222|Un tarro del verano pasado. «Me devolverás el tarro», dijo Rosa.
+223|La campana del mostrador
+224|Un toque: está listo. Dos toques: ¡que se enfría!
+225|El pesquero del Capitán
+226|Una maqueta tallada a cuchillo, un invierno sin pesca.
+227|La primera moneda cobrada
+228|Enmarcada, para recordar que todo empezó con una sola.
+229|El molde de brioche
+230|Abollado por un lado. El brioche también, y nadie se queja.
+231|Estante vacío
+232|El próximo recuerdo llega al final del capítulo #. Quedan # por descubrir, uno por capítulo.
+233|Volver a la historia
+234|Belmont compra la calle; tú la devuelves a la vida. Cada proyecto se ve desde el bistró y te da beneficios para siempre.
+235|# / # proyectos
+236|Clientes +# % · propinas +# %
+237|Restaurar el viejo molino
+238|Sus aspas vuelven a girar sobre los tejados.
+239|clientes +# %
+240|Devolver el agua a la fuente
+241|El agua brota en la plaza y los patos vuelven.
+242|Regalar un parque infantil
+243|Columpios, tobogán, arenero: las familias se quedan un rato más.
+244|Financiar la banda de música y las fiestas del barrio
+245|Banda de música, carrera ciclista, bodas: la calle se vuelve una fiesta.
+246|propinas +# %
+247|Instalar un carrusel en la plaza
+248|Los niños arrastran a sus padres hasta aquí, y los padres tienen hambre.
+249|Fuegos artificiales todas las noches
+250|Por la noche, la gente viene de lejos para ver el espectáculo.
+251|Reabrir la línea del trenecito
+252|El tren de vapor vuelve a pasar por el viaducto y trae viajeros.
+253|Una estatua para la abuela Odette
+254|En medio de la plaza, para que nadie olvide quién dio vida a este barrio.
+255|clientes +# % · propinas +# %
+256|Frente al bistró, tus vecinos tienen sus tiendas. Pasa a saludarlos cada día: cuanto más te conocen, más bajan sus precios.
+257|La Panadería de Lucien
+258|Amigo
+259|Aún no saludado hoy
+260|Ir
+261|Las Cestas de Rosa
+262|Vecino
+263|La Pesca del Capitán
+264|Los Libros de Albert
+265|La limonada de Zoé
+266|Los vecinos del barrio
+267|Vienen a comer a su hora, una vez terminado su capítulo. Atiéndelos bien: dejan una buena propina, un pequeño regalo, y se hacen amigos. Su plato favorito en la carta cuenta doble.
+268|Señor Albert
+269|Hoy no viene
+270|# comidas en tu casa
+271|=
+272|Llega hacia las #:#
+273|=
+274|Capitán Yann
+275|Llega hacia las #:00
+276|Sr. Pinson
+277|Un vecino más
+278|Por conocer después del capítulo #.
+279|# de # conocidos. Vuelven más a menudo si su plato favorito está en la carta, y cada corazón te trae un regalo.
+280|Sra. Pichon
+281|Maestra jubilada. Corrige las faltas del menú con bolígrafo rojo.
+282|# visitas
+283|=
+284|Mecánico. Quiere el filete poco hecho y el café bien cargado.
+285|=
+286|Estudiante. Repasa para sus exámenes en la mesa del fondo.
+287|Dr. Morel
+288|El médico del barrio. Diez minutos para comer, ni uno más.
+289|=
+290|Florista. Siempre deja una flor en la mesa.
+291|=
+292|Cartero. Conoce a todo el mundo, y todos los chismes.
+293|=
+294|Enfermera de noche. Viene a cenar cuando los demás almuerzan.
+295|=
+296|Pescador jubilado. Cuenta siempre la misma pesca, cada vez un poco más grande.
+297|=
+298|Diez años. Cuenta sus monedas para darse el gusto de una hamburguesa los miércoles.
+299|=
+300|Cantante de cabaré. Celebra su cumpleaños cuatro veces al año.
+301|=
+302|Repartidor en bici. Come por tres, siempre con prisa.
+303|La Baronesa
+304|Nadie sabe de dónde viene su título. Deja buenas propinas.
+305|Los ingredientes épicos y legendarios no se compran ni se cultivan: se ganan. Cada uno sirve para realzar un plato.
+306|Trufa negra
+307|Épico
+308|Completar # jornadas enteras (lista «Hoy» terminada)
+309|# / # · en reserva: #
+310|Azafrán
+311|Lanzar # avalanchas
+312|Langosta
+313|Hacer # pequeños gestos en el salón
+314|Vainilla de Tahití
+315|Conseguir la maestría Plata en un plato
+316|Recoger
+317|Carne wagyu
+318|Legendario
+319|Conseguir la maestría Oro en un plato
+320|Caviar dorado
+321|Abrir el cofre # días seguidos
+322|Trufa blanca
+323|Terminar una temporada de la historia
+324|Realzar un plato
+325|Aún sin realzar · #
+326|Realzar
+327|Visita un bistró de exposición de cada estilo y luego reprodúcelo en tu casa.
+328|Parisino
+329|Junto al mar
+330|Diner retro
+331|Japonés
+332|=
+333|Industrial
+334|Merendero
+335|=
+336|Escribir el plato del día en la pizarra
+337|Resuelve # imprevistos
+338|Sirve a # clientes
+339|Deja encantados a # clientes
+340|Lanzar las # avalanchas
+341|Propinas, clientes impacientes, cocción: toca las burbujas en el salón
+342|La jornada termina a las #:00
+343|Temporada # · El barrio
+344|# capítulos terminados de # · # páginas del cuaderno recuperadas
+345|El corazón del barrio
+346|Tú # %
+347|# % El Belmont
+348|Inès tiene una idea: hacer firmar a todo el barrio.
+349|Consigue la firma de # clientes encantados
+350|Etapa # · por descubrir
+351|Lo que da
+352|Cada etapa: # monedas y # de energía
+353|Fin del capítulo: # monedas, # de energía
+354|Un recuerdo del barrio para el aparador de Odette:
+355|+# % de propinas
+356|Una página del cuaderno:
+357|+# % en el precio de todos tus platos, para siempre
+358|(ya +# %)
+359|Etapa en curso…
+360|Volver a ver la intro
+361|Mis escenas
+362|El cuaderno (#/#)
+363|Los recuerdos
+364|Visitar El Belmont
+365|El cuaderno de recetas de la abuela Odette. Cada capítulo terminado te devuelve una página, y cada página sube un # % el precio de todos tus platos: vas por
+366|La sopa de cebolla de los lunes
+367|«Siempre demasiada cebolla. Ese es el secreto: se llora un buen rato, y después se tiene hambre.»
+368|Los huevos rellenos de Albert
+369|«Para Albert, sin perejil. Dice que lo odia. Miente, pero a un amigo no se le lleva la contraria.»
+370|Las torrijas de la panadería
+371|«Aquí no se tira nada. Y menos el pan de Lucien, que se ofendería.»
+372|El ratatouille de los martes
+373|«Cada verdura se cocina aparte. Lleva tiempo. Las cosas buenas lo llevan.»
+374|El gratín dauphinois
+375|«Ni queso ni huevo. Si alguien te dice lo contrario, sonríe y no discutas.»
+376|La sopa de pescado de los viernes
+377|«Los pescaditos que nadie quiere hacen la mejor sopa. Vale también para las personas.»
+378|La tarta Tatin
+379|«Quemada a propósito. La primera vez fue un accidente; desde entonces es una receta.»
+380|El brioche del domingo por la mañana
+381|«La mantequilla no se mide. Se para cuando da vergüenza.»
+382|Página perdida
+383|Se recupera en el capítulo #
+384|Energía #/#
+385|Llena. Cada vez que echas una mano en el salón cuesta #
+386|. Se recarga sola, y los minijuegos te devuelven un poco.
+387|#/# hoy
+388|# minutos a tope: los clientes llegan en masa, echar una mano te sale gratis y hace subir tu racha. Cuesta #
+389|Lanzar
+390|#/# partidas
+391|Cinco juegos pequeños, tres partidas de cada uno al día. Cada punto devuelve #
+392|y algunas monedas.
+393|Jugar
+394|Retos exprés
+395|Aparecen durante el servicio, justo encima de tu objetivo. Varios seguidos: la recompensa crece.
+396|Completa las # misiones: # ingredientes raros y un bonus de racha. Racha actual:
+397|# día
+398|Las misiones vuelven cada día a medianoche. La energía y las avalanchas vuelven con cada nueva jornada del bistró.
+399|Mesas

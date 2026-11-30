@@ -1,0 +1,280 @@
+1520|Ausente mañana · ánimo +#
+1521|¡Ah, y el registro! Nunca lo has firmado. El nombre del dueño en la primera página: es la tradición.
+1522|¡Ah, aquí estás! He puesto orden en mis papeles viejos y he encontrado tres costumbres de la casa.
+1523|=
+1524|¡Alergia olvidada!
+1525|Cumpleaños
+1526|Cumpleaños olvidado
+1527|Tarde, carta libre
+1528|¡Plato roto!
+1529|¡A trabajar!
+1530|Aumento de sueldo
+1531|¡Con limones de verdad!
+1532|¡Ay!
+1533|¡Baguette tradicional!
+1534|Balance del día #
+1535|=
+1536|¡Hecho!
+1537|¡La he hecho yo!
+1538|¡Hoy es mi cumpleaños!
+1539|Es para la reunión del banco. # «@» para mañana por la noche: ¿se puede?
+1540|Es para los panaderos de mi obrador. # «@» para mañana por la noche: ¿se puede?
+1541|¡Es un cumpleaños! Toca dos veces la burbuja rosa para llevar la tarta con vela: la mesa quedará encantada, y será generosa.
+1542|A @ le ha encantado: +# monedas, +# @.
+1543|Autobús de turistas
+1544|Este cliente ha cambiado de idea. Toca la burbuja azul antes de que su plato esté listo: la cocina empieza de nuevo con el otro.
+1545|¡Este cliente se va sin pagar! Toca la burbuja naranja antes de que cruce la puerta.
+1546|Cada cliente que se va enfadado y cada imprevisto fallido bajan tu nota. Vuelve a subir cuando el servicio va bien.
+1547|¡Cliente con prisa encantado! +#
+1548|Clientes servidos
+1549|Pedido de @
+1550|Empezar el día #
+1551|Inspección de sanidad
+1552|Inspección de sanidad dentro de # segundos
+1553|Inspección superada
+1554|Compras del día (# % de los platos)
+1555|¡Croac!
+1556|¡Cruasanes de la mañana!
+1557|Una última cosa. En el barrio, la gente te pedirá tu opinión, y a veces te hará encargos. Responde lo que sientas: se acordarán.
+1558|Deuda de Odette (quedan #)
+1559|Oye… Me harían falta # «@» para mañana por la noche, para los panaderos de mi obrador. ¿Me lo puedes preparar?
+1560|Echa # manos en el salón
+1561|RETO
+1562|Reto fallido
+1563|¡Reto superado!
+1564|Técnico: −#
+1565|Gastos
+1566|En caja
+1567|Cobra # monedas
+1568|Unas cuantas buenas comidas más y serán inseparables.
+1569|Conversación con Louis
+1570|Y por la noche, puntúo el servicio con tres estrellas: el recibimiento, el disfrute, la racha. Tres estrellas, y se duerme como un lirón.
+1571|¡Aquí tienes!
+1572|Cerrado. Los # clientes que quedan terminan su comida.
+1573|Cola de la mañana
+1574|Horas punta
+1575|Hm. No los has cocido demasiado. Ya es algo.
+1576|¡Hop!
+1577|¡Impecable!
+1578|Imprevistos resueltos
+1579|Ingredientes comprados
+1580|Instálate en un barrio, mi niño, y ve a ver a los vecinos. Una cofradía es una mesa de dueños que se apoyan entre ellos: únete a una o funda la tuya.
+1581|Cambio de idea: ¡@!
+1582|Contaba con ello para esta noche… Qué se le va a hacer. Ya me las arreglaré.
+1583|¡No puedo comer esto!
+1584|Tomo nota: establecimiento serio. Y la salsa, entre nosotros, es notable.
+1585|¡Tengo alergia al marisco!
+1586|¡Tengo alergia a los frutos secos!
+1587|Día # · #:00.
+1588|Día # · #:00. Primero la puesta a punto: # tareas antes de abrir.
+1589|Día libre
+1590|¡Feliz cumpleaños!
+1591|El recibimiento
+1592|La pizarra: cada mañana se escribe en ella el plato del día. Se vende el doble de rápido y se paga mejor. La encontrarás en tu menú.
+1593|Llega el inspector. Recoge la basura: dos como mucho, si no, multa.
+1594|La racha
+1595|La racha: mientras tus clientes se vayan contentos, las propinas suben. Con uno solo que se vaya enfadado, todo vuelve a cero.
+1596|La caja.
+1597|La crítica observa el servicio durante # segundos. Clientes encantados, y será una buena reseña.
+1598|La cocina espera su turno: falta un horno. Deco → Cocina.
+1599|La cocina va a medio gas. Toca el rayo para restablecer la corriente.
+1600|El charco se ha secado
+1601|La jornada cuesta más de lo que da. Revisa tus sueldos y tus máquinas.
+1602|La puesta a punto
+1603|El salón te necesita
+1604|El salón también se ha puesto guapo: el suelo brilla, las sombras son más suaves. Si a tu teléfono le cuesta, todo se ajusta en Más y luego en Ajustes.
+1605|El Capitán cuelga su gorra. La marea ha vuelto, y él también.
+1606|El bistró está cerrado por la noche y el reloj se queda a las #:00. Aprovecha para cambiar la deco: el día # solo empieza cuando tú decidas (este botón, o el cartel de la puerta). Por la mañana, la puesta a punto te espera antes de abrir.
+1607|El bistró se ha puesto guapo
+1608|El botón «Ciudad» está a la izquierda de la pantalla. Cada cliente servido cuenta para tu semana, para tu cofradía y para el barrio que defiende.
+1609|El autobús se va. Los turistas han dejado # propinas dobles.
+1610|La luz ha vuelto sola.
+1611|Ha pasado el técnico: # monedas. La próxima vez bastan cuatro golpecitos de llave.
+1612|Llega el siguiente.
+1613|El disfrute
+1614|Las peticiones especiales.
+1615|Los imprevistos.
+1616|Los platos esperan en el pase: falta un camarero. Equipo → Contratar.
+1617|¡Limonada! ¡Una moneda!
+1618|Llega @, con harina hasta los codos: ha terminado su hornada.
+1619|Madrugador
+1620|A @ le ha encantado: +# monedas.
+1621|@ se sienta, deja su libreta… y pide. Esta vez viene a almorzar.
+1622|Mala reseña
+1623|@ está aquí
+1624|@ se va sin haber visto gran cosa. Volverá.
+1625|A @ le ha encantado (su plato favorito está en tu carta): +# monedas, +# XP.
+1626|@ empuja la puerta. A mediodía en punto, como siempre.
+1627|Medalla de bronce · +#
+1628|Medallas de servicio
+1629|La nota sube
+1630|Novedad: la plaza del mercado, frente al bistró. Desliza la vista para pasear por el barrio y toca a tus vecinos para saludarlos.
+1631|Ropa nueva, peinados nuevos: todo el equipo ha pasado por el sastre, Chef. Los clientes también, por lo que parece.
+1632|Noche · cerrado
+1633|ABRIR
+1634|Odette dice «mi niña»
+1635|Odette dice «mi niño»
+1636|Odette siempre me guardaba la mesa junto a la ventana. Usted también, por lo que veo.
+1637|¡Uy!
+1638|¡Ups!
+1639|¡Abierto a las #:#, justo a tiempo! +# monedas, +# de energía.
+1640|Apertura
+1641|¡Abrir!
+1642|Abrir menos de # segundos después de empezar la puesta a punto
+1643|Apagón
+1644|¡Apagón!
+1645|¡Perfecto! Ponlo en la pizarra, así irá más rápido.
+1646|¡Perfecto! Póngalo en la pizarra, así irá más rápido.
+1647|¡Se fue sin pagar! −#
+1648|Se fueron sin pagar (caja)
+1649|¡Para mí sin lactosa!
+1650|¿Nadie para cobrar?
+1651|¡Plato quemado!
+1652|Solo faltan # monedas ganadas
+1653|Solo faltan # puntos en la mejor avalancha
+1654|Llevarse el lote · #
+1655|¡Casi! Los ahorros · Plata
+1656|¡Casi! Avalancha · Plata
+1657|Prima
+1658|Prima de servicio:
+1659|¡Pesca del día!
+1660|Cuando una mesa quiere pagar, toca su burbuja verde antes de que se vacíe el círculo; si no, se va sin pagar. Cuanto más rápido seas, mayor es la propina.
+1661|¿Qué ponemos hoy en la pizarra?
+1662|Recoge # propinas
+1663|¡Mira esto! Todos nos hemos hecho un retrato nuevo. ¿Lo has visto? Ahora parpadeo. Y te hablo de verdad.
+1664|Nada cambia · ánimo −#
+1665|@ ha recogido su puesto. Viene a ver qué haces con sus verduras.
+1666|@ pasa con su carretilla
+1667|@, del huerto
+1668|Resultado de la jornada
+1669|Sueldos (# empleados)
+1670|Salón impecable. El inspector te felicita.
+1671|Servicio de mediodía
+1672|Servicio correcto
+1673|Servicio mejorable
+1674|Firmar
+1675|Noche y cócteles
+1676|¡Logro desbloqueado!
+1677|¡Logro secreto!
+1678|Tu reputación.
+1679|¡Ya estás aquí otra vez, mi niño! El bistró te esperaba. ¿Seguimos?
+1680|Tus logros han llegado
+1681|Toma, te he guardado mi mejor harina. No se lo digas a los demás.
+1682|¡Tomates del huerto!
+1683|Tu equipo
+1684|Toca la tarta encima de la mesa para regalarla (# monedas). La mesa se acordará.
+1685|Toca las burbujas en el salón. Mientras no esté todo hecho, la puerta sigue cerrada, y el reloj corre. Abre rápido para cobrar el bonus de puntualidad.
+1686|Toca para continuar
+1687|Toca para recoger
+1688|Tócalos antes de que se vacíe su círculo. Algunos piden varios toques. Cada uno resuelto te devuelve # de energía.
+1689|¡Todo listo! Da la vuelta al cartel «Abrir», abajo a la izquierda.
+1690|Treinta personas bajan de golpe. Las propinas se duplican durante dos minutos.
+1691|¡Tres por dos!
+1692|¿Demasiado difícil, o demasiado fácil? Ajustes → Juego → Dificultad.
+1693|Demasiado tarde para cambiar
+1694|Un cumpleaños en el salón
+1695|Un buen libro también alimenta.
+1696|Una buena comida en tierra vale por tres días de buen tiempo.
+1697|¡Un autobús de turistas!
+1698|¡Un cliente alérgico! Toca la burbuja turquesa para avisar a la cocina antes de que llegue su plato; si no, no podrá comérselo y se irá enfadado.
+1699|Un cliente alérgico, una mesa que cambia de idea, un cumpleaños: toca su burbuja para avisar a la cocina o dar una alegría.
+1700|Un cliente con prisa, con una insignia dorada sobre la cabeza. Siéntalo, toma su pedido y sírvele rápido: si se va contento, paga casi el doble.
+1701|Un cliente se queja. Toca la burbuja violeta para disculparte e invitarle al café; si no, se irá enfadado sin pagar.
+1702|Un vecino fiel
+1703|¡Un charco! Tócalo para secarlo antes de que alguien resbale: un camarero que resbala puede romper el plato.
+1704|Una máquina se estropea. Toca cuatro veces la llave para repararla; si no, vendrá el técnico… y es caro.
+1705|¡Vaso derramado!
+1706|Ya está, mi niño. Ahora es oficial.
+1707|Ver mis logros
+1708|=
+1709|pedido
+1710|gracias a todo lo que has hecho en el bistró. Las recompensas te esperan: recógelas para subir de rango de chef y desbloquear decoraciones exclusivas.
+1711|mejor racha: # clientes contentos (hacen falta #)
+1712|satisfacción media: # %
+1713|satisfacción media: # % (hace falta #)
+1714|racha rota
+1715|«Cuenta conmigo: # «@», mañana por la noche como muy tarde.»
+1716|«Cuente conmigo: # «@», mañana por la noche como muy tarde.»
+1717|«Esta mañana he cosechado demasiado. Te dejo el lote a mitad de precio, pero es ahora o nunca.»
+1718|«Esta vez no, la cocina ya está llena.»
+1719|«Jefe, no le voy a mentir: estoy cansado. Habría que tener un detalle.»
+1720|«Un bistró, mi niño, no se abre como una lata de sardinas. Cada mañana se prepara todo antes de dar la vuelta al cartel. ¡Sin puesta a punto, no hay clientes!»
+1721|«A partir de hoy, mi niño, la caja es cosa tuya. Y un bistró nunca está tranquilo: una sartén en llamas, un vaso derramado, un cliente que protesta… Tu equipo no puede con todo.»
+1722|· +# puntos · por recoger
+1723|Para entregar antes de esta noche · # monedas · ponlo en la pizarra para ir más rápido
+1724|Por recoger
+1725|Te toca responder
+1726|¡Se quema! Toca tres veces la llama roja antes de que se vacíe su círculo; si no, el plato acaba en la basura.
+1727|¡Edición especial de la Gaceta! Toda la ciudad cabe ya en un solo mapa: cada bistró tiene en él su dirección, y el tuyo también.
+1728|Racha rota
+1729|Racha ×#
+1730|a mediodía y al principio de la noche: los clientes llegan en masa. Al final de cada servicio, una medalla.
+1731|=
+1732|✓ Disfrute
+1733|✗ Recibimiento
+1734|✗ Reflejos
+1735|✗ Disfrute
+1736|el Capitán
+1737|# aperturas preparadas
+1738|# pequeños gestos
+1739|¡Está frío!
+1740|¡Recogido esta mañana!
+1741|¡Pruebe esto!
+1742|¡Prueba esto!
+1743|Hm. Buenos días.
+1744|¡Hurra!
+1745|¡Hay un pelo!
+1746|¡Hoy cumplo un año más!
+1747|¡Había dicho sin cebolla!
+1748|¡Me voy!
+1749|La cocina espera su turno: falta una encimera. Deco → Cocina.
+1750|La cocina espera su turno: falta una cocina de gas. Deco → Cocina.
+1751|La cocina espera su turno: falta un pase. Deco → Cocina.
+1752|¡Recién salido del horno!
+1753|¡Ah del bistró!
+1754|¡Celebramos mi cumpleaños!
+1755|¡Pan caliente!
+1756|Solo faltan # pequeños gestos
+1757|¡Casi! Pequeños gestos · Bronce
+1758|¿Se puede sin huevo?
+1759|¡Sardinas fresquísimas!
+1760|Qué se le va a hacer. Otra vez será.
+1761|Qué se le va a hacer…
+1762|Bronce
+1763|Plata
+1764|Oro
+1765|Sra. Fourchette, crítica
+1766|Inès, de la Gaceta
+1767|Sr. Pinson, banquero
+1768|Lucien, el panadero
+1769|Rosa, la hortelana
+1770|Cada corazón de amistad habría contado
+1771|Primer día, {{N}}. No intentes hacerlo todo: abre la puerta, sirve lo que llegue y mira trabajar a mis dos veteranos. Échales una mano cuando se atasquen.
+1772|Volveré esta noche para el primer balance. Ingresos por un lado; sueldos, luz y préstamo por el otro. Ya veremos hacia qué lado se inclina la balanza.
+1773|«¿Tomará un café mientras espera, Sr. Pinson?»
+1774|¿Un… café? El reglamento no prevé… Bueno. Uno pequeño. Sin azúcar. Y usted no me ha visto tomármelo.
+1775|«La casa no fía, Sr. Pinson. Usted tampoco, creo.»
+1776|… Touché. Anoto que la casa tiene respuesta para todo.
+1777|Y vigila la sonrisita de arriba de la pantalla: es tu racha. Cada cliente que se va contento la hace crecer, y las propinas con ella. Con uno solo que se vaya enfadado, todo vuelve a cero.
+1778|Reabre el bistró: sirve a 15 clientes
+1779|¿Lo oyes? Los tenedores, las risas… Hacía demasiado tiempo que este salón estaba en silencio.
+1780|Deja encantados a 8 clientes
+1781|Un cliente encantado trae a dos. Un cliente enfadado espanta a diez. Es toda la contabilidad que conozco.
+1782|Cobra 300 monedas
+1783|No es mucho. Pero es más que ayer, y ayer no había nada. Volveré.
+1784|Toma, la primera página la guardé para ti. Las demás habrá que ir a buscarlas. Cada una te espera en casa de alguien que fue importante para este bistró.
+1785|Treinta y dos años sentándome en la misma mesa, {{jovencito|jovencita}}. La tercera al entrar. Odette siempre me guardaba el sitio. Veamos si usted merece que vuelva.
+1786|«Su mesa le esperará todos los días, señor Albert.»
+1787|Hm. Odette decía lo mismo. Cumplió su palabra treinta y dos años.
+1788|«Aquí, la mejor mesa es para el primero que llega. Venga temprano.»
+1789|¡Ja! Odette me contestó exactamente eso el primer año. Estaré aquí a la hora de abrir.
+1790|Albert parece un oso, pero fue él quien me prestó para comprar mi primer fogón. Cuídalo. Y recibe tú a la gente de vez en cuando: lo recuerdan.
+1791|Manos a la obra: echa 8 manos en el salón
+1792|Hm. Ha venido a saludarme {{usted mismo|usted misma}}. Odette también lo hacía.
+1793|El señor Albert viene a sentarse: dale un buen plato
+1794|El servicio es correcto. No digo bueno. Digo correcto.
+1795|Deja encantados a 12 clientes
+1796|Bueno. De acuerdo. Estaba bueno.
+1797|Ella me confió esto, «para el día en que alguien tome el relevo». Lo he guardado en la cartera once años. Está un poco doblado.
+1798|¡Hola, {{vecino|vecina}}! Lucien, el panadero. Odette me compraba el pan, y yo venía a tomarme su café, porque el mío… ya hablaremos. ¿Repetimos?
+1799|El pan de Lucien es la mitad de mis ingresos. Y sus obreros de la mañana, la mitad de mi caja. Ponles de beber y vendrán a almorzar.

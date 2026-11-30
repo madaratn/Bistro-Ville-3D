@@ -1,0 +1,290 @@
+940|Bronce: # cobros rápidos
+941|En racha
+942|Bronce: # gestos seguidos
+943|Alfombra roja
+944|Bronce: # clientes con prisa encantados
+945|Pequeños gestos
+946|Bronce: # pequeños gestos
+947|Puesta a punto
+948|Bronce: # aperturas preparadas
+949|Puntual
+950|Bronce: # aperturas con el bonus completo
+951|Bronce conseguido: # puntos en la mejor avalancha
+952|Bombero
+953|Bronce: # fuegos apagados
+954|Manitas
+955|Bronce: # averías reparadas
+956|Mopa de oro
+957|Bronce: # charcos secados
+958|Diplomático
+959|Bronce: # quejas calmadas
+960|Atrapador
+961|Bronce: # clientes escurridizos atrapados
+962|No se me escapa nada
+963|Bronce: # imprevistos resueltos
+964|Servicio de oro
+965|Bronce: # medallas de oro
+966|Sin fallos
+967|Bronce: # medallas de oro seguidas
+968|Con estrella
+969|Bronce: # estrellas de fin de jornada
+970|Feliz cumpleaños
+971|Bronce: # cumpleaños celebrados
+972|Buena memoria
+973|Bronce: # alergias avisadas a la cocina
+974|Gran chef
+975|Bronce conseguido: # platos dominados en oro
+976|Todoterreno
+977|Bronce conseguido: # platos dominados
+978|Mano verde
+979|Bronce conseguido: # cosechas en el huerto
+980|Recetas en la cima
+981|Bronce: # recetas en el nivel #
+982|Plato del día
+983|Bronce: # platos del día vendidos
+984|Por encargo
+985|Bronce: # encargos especiales
+986|Bien instalado
+987|Bronce conseguido: # muebles en el salón
+988|Cinco estrellas
+989|Bronce conseguido: # de nota
+990|Colección de suelos
+991|Bronce: # suelos comprados
+992|Papeles pintados
+993|Bronce: # paredes compradas
+994|Pared de exposición
+995|Bronce: # objetos en las paredes
+996|Alfombra voladora
+997|Bronce: # alfombras colocadas
+998|Esto crece
+999|Bronce conseguido: nivel #
+1000|Bronce conseguido: # capítulos de la historia
+1001|Bronce conseguido: # habituales conquistados (tres corazones)
+1002|La brigada
+1003|Bronce conseguido: # empleados
+1004|Al pie del cañón
+1005|Bronce conseguido: # jornadas terminadas
+1006|Buena vecindad
+1007|Bronce: # comidas de vecinos
+1008|Retos de la Ciudad
+1009|Bronce: # duelos
+1010|Bronce: # casillas del calendario abiertas
+1011|Bronce: # clientes coronados por el haba
+1012|Crepes que saltan
+1013|Bronce: # crepes volteadas en la Candelaria
+1014|Logro secreto
+1015|Una historia de reflejos en la cocina…
+1016|Ya tenía un pie fuera…
+1017|La caja echa humo…
+1018|Todo resbala…
+1019|Cuando todo llega a la vez…
+1020|Del primer al último cliente…
+1021|No pares nunca…
+1022|Hay que atreverse con lo más difícil.
+1023|Clientes muy importantes…
+1024|Del desayuno a la noche…
+1025|Un cofre bien lleno…
+1026|Ni una silla libre…
+1027|El primer café de la ciudad…
+1028|Navidad en casa de Odette
+1029|Las casillas olvidadas se pueden abrir hasta el # de enero.
+1030|Tronco de Navidad
+1031|postre, para poner en el menú
+1032|Chocolate caliente
+1033|en la nevera de bebidas
+1034|La carta de fiesta dura hasta el # de enero. Las decoraciones navideñas que ganes son tuyas para siempre.
+1035|Casilla del # de diciembre
+1036|Aún no hay ninguna foto.
+1037|Todo enero, un haba se esconde en las galettes. ¡Quien la encuentra es el rey del día!
+1038|Por encontrar
+1039|# / # habas
+1040|· # rey coronado este año
+1041|La colección completa te regala la vitrina de las habas, una decoración de pared que no se consigue de otro modo.
+1042|Hasta el # de febrero, las crepes causan furor en el bistró.
+1043|Toca «¡Hazla saltar!» cuando el cursor pase por la zona dorada.
+1044|¡Hazla saltar! (# intentos)
+1045|La tradición: se hace saltar la crepe con una moneda en la mano izquierda, para ser rico todo el año. Crepes logradas: # · faltan # para la sartén de oro.
+1046|El tiempo de hoy: sol radiante
+1047|Ni una gota. Las bebidas frescas y la copa de helado se venden rápido, y la terraza se llena.
+1048|Mesas en la acera, delante de tu fachada. Los transeúntes se sientan a tomar algo: tu equipo los atiende, o tocas su burbuja para servirlos enseguida (y la propina sube).
+1049|Poner # mesas · # monedas
+1050|Día # · cierre en # min
+1051|Un día dura una hora de juego (# minutos a velocidad ×#). Al cierre: sueldos, luz, compras y el balance.
+1052|Deuda de la abuela Odette · quedan # de #
+1053|Cada noche, el # % de tus ventas va al banco. Cuando esté todo devuelto, el bistró será tuyo.
+1054|Devolver # por adelantado
+1055|Ingresos del día, hasta ahora
+1056|Propinas
+1057|Misiones, historia, avalanchas
+1058|A pagar esta noche
+1059|Sueldos
+1060|· Rayan, aprendiz
+1061|· Adam, aprendiz
+1062|· Louis, experto
+1063|· Lina, experta
+1064|· Inès, aprendiz
+1065|· Camille, experto
+1066|· Malik, experto
+1067|Luz
+1068|· Iluminación y calefacción del salón
+1069|· Pase con calientaplatos ×#
+1070|· Cocina ×#
+1071|· Horno ×#
+1072|· Fregadero (agua caliente)
+1073|· Nevera de bebidas
+1074|Compras del día · # % del precio de los platos
+1075|· tus vecinos del mercado te hacen precio
+1076|# % menos
+1077|Deuda de Odette · # % de las ventas
+1078|Resultado previsto
+1079|Últimos días
+1080|Día # · # clientes · ingresos #, gastos #
+1081|Cada máquina enchufada encarece la factura de la luz. Un empleado con experiencia sirve más rápido, pero su sueldo cae todas las noches, con el salón lleno o no.
+1082|Entrante
+1083|Principal
+1084|Postre
+1085|Noche
+1086|Galette de Reyes
+1087|Lechuga
+1088|Tomate
+1089|Harina
+1090|Zanahoria
+1091|Cebolla
+1092|Papa
+1093|Fresa
+1094|Chile
+1095|Manzana
+1096|Champiñón
+1097|Albahaca
+1098|Limón
+1099|Felpudo
+1100|Alfombra redonda de yute
+1101|Alfombra redonda de pompones
+1102|=
+1103|Alfombra persa roja
+1104|Gran alfombra persa azul
+1105|Gran alfombra palace
+1106|Alfombra bereber
+1107|Alfombra de patchwork
+1108|Alfombra de rayas marineras
+1109|Alfombra redonda con ancla
+1110|Alfombra de damero
+1111|Alfombra redonda estrella
+1112|Jardín de arena
+1113|Piel de vaca
+1114|Alfombra de pasillo kilim
+1115|Mantel de pícnic
+1116|Alfombra hoja
+1117|Alfombra redonda sol
+1118|Rayuela
+1119|Alfombra de honor
+1120|Alfombra de estrellas doradas
+1121|Alfombra de diamante
+1122|Alfombra de Navidad
+1123|Ventana clásica
+1124|Ventana redonda
+1125|Ventana en arco
+1126|Cuadro verde
+1127|Cuadro rosa
+1128|Cuadro azul
+1129|Cuadro sol
+1130|Espejo dorado
+1131|Reloj
+1132|Estante para plantas
+1133|Aplique
+1134|Ventana con postigos
+1135|Vidriera
+1136|Cartel Café
+1137|Cartel Riviera
+1138|Platos decorados
+1139|Cobres de cocina
+1140|Estante de botellas
+1141|Espejo grande
+1142|Reloj de cuco
+1143|Colgador
+1144|Banderines
+1145|Guirnalda de luces
+1146|Neón taza
+1147|Letrero clásico
+1148|Letrero de madera
+1149|Letrero negro y oro
+1150|Letrero de rayas
+1151|Letrero de neón
+1152|Pizarra del menú
+1153|=
+1154|Abanico
+1155|Estante de tuberías
+1156|Reloj de fábrica
+1157|Salvavidas
+1158|Letrero japonés
+1159|Letrero de metal
+1160|Letrero marinero
+1161|Letrero de merendero
+1162|Letrero palace
+1163|Paisaje campestre
+1164|Bodegón
+1165|Ramo pintado
+1166|Foto de familia
+1167|El bistró en 1952
+1168|Dibujo infantil
+1169|Diploma de cocina
+1170|Receta de la abuela
+1171|Tablón de corcho
+1172|Lienzo abstracto
+1173|Plano de taller
+1174|La torre al atardecer
+1175|El gato del bistró
+1176|Menú enmarcado
+1177|Cartel de jazz
+1178|Marina
+1179|Cartel del faro
+1180|Vieja carta náutica
+1181|Cartel de hamburguesa
+1182|Cartel de batido
+1183|Cartel de cócteles
+1184|Retrato de gala
+1185|Estampa del sol rojo
+1186|Estampa de las olas
+1187|Estampa de las carpas
+1188|Cumbres nevadas
+1189|Cartel de las cumbres
+1190|Lámina botánica
+1191|Cartel de bicicleta
+1192|Cartel del mercado
+1193|Ojo de buey
+1194|=
+1195|Cristalera de taller
+1196|Ventana con flores
+1197|Ventana palace
+1198|Ventana con toldo de rayas
+1199|Aplique globo
+1200|Aplique de velas
+1201|Lámpara de taller
+1202|Farol de pared
+1203|Farolillos de papel
+1204|Farolillos de fiesta
+1205|Neón «Abierto»
+1206|Neón corazón
+1207|Neón cóctel
+1208|Neón pizza
+1209|Neón estrella
+1210|Letras luminosas
+1211|Reloj de estación
+1212|Reloj sol
+1213|Reloj de diner
+1214|Espejo sol
+1215|Espejo en arco
+1216|Espejo de bistró
+1217|Espejo ojo de buey
+1218|Estante de tazas
+1219|Estante de tarros
+1220|Estante de libros
+1221|Especiero
+1222|Barra de utensilios
+1223|Tablas de cortar
+1224|Ajos, chiles y hierbas
+1225|Cesta de baguettes
+1226|Estante de teteras
+1227|Barra de cuchillos
+1228|Hierbas en macetas
+1229|Botellero de pared

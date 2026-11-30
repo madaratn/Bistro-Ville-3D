@@ -1,0 +1,260 @@
+400|Sillas
+401|Cocina
+402|=
+403|Suelos y paredes
+404|Ampliar
+405|Mesa de bistró
+406|+# deco
+407|Mesa de mantel rojo
+408|Mesa de mantel azul
+409|Mesa de mármol
+410|Velador de mármol
+411|Mesa de cuadros rojos
+412|Mesa de madera flotante
+413|Mesa azul laguna
+414|Mesa laminada roja
+415|Mesa de damero
+416|Mesa de bambú
+417|Mesa lacada negra
+418|Mesa de granja
+419|Mesa de cuadros verdes
+420|Mesa de acero
+421|Mesa de madera y metal
+422|Mesa plegable verde
+423|Mesa de mosaico
+424|Mesa marfil y oro
+425|Mesa de cristal y latón
+426|Silla de bistró de ratán
+427|Silla de bistró negra
+428|Silla de playa
+429|Sillón de mimbre
+430|Silla de diner roja
+431|Taburete cromado
+432|Asiento zaisu
+433|Taburete de bambú
+434|Silla de enea
+435|Tronco
+436|Silla de metal gris
+437|Silla de metal amarilla
+438|Silla plegable verde
+439|Silla plegable de madera
+440|Silla medallón
+441|Sillón esmeralda
+442|Silla de madera
+443|Silla roja
+444|Silla menta
+445|Banco de espera
+446|Sillón de terciopelo
+447|Consejo: una silla debe tocar una mesa (de lado, no en diagonal) para que un cliente pueda sentarse.
+448|Cocina de gas
+449|Velocidad ×#
+450|Cocina de gas profesional
+451|+# deco Velocidad ×#
+452|Horno
+453|Horno de pizza
+454|Mesa de preparación
+455|Encimera de acero inoxidable
+456|Fregadero
+457|Mostrador de pase
+458|Admite # platos
+459|Retorno de vajilla
+460|Cubo de basura
+461|Este equipo se coloca en la cocina (zona de azulejos). Cada plato pasa por la mesa de preparación
+462|, luego por la cocina de gas
+463|o por el horno
+464|, antes de dejarse en el pase
+465|al borde de la cocina, donde los camareros van a recogerlo.
+466|Nevera de bebidas
+467|Vitrina refrigerada
+468|Barra de cócteles
+469|Barra de mármol
+470|Planta verde
+471|Aparador de Odette
+472|Bonsái
+473|Lámpara de papel
+474|Dispensador de caramelos
+475|Foco de taller
+476|Tabla de surf
+477|Estufa de leña
+478|=
+479|Jarrón con flores
+480|Perchero
+481|Pizarra de caballete
+482|Olivo en maceta
+483|Farol
+484|Barril con vela
+485|Velador con velas
+486|Palmera
+487|Biombo
+488|Botellero
+489|Estantería de libros
+490|Globo terráqueo
+491|Jaula de pájaro
+492|Gramófono
+493|Piano vertical
+494|Maceta de flores
+495|Lámpara de pie
+496|Jukebox
+497|Acuario
+498|Fuente
+499|Estatua dorada
+500|Árbol de Navidad
+501|Damero miel
+502|En uso
+503|Parqué de roble
+504|Baldosas de barro
+505|Damero retro
+506|Mármol rosa
+507|Parqué blanqueado
+508|Damero rojo
+509|=
+510|Tablas viejas
+511|Hormigón pulido
+512|Losas de jardín
+513|Mármol negro y oro
+514|Espiga
+515|Espiga de nogal
+516|Punta de Hungría
+517|Espiga gris
+518|Baldosas de barro hexagonales
+519|Hexágonos blanco y negro
+520|Hexágonos menta
+521|Taqueado negro
+522|Taqueado de terracota
+523|Damero en diagonal
+524|Rombos pastel
+525|Parqué de cestería
+526|Ladrillos de horno
+527|Cubierta de barco
+528|Tablones anchos
+529|Bambú
+530|Damero pequeño menta
+531|Damero pequeño sol
+532|Mosaico celeste
+533|Mosaico romano
+534|Terrazo
+535|Terrazo noche
+536|Mármol blanco
+537|Mármol verde
+538|Baldosa hidráulica azul
+539|Baldosa hidráulica ocre
+540|Baldosas de flores
+541|Escamas
+542|Moqueta roja
+543|Moqueta azul noche
+544|Césped
+545|Arena fina
+546|Tatami ribeteado
+547|Chapa estriada
+548|Parqué Versalles
+549|Losas de piedra
+550|Adoquines
+551|Damero turquesa
+552|Parqué de ébano
+553|Parqué miel
+554|Albaricoque
+555|Rayas menta
+556|Ladrillo
+557|Azul noche
+558|Rosa chicle
+559|Verde bistró
+560|Rayas marineras
+561|Turquesa diner
+562|Papel washi
+563|Friso de madera
+564|Hormigón visto
+565|Celosía verde
+566|Burdeos y oro
+567|Blanco de cal
+568|Terracota
+569|Amarillo azafrán
+570|Verde salvia
+571|Azul petróleo
+572|Gris perla
+573|Negro pizarra
+574|Lila
+575|Coral
+576|Rosa empolvado
+577|Lunares salvia
+578|Lunares rosas
+579|Cuadros rojos
+580|Cuadros azules
+581|Arlequín
+582|Azulejo metro blanco
+583|Azulejo metro verde
+584|Ladrillo blanco
+585|Ladrillo oscuro
+586|Friso marinero
+587|Revestimiento blanco
+588|Troncos
+589|Piedra vista
+590|Chapa ondulada
+591|Boiserie crema
+592|Boiserie verde inglés
+593|Damasco burdeos
+594|Damasco azul real
+595|Florecitas
+596|Jungla
+597|Olas japonesas
+598|Cerezo en flor
+599|Bambúes
+600|Abanicos art déco
+601|Estrellas retro
+602|Pared de pizarra
+603|Zellige azul
+604|Zellige esmeralda
+605|Tartán
+606|Rayas de carpa
+607|Rayas doradas
+608|Rejilla
+609|Terciopelo capitoné
+610|Cenefa de damero rosa
+611|Cenefa de damero rojo
+612|Mural de cumbres
+613|Mural de París
+614|Mural de alta mar
+615|Mural zen
+616|Mural campestre
+617|Cielo y nubes
+618|Tu restaurante mide ahora
+619|casillas.
+620|# × # casillas
+621|Menú y recetas
+622|Mi carta
+623|Recetas
+624|Bebidas
+625|Desayuno y brunch
+626|Sin plato del día
+627|Toca para elegir: se pedirá más a menudo y se pagará más caro.
+628|Cambiar
+629|# / # platos
+630|# s de cocción
+631|Quitar
+632|Mejora tus recetas con ingredientes: un plato de mejor nivel da más dinero y deja más contentos a los clientes.
+633|Nv. #
+634|Cruasán de mantequilla
+635|Harina #/#
+636|Leche #/#
+637|Mantequilla #/#
+638|Mejorar
+639|+ Carta
+640|Tostadas con mermelada
+641|Fresa #/#
+642|Huevos fritos
+643|Huevo #/#
+644|Bol de fruta y yogur
+645|Manzana #/#
+646|Miel #/#
+647|A la carta
+648|Lechuga #/#
+649|Entrantes
+650|Ensalada del huerto
+651|Tomate #/#
+652|Sopa de verduras
+653|Zanahoria #/#
+654|Cebolla #/#
+655|Queso #/#
+656|Principales
+657|=
+658|Albahaca #/#
+659|Hamburguesa casera

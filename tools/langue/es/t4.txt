@@ -1,0 +1,280 @@
+660|Carne #/#
+661|Pasta a la boloñesa
+662|Bistec con papas fritas
+663|Papa #/#
+664|Pollo #/#
+665|Limón #/#
+666|Arroz #/#
+667|Pescado #/#
+668|Camarón #/#
+669|Chile #/#
+670|=
+671|Postres
+672|Crepe dulce
+673|Copa de helado
+674|Tarta de manzana
+675|Chocolate #/#
+676|Tus clientes pueden pedir una bebida con su plato. Si la sirves rápido, los hace esperar con paciencia y deja un pequeño extra.
+677|En la nevera
+678|Agua mineral
+679|Refresco
+680|Jugo de naranja
+681|Café helado
+682|Té helado
+683|Cerveza
+684|En la barra
+685|Pon una barra de cócteles (nivel #). Un barman los prepara más rápido.
+686|Copa de vino
+687|· # s de preparación
+688|=
+689|=
+690|=
+691|=
+692|Huerto
+693|Comestibles
+694|Despensa
+695|Planta semillas, espera a que crezcan (incluso con el juego cerrado) y cosecha tus ingredientes.
+696|Plantar
+697|Algunos ingredientes no crecen en el huerto: cómpralos aquí (o gánalos en el quiz). En la plaza del mercado, tus vecinos los venden más baratos, en lotes de tres.
+698|Queso
+699|Poco común
+700|En reserva: #
+701|Huevo
+702|Común
+703|Leche
+704|Carne
+705|Raro
+706|Pollo
+707|Arroz
+708|Pescado
+709|Mantequilla
+710|Miel
+711|Camarón
+712|Chocolate
+713|Consejo: a veces aparecen ingredientes en la acera
+714|— ¡tócalos para recogerlos!
+715|Equipo:
+716|· sueldos:
+717|# monedas al día
+718|, pagados cada noche.
+719|Rayan · Cocinero
+720|Veterano
+721|nivel #/# · # al día · # d
+722|Se jubila dentro de # días · habrá que contratar
+723|Puesto
+724|Despedir
+725|Adam · Camarero
+726|Louis · Camarero
+727|Experto
+728|Cansado
+729|Lina · Cocinera
+730|Inès · Limpieza
+731|Aprendiz
+732|Camille · Camarero
+733|Contento
+734|Malik · Cocinero
+735|Cocinero
+736|Camarero
+737|Barman
+738|Limpieza
+739|camarero
+740|Barato, con mucha buena voluntad, no muy rápido.
+741|Velocidad ×# · sueldo
+742|al día
+743|Contratar · #
+744|Cualificado
+745|Conoce el oficio. Un ritmo constante.
+746|Rápido y preciso. Cobra en consecuencia.
+747|Un empleado gana experiencia trabajando: va más rápido y pide # monedas más por nivel.
+748|Antigüedad
+749|Quiz gastronómico
+750|Preguntas que quedan hoy: #. Respuesta correcta = # ingredientes raros + # XP.
+751|¿Qué fruto seco es la base del mazapán?
+752|Nuez
+753|Pistacho
+754|Almendra
+755|Avellana
+756|Nota del restaurante
+757|: cuanto más alta es la nota, más clientes vienen y más pacientes son.
+758|Decoración
+759|Compra muebles y decoración (en proporción al tamaño del local).
+760|Calidad del menú
+761|Mejora el nivel de tus recetas.
+762|Satisfacción de los clientes
+763|Satisfacción media: # %. ¡Sirve rápido!
+764|Limpieza
+765|Penalización: −# (basura y mesas sucias)
+766|Calidad de imagen
+767|Para dispositivos modestos: menos detalles, más fluidez.
+768|Alta
+769|Equilibrada
+770|Ligera
+771|Efectos de imagen
+772|No disponibles en calidad ligera
+773|Desactivados
+774|Sombras de contacto
+775|Una sombra suave bajo los muebles y los personajes
+776|Desactivadas
+777|Desenfoque de profundidad
+778|La parte de arriba y de abajo de la imagen se suavizan, como una maqueta
+779|Desactivado
+780|Personajes detallados
+781|Caras, peinados y ropa en alta definición
+782|Activados
+783|Actores #D en los diálogos
+784|Los personajes interpretan la escena encima del texto
+785|Nitidez de la imagen
+786|Menos puntos que dibujar: el juego se calienta menos y la batería dura más.
+787|Imágenes por segundo
+788|# imágenes por segundo ahorran batería.
+789|Ciclo día / noche
+790|La luz sigue la hora del juego
+791|Activado
+792|Efectos de sonido
+793|Volumen de los efectos
+794|Música de ambiente
+795|Swing manouche · # bpm · toca el jukebox para cambiar
+796|Siguiente
+797|Desactivada
+798|Volumen de la música
+799|Voces de los personajes
+800|Un pequeño sonido por sílaba durante los diálogos, distinto para cada uno
+801|Activadas
+802|Vibración
+803|Pequeñas respuestas al tacto
+804|Volumen
+805|Tamaño del texto
+806|Diálogos, ventanas y mensajes.
+807|Normal
+808|Grande
+809|Muy grande
+810|Velocidad del texto
+811|La velocidad a la que se escriben las réplicas.
+812|Lenta
+813|Rápida
+814|Inmediata
+815|Diálogos con avance automático
+816|La réplica siguiente llega sola, con tiempo para leer
+817|Contraste reforzado
+818|Textos más oscuros, contornos más marcados
+819|Animaciones reducidas
+820|Menos movimiento en la interfaz
+821|El ritmo del servicio
+822|Normal: tú llevas la caja y resuelves los imprevistos, con horas punta a mediodía y por la noche. Se complica a medida que el bistró crece.
+823|Relajado
+824|=
+825|La Navidad en casa de Odette empieza el # de diciembre
+826|¿Quieres probarla ya? El juego hará como si fuera el # de diciembre (nieve, calendario, tronco de Navidad).
+827|Celebrar la Navidad por adelantado
+828|La galette de Reyes (enero) y la Candelaria (principios de febrero)
+829|¿Quieres probarlo ya? El juego hará como si ya hubiera llegado.
+830|Los clientes entran, se sientan, piden, comen y pagan. Cada mañana, la puesta a punto se hace antes de abrir (sillas, entrega, limpieza, fogones…): toca las burbujas en el salón; la puerta sigue cerrada mientras no esté todo listo, y el reloj corre. Después, tu equipo se encarga del servicio, salvo la caja (en dificultad normal o chef): cuando una mesa quiere pagar, toca su burbuja verde antes de que se vacíe el círculo; si no, se va sin pagar. Los imprevistos (una sartén en llamas, una avería, un charco, un cliente que se queja o que se escapa sin pagar) y las peticiones especiales (un cliente alérgico, una mesa que cambia de idea, un cumpleaños) solo te esperan a ti: toca su burbuja antes de que se vacíe su círculo. Cada uno resuelto te devuelve # de energía, y al final de cada servicio una medalla juzga tu recibimiento, tus reflejos y lo que han disfrutado los clientes. También puedes echar una mano (# de energía): toca a un cliente que espera en la entrada para sentarlo, a un cliente listo para pedir o para pagar, un plato listo en el pase y luego al cliente que lo espera, o una mesa sucia para recogerla. Las burbujas (propinas, clientes impacientes) y la basura son gratis. Mejora tus recetas con el huerto y la plaza del mercado, decora el salón y sigue la historia: cada capítulo te devuelve una página del cuaderno y un recuerdo para el aparador. Desliza para moverte, pellizca para hacer zoom y gira la vista con dos dedos.
+831|Clientes servidos:
+832|Monedas ganadas:
+833|Empleados:
+834|¿Un fallo, una idea, un momento favorito? Cuéntaselo a Fargati Production: cada comentario cuenta.
+835|El informe contiene la versión del juego, tu teléfono y los últimos errores (ninguno por ahora). No se envía nada solo: eres tú quien lo pega donde quieras, por ejemplo en un mensaje.
+836|Poner mi partida a salvo
+837|El juego guarda solo en este dispositivo. Este código contiene toda tu partida: guárdalo en tus notas para recuperarla en otro teléfono.
+838|Mostrar mi código
+839|Recuperar una partida
+840|Pega aquí un código de guardado. La partida actual se reemplazará.
+841|Cargar este código
+842|Zona peligrosa
+843|Empezar de cero
+844|Pega tu código aquí
+845|Mapa
+846|Clasificación
+847|Cofradía
+848|Yo
+849|Sin conexión: vecinos del juego
+850|Semana: quedan # d # h
+851|Instala tu bistró en la ciudad
+852|Elige un barrio. Tus clientes servidos se convierten en puntos: para ti, para tu cofradía y para el barrio que defiende. Los demás jugadores verán el nombre de tu bistró, tu nombre, tu nivel y tu decoración.
+853|El Puerto Viejo
+854|# bistrós
+855|El Mercado
+856|La Estación
+857|La Colina
+858|Los Jardines
+859|El Mirador
+860|=
+861|=
+862|=
+863|=
+864|=
+865|=
+866|=
+867|=
+868|=
+869|=
+870|=
+871|=
+872|=
+873|=
+874|=
+875|=
+876|=
+877|=
+878|=
+879|=
+880|=
+881|=
+882|=
+883|=
+884|=
+885|=
+886|=
+887|=
+888|=
+889|=
+890|=
+891|=
+892|=
+893|=
+894|=
+895|=
+896|=
+897|=
+898|=
+899|Toca un bistró para ver su ficha. Desliza el mapa para pasear.
+900|Acercar
+901|Alejar
+902|Mi bistró
+903|Bistrós
+904|Cofradías
+905|Barrios
+906|Instala tu bistró en la ciudad para entrar en la clasificación.
+907|Instala primero tu bistró en la ciudad (pestaña «Mapa»).
+908|Mi pasaporte
+909|Lo que los demás ven de ti: el nombre de tu bistró, tu nombre, tu nivel, tus puntos, tu barrio y tu decoración. Nada más sale de tu dispositivo.
+910|=
+911|Conexión
+912|Ningún servidor: juegas con los vecinos del juego. Todo funciona, pero ningún otro jugador te ve.
+913|Conectarse
+914|https://direccion-de-tu-servidor
+915|Servicio
+916|Imprevistos
+917|Barrio
+918|Secretos
+919|Rango de chef
+920|Ayudante
+921|# puntos · Aprendiz a los #
+922|Próximo rango: Diploma de aprendiz
+923|# / # niveles recogidos
+924|Recoger todo (#)
+925|¡Esto marcha!
+926|Bronce conseguido: # clientes servidos
+927|=
+928|Encantados
+929|Bronce conseguido: # clientes encantados
+930|¡Salud!
+931|Bronce conseguido: # bebidas servidas
+932|Echar una mano
+933|Bronce conseguido: # veces echando una mano en el salón
+934|Los ahorros
+935|Bronce conseguido: # monedas ganadas
+936|Caja registradora
+937|Bronce: # mesas cobradas
+938|=
+939|Mano rápida

@@ -1,0 +1,239 @@
+# lot 19 : textes courts trouvés par le garde-fou élargi (mots seuls, exclamations, bulles), et la nouvelle de la version
+3832|Al fondo a la izquierda
+3833|Al fondo a la derecha
+3834|Delante a la izquierda
+3835|Delante a la derecha
+3836|Cocina al fondo a la izquierda
+3837|Cocina al fondo a la derecha
+3838|Cocina delante a la izquierda
+3839|Cocina delante a la derecha
+3840|# objeto guardado en la reserva 📦
+3841|# objetos guardados en la reserva 📦
+3842|Ancho
+3843|Profundidad
+3844|Reserva
+3845|Gratis
+3846|Regalo
+3847|Suelo
+3848|✔ Suelo
+3849|Pared
+3850|✔ Pared
+3851|Pincel
+3852|Baldosa a baldosa
+3853|Alfombra
+3854|Borrar todo
+3855|Exclusivo
+3856|Goma
+3857|Hueco libre
+3858|Girar
+3859|Copiar
+3860|Vender +#
+3861|Guardar
+3862|Todos
+3863|Clásico
+3864|Objeto
+3865|Mesa
+3866|Silla
+3867|De pared
+3868|Lámpara
+3869|Suelos → Alfombras
+3870|Usar
+3871|¡Restaurante ampliado a #×#!
+3872|Encantado
+3873|Personal de limpieza
+3874|Dimisión
+3875|niv. #
+3876|Niv. #/#
+3877|Ya no tienes a nadie en este puesto: contrata pronto.
+3878|Cocina de gas
+3879|Pase caliente
+3880|ingresos #, gastos #
+3881|# clientes
+3882|Clínica Saint-Roch
+3883|Cuidados
+3884|Tratamiento
+3885|Convalecencia
+3886|EMBARGADO
+3887|Pero…
+3888|Establecimiento
+3889|Bistró «Chez Odette»
+3890|Titular
+3891|Tú
+3892|Siguiente ›
+3893|Bistró
+3894|¡Gracias!
+3895|¡Cocción perfecta!
+3896|Cocción perfecta
+3897|¡Limpio! +# XP
+3898|¡Perfecto, gracias!
+3899|¡Uy, perdón!
+3900|¡Uy… perdón!
+3901|¡Gracias! ¡Qué sorpresa!
+3902|Mmm…
+3903|Ejem, ejem…
+3904|¡Hip, hip…
+3905|¡Muuu!
+3906|¡Chu, chu!
+3907|¡Miau!
+3908|¡Chic, chic!
+3909|Ir a cobrar
+3910|Cobrar
+3911|Ir a ver
+3912|Avería
+3913|Charco
+3914|Gorrón
+3915|Alergia
+3916|Acogida
+3917|¡Perfecto! +#
+3918|¡Bien! +#
+3919|# plato
+3920|# platos
+3921|# pt
+3922|# pts
+3923|# puntos
+3924|Siguiente pregunta
+3925|¡Hazla saltar! (# intento)
+3926|Mañana te esperan:
+3927|# misiones
+3928|Deja encantados a # clientes 😍
+3929|🍽️ Clientes servidos:
+3930|¡Genial!
+3931|Genial
+3932|Bravo
+3933|Buen servicio
+3934|Servicio perfecto
+3935|Odette siempre me compraba la harina a mí.
+3936|¡Mira qué colores!
+3937|Odette anotaba todas sus recetas.
+3938|Gran amigo
+3939|Agotado
+3940|Hecho
+3941|La abuela Odette te confía su viejo aparador.
+3942|. Cada recuerdo da
+3943|Nada todavía.
+3944|Ronda perdida
+3945|Mantener
+3946|Desconocido
+3947|Combinar
+3948|Total
+3949|Estilo # ★
+3950|Empieza la historia
+3951|Todo empieza aquí.
+3952|# días
+3953|Página #
+3954|(total +# %)
+3955|Empezar
+3956|Visitar
+3957|Rival
+3958|# visita
+3959|próximo corazón en #
+3960|🔒 Nivel #
+3961|⭐ Nivel # — #/# XP
+3962|¡Nivel máximo!
+3963|Día
+3964|Velocidad normal
+3965|Vista normal
+3966|Cosechar
+3967|Reputación
+3968|Impecable ✨
+3969|Activada
+3970|Efectos de sonido
+3971|Sí
+3972|No
+3973|Volver a ver
+3974|Swing manouche
+3975|Vals musette
+3976|Jazz lounge
+3977|Tarantela
+3978|# bpm
+3979|toca el jukebox para cambiar
+3980|¡Cocina nueva!
+3981|cocina de verdad
+3982|Cuatro servicios al día
+3983|Dos puertas
+3984|Rincón de bebidas
+3985|Modo mirar
+3986|Paso cortés
+3987|¡Te damos la bienvenida a Chez Odette!
+3988|Volver a mi bistró
+3989|Volver a casa
+3990|Diamante
+3991|Clasificaciones
+3992|Jugador
+3993|Unirse
+3994|Ayuda mutua
+3995|Enviar
+3996|Expulsar
+3997|Mudarse
+3998|Servidor inaccesible
+3999|La dirección debe empezar por https://
+4000|# miembro
+4001|# miembros
+4002|Nivel alcanzado: +#
+4003|Nivel alcanzado: +# 🪙
+4004|Tu petición sigue abierta # min más: # miembro te ha respondido.
+4005|Tu petición sigue abierta # min más: # miembros te han respondido.
+4006|Segundo de cocina
+4007|Inmortal
+4008|Extintor humano
+4009|In extremis
+4010|Manos de oro
+4011|Director de orquesta
+4012|Gorro de oro
+4013|Lleno total
+4014|Entrega
+4015|Escoba
+4016|Fogones
+4017|Nevera
+4018|Plantas
+4019|Cristales
+4020|Caja
+4021|Medio bonus #:#
+4022|¡Abre rápido!
+4023|No se puede copiar aquí.
+4024|No se puede compartir.
+4025|No se puede guardar aquí.
+4026|Fargati Production
+4027|Chez Odette · prototype v#
+4028|# rey coronado este año
+4029|# reyes coronados este año
+4030|, # de ellos hoy
+4031|# mesa
+4032|# mesas
+4033|# plazas
+4034|Copa tricolor
+4035|Banderines tricolores
+4036|Encargo aceptado: # × @ · # monedas en juego
+4037|estrellas
+4038|Con cada capítulo terminado, un recuerdo del barrio llega al aparador de Odette. La abuela Odette te confiará el mueble al final del primer capítulo.
+4039|# objetos que bloqueaban el paso se han guardado en tu reserva (Deco → Reserva). Ya puedes volver a colocar tus muebles.
+4040|# objeto que bloqueaba el paso se ha guardado en tu reserva (Deco → Reserva). Ya puedes volver a colocar tus muebles.
+4041|#/# XP
+4042|¡Pedido cambiado!
+4043|¡Cocina avisada!
+4044|¡Disculpas aceptadas!
+4045|¡Rápido!
+4046|¡Arreglado!
+4047|¡Secado!
+4048|+# XP
+4049|# oro
+4050|# plata
+4051|Etapa # superada
+4052|El juego habla español
+4053|Toda la historia y todos los menús están ahora en español: Ajustes → Juego → Idioma. Y en inglés, los últimos textos olvidados ya están traducidos.
+4054|Tus respuestas cuentan: el corazón te trae al barrio a casa (+# punto frente al Belmont), el estilo hace subir las propinas (+# %).
+4055|Tus respuestas cuentan: el corazón te trae al barrio a casa (+# punto frente al Belmont), el estilo hace subir las propinas.
+4056|Tus respuestas cuentan: el corazón te trae al barrio a casa (+# puntos frente al Belmont), el estilo hace subir las propinas (+# %).
+4057|Tus respuestas cuentan: el corazón te trae al barrio a casa (+# puntos frente al Belmont), el estilo hace subir las propinas.
+4058|Tus respuestas cuentan: el corazón te trae al barrio a casa, el estilo hace subir las propinas (+# %).
+4059|rango máximo
+4060|próximo nivel: #
+4061|próximo nivel: # (alcanzado: suma tú # puntos para cobrar tu parte)
+4062|todos los niveles alcanzados
+4063|cofradía del juego
+4064|Cinco ambientes con ritmos distintos: swing, bossa, vals musette, jazz lounge, tarantela. Toca el jukebox para pasar al siguiente (te espera un jukebox de regalo en la reserva del modo Deco).
+4065|Te regalamos una nevera, ya instalada en el salón. Agua, refrescos, jugos, cerveza… y luego cócteles en el nivel 5 con un barman.
+4066|Te regalamos una nevera: te espera en tu reserva (Deco). Agua, refrescos, jugos, cerveza… y luego cócteles en el nivel 5 con un barman.
+4067|El personal de limpieza tira las sobras al cubo de basura (instalado junto a la cocina) y luego deja la vajilla en el retorno, nunca en el pase.
+4068|El personal de limpieza tira las sobras al cubo de basura (en tu reserva) y luego deja la vajilla en el retorno, nunca en el pase.
+4069|Fin del capítulo: # monedas, # de energía y la estatua dorada de Belmont

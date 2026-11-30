@@ -36,8 +36,8 @@
 <div class="spBar"><i></i></div><div class="spTxt">Chargement…</div></div>
 <script>(function(){var s=document.getElementById('splash'),t=s&&s.querySelector('.spTxt'),done=false;
 // l'écran de chargement choisit sa langue comme le jeu (src/langue.js) : réglage du joueur, sinon langue du téléphone dans l'appli
-var L='fr';try{var v=localStorage.getItem('bv_lang');if(v==='en'||v==='fr')L=v;else{var C=window.Capacitor;if(C&&typeof C.getPlatform==='function'&&C.getPlatform()==='android')L=String(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en';}}catch(e){}
-var T={fr:['Chargement…','Le jeu n\u2019arrive pas à démarrer sur cet appareil.','Chargement plus long que prévu…','Sur un appareil ancien, cela peut prendre jusqu\u2019à une minute.','erreur'],en:['Loading…','The game can\u2019t start on this device.','Loading is taking longer than expected…','On an older device, it can take up to a minute.','error']}[L];
+var L='fr';try{var v=localStorage.getItem('bv_lang');if(v==='en'||v==='fr'||v==='es')L=v;else{var C=window.Capacitor;if(C&&typeof C.getPlatform==='function'&&C.getPlatform()==='android'){var n=String(navigator.language||'fr').toLowerCase();L=n.indexOf('fr')===0?'fr':n.indexOf('es')===0?'es':'en';}}}catch(e){}
+var T={fr:['Chargement…','Le jeu n\u2019arrive pas à démarrer sur cet appareil.','Chargement plus long que prévu…','Sur un appareil ancien, cela peut prendre jusqu\u2019à une minute.','erreur'],en:['Loading…','The game can\u2019t start on this device.','Loading is taking longer than expected…','On an older device, it can take up to a minute.','error'],es:['Cargando…','El juego no consigue arrancar en este dispositivo.','La carga está tardando más de lo previsto…','En un dispositivo antiguo, puede tardar hasta un minuto.','error']}[L];
 if(t)t.textContent=T[0];
 function msg(m){if(t&&document.getElementById('splash')){t.innerHTML=m;t.style.color='#ffd27a';t.style.padding='0 18px';t.style.lineHeight='1.4';}}
 window.addEventListener('error',function(e){if(done)return;if(!document.getElementById('splash'))return;done=true;msg(T[1]+'<br><small style="opacity:.7">'+String(e&&e.message||T[4]).slice(0,90)+'</small>');});

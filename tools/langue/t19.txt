@@ -1,0 +1,245 @@
+X|Fond gauche|Back left
+X|Fond droit|Back right
+X|Devant gauche|Front left
+X|Devant droit|Front right
+X|Cuisine fond gauche|Kitchen at the back left
+X|Cuisine fond droit|Kitchen at the back right
+X|Cuisine devant gauche|Kitchen at the front left
+X|Cuisine devant droit|Kitchen at the front right
+X|# objet rangé dans la réserve 📦|# item put in storage 📦
+X|# objets rangés dans la réserve 📦|# items put in storage 📦
+X|Largeur|Width
+X|Profondeur|Depth
+X|Réserve|Storage
+X|Gratuit|Free
+X|Offert|Gift
+X|Sol|Floor
+X|✔ Sol|✔ Floor
+X|Mur|Wall
+X|✔ Mur|✔ Wall
+X|Pinceau|Brush
+X|Carreau par carreau|Tile by tile
+X|Tapis|Rug
+X|Tout effacer|Clear all
+X|Exclusif|Exclusive
+X|Gomme|Eraser
+X|Emplacement libre|Empty spot
+X|Pivoter|Rotate
+X|Copier|Copy
+X|Vendre +#|Sell +#
+X|Ranger|Store
+X|Tous|All
+X|Classique|Classic
+X|Objet|Item
+X|Table|Table
+X|Chaise|Chair
+X|Mural|Wall decor
+X|Lampe|Lamp
+X|Sols → Tapis|Floors → Rugs
+X|Utiliser|Use
+X|Restaurant agrandi en #×# !|Restaurant enlarged to #×#!
+X|Ravi|Delighted
+X|Agents d'entretien|Cleaners
+X|Démission|Resignation
+X|niv. #|lvl #
+X|Niv. #/#|Lvl #/#
+X|Tu n’as plus personne à ce poste : recrute vite.|You have no one left in this role: hire someone soon.
+X|Cuisinière|Stove
+X|Passe-plat chauffant|Heated pass
+X|recettes #, charges #|takings #, costs #
+X|# clients|# customers
+X|Clinique Saint-Roch|Saint-Roch Clinic
+X|Soins|Care
+X|Traitement|Treatment
+X|Convalescence|Recovery
+X|SAISIE|SEIZED
+X|Mais…|But…
+X|Établissement|Business
+X|Bistrot « Chez Odette »|Bistro “Chez Odette”
+X|Propriétaire|Owner
+X|Toi|You
+X|Suite ›|Next ›
+X|Bistrot|Bistro
+X|Chez Odette|Chez Odette
+X|Merci !|Thanks!
+X|Cuisson parfaite !|Perfectly cooked!
+X|Cuisson parfaite|Perfectly cooked
+X|Propre ! +# XP|Clean! +# XP
+X|Parfait, merci !|Perfect, thanks!
+X|Oups, pardon !|Oops, sorry!
+X|Oups… pardon !|Oops… sorry!
+X|Merci ! Quelle surprise !|Thank you! What a surprise!
+X|Hmm…|Hmm…
+X|Hum, hum…|Ahem…
+X|Hip hip…|Hip hip…
+X|Meuuuh !|Mooo!
+X|Tchou tchou !|Choo choo!
+X|Miaou !|Meow!
+X|Tchik !|Chitter!
+X|Aller encaisser|Go and take payment
+X|Encaisser|Take payment
+X|Aller voir|Go and see
+X|Panne|Breakdown
+X|Flaque|Spill
+X|Resquilleur|Dine-and-dasher
+X|Allergie|Allergy
+X|Accueil|Welcome
+X|Parfait ! +#|Perfect! +#
+X|Bien ! +#|Good! +#
+X|# assiette|# plate
+X|# assiettes|# plates
+X|# pt|# pt
+X|# pts|# pts
+X|# points|# points
+X|Question suivante|Next question
+X|Fais sauter ! (# essai)|Flip it! (# try)
+X|Demain t’attendent :|Coming up tomorrow:
+X|# missions|# missions
+X|Rends # clients ravis 😍|Delight # customers 😍
+X|🍽️ Clients servis :|🍽️ Customers served:
+X|Super !|Great!
+X|Super|Great
+X|Bravo|Well done
+X|Beau service|Good service
+X|Service parfait|Perfect service
+X|Odette prenait toujours sa farine chez moi.|Odette always bought her flour from me.
+X|Regarde-moi ces couleurs !|Just look at these colours!
+X|Odette annotait toutes ses recettes.|Odette wrote notes all over her recipes.
+X|Grand ami|Close friend
+X|Épuisé|Sold out
+X|Fait|Done
+X|Mamie Odette te confie son vieux vaisselier.|Grandma Odette entrusts you with her old dresser.
+X|. Chaque souvenir donne|. Each keepsake gives
+X|Rien encore.|Nothing yet.
+X|Manche perdue|Round lost
+X|Garder|Keep
+X|Inconnu|Unknown
+X|Marier|Pair
+X|Total|Total
+X|Panache # ★|Style # ★
+X|L’histoire commence|The story begins
+X|Tout commence ici.|It all starts here.
+X|# jour|# day
+X|# jours|# days
+X|Page #|Page #
+X|(total +# %)|(total +#%)
+X|Commencer|Start
+X|Visiter|Visit
+X|Rival|Rival
+X|# visite|# visit
+X|# visites|# visits
+X|prochain cœur à #|next heart at #
+X|🔒 Niveau #|🔒 Level #
+X|Niveau #|Level #
+X|⭐ Niveau # — #/# XP|⭐ Level # — #/# XP
+X|Niveau max !|Max level!
+X|Jour|Day
+X|Vitesse normale|Normal speed
+X|Vue normale|Normal view
+X|Récolter|Harvest
+X|Réputation|Reputation
+X|Impeccable ✨|Spotless ✨
+X|Activée|On
+X|Bruitages|Sound effects
+X|Oui|Yes
+X|Non|No
+X|Revoir|Watch again
+X|Swing manouche|Gypsy swing
+X|Valse musette|Musette waltz
+X|Jazz lounge|Lounge jazz
+X|Tarentelle|Tarantella
+X|# bpm|# bpm
+X|touche le juke-box pour changer|tap the jukebox to change
+X|Nouvelle cuisine !|New kitchen!
+X|vraie cuisine|proper kitchen
+X|Quatre services par jour|Four services a day
+X|Deux portes|Two doors
+X|Coin boissons|Drinks corner
+X|Mode Regarder|Watch mode
+X|Circulation polie|Polite traffic
+X|Bienvenue Chez Odette !|Welcome to Chez Odette!
+X|Revenir chez moi|Back to my bistro
+X|Rentrer chez moi|Go home
+X|Diamant|Diamond
+X|Classements|Rankings
+X|Joueur|Player
+X|Rejoindre|Join
+X|Entraide|Mutual help
+X|Envoyer|Send
+X|Exclure|Remove
+X|Déménager|Move
+X|Serveur injoignable|Server unreachable
+X|L’adresse doit commencer par https://|The address must start with https://
+X|# membre|# member
+X|# membres|# members
+X|Palier atteint : +#|Tier reached: +#
+X|Palier atteint : +# 🪙|Tier reached: +# 🪙
+X|# points marqués ensemble|# points scored together
+X|Ta demande court encore # min : # membre t’a répondu.|Your request is open for # more min: # member has replied.
+X|Ta demande court encore # min : # membres t’ont répondu.|Your request is open for # more min: # members have replied.
+X|Sous-chef|Sous-chef
+X|Immortel|Immortal
+X|Extincteur humain|Human fire extinguisher
+X|In extremis|In the nick of time
+X|Main d’or|Golden touch
+X|Chef d’orchestre|Conductor
+X|Toque d’or|Golden toque
+X|Salle comble|Full house
+X|# palier déjà gagné|# tier already earned
+X|# paliers déjà gagnés|# tiers already earned
+X|Livraison|Delivery
+X|Balai|Broom
+X|Fourneaux|Stoves
+X|Frigo|Fridge
+X|Plantes|Plants
+X|Vitres|Windows
+X|Caisse|Till
+X|Demi-bonus #:#|Half bonus #:#
+X|Ouvre vite !|Open up, quick!
+X|Copie impossible ici.|Can’t copy here.
+X|Partage impossible.|Can’t share.
+X|Enregistrement impossible ici.|Can’t save here.
+X|Fargati Production|Fargati Production
+X|Chez Odette · prototype v#|Chez Odette · prototype v#
+X|# roi couronné cette année|# king crowned this year
+X|# rois couronnés cette année|# kings crowned this year
+X|, dont # aujourd’hui|, # of them today
+X|# table|# table
+X|# tables|# tables
+X|# places|# seats
+X|Coupe tricolore|Tricolour sundae
+X|Fanions tricolores|Tricolour bunting
+X|Commande acceptée : # × @ · # pièces à la clé|Order accepted: # × @ · # coins at stake
+X|étoiles|stars
+X|À chaque chapitre terminé, un souvenir du quartier se pose dans le vaisselier d’Odette. Mamie Odette te confiera le meuble à la fin du premier chapitre.|Each chapter you finish puts a keepsake from the neighbourhood on Odette’s dresser. Grandma Odette will give you the dresser at the end of the first chapter.
+X|# objets qui bloquaient le passage ont été rangés dans ta réserve (Déco → Réserve). Tu peux de nouveau poser tes meubles.|# items that were blocking the way have been put in your storage (Decor → Storage). You can place your furniture again.
+X|# objet qui bloquait le passage a été rangé dans ta réserve (Déco → Réserve). Tu peux de nouveau poser tes meubles.|# item that was blocking the way has been put in your storage (Decor → Storage). You can place your furniture again.
+X|#/# XP|#/# XP
+X|Commande changée !|Order changed!
+X|Cuisine prévenue !|Kitchen warned!
+X|Excuses acceptées !|Apology accepted!
+X|Rapide !|Quick!
+X|Réparé !|Fixed!
+X|Épongé !|Mopped up!
+X|+# XP|+# XP
+X|# or|# gold
+X|# argent|# silver
+X|Étape # réussie|Step # complete
+X|Le jeu parle espagnol|The game speaks Spanish
+X|Toute l’histoire et tous les menus existent maintenant en espagnol : Réglages → Jeu → Langue. Et en anglais, les derniers textes oubliés sont traduits.|The whole story and every menu are now in Spanish too: Settings → Game → Language. And in English, the last few forgotten texts are now translated.
+X|Tes réponses comptent : le cœur ramène le quartier chez toi (+# point face au Belmont), le panache fait grimper les pourboires (+# %).|Your answers count: heart brings the neighbourhood to your door (+# point against the Belmont), panache makes tips climb (+#%).
+X|Tes réponses comptent : le cœur ramène le quartier chez toi (+# point face au Belmont), le panache fait grimper les pourboires.|Your answers count: heart brings the neighbourhood to your door (+# point against the Belmont), panache makes tips climb.
+X|Tes réponses comptent : le cœur ramène le quartier chez toi (+# points face au Belmont), le panache fait grimper les pourboires (+# %).|Your answers count: heart brings the neighbourhood to your door (+# points against the Belmont), panache makes tips climb (+#%).
+X|Tes réponses comptent : le cœur ramène le quartier chez toi (+# points face au Belmont), le panache fait grimper les pourboires.|Your answers count: heart brings the neighbourhood to your door (+# points against the Belmont), panache makes tips climb.
+X|Tes réponses comptent : le cœur ramène le quartier chez toi, le panache fait grimper les pourboires (+# %).|Your answers count: heart brings the neighbourhood to your door, panache makes tips climb (+#%).
+X|rang maximum|top rank
+X|prochain palier : #|next tier: #
+X|prochain palier : # (atteint : marque toi-même # points pour toucher ta part)|next tier: # (reached: score # points yourself to get your share)
+X|tous les paliers sont atteints|all tiers reached
+X|confrérie du jeu|game guild
+X|Fin du chapitre : # pièces, # d’énergie, la Statue dorée de Belmont|End of chapter: # coins, # energy, Belmont’s golden statue
+X|Cinq ambiances à des tempos différents : swing, bossa, valse musette, jazz lounge, tarentelle. Touche le juke-box pour passer à la suivante (un juke-box offert t’attend dans la réserve du mode Déco).|Five moods at different tempos: swing, bossa, musette waltz, lounge jazz, tarantella. Tap the jukebox to switch to the next one (a free jukebox is waiting in your storage in Decor mode).
+X|Un frigo t'est offert, déjà installé dans la salle. Eau, soda, jus, bière… puis cocktails au niveau 5 avec un barman.|A fridge is on the house, already set up in the dining room. Water, soda, juice, beer… then cocktails at level 5 with a bartender.
+X|Un frigo t'est offert, il t'attend dans ta réserve (Déco). Eau, soda, jus, bière… puis cocktails au niveau 5 avec un barman.|A fridge is on the house: it’s waiting in your storage (Decor). Water, soda, juice, beer… then cocktails at level 5 with a bartender.
+X|L'agent d'entretien vide les restes dans la poubelle (installée près de la cuisine) puis dépose la vaisselle au retour plonge, jamais sur le passe-plat.|The cleaner empties the leftovers into the bin (set up near the kitchen), then drops the dishes at the dish return, never on the pass counter.
+X|L'agent d'entretien vide les restes dans la poubelle (dans ta réserve) puis dépose la vaisselle au retour plonge, jamais sur le passe-plat.|The cleaner empties the leftovers into the bin (in your storage), then drops the dishes at the dish return, never on the pass counter.

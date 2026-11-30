@@ -1,0 +1,270 @@
+2060|¡Una rata! ¡En casa de Odette! Casi reto a alguien a duelo.
+2061|Déjate ver en el salón: echa 20 manos
+2062|Los clientes vuelven, chef. Dicen que el rumor, sobre todo, les ha dado hambre.
+2063|La carta venía de mi director. Lo he despedido esta mañana. Quiero ganarle, no ensuciarle. Que no se confunda.
+2064|Podría haberme arrastrado por el periódico, con esa historia de las páginas. No lo hizo. Se lo debía.
+2065|Después de su artículo, podría haberle devuelto la jugada. Yo no como de ese pan.
+2066|¿Lo ves? Todavía queda alguien ahí dentro. Toma, mi vecina tenía esta.
+2067|La sopa gratinada de medianoche
+2068|«Para los que vuelven tarde y para los que no consiguen dormir.»
+2069|La receta del domingo. La noche que Victor se fue, discutimos encima de esta página. Se rompió. Yo me quedé con la parte de arriba. Él se llevó la de abajo.
+2070|Yo tengo los ingredientes. Él tiene la manera de hacerla. Desde hace veinticinco años, ni él ni yo podemos cocinarla. Es una tontería, ¿verdad?
+2071|Sirve a 85 clientes
+2072|La hacía para todo el barrio, el último domingo del mes. Nadie pagaba. Por eso tenía deudas, por cierto.
+2073|Devuelve la mitad de la deuda de Odette (Más → Las cuentas)
+2074|La mitad está devuelta. Mi dirección me pide su secreto. He contestado «cebollas». No lo han entendido.
+2075|Chef, alguien ha metido un sobre por debajo de la puerta esta noche. Sin nombre.
+2076|Las tres páginas robadas. Las ha devuelto. Sin una palabra, en plena noche, como se fue. Ay, Victor…
+2077|No se haga ilusiones. Ya no las necesitaba, eso es todo. Pero la parte de abajo de la última página me la quedo. Si la quiere, venga a ganársela.
+2078|El navarin de cordero
+2079|«En el margen: a V. se le ocurrió lo de los nabos tiernos. Tiene olfato, el pequeño.»
+2080|Le propongo un duelo. Un servicio, el mismo día, delante de todo el barrio. El ganador se lleva la página entera. El perdedor entrega su mitad y calla para siempre.
+2081|Necesita que sea un combate. No sabe pedir las cosas de otra manera. Acepta. Y prepárate como nunca.
+2082|«Acepto. Y el perdedor invita al café a todo el barrio.»
+2083|Encargue las tazas. Quiero doscientas, de porcelana.
+2084|«Acepto. Pero pase lo que pase, esta página se leerá entre dos.»
+2085|… Ocúpese de sus fogones.
+2086|Sirve a 90 clientes
+2087|Toda la ciudad habla de ello. He vendido más periódicos que con la final de copa.
+2088|Aguanta una avalancha de 280 puntos
+2089|Estamos rodados, chef. Pero él tiene tres estrellas y cuarenta cocineros.
+2090|Deja encantados a 65 clientes
+2091|Me han pedido que haga de árbitro. He aceptado. Aviso: no conozco a nadie y no tengo amigos.
+2092|Esta es la página del valor. La hacía la víspera de los grandes días.
+2093|La gallina con arroz
+2094|«La víspera de los grandes días. No te hace más fuerte, te hace estar más tranquilo.»
+2095|Aparta. No, así no. Mira. El secreto de un servicio no es la velocidad: es no hacer nunca dos veces el mismo camino.
+2096|Probó mi crema y dijo «casi». Es el día más feliz de mi vida.
+2097|Echa 25 manos en el salón, bajo la mirada de Odette
+2098|Te miras los pies. Mira a los clientes. Tus pies saben adónde van.
+2099|Aguanta 3 avalanchas
+2100|Tres. Bien. Mañana volvemos a empezar. Que no, que es broma. Aunque…
+2101|Racha máxima bajo la mirada de Odette: 40 clientes contentos seguidos
+2102|Cuarenta sonrisas seguidas. ¿Ves?, cuando miras el salón y no tus pies.
+2103|Ya no tengo nada que enseñarte, {{N}}. Es mentira, pero da gusto decirlo. Toma.
+2104|El suflé de queso
+2105|«Nota cuando tienes miedo. No tengas miedo.»
+2106|El pan lo hago yo. No discutas.
+2107|Mis verduras, recogidas esta mañana. Tampoco discutas.
+2108|Y mi pesca de la noche. ¿Belmont tiene cuarenta cocineros? Tú tienes una calle entera.
+2109|Y esa deuda que no le deja dormir: hemos hecho una colecta. Toda la calle. No cuente delante de nosotros, es de mala educación.
+2110|Ha saldado la deuda antes incluso de que terminara la colecta. Así que el bote irá al banquete. No cuente delante de nosotros, es de mala educación.
+2111|No le he pedido nada a nadie, ¿sabes? Han venido solos. Eso lo has hecho tú, {{N}}. No yo.
+2112|Cosecha 8 veces en el huerto
+2113|Nunca he visto este huerto tan bonito. Odette estaría celosa.
+2114|Sirve a 95 clientes
+2115|Hemos hecho un ensayo general. Yo con el pan, el Capitán gritando los pedidos… Deberíamos haberlo hecho hace veinte años.
+2116|Salda la deuda de Odette (Más → Las cuentas)
+2117|Saldada. Hasta el último céntimo. ¿Podría… reservar una mesa para el día del duelo? A título personal.
+2118|He traído mi contribución. Es una receta de Odette que copié a escondidas, hace treinta años, en un mantel de papel.
+2119|El pan de especias
+2120|«Para regalar. El propio nunca se come, es la regla.»
+2121|Pasaba por aquí. Su luz estaba encendida. … Mi palace pierde dinero, ¿sabe? La gente viene una vez, por las lámparas. No vuelve.
+2122|En su casa, volvían. Nunca entendí por qué. Yo tenía la técnica, ella tenía… no sé lo que tenía. Eso es lo que yo quería de esa página.
+2123|Me dijo que hablaba de mí en presente. No he dormido desde entonces.
+2124|Me preguntó quién había ganado. Conozco la respuesta desde hace mucho.
+2125|«Pase, pase. Queda caldo, y tiene usted cara de no haber comido nada.»
+2126|Caldo. … Ella hacía uno, por la noche, cuando yo estudiaba. Creía que eran las sobras.
+2127|«Hablaremos mañana, chef, en la cocina. Esta noche hay que dormir.»
+2128|¿Dormir, la víspera de un concurso? No me conoce. Sírvame al menos algo caliente.
+2129|Victor Belmont se sienta en tu salón: sírvele una comida
+2130|¿Ha venido a verte? ¿Solo? … Siempre se ponía nervioso la víspera. Se escondía en el almacén.
+2131|Alcanza una nota de 4,2 ★
+2132|Anoto que los dos chefs han dormido fatal. Es buena señal para la cocina.
+2133|Sirve a 100 clientes
+2134|Estamos listos, chef. Pase lo que pase mañana, ha sido una temporada de las buenas.
+2135|Esta la hacía por la noche, para él, cuando estudiaba para sus concursos. Nunca lo supo: creía que eran las sobras.
+2136|El caldo de medianoche
+2137|«Para el pequeño, que trabaja demasiado y no come nada. No decirle que está hecho a propósito.»
+2138|Las reglas son sencillas. Misma hora, mismo número de cubiertos. Yo lo pruebo todo. El barrio vota. Chefs, a sus fogones.
+2139|Que gane el mejor. Es decir, yo.
+2140|Cocina como si fuera un martes. Es lo único que te pido.
+2141|Primera ronda: una avalancha de 320 puntos
+2142|El Belmont: técnica irreprochable. El bistró: he repetido. No es mi costumbre.
+2143|Gana 3 rondas contra Belmont (avalanchas)
+2144|Las urnas están llenas. Contamos.
+2145|Deja encantados a 75 clientes: el barrio vota
+2146|El barrio ha votado. Gana el bistró. Por poco en técnica, por mucho en todo lo demás.
+2147|… He perdido. Tome. La parte de abajo de la página. Veinticinco años releyéndola cada noche sin poder cocinarla. Me faltaba la parte de arriba. Y sobre todo me faltaba otra cosa.
+2148|Y encargue sus tazas. Doscientos cafés, invito yo. Un Belmont paga sus deudas.
+2149|Usted dijo que se leería entre dos. ¿Lo decía de verdad?
+2150|«Quédese su mitad, chef. Venga a leerla con nosotros.»
+2151|Victor. Quédate. La leemos juntos, esta página. Los tres.
+2152|«Ha luchado bien. Su salsa al vino merece un sitio en el cuaderno.»
+2153|… La ha guardado. Con mi nombre.
+2154|La pierna de cordero de siete horas
+2155|«Siete horas. No seis. El tiempo es un ingrediente.»
+2156|Arriba, mis ingredientes. Una gallina, verduras, pan. Nada más. Victor, lee la parte de abajo.
+2157|«Se cocina para todos los que tienen hambre, sin preguntar quiénes son. Añade siempre una silla.» … ¿Eso es todo? ¿No hay técnica? ¿No hay secreto?
+2158|Ese es el secreto, mi pequeño. Querías la receta para ganar un concurso. Solo sirve para llenar una mesa. Así que llenémosla.
+2159|Tú habías guardado una silla para él, en la fiesta. Ya conocías la receta.
+2160|Amplía el salón: al menos 16 plazas sentadas
+2161|Cedo mi mesa para la ocasión. Una vez. No se acostumbre.
+2162|Me la ha guardado cada día, como prometió. Hoy la presto de buena gana.
+2163|Me ha hecho madrugar durante meses para conseguirla. Me ha rejuvenecido.
+2164|Sirve a 110 clientes
+2165|Páseme un delantal. No, ese no, tiene cuadros. … Bueno. Démelo.
+2166|Cobra 7.000 monedas para ofrecer el banquete
+2167|¿Va a gastarse todo eso en dar de comer gratis a la gente? El banco lo desaprueba. Yo traigo el vino.
+2168|Aquí está, entera. Veinticinco años esperando.
+2169|«Se cocina para todos los que tienen hambre, sin preguntar quiénes son. Añade siempre una silla.»
+2170|En portada mañana: «El bistró y el palace cocinan juntos». Nunca pensé que escribiría eso.
+2171|Mis cuarenta cocineros están en el salón. Sirven. No saben llevar tres platos, es una catástrofe. Nunca me había reído tanto.
+2172|Venga. Una última vez, como antes. Abre bien la puerta.
+2173|El banquete: sirve a 120 comensales
+2174|¡El pan ha aguantado! ¡Por los pelos!
+2175|Aguanta 3 avalanchas: entrante, principal, postre
+2176|¡Mi isla flotante se ha acabado la primera! ¡Antes que el postre del señor Belmont! Ha dicho «bien jugado, pequeña».
+2177|Deja encantados a 90 comensales
+2178|Treinta y dos años comiendo aquí. Ha sido el mejor domingo. Y he conocido unos cuantos.
+2179|Me quedo con el palace. Pero los lunes cierra. ¿Podría… venir a cocinar aquí los lunes? Fregaré los platos si hace falta.
+2180|Usted me dijo que ya veríamos quién fregaba en casa de quién. Pues ya está. Ya lo hemos visto.
+2181|Usted me invitó a comer, el primer día. Me ha costado responder.
+2182|El bistró es tuyo, {{N}}. De verdad. Yo tengo una silla en la mesa tres, al lado de Albert, y pienso usarla.
+2183|Última hora: acaba de llegar una carta para usted. Enviada desde Lyon. «Conocí a Odette en 1971. Dicen que anda buscando recetas…». Continuará muy pronto.
+2184|La página en blanco
+2185|«Esta es para ti. Escribe la tuya. — O.»
+2186|Los farolillos se quedaron colgados todo el verano. Nadie tuvo valor para descolgarlos.
+2187|Siempre llega el primero, por costumbre. Ya no hace falta guardarle la mesa: nadie se atrevería a sentarse en ella.
+2188|Tiene su mesa, su servilletero y, desde hace poco, una placa de cobre con su nombre. Dice que le da apuro.
+2189|Le trae el pan al bistró antes que a nadie, cada mañana. Nunca ha mandado una factura por los brioches.
+2190|La panadería ha duplicado su escaparate. En tu pizarra sigue escrito «Pan de Lucien».
+2191|El mercado ha ganado seis puestos. Rosa inspecciona cada caja que entra en tu casa y a veces da un veredicto. Rara vez es negativo.
+2192|«L’Odette» sale con cualquier tiempo. En el casco, el nombre del bistró ya se ha repintado dos veces.
+2193|«L’Odette» vuelve a mediodía en punto. Los viernes, todo el puerto come en tu casa.
+2194|Ha sacado su título. Lo ha colgado en la cocina, al lado de la página de la isla flotante, que nunca devolvió.
+2195|Se ha jubilado del banco. Ahora lleva las cuentas de la fiesta del barrio. Cuadran al céntimo.
+2196|Ha escrito un libro. El último capítulo se titula «Volveremos».
+2197|Los lunes, un chef con tres estrellas friega platos en un bistró de barrio. Canta desafinado. Nadie se atreve a decírselo.
+2198|Mesa tres, al lado de Albert. Lo prueba todo, no dice nada y sonríe cuando cree que nadie la mira.
+2199|Y tú
+2200|En el barrio dicen «el bistró de todos». Nunca le has negado una silla a nadie.
+2201|En el barrio dicen «la gran mesa». Nunca has bajado la cabeza, ni la calidad.
+2202|En el barrio dicen simplemente «nuestra casa». Es el nombre más bonito que puede tener un bistró.
+2203|Tu historia
+2204|=
+2205|Una historia de Fargati Production. Gracias por haber jugado, y por haberte tomado tu tiempo.
+2206|Añade siempre una silla.
+2207|El bistró sigue abierto. Los vecinos seguirán viniendo, y al cuaderno aún le quedan páginas en blanco.
+2208|Jeanne, de Lyon
+2209|Mathis, su nieto
+2210|La famosa carta de Lyon. La he leído yo primero, deformación profesional. Perdón. Bueno, no tanto.
+2211|Esta letra… Jeanne. Jeanne Morel. Hace más de cincuenta años.
+2212|«Mi querida Odette: vendo mi bouchon de la Croix-Rousse. Antes de irme, quiero saber a quién le has dejado tu cocina. Subo a París el mes que viene. Prepárate: sigo siendo igual de exigente. Jeanne.»
+2213|«Escribámosle ahora mismo. Que venga, la puerta está abierta.»
+2214|Tienes razón. Cincuenta años ya bastan. Pásame un bolígrafo… y un sobre de flores. Le encantaban las flores.
+2215|«¿Exigente? Que venga. Le vamos a enseñar lo que vale el bistró.»
+2216|Tú te vas a llevar muy bien con ella. O muy mal. Seguramente las dos cosas.
+2217|Sirve a 110 clientes: el bistró tiene que ir como un reloj
+2218|Trabajábamos juntas en el Petit Canut, en 1969. Pelaba más rápido que yo. Me lo recordaba todas las mañanas.
+2219|Deja encantados a 80 clientes
+2220|¿Jeanne Morel? ¿Una morenita que se reía muy fuerte? Pasó por aquí una vez, en 1971. Buscaba a Odette. No quiso esperar.
+2221|Cobra 8.000 monedas para recibirla como se merece
+2222|¿Una invitada de Lyon? Prevea vino. Mucho. Lo digo por el equilibrio de las cuentas.
+2223|Me fui de Lyon una noche, sin decir nada. Nunca me lo perdonó. Y yo nunca se lo expliqué.
+2224|Viene. Esta vez tendré que decírselo.
+2225|La cervelle de canut
+2226|«Requesón, hierbas, chalota y una buena dosis de mala fe. J.»
+2227|Así que este es el bistró de Odette. Más pequeño que en mis sueños. Y más limpio que en mis pesadillas.
+2228|Abuela, sé amable. ¡Buenos días! Mathis, su nieto. Yo también soy cocinero. Bueno, lo intento. Ella dice que lo intento.
+2229|=
+2230|=
+2231|Hablaremos más tarde. Primero, pruebo. Enséñame tu salón una noche de mucho lío, {{N}}. Y sin hacer trampas.
+2232|¿Eres tú {{el chico|la chica}} que le ganó a Belmont? Ya veremos si aguantas una avalancha de verdad.
+2233|Una avalancha de 300 puntos, bajo la mirada de Jeanne
+2234|Tu camarero lleva tres platos sin temblar. En el Petit Canut, esa era yo. Me llamaban «el pulpo».
+2235|Una racha de 35 sin fallos
+2236|¡Ha sonreído! ¡La he visto! Dirá que no, pero la he visto.
+2237|Alcanza una nota de 4,3 ★
+2238|Está bueno. No se lo digas a nadie. Sobre todo a Odette.
+2239|Bien. Tienes oficio, {{N}}. Odette eligió bien. Siempre eligió bien… salvo sus despedidas.
+2240|Jeanne, déjame explicarte…
+2241|Esta noche no. Esta noche estoy cansada, y he comido bien. Mañana.
+2242|La ensalada lionesa
+2243|«Daditos de tocino, un huevo mollet, pan frotado con ajo y una vinagreta que pica un poco. Como yo. J.»
+2244|Tus cocineros son buenos, pero no han hecho una quenelle en su vida. Se les nota en las muñecas.
+2245|Chef, ha reorganizado toda la cámara frigorífica. Por orden de… no sabemos muy bien. Pero todo está mejor.
+2246|Lo hace en todas partes. En casa, reorganizó el cuartel de bomberos. Le dieron las gracias.
+2247|«Enséñenos, Jeanne. Toda la brigada la escucha.»
+2248|Por fin alguien razonable. Acérquense, pequeños. Empezamos por la mantequilla. Mucha mantequilla.
+2249|«Un concurso: su quenelle contra nuestro plato del día.»
+2250|¿Un concurso? ¿Conmigo? … Me cae bien {{este chico|esta chica}}, Odette. Descaro, y las manos limpias.
+2251|Ten cuidado: le ganó a Belmont.
+2252|Cosecha 8 veces en el huerto: hacen falta hierbas frescas
+2253|¿Hierbas para la lionesa? Te he guardado el cebollino del rincón de la sombra. Solo se lo doy a la gente buena.
+2254|Vende 12 platos del día
+2255|Tu quenelle se tiene en pie, {{N}}. Está un poco pálida. Como Odette en 1970, por las mañanas.
+2256|Sirve a 120 clientes
+2257|La abuela ha dicho «no está mal». En casa, eso es una medalla.
+2258|Odette, ¿te acuerdas de la noche en que hicimos trescientas quenelles para la boda del carnicero?
+2259|Pusiste sal en vez de azúcar en la crema. El novio lloró.
+2260|¡Lloró porque estaba buena!
+2261|«La mantequilla no se discute. La quenelle tampoco. J.»
+2262|En 1971 estaba el gran concurso de los bouchons. El primer premio daba para abrir tu propio restaurante. Jeanne y yo éramos finalistas. Las dos.
+2263|La víspera oí a Jeanne hablando por teléfono, en la cabina de la esquina. Su madre estaba enferma. Hacía falta dinero, mucho. Lloraba.
+2264|Así que cogí el tren nocturno a París. Sin decírselo a nadie. Si yo no me presentaba, ella ganaba. Eso es todo.
+2265|… Y yo, que te he guardado rencor cincuenta años. Gané ese concurso creyendo que me habías tenido miedo.
+2266|«Han perdido cincuenta años. No pierdan ni una noche más.»
+2267|Tienes razón, {{N}}. Ven aquí, mi vieja amiga. Ven aquí.
+2268|«Eran las dos mejores. El concurso nunca supo cuál.»
+2269|Eso lo vamos a saber. Pero mañana. Esta noche, nos abrazamos.
+2270|Consigue 4 estrellas de servicio
+2271|Treinta y dos años conociendo a Odette, y nunca me lo había contado. No me extraña de ella.
+2272|Echa 20 manos en el salón
+2273|La abuela lloró pelando las cebollas. Dice que eran las cebollas. No había cebollas.
+2274|Deja encantados a 90 clientes
+2275|¿Odette renunció a un concurso por una amiga? … Y yo que creía que todo se ganaba. Vuelvo a mis cacerolas. Pensativo.
+2276|Ya no vendo mi bouchon. Se lo doy a Mathis. Pero antes va a aprender aquí, en tu casa, {{N}}. Seis meses. Odette, ¿lo vigilas tú?
+2277|Con mucho gusto. Lo vigilaré como me vigilabas tú: muy de cerca, y criticándolo todo.
+2278|El salchichón en brioche
+2279|«Para Odette, que se fue sin comer. Te lo había guardado. Cincuenta años, se conserva. J.»
+2280|Odette. Tú y yo. Una mesa cada una, el mismo menú. El barrio prueba y decide. Se lo debemos a 1971.
+2281|¿A nuestra edad? … Acepto. Pero mis platos los emplata {{N}}.
+2282|Yo hago de jurado. No he dormido en toda la noche, he releído mis notas. Estuve en el concurso de 1971, ¿sabe? Tenía diecinueve años y un sombrero horrible.
+2283|Irá en portada. «Las dos abuelas de la Croix-Rousse». No. «El combate del siglo». Tampoco… Sigo buscando.
+2284|Aguanta 2 avalanchas: la ronda de Jeanne y luego la de Odette
+2285|Jeanne: una precisión temible. Odette: una generosidad insolente. No puedo pronunciarme. Repito.
+2286|Sirve 30 bebidas: los pots lyonnais corren por las mesas
+2287|¡Un pot lyonnais! Eso aguanta bien el mar. Repetiré lo mismo, grumete.
+2288|Alcanza una nota de 4,4 ★: el barrio vota
+2289|Veredicto: empate perfecto. Por primera vez en mi carrera, me niego a desempatar. Esto no se desempata.
+2290|¡Empate! ¡Cincuenta años para un empate!
+2291|Es el único resultado justo, Jeanne. Siempre hemos estado empatadas.
+2292|Eh… ¿Abuela? El premio de 1971, ¿lo tienes todavía? ¿El gorro dorado?
+2293|Siempre lo he llevado conmigo. No era mío.
+2294|La tarta de pralinés
+2295|«Roja como las mejillas de Odette cuando perdía. Nunca perdía. J.»
+2296|Mi tren sale esta noche. Antes, quiero un último servicio. El más bonito. Me siento en la mesa tres, al lado de Albert. No me regalen nada.
+2297|Le aviso, señora: hablo mucho durante el postre.
+2298|Yo también. Ya veremos quién se rinde primero.
+2299|Chef, empiezo mañana a las seis. La abuela dice que si llego tarde, se enterará desde Lyon. Creo que tiene razón.
+2300|El último servicio de Jeanne: sirve a 130 clientes
+2301|Ha probado mi pan y ha dicho «correcto». Odette dice que es un cumplido. Me cuesta creerlo.
+2302|El servicio más bonito: consigue 5 estrellas
+2303|El delantal de Mathis está colgado al lado del mío. Ya le he enseñado tres palabras de cocina. No puedo repetir ninguna.
+2304|Deja encantados a 95 clientes
+2305|Odette… has hecho buena cocina con tu vida. Y buenas personas.
+2306|Toma, {{N}}. El gorro dorado de 1971. Le correspondía a Odette, y Odette te lo habría dado de todos modos. Así que me salto un paso.
+2307|Tómalo. Y guárdalo bien: ya ha hecho dos veces el Lyon-París.
+2308|Y aquí está mi cuaderno. Las recetas de la Croix-Rousse. Ya era hora de que se reunieran con las de Odette.
+2309|Última hora: un telegrama. Sí, todavía existen. Viene de Marsella, dirigido al «bistró de la receta del domingo». ¿Se lo leo? … Luego. El tren de Jeanne se va.
+2310|La página de Jeanne
+2311|«A Odette, que me dejó ganar. A ti, que nos has reunido. El resto es mantequilla. J.»
+2312|Epílogo · La carta de Lyon
+2313|El tren de las 21:12 salió a su hora. Jeanne dijo adiós con la mano hasta el final del andén, y luego sacó un bocadillo de salchichón en brioche.
+2314|Llama a Odette todos los domingos. Hablan una hora, discuten diez minutos y cuelgan riéndose.
+2315|Ha enmarcado el artículo de Inès, el del empate. Les cuenta a todos sus clientes que ganó ella.
+2316|=
+2317|Llega a las seis menos cinco. Le salieron mal tres quenelles y bien la cuarta. Zoé dice que «no está mal, para ser de Lyon».
+2318|Mesa tres. Los domingos, el teléfono suena a mediodía en punto. Hace como que le molesta, y contesta al primer tono.
+2319|Su libro tiene un capítulo nuevo: «Empate». Es el más corto, y su favorito.
+2320|Encontró su titular, demasiado tarde para la portada: «Cincuenta años de retraso, cero segundos de rencor».
+2321|Ha puesto una quenelle en la carta del palace. La llama «la Jeanne». Nadie se ha atrevido a decirle que ella no está de acuerdo.
+2322|El gorro dorado de 1971 cuelga encima del pase. El día del concurso, lo miraste mucho rato.
+2323|El gorro dorado de 1971 cuelga encima del pase. Nunca te lo pones. Lo miras a menudo.
+2324|Continuará
+2325|Un telegrama espera en la barra, enviado desde Marsella. Empieza por «ODETTE STOP».
+2326|Nine, del Cabanon
+2327|Kader, su sobrino nieto
+2328|¡Un telegrama! El cartero dice que es el primero desde 1998. Ha pedido ver tu cara cuando lo abras.
+2329|Nine… Antoinette Ferraro. El Cabanon, en la cala de los Pescadores, en Marsella. Después de Lyon, en 1971, fue en su casa donde acabé. Un año. El año más bonito de mi vida, y nunca lo he contado.

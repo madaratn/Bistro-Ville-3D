@@ -1,11 +1,14 @@
 /* =========================================================
-   LA LANGUE (v0.99.17-18) : la version anglaise, étape par étape
-   Réglages → Jeu → Langue. En anglais, les textes affichés sont traduits à la volée (dictionnaire
-   de phrases exactes + quelques modèles pour les nombres). L'interface d'abord ; l'histoire suivra.
+   LA LANGUE (v0.99.17-18 : anglais ; v0.99.25 : espagnol)
+   Réglages → Jeu → Langue. Hors du français, les textes affichés sont traduits à la volée (dictionnaire
+   de phrases exactes + quelques modèles pour les nombres) : src/langue_en.js, src/langue_es.js.
    ========================================================= */
-// la langue choisie dans les réglages ; à défaut, dans l'appli Android, celle du téléphone (français sinon anglais)
-const LANG=(()=>{ try{ const v=localStorage.getItem('bv_lang'); if(v==='en'||v==='fr') return v;
- if(typeof APP_CAP!=='undefined'&&APP_CAP){ const n=String(navigator.language||'fr').toLowerCase(); return n.startsWith('fr')?'fr':'en'; } }catch(e){} return 'fr'; })();
+// la langue choisie dans les réglages ; à défaut, dans l'appli Android, celle du téléphone (français, espagnol, sinon anglais)
+const LANGS=['fr','en','es'];
+const LANG=(()=>{ try{ const v=localStorage.getItem('bv_lang'); if(LANGS.includes(v)) return v;
+ if(typeof APP_CAP!=='undefined'&&APP_CAP){ const n=String(navigator.language||'fr').toLowerCase(); return n.startsWith('fr')?'fr':n.startsWith('es')?'es':'en'; } }catch(e){} return 'fr'; })();
+// la langue du dictionnaire : celle du joueur ; en français, celle que contrôle le garde-fou (tools/langue/verif.py), l'anglais par défaut
+const LG_T=LANG!=='fr'?LANG:(()=>{ try{ const v=localStorage.getItem('bv_lgcheck'); if(v==='en'||v==='es') return v; }catch(e){} return 'en'; })();
 const lgN=s=>String(s).replace(/[  ]/g,' ').replace(/’/g,"'").replace(/\s+/g,' ').trim();
 const EN_SRC={
  // barre du bas, boutons de côté, horloge
@@ -51,12 +54,18 @@ const EN_SRC={
  // langue
  'Langue · Language':'Language · Langue'
 };
-const EN=new Map(); for(const k in EN_SRC) EN.set(lgN(k),EN_SRC[k]); try{ for(const k in EN_UI) if(!EN.has(lgN(k))) EN.set(lgN(k),EN_UI[k]); }catch(e){}
+// le dictionnaire de la langue cible (le nom EN date de la v0.99.17, quand l'anglais était seul) : clé = français normalisé
+const EN=new Map();
+if(LG_T==='es'){ try{ for(const k in ES_UI) EN.set(lgN(k),ES_UI[k]); }catch(e){} }
+else { for(const k in EN_SRC) EN.set(lgN(k),EN_SRC[k]); try{ for(const k in EN_UI) if(!EN.has(lgN(k))) EN.set(lgN(k),EN_UI[k]); }catch(e){} }
 const LG_NUM=/\d+(?:[ .,]\d+)*/g;
 const EN_VAL=new Set(); for(const v of EN.values()) EN_VAL.add(lgN(v).replace(LG_NUM,'#'));
-const LG_FOR={'mon club de bridge':'my bridge club','mes ouvriers du fournil':'my bakery workers','les gens du marché':'the market folks',"l'équipage":'my crew','la réunion de la banque':'the bank meeting','la rédaction de la Gazette':'the Gazette newsroom','un dîner que je ne peux pas rater':'a dinner I can’t miss','le goûter de ma classe':'my class’s snack time','mes vieilles copines':'my old friends','ma brigade. Ne le répétez pas':'my brigade. Don’t tell anyone'};
+const LG_FOR_EN={'mon club de bridge':'my bridge club','mes ouvriers du fournil':'my bakery workers','les gens du marché':'the market folks',"l'équipage":'my crew','la réunion de la banque':'the bank meeting','la rédaction de la Gazette':'the Gazette newsroom','un dîner que je ne peux pas rater':'a dinner I can’t miss','le goûter de ma classe':'my class’s snack time','mes vieilles copines':'my old friends','ma brigade. Ne le répétez pas':'my brigade. Don’t tell anyone'};
+const LG_FOR_ES={'mon club de bridge':'mi club de bridge','mes ouvriers du fournil':'los panaderos de mi obrador','les gens du marché':'la gente del mercado',"l'équipage":'mi tripulación','la réunion de la banque':'la reunión del banco','la rédaction de la Gazette':'la redacción de la Gaceta','un dîner que je ne peux pas rater':'una cena que no me puedo perder','le goûter de ma classe':'la merienda de mi clase','mes vieilles copines':'mis amigas de siempre','ma brigade. Ne le répétez pas':'mi brigada. No se lo digas a nadie'};
+const LG_FOR=LG_T==='es'?LG_FOR_ES:LG_FOR_EN;
 const lgFor=x=>LG_FOR[x]||x, lgDish=x=>lgName(x);
-const LG_MOIS={janvier:'January','février':'February',mars:'March',avril:'April',mai:'May',juin:'June',juillet:'July','août':'August',septembre:'September',octobre:'October',novembre:'November','décembre':'December'};
+const LG_MOIS=LG_T==='es'?{janvier:'enero','février':'febrero',mars:'marzo',avril:'abril',mai:'mayo',juin:'junio',juillet:'julio','août':'agosto',septembre:'septiembre',octobre:'octubre',novembre:'noviembre','décembre':'diciembre'}
+ :{janvier:'January','février':'February',mars:'March',avril:'April',mai:'May',juin:'June',juillet:'July','août':'August',septembre:'September',octobre:'October',novembre:'November','décembre':'December'};
 const EN_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici demain soir, pour (.+)\. (?:Tu peux|Vous pouvez) me faire ça \?$/,(m,n,d,f)=>`Tell me… I’d need ${n} “${lgDish(d)}” by tomorrow evening, for ${lgFor(f)}. Can you do that for me?`],
  [/^J'ai un service à (?:te|vous) demander : (\d+) « (.+?) », à livrer demain soir au plus tard\. C'est pour (.+)\.$/,(m,n,d,f)=>`I have a favour to ask: ${n} “${lgDish(d)}”, to deliver by tomorrow evening at the latest. It’s for ${lgFor(f)}.`],
  [/^C'est pour (.+)\. (\d+) « (.+?) », d'ici demain soir : c'est faisable \?$/,(m,f,n,d)=>`It’s for ${lgFor(f)}. ${n} “${lgDish(d)}” by tomorrow evening: can you do it?`],
@@ -64,7 +73,30 @@ const EN_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici dema
  [/^(.+?) (\d+) clients? servis? en terrasse(?:, dont (\d+) aujourd'hui)?\.$/,(m,w,n,t)=>`${lgAny(w)} ${n} customer${n==='1'?'':'s'} served on the terrace${t?`, ${t} of them today`:''}.`],
  [/^(.+) adore ! \+(\d+)$/,(m,a,n)=>`${lgName(a)} loves it! +${n}`],
  [/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'Today\u2019s weather: '+({'grand soleil':'sunny','quelques nuages':'a few clouds','pluie':'rain'})[a]+'. '+(EN.get(lgN(b))||b)],
- [/^Le jeu fait comme si on était le (\d+)(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\.$/,(m,n,mo)=>`The game pretends it’s ${LG_MOIS[mo]} ${n}.`]];
+ [/^Le jeu fait comme si on était le (\d+)(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\.$/,(m,n,mo)=>`The game pretends it’s ${LG_MOIS[mo]} ${n}.`],
+ // « Précédemment… » : le résumé de la partie, assemblé à la volée
+ [/^« (.+?) » · saison (\d+), « (.+?) »\. Chapitre (\d+) : (.+?)\. (.+?)(?: Là où tu en étais : (.+)\.)?$/,(m,nm,sa,se,ch,t,sub,g)=>`“${nm}” · season ${sa}, “${lgAny(se)}”. Chapter ${ch}: ${lgAny(t)}. ${lgAny(sub)}${g?' Where you left off: '+lgLow(lgAny(lgCap(g)))+'.':''}`],
+ [/^(.+?) a pris sa retraite\.(?: (.+))?$/,(m,nm,r)=>`${nm} has retired.${r?' '+lgAny(r):''}`],
+ [/^Ligue (.+?) : \+([\d  .]+) pièces, \+(\d+) énergie\.$/,(m,l,n,e)=>`${lgAny(l)} league: +${lgNum(n)} coins, +${e} energy.`],
+ [/^([Tt])enu par ([^·]+)$/,(m,t,nm)=>(t==='T'?'Run by ':'run by ')+nm],
+ [/^Plus que ([\d  .,]+)(?: ([^·]+))?$/,(m,n,u)=>`Just ${lgNum(n)} more${u?' '+lgAny(u):''}`],
+ [/^(Commis|Apprenti|Chef de rang|Sous-chef|Chef|Chef étoilé|Grand chef|Légende du quartier|Légende de Paris|Immortel) à ([\d  .]+)$/,(m,r,n)=>`${lgAny(r)} at ${lgNum(n)}`]];
+const ES_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici demain soir, pour (.+)\. (?:Tu peux|Vous pouvez) me faire ça \?$/,(m,n,d,f)=>`Oye… Me harían falta ${n} «${lgDish(d)}» para mañana por la noche, para ${lgFor(f)}. ¿Me lo puedes preparar?`],
+ [/^J'ai un service à (?:te|vous) demander : (\d+) « (.+?) », à livrer demain soir au plus tard\. C'est pour (.+)\.$/,(m,n,d,f)=>`Tengo que pedirte un favor: ${n} «${lgDish(d)}», para entregar mañana por la noche como muy tarde. Es para ${lgFor(f)}.`],
+ [/^C'est pour (.+)\. (\d+) « (.+?) », d'ici demain soir : c'est faisable \?$/,(m,f,n,d)=>`Es para ${lgFor(f)}. ${n} «${lgDish(d)}» para mañana por la noche: ¿se puede?`],
+ [/^Presque ! (.+)$/,(m,a)=>'¡Casi! '+lgAny(a)],
+ [/^(.+?) (\d+) clients? servis? en terrasse(?:, dont (\d+) aujourd'hui)?\.$/,(m,w,n,t)=>`${lgAny(w)} ${n} cliente${n==='1'?'':'s'} servido${n==='1'?'':'s'} en la terraza${t?`, ${t} de ellos hoy`:''}.`],
+ [/^(.+) adore ! \+(\d+)$/,(m,a,n)=>`¡A ${lgName(a)} le encanta! +${n}`],
+ [/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'El tiempo de hoy: '+({'grand soleil':'sol radiante','quelques nuages':'algunas nubes','pluie':'lluvia'})[a]+'. '+(EN.get(lgN(b))||b)],
+ [/^Le jeu fait comme si on était le (\d+)(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\.$/,(m,n,mo)=>`El juego hace como si fuera el ${n} de ${LG_MOIS[mo]}.`],
+ [/^« (.+?) » · saison (\d+), « (.+?) »\. Chapitre (\d+) : (.+?)\. (.+?)(?: Là où tu en étais : (.+)\.)?$/,(m,nm,sa,se,ch,t,sub,g)=>`«${nm}» · temporada ${sa}, «${lgAny(se)}». Capítulo ${ch}: ${lgAny(t)}. ${lgAny(sub)}${g?' Donde lo dejaste: '+lgLow(lgAny(lgCap(g)))+'.':''}`],
+ [/^(.+?) a pris sa retraite\.(?: (.+))?$/,(m,nm,r)=>`${nm} se ha jubilado.${r?' '+lgAny(r):''}`],
+ [/^Ligue (.+?) : \+([\d  .]+) pièces, \+(\d+) énergie\.$/,(m,l,n,e)=>`Liga ${lgAny(l)}: +${lgNum(n)} monedas, +${e} de energía.`],
+ [/^([Tt])enu par ([^·]+)$/,(m,t,nm)=>(t==='T'?'Llevado por ':'llevado por ')+nm],
+ [/^Plus que ([\d  .,]+)(?: ([^·]+))?$/,(m,n,u)=>`Solo faltan ${lgNum(n)}${u?' '+lgAny(u):''}`],
+ [/^(Commis|Apprenti|Chef de rang|Sous-chef|Chef|Chef étoilé|Grand chef|Légende du quartier|Légende de Paris|Immortel) à ([\d  .]+)$/,(m,r,n)=>`${lgAny(r)} a los ${lgNum(n)}`]];
+const LG_RX=LG_T==='es'?ES_RX:EN_RX;
+const lgCap=x=>x.charAt(0).toUpperCase()+x.slice(1), lgLow=x=>x.charAt(0).toLowerCase()+x.slice(1);
 // une phrase connue, ou connue à des nombres près (# dans le dictionnaire)
 // les noms (plats, ingrédients, voisins) deviennent @ : « @ a adoré : +# pièces, +# @. »
 let LG_NRE=null;
@@ -76,56 +108,59 @@ const lgName=x=>{ const r=EN.get(lgN(x)); return r===undefined?x:r; };
 function lgLook(k){ let r=EN.get(k); if(r!==undefined) return r;
  if(/\d/.test(k)){ const nums=[]; const t=EN.get(k.replace(LG_NUM,m=>(nums.push(m),'#'))); if(t!==undefined){ let i=0; return t.replace(/#/g,()=>lgNum(nums[i++]??'')); } }
  const re=lgNames(); if(re){ const caps=[], nums=[]; const t=k.replace(re,m=>(caps.push(m),'@')); if(caps.length){ const t2=t.replace(LG_NUM,m=>(nums.push(m),'#')); const v=EN.get(t2); if(v!==undefined){ let i=0,j=0; return v.replace(/[#@]/g,c=>c==='#'?lgNum(nums[i++]??''):lgName(caps[j++]??'')); } } }
- if(k.includes('ma grande')) return lgLook(k.replace(/ma grande/g,'mon grand'));
- for(const [rx,rep] of EN_RX){ if(rx.test(k)) return k.replace(rx,rep); }
+ if(k.includes('ma grande')){ const r=lgLook(k.replace(/ma grande/g,'mon grand')); return r&&LG_T==='es'?r.replace(/\bmi niño\b/g,'mi niña').replace(/\bMi niño\b/g,'Mi niña'):r; }   // en espagnol, Odette dit « mi niño » ou « mi niña »
+ for(const [rx,rep] of LG_RX){ if(rx.test(k)) return k.replace(rx,rep); }
  return undefined; }
 // un morceau qu'on peut laisser tel quel : sans lettres, déjà en anglais, un prénom, un sigle
-const lgKeep=p=>!/[A-Za-zÀ-ÿ]/.test(p)||EN_VAL.has(p.replace(LG_NUM,'#'))||/^[A-ZÀ-Ý][a-zà-ÿ'’-]+$/.test(p)||/^[A-Z0-9]{2,4}$/.test(p);
+const lgKeep=p=>!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(p)||EN_VAL.has(p.replace(LG_NUM,'#'))||/^[A-ZÀ-Ý][a-zà-ÿ'’-]+$/.test(p)||/^[A-Z0-9]{2,4}$/.test(p)||/^\[[^\]]{1,8}\]$/.test(p);
 function lgPart(p,d){ const r=lgLook(p); if(r!==undefined) return r; if(lgKeep(p)) return p; return lgComp(p,d+1); }
 // les textes composés : « Adore : Curry épicé », « Le Vieux-Port · MAR », « Truffe noire ×2 », « Rayan, apprenti »…
 function lgComp(k,d){ if(d>3) return undefined; let m;
- const join=(parts,sep)=>{ const out=[]; for(const p of parts){ const r=lgPart(p,d); if(r===undefined) return undefined; out.push(r); } const t=out.join(sep); return t!==parts.join(sep)?t:undefined; };
+ const join=(parts,sep)=>{ const out=[]; for(const p of parts){ const r=lgPart(p,d); if(r===undefined) return undefined; out.push(r); } return out.join(sep); };   // tout est connu : traduit, ou identique (en espagnol, « Tomate » reste « Tomate »)
  if(k.includes(' · ')) return join(k.split(' · '),' · ');
- if((m=k.match(/^([·♥✓✗•] )(.+)$/))){ const r=lgPart(m[2],d); return r!==undefined&&r!==m[2]?m[1]+r:undefined; }
- if((m=k.match(/^(.+?) : (.+)$/))){ const a=lgPart(m[1],d), b=lgPart(m[2],d); if(a!==undefined&&b!==undefined&&(a!==m[1]||b!==m[2])) return a+': '+b; }
- if((m=k.match(/^(.+) \(([^()]+)\)$/))){ const a=lgPart(m[1],d), b=lgPart(m[2],d); if(a!==undefined&&b!==undefined&&(a!==m[1]||b!==m[2])) return a+' ('+b+')'; }
- if((m=k.match(/^(.+) (×\d+|\d+ ?\/ ?\d+)$/))){ const a=lgPart(m[1],d); if(a!==undefined&&a!==m[1]) return a+' '+m[2]; }
+ if((m=k.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+ )(.+)$/u))){ const r=lgLook(m[2]); if(r!==undefined) return m[1]+r; const c=lgComp(m[2],d+1); return c===undefined?undefined:m[1]+c; }
+ if((m=k.match(/^([·♥✓✗•] )(.+)$/))){ const r=lgPart(m[2],d); return r!==undefined?m[1]+r:undefined; }
+ if((m=k.match(/^(.+?) : (.+)$/))){ const a=lgPart(m[1],d), b=lgPart(m[2],d); if(a!==undefined&&b!==undefined) return a+': '+b; }
+ if((m=k.match(/^(.+) \(([^()]+)\)$/))){ const a=lgPart(m[1],d), b=lgPart(m[2],d); if(a!==undefined&&b!==undefined) return a+' ('+b+')'; }
+ if((m=k.match(/^(.+) (×\d+|\d+ ?\/ ?\d+|[+−-]\d+(?:[  ,.]\d+)*)$/))){ const a=lgPart(m[1],d); if(a!==undefined) return a+' '+m[2]; }   // « Épongé ! +3 », « Truffe noire ×2 »
  if(k.length<42&&k.includes(', ')) return join(k.split(', '),', ');
  return undefined; }
 function lgAny(x){ const r=lgLook(x); if(r!==undefined) return r; const c=lgComp(x,1); return c===undefined?x:c; }
 const LGC=new Map();
-// les nombres à l'anglaise : 2 210 → 2,210 ; 4,3 → 4.3
-const lgNum=m=>/^\d+,\d{1,2}$/.test(m)?m.replace(',','.'):m.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g,'$1,');
-function lgTr(s){ if(LANG!=='en'||!s) return null;
- if(!/[A-Za-zÀ-ÿ]/.test(s)){ const t=s.trim(); if(/^[+−-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+$|^\d+,\d$/.test(t)){ const r=s.replace(t,lgNum(t)); return r!==s?r:null; } return null; }
+// les nombres : à l'anglaise 2 210 → 2,210 et 4,3 → 4.3 ; à l'espagnole 2 210 → 2.210 et 4,3 reste 4,3
+const lgNum=LG_T==='es'?m=>m.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g,'$1.'):m=>/^\d+,\d{1,2}$/.test(m)?m.replace(',','.'):m.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g,'$1,');
+function lgTr(s){ if(LANG==='fr'||!s) return null;
+ if(!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(s)){ const r=s.replace(/(^|[^\d,.])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+,\d)(?![\d])/g,(m,a,n)=>a+lgNum(n)); return r!==s?r:null; }   // « 5 311 / 20 000 » → 5,311 / 20,000
  const k=lgN(s); if(!k) return null;
  let r=LGC.get(k); if(r===undefined){ r=lgLook(k); if(r===undefined) r=lgComp(k,0); if(r===undefined||r===k) r=null; if(LGC.size>6000) LGC.clear(); LGC.set(k,r); }
  if(r===null) return null; const lead=s.match(/^\s*/)[0], tail=s.match(/\s*$/)[0]; return lead+r+tail; }
 // quelques mots changent de sens selon l'endroit : l'onglet « Partie » des réglages (sauvegarde, nouvelle partie)
-const EN_TABV={partie:'Progress'};
-function lgCtx(x){ const p=x.parentElement; if(p&&p.dataset&&p.dataset.a==='tab'&&EN_TABV[p.dataset.v]&&LANG==='en') return EN_TABV[p.dataset.v]; return null; }
+const EN_TABV=LG_T==='es'?{}:{partie:'Progress'};   // en espagnol, « Juego » et « Partida » se distinguent d'eux-mêmes
+function lgCtx(x){ const p=x.parentElement; if(p&&p.dataset&&p.dataset.a==='tab'&&EN_TABV[p.dataset.v]&&LANG!=='fr') return EN_TABV[p.dataset.v]; return null; }
 function lgNode(n){ if(n.nodeType===3){ if(n.parentElement&&n.parentElement.closest('[translate="no"]')) return; const c=lgCtx(n); if(c){ if(n.nodeValue!==c) n.nodeValue=c; return; } const r=lgTr(n.nodeValue); if(r!==null&&r!==n.nodeValue) n.nodeValue=r; return; }
  if(n.nodeType!==1||n.closest&&n.closest('script,style,svg,[translate="no"]')) return;
  const lgAt=e=>{ for(const a of ['aria-label','placeholder','title']){ const v=e.getAttribute&&e.getAttribute(a); if(v){ const r=lgTr(v); if(r!==null) e.setAttribute(a,r); } } };
  lgAt(n); if(n.querySelectorAll) n.querySelectorAll('[placeholder],[aria-label],[title]').forEach(lgAt);
  if(n.closest&&n.closest('textarea,input')) return;
  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); let t; const L=[]; while((t=w.nextNode())) L.push(t); for(const x of L){ if(x.parentElement&&x.parentElement.closest('[translate="no"]')) continue; const c=lgCtx(x); if(c){ if(x.nodeValue!==c) x.nodeValue=c; continue; } const r=lgTr(x.nodeValue); if(r!==null&&r!==x.nodeValue) x.nodeValue=r; } }
-if(LANG==='en'){ try{ document.documentElement.lang='en';
+if(LANG!=='fr'){ try{ document.documentElement.lang=LANG;
  const mo=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') lgNode(m.target); else for(const n of m.addedNodes) lgNode(n); } });
  const go=()=>{ lgNode(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); };
  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go);
 }catch(e){ console.warn(e); } }
 // ce qui sort du jeu (notifications, partage) : traduit aussi
-if(LANG==='en'){ const T=x=>{ try{ const r=lgTr(x); return r===null?x:r; }catch(e){ return x; } };
+if(LANG!=='fr'){ const T=x=>{ try{ const r=lgTr(x); return r===null?x:r; }catch(e){ return x; } };
  try{ if(typeof APP_CAP!=='undefined'&&APP_CAP&&typeof APP_CAP.nativePromise==='function'){ const np=APP_CAP.nativePromise.bind(APP_CAP);
   APP_CAP.nativePromise=function(plugin,method,o){ try{ if(o&&plugin==='LocalNotifications'){ if(Array.isArray(o.notifications)) o=Object.assign({},o,{notifications:o.notifications.map(n=>Object.assign({},n,n.title?{title:T(n.title)}:{},n.body?{body:T(n.body)}:{}))}); if(o.name||o.description) o=Object.assign({},o,o.name?{name:T(o.name)}:{},o.description?{description:T(o.description)}:{}); }
    else if(o&&plugin==='Share') o=Object.assign({},o,o.title?{title:T(o.title)}:{},o.text?{text:T(o.text)}:{},o.dialogTitle?{dialogTitle:T(o.dialogTitle)}:{}); }catch(e){} return np(plugin,method,o); }; } }catch(e){}
  try{ if(navigator.share){ const ns=navigator.share.bind(navigator); navigator.share=function(d){ try{ if(d) d=Object.assign({},d,d.title?{title:T(d.title)}:{},d.text?{text:T(d.text)}:{}); }catch(e){} return ns(d); }; } }catch(e){} }
-// les répliques déjà traduites s'écrivent directement en anglais (pas de bascule en fin de ligne)
-if(LANG==='en'){ const f=scT; scT=function(s){
+// les répliques déjà traduites s'écrivent directement dans la langue du joueur (pas de bascule en fin de ligne)
+if(LANG!=='fr'){ const LG_DEAR=LANG==='es'?['mi niño','mi niña']:['my dear','my dear']; const f=scT; scT=function(s){
  // d'abord le texte brut ({{N}} et {{il|elle}} encore en place), puis le texte final
- try{ const raw=String(s), t=EN.get(lgN(raw)); if(t!==undefined&&t!==raw) return f.call(this,t).replace(/\bmon grand\b|\bma grande\b/g,'my dear'); }catch(e){}
+ try{ const raw=String(s), t=EN.get(lgN(raw)); if(t!==undefined&&t!==raw) return f.call(this,t).replace(/\bmon grand\b/g,LG_DEAR[0]).replace(/\bma grande\b/g,LG_DEAR[1]); }catch(e){}
  const r=f.apply(this,arguments); try{ const t=lgTr(r); return t===null?r:t; }catch(e){ return r; } }; }
-function langHTML(){ return `<h3>Langue · Language</h3><div class="avB"><button class="b${LANG==='fr'?'':' alt'}" data-a="lang" data-v="fr" translate="no">Français</button><button class="b${LANG==='en'?'':' alt'}" data-a="lang" data-v="en">English</button></div><p class="sub">${LANG==='en'?'The whole game, story included, is in English. Spotted a mistake? Tell us in “Your feedback”.':'Tout le jeu, histoire comprise, existe en anglais. Une coquille ? Dis-le dans « Ton avis ».'}</p>`; }
-ACT.lang=v=>{ if(v!=='fr'&&v!=='en') return; try{ localStorage.setItem('bv_lang',v); save(); }catch(e){} location.reload(); };
+function langHTML(){ const B=(v,l)=>`<button class="b${LANG===v?'':' alt'}" data-a="lang" data-v="${v}" translate="no">${l}</button>`;
+ const sub={fr:'Tout le jeu, histoire comprise, existe en anglais et en espagnol. Une coquille ? Dis-le dans « Ton avis ».',en:'The whole game, story included, is in English. Spotted a mistake? Tell us in “Your feedback”.',es:'Todo el juego, historia incluida, está en español. ¿Has visto un error? Dínoslo en «Tu opinión».'}[LANG];
+ return `<h3 translate="no">Langue · Language · Idioma</h3><div class="avB">${B('fr','Français')}${B('en','English')}${B('es','Español')}</div><p class="sub" translate="no">${sub}</p>`; }
+ACT.lang=v=>{ if(!LANGS.includes(v)) return; try{ localStorage.setItem('bv_lang',v); save(); }catch(e){} location.reload(); };
 { const f=optGameHTML; optGameHTML=function(){ return langHTML()+f(); }; }

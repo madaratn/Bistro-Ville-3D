@@ -1,23 +1,30 @@
 """Garde-fou de la version anglaise : signale tout texte français affiché sans traduction.
 
-  python3 tools/langue/verif.py          (depuis la racine du projet)
+  python3 tools/langue/verif.py          (depuis la racine du projet ; anglais)
+  python3 tools/langue/verif.py es       (espagnol)
 
 1. construit le jeu en mode debug ;
 2. extrait les textes du code (textes.py) et vérifie, dans le jeu, que chacun a sa traduction
    (dictionnaire exact, gabarits # et @, textes composés) ;
 3. ouvre toutes les fenêtres sur une partie de test et relève ce qui s'affiche encore en français ;
 4. parcourt toute l'histoire (chapitres, choix, épilogues).
-5. rejoue chaque fête de l'année (et Noël) en aperçu : bouton, accueil, fenêtre et réglages.
-Sortie : la liste des manques (aussi dans tools/langue/manquants.json) ; code 1 s'il en reste.
+5. rejoue chaque fête de l'année (et Noël) en aperçu : bouton, accueil, fenêtre et réglages ;
+6. joue quelques journées en accéléré et relève tout ce qui passe à l'écran (bulles, messages, scènes, choix).
+   Durée : VERIF_PARTIE secondes (90 par défaut, 0 pour sauter cette passe).
+Sortie : la liste des manques (aussi dans tools/langue/manquants.json, ou manquants-es.json) ; code 1 s'il en reste.
 Les textes volontairement en français (noms propres, « Français ») vont dans tools/langue/ignore.txt.
 Nécessite Playwright et Chrome (variable CHROME), comme les autres tests du dossier tools.
 """
-import asyncio, json, os, re, subprocess, sys
+import asyncio, json, os, re, subprocess, sys, time
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.abspath(os.path.join(ICI, '..', '..'))
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 DBG = os.environ.get('VERIF_OUT', '/tmp/verif_langue.html')
+LANGUE = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('en', 'es') else 'en'
+# le jeu reste en français ; le dictionnaire contrôlé est celui de LANGUE (src/langue.js lit bv_lgcheck)
+LS_LANGUE = "localStorage.setItem('bv_lgcheck','%s');" % LANGUE
+PARTIE_S = int(os.environ.get('VERIF_PARTIE', '90'))   # secondes de partie jouée en accéléré (5e passe)
 
 def norm(s):
     return re.sub(r'\s+', ' ', s.replace(' ', ' ').replace(' ', ' ').replace('’', "'")).strip()
@@ -29,7 +36,7 @@ def main():
         print(r.stdout[-2000:], r.stderr[-2000:]); sys.exit(2)
     # le script du jeu tel qu'il est assemblé (correctifs compris), sans le dictionnaire lui-même
     main = open(os.path.join(RACINE, 'build', 'main.js'), encoding='utf-8').read()
-    for f in ('langue_en.js', 'langue.js'):
+    for f in ('langue_en.js', 'langue_es.js', 'langue.js'):
         main = main.replace(open(os.path.join(RACINE, 'src', f), encoding='utf-8').read(), '')
     tmp = os.path.join('/tmp', 'verif_langue_main.js')
     open(tmp, 'w', encoding='utf-8').write(main)
@@ -47,20 +54,26 @@ def main():
     for cle, L in res.items():
         L2 = [x for x in L if norm(x[0]) not in ignore and norm(x[0]).replace('#', '') != '']
         manques[cle] = L2
-    json.dump(manques, open(os.path.join(ICI, 'manquants.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(manques, open(os.path.join(ICI, 'manquants.json' if LANGUE == 'en' else 'manquants-%s.json' % LANGUE), 'w'), ensure_ascii=False, indent=1)
+    print('langue contrôlée :', {'en': 'anglais', 'es': 'espagnol'}[LANGUE])
     total = sum(len(v) for v in manques.values())
-    noms = {'code': 'textes du code', 'fenetres': 'fenêtres ouvertes', 'histoire': 'histoire', 'fetes': 'fêtes en aperçu'}
+    noms = {'code': 'textes du code', 'fenetres': 'fenêtres ouvertes', 'histoire': 'histoire', 'fetes': 'fêtes en aperçu', 'partie': 'partie jouée'}
     for cle, L in manques.items():
         print(f'{noms.get(cle, cle)} : {len(L)} sans traduction')
         for t, src in L[:400]:
             print('   ', src[:14].ljust(14), '|', t[:160])
-    print('OK : tout est traduit.' if total == 0 else f'{total} texte(s) à traduire (détail : tools/langue/manquants.json).')
+    print('OK : tout est traduit.' if total == 0 else f'{total} texte(s) à traduire (détail : tools/langue/' + ('manquants.json' if LANGUE == 'en' else 'manquants-%s.json' % LANGUE) + ').')
     sys.exit(0 if total == 0 else 1)
 
-JS_STATIQUE = r"""(L)=>{ const miss=[]; for(const [t,f] of L){ const k=lgN(t);
-  if(EN.get(k)!==undefined||lgLook(k)!==undefined||lgComp(k,0)!==undefined) continue;
-  if(k.includes('#')){ const k2=k.replace(/#/g,'@'); if(EN.get(k2)!==undefined) continue;
-   let ok=false; const n=(k.match(/#/g)||[]).length; for(let m=1;m<(1<<Math.min(n,6))&&!ok;m++){ let i=0; const k3=k.replace(/#/g,()=>((m>>(i++))&1)?'@':'#'); if(EN.get(k3)!==undefined) ok=true; } if(ok) continue; }
+JS_STATIQUE = r"""(L)=>{ const miss=[];
+ const ok=k=>{ if(EN.get(k)!==undefined||lgLook(k)!==undefined||lgComp(k,0)!==undefined) return true;
+  if(k.includes('#')){ if(EN.get(k.replace(/#/g,'@'))!==undefined) return true;
+   const n=(k.match(/#/g)||[]).length; for(let m=1;m<(1<<Math.min(n,6));m++){ let i=0; const k3=k.replace(/#/g,()=>((m>>(i++))&1)?'@':'#'); if(EN.get(k3)!==undefined) return true; } }
+  return false; };
+ for(const [t,f] of L){ const k=lgN(t); if(ok(k)) continue;
+  // à l'écran, un titre de fenêtre perd son pictogramme ; un ${…} collé au texte n'y ajoute qu'un morceau facultatif
+  const v=[k.replace(/^[^A-Za-zÀ-ÿ0-9«“"(¿¡#]+\s/,''), k.replace(/^#+(?=[A-Za-zÀ-ÿ])/,'').replace(/(?<=[^\s#])#+$/,'').replace(/(?<=[A-Za-zÀ-ÿ.)])#+(?=[.,;:!?]| )/g,'')].map(x=>x.trim()).filter(x=>x&&x!==k);
+  if(v.some(ok)) continue;
   miss.push([t,f]); } return miss; }"""
 
 JS_FENETRES = r"""()=>{ storyRecap.done=1; state.rap=0; state.n96=1; state.n97=1; state.n99=1; state.saga5=1; state.saga6=1; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){};
@@ -68,6 +81,8 @@ JS_FENETRES = r"""()=>{ storyRecap.done=1; state.rap=0; state.n96=1; state.n97=1
  const out=new Map(); const add=(t,src)=>{ if(!t) return; const k=lgN(t); if(!k||!/[A-Za-zÀ-ÿ]{2}/.test(k)) return; if(EN.get(k)!==undefined||lgLook(k)!==undefined||lgComp(k,0)!==undefined) return; const k2=k.replace(LG_NUM,'#'); if(!out.has(k2)) out.set(k2,src); };
  const walk=(root,src)=>{ if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentElement&&n.parentElement.closest('script,style,svg,[translate="no"]')) continue; add(n.nodeValue,src);} root.querySelectorAll('[aria-label],[placeholder],[title]').forEach(e=>{ for(const a of ['aria-label','placeholder','title']){ const v=e.getAttribute(a); if(v) add(v,src+'@'+a); } }); };
  walk(document.body,'hud');
+ try{ rParts.rep=Math.max(rParts.rep||0,1); }catch(e){}   // la ligne « Réputation » de la note ne s'affiche qu'avec un malus
+ try{ const A=state.ax||(state.ax={h:0,p:0}); A.h=Math.max(A.h||0,2); A.p=Math.max(A.p||0,1); }catch(e){}   // « Tes réponses comptent » avec ses bonus
  for(const p of Object.keys(PANELS)){ if(['scene','scenes','stall','rapask','belmenu','showlist'].includes(p)) continue; const tabs=(typeof TABS!=='undefined'&&TABS[p])?TABS[p].map(t=>t[0]):[null]; for(const t of tabs){ try{ openPanel(p,t); walk(document.querySelector('#modal'),p+(t?':'+t:'')); }catch(e){ out.set('ERR '+p+':'+t+' '+e.message,'err'); } } }
  for(const t of ['img','son','confort','jeu','partie']){ try{ openPanel('settings',t); walk(document.querySelector('#modal'),'settings:'+t); }catch(e){} }
  closeModal(); return [...out.entries()]; }"""
@@ -76,6 +91,24 @@ JS_HISTOIRE = r"""()=>{ const miss=[]; const seen=new Set(); const walk=(v,d)=>{
  walk(SAGA,0); walk(NB,0); walk(SAGA_SEASONS,0); try{ for(const q of QUIZ){ for(const x of [q[0],...q[1]]){ const k=lgN(String(x)); if(/[A-Za-zÀ-ÿ]{2}/.test(k)&&EN.get(k)===undefined&&lgLook(k)===undefined) miss.push([x,'quiz']); } } }catch(e){}
  for(const f of ['storyEpilogue','storyEpilogue5','storyEpilogue6','storyEpilogue7','storyEpilogue8']){ try{ if(typeof window[f]==='function'||eval('typeof '+f)==='function') walk(eval(f)(),0); }catch(e){} }
  return miss; }"""
+
+JS_PARTIE = r"""()=>{ storyRecap.done=0; achBanner=function(){}; achNudge=function(){};
+ window.__miss=new Map(); window.__src='jeu';
+ const add=(t)=>{ if(!t||typeof t!=='string') return; const k=lgN(t); if(!k||!/[A-Za-zÀ-ÿ]{2}/.test(k)) return; if(EN.get(k)!==undefined||lgLook(k)!==undefined||lgComp(k,0)!==undefined) return; const kn=k.replace(/mon grand|ma grande/g,'{{N}}'); if(kn!==k&&(EN.get(kn)!==undefined||lgLook(kn)!==undefined)) return; const k2=k.replace(LG_NUM,'#'); if(!window.__miss.has(k2)) window.__miss.set(k2,window.__src); };
+ const skip='script,style,svg,[translate="no"],.scTxt,.scR,textarea,input';
+ const chk=(n)=>{ if(!n) return; if(n.nodeType===3){ const e=n.parentElement; if(e&&e.closest(skip)) return; add(n.nodeValue); return; } if(n.nodeType!==1||n.closest(skip)) return; const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); let x; while((x=w.nextNode())){ if(x.parentElement&&x.parentElement.closest(skip)) continue; add(x.nodeValue); } for(const e of [n,...n.querySelectorAll('[aria-label],[placeholder],[title]')]){ for(const a of ['aria-label','placeholder','title']){ const v=e.getAttribute&&e.getAttribute(a); if(v) add(v); } } };
+ new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData'||m.type==='attributes') chk(m.target); else for(const n of m.addedNodes) chk(n); } }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
+ // les répliques des scènes : vérifiées entières, avant la machine à écrire
+ const sp=scenePlay; scenePlay=function(o){ try{ const old=window.__src; window.__src='scène'; if(o.title) add(o.title); for(const l of (o.lines||[])){ if(!Array.isArray(l)) continue; if(l[0]==='?'){ for(const op of (l[2]||[])) if(Array.isArray(op)){ add(op[0]); if(op[1]&&op[1].tag) add(op[1].tag); } } else for(const x of l.slice(1)) if(typeof x==='string'&&/\s/.test(x)) add(x); } window.__src=old; }catch(e){} return sp.apply(this,arguments); };
+ window.__tick=function(){
+  if(scOn){ let g=0; while(scOn&&g++<90){ if(scOn.wait==='ask'){ const O=scOn.ask[2]; let i=Math.floor(Math.random()*O.length); if(scCost(O[i][1])>state.coins) i=(i+1)%O.length; scPick(i); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } }
+  else if(ui.panel){ window.__src='fenêtre:'+ui.panel; closeModal(); window.__src='jeu'; }
+  else { const s2=storyStep(); if(s2&&s2.ok) ACT.sstep(); }
+  const r=document.querySelector('#rw'); if(r&&r.className) r.click();
+  if(typeof mepCur==='function'&&mepCur()&&!ui.panel&&!scOn){ const P=mepCur(); const L=mepLeft(P); if(L.length) mepTap(L[0].id); else if(P.ready) setOpen(true); }
+  try{ for(const x of incs.slice(0,2)) if(!x.done) incTap(x.id); }catch(e){}
+  return 1; };
+ state.speed=3; if(!isOpen()) setOpen(true); return 1; }"""
 
 JS_FETE = r"""()=>{ storyRecap.done=1; state.rap=0; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){};
  { let g=0; while(scOn&&g++<300){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } }
@@ -115,7 +148,7 @@ async def fetes_dans_le_jeu(p, sv):
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         ctx = await b.new_context(viewport={'width': 360, 'height': 684}, has_touch=True, is_mobile=True)
         pg = await ctx.new_page()
-        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); localStorage.setItem(%s,%s); sessionStorage.setItem('x','1'); }" % (json.dumps(sv), json.dumps(cle), json.dumps(d)))
+        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); localStorage.setItem(%s,%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), json.dumps(cle), json.dumps(d), LS_LANGUE))
         await pg.goto('file://' + DBG); await pg.wait_for_timeout(7000)
         D = lambda js: pg.evaluate("c=>window.__dbg('('+c+')()')", js)
         for t, src in await D(JS_FETE):
@@ -130,10 +163,19 @@ async def dans_le_jeu(statiques):
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         ctx = await b.new_context(viewport={'width': 360, 'height': 684}, has_touch=True, is_mobile=True)
         pg = await ctx.new_page()
-        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); sessionStorage.setItem('x','1'); }" % json.dumps(sv))
+        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), LS_LANGUE))
         await pg.goto('file://' + DBG); await pg.wait_for_timeout(7000)
         D = lambda js, arg=None: pg.evaluate("([c,a])=>window.__dbg('('+c+')('+JSON.stringify(a)+')')", [js, arg])
         res = {'code': await D(JS_STATIQUE, statiques), 'fenetres': await D(JS_FENETRES), 'histoire': await D(JS_HISTOIRE)}
+        # une partie jouée en accéléré : bulles, messages, scènes, choix, tout ce qui passe à l'écran
+        await D(JS_PARTIE)
+        t0 = time.time()
+        while time.time() - t0 < PARTIE_S:
+            await D("()=>{ for(let i=0;i<600;i++){ update(.1); if(i%20===0) window.__tick(); } return 1; }")
+            await pg.wait_for_timeout(120)
+            if await D("()=>!!dayOf().night"):
+                await D("()=>{ window.__tick(); if(state.story) delete state.story.doneDay; setOpen(true); return 1; }")
+        res['partie'] = await D("()=>[...window.__miss.entries()]")
         await b.close()
         res['fenetres'] = [[k, v] for k, v in res['fenetres']]
         res['fetes'] = await fetes_dans_le_jeu(p, sv)
