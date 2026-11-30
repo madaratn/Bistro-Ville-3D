@@ -3,7 +3,9 @@
    Réglages → Jeu → Langue. En anglais, les textes affichés sont traduits à la volée (dictionnaire
    de phrases exactes + quelques modèles pour les nombres). L'interface d'abord ; l'histoire suivra.
    ========================================================= */
-const LANG=(()=>{ try{ return localStorage.getItem('bv_lang')==='en'?'en':'fr'; }catch(e){ return 'fr'; } })();
+// la langue choisie dans les réglages ; à défaut, dans l'appli Android, celle du téléphone (français sinon anglais)
+const LANG=(()=>{ try{ const v=localStorage.getItem('bv_lang'); if(v==='en'||v==='fr') return v;
+ if(typeof APP_CAP!=='undefined'&&APP_CAP){ const n=String(navigator.language||'fr').toLowerCase(); return n.startsWith('fr')?'fr':'en'; } }catch(e){} return 'fr'; })();
 const lgN=s=>String(s).replace(/[  ]/g,' ').replace(/’/g,"'").replace(/\s+/g,' ').trim();
 const EN_SRC={
  // barre du bas, boutons de côté, horloge
