@@ -1131,3 +1131,10 @@ body.showroom #mepBar,body.visit #mepBar,body.scn #mepBar,body.cine #mepBar,body
 /* v0.99.12 : « Ton avis » */
 .avB{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .avB .b{flex:1 1 auto}
+
+/* v0.99.13 : photo du bistrot, rappels */
+.phBox{margin:4px 0 6px;text-align:center}
+.phBox img{width:100%;max-width:420px;border-radius:14px;box-shadow:0 6px 18px rgba(62,34,16,.28);display:inline-block}
+.phAsk{display:flex;gap:12px;align-items:flex-start;margin:4px 0 8px}
+.phAsk img{width:58px;height:58px;border-radius:50%;flex:none;background:#fff3dd;border:3px solid #e5a03d}
+.phAsk p{margin:0;line-height:1.35}

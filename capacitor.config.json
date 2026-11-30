@@ -15,6 +15,10 @@
     },
     "SystemBars": {
       "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_odette",
+      "iconColor": "#e5484d"
     }
   }
 }

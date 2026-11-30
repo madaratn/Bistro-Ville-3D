@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.12
+# Chez Odette — prototype v0.99.13
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,11 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.13 : rappels sur le téléphone, photo du bistrot
+- **Rappels** (appli Android, au choix) : Odette prévient quand le potager est prêt, quand une case du calendrier de l’Avent attend, ou si le bistrot s’ennuie du joueur (1 jour, puis 3 jours sans venir). Au plus un rappel par jour, entre 10 h et 20 h, programmés en quittant l’appli et effacés au retour. La question est posée une fois, au jour 3 ; on change d’avis dans Réglages → Jeu. Pas d’alarme exacte : Android n’a rien à demander de plus.
+- **Photo du bistrot** (dans Plus) : la vue du moment devient une carte postale (nom du bistrot, jour, note, clients servis), à partager ou enregistrer. Dans l’appli, elle passe par la feuille de partage d’Android.
+- Modules Capacitor ajoutés : notifications locales, partage, fichiers. La page de confidentialité décrit les rappels et la photo.
 
 ### v0.99.12 : premières pièces plus vite, qualité automatique, avis des testeurs
 - **Le premier client** : dans une nouvelle partie, les deux premiers clients arrivent à deux pas de la porte, choisissent, mangent et paient plus vite, et la cuisine se dépêche. Les premières pièces tombent en 45 secondes environ après l’ouverture, au lieu d’une minute 45.

@@ -52,6 +52,17 @@ if 'android.permission.VIBRATE' not in s:
     s = s.replace(k, k + '\n    <uses-permission android:name="android.permission.VIBRATE" />')
     open(p, 'w').write(s)
 
+# 2 bis) rappels : l'icône blanche de la barre de notifications, et pas d'alarmes exactes (des rappels à l'heure près suffisent)
+shutil.copy('resources/android/ic_stat_odette.png', A + '/res/drawable-xxxhdpi/ic_stat_odette.png')
+s = open(p).read()
+if 'xmlns:tools=' not in s:
+    s = s.replace('<manifest xmlns:android="http://schemas.android.com/apk/res/android"', '<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"', 1)
+    assert 'xmlns:tools=' in s, 'AndroidManifest.xml : balise manifest introuvable'
+if 'SCHEDULE_EXACT_ALARM' not in s:
+    k = '<uses-permission android:name="android.permission.INTERNET" />'
+    s = s.replace(k, k + '\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />')
+open(p, 'w').write(s)
+
 # 3) taille du texte
 app_id = json.load(open('capacitor.config.json'))['appId']
 m = A + '/java/' + app_id.replace('.', '/') + '/MainActivity.java'
@@ -76,4 +87,4 @@ public class MainActivity extends BridgeActivity {{
 }}
 ''')
 
-print('Finitions Android : écran de démarrage, fond sombre, vibrations, taille du texte.')
+print('Finitions Android : écran de démarrage, fond sombre, vibrations, icône des rappels, taille du texte.')
