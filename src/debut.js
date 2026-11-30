@@ -15,7 +15,7 @@ function tutPlace(el,s){ const h=el.querySelector('.tuHole'), b=el.querySelector
  if(r&&r.width>0){ const p=8; h.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`; const low=r.top+r.height/2>innerHeight/2; b.style.top=low?'':Math.min(innerHeight-250,r.bottom+22)+'px'; b.style.bottom=low?Math.min(innerHeight-200,innerHeight-r.top+22)+'px':''; }
  else { h.style.cssText='display:none'; b.style.top=s.pos==='low'?'':'34%'; b.style.bottom=s.pos==='low'?'130px':''; } }
 // une nouvelle partie : rien de « nouveau » à annoncer, des conseils au fil du jeu
-function debutFresh(){ state.debut=1; state.n96=1; state.n97=1; state.n99=1; state.saga1=1; state.saga5=1; state.lifeHint2=1; if(!state.tips) state.tips={}; }
+function debutFresh(){ state.debut=1; state.n96=1; state.n97=1; state.n99=1; state.saga1=1; state.saga5=1; state.saga6=1; state.lifeHint2=1; if(!state.tips) state.tips={}; }
 const debutBusy=()=>!!(scBusy()||modalQ.length||ui.panel||(typeof titleOn!=='undefined'&&titleOn)||(typeof cine!=='undefined'&&cine)||mode!=='play');
 showTuto=function(){
  if(tutS) return;

@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.14
+# Chez Odette — prototype v0.99.15
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,11 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.15 : saison 6, « Le télégramme de Marseille »
+- **Six chapitres** après « Le train de Lyon » : un télégramme arrive de Marseille. Nine, qui avait recueilli Odette en 1971 dans son Cabanon du vallon des Pêcheurs, va fermer, et la bouillabaisse avec elle. Son petit-neveu Kader monte à Paris par le train de nuit, la marmite sur les genoux. Le Capitaine Yann s’en mêle, Victor Belmont veut racheter le nom du Cabanon, et tout se termine par une Saint-Jean entre Paris et Marseille.
+- Trois choix (le télégramme, le poisson, l’appel), deux nouveaux personnages (Nine et Kader, avec leurs portraits), six pages marseillaises pour le carnet (la rouille, la soupe de poissons, la panisse, la bouillabaisse de Nine, les navettes, la page de Nine) et six souvenirs de plus (40 en tout ; la sixième rangée se pose devant, sur le plateau du vaisselier).
+- Un épilogue propre à la saison, et une carte postale de Bretagne pour la suite. L’histoire compte maintenant 6 saisons et 40 chapitres (fiche du Play Store mise à jour).
 
 ### v0.99.14 : la galette des rois et la Chandeleur
 - **La galette des rois** (du 2 au 31 janvier) : la galette au menu, et une part sur cinq environ cache la fève (jamais plus de cinq galettes sans). Le client devient roi du jour, couronne dorée sur la tête, et laisse un beau pourboire. Douze fèves à collectionner (la couronne, le croissant, la tour Eiffel, le chat du quartier… et Mamie Odette) ; la collection complète offre la vitrine des fèves, une déco murale.

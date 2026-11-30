@@ -101,4 +101,4 @@ function storyEpilogue5(){ const f=state.fl||{};
   ['#','Victor Belmont','Il a mis une quenelle à la carte du palace. Il l’appelle « la Jeanne ». Personne n’a osé lui dire qu’elle n’était pas d’accord.'],
   ['#',meN()||'Et toi',f.quenelle===1?'La toque dorée de 1971 est accrochée au-dessus du passe. Le jour du concours, tu l’as regardée longtemps.':'La toque dorée de 1971 est accrochée au-dessus du passe. Tu ne la portes jamais. Tu la regardes souvent.'],
   ['#','Ton histoire',`${(state.story&&state.story.pages)||SAGA.length} pages du carnet · ${fmt(state.served||0)} clients servis · ${(n=>n+' journée'+(n>1?'s':''))(Math.max(1,dayOf().n-1))} de service`],
-  ['#','À suivre','Un télégramme attend sur le comptoir, posté de Marseille. La saison 6 est en préparation.']]; }
+  ['#','À suivre','Un télégramme attend sur le comptoir, posté de Marseille. Il commence par « ODETTE STOP ».']]; }
