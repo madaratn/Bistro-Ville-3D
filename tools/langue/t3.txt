@@ -1,0 +1,321 @@
+680|Staff:
+681|A bug, an idea, a favourite moment? Tell Fargati Production: every bit of feedback counts.
+682|The report contains the game version, your phone and the latest errors (none so far). Nothing is sent automatically: you paste it wherever you like, for example in a message.
+683|Keep my game safe
+684|The game saves automatically on this device. This code contains your whole game: keep it in your notes to get it back on another phone.
+685|Show my code
+686|Restore a game
+687|Paste a save code here. The current game will be replaced.
+688|Load this code
+689|Danger zone
+690|Start from scratch
+691|-
+692|Paste your code here
+693|Map
+694|Leaderboard
+695|Guild
+696|Me
+697|Offline: computer neighbours
+698|Week: # d # h left
+699|Set up your bistro in town
+700|Choose a district. Your customers served become points: for you, for your guild, and for the district it defends. Other players will see your bistro’s name, your first name, your level and your layout.
+701|Old Port
+702|# bistros
+703|Market Halls
+704|Station Quarter
+705|The Hill
+706|The Gardens
+707|The Lookout
+708|=
+709|=
+710|=
+711|=
+712|=
+713|=
+714|=
+715|=
+716|=
+717|=
+718|=
+719|=
+720|=
+721|=
+722|=
+723|=
+724|=
+725|=
+726|=
+727|=
+728|=
+729|=
+730|=
+731|=
+732|=
+733|=
+734|=
+735|=
+736|=
+737|=
+738|=
+739|=
+740|=
+741|=
+742|=
+743|=
+744|=
+745|=
+746|=
+747|Tap a bistro to see its profile. Drag the map to look around.
+748|Zoom in
+749|Zoom out
+750|My bistro
+751|Bistros
+752|Guilds
+753|Districts
+754|-
+755|-
+756|-
+757|-
+758|-
+759|-
+760|-
+761|-
+762|-
+763|-
+764|-
+765|-
+766|-
+767|-
+768|Set up your bistro in town to join the leaderboard.
+769|First set up your bistro in town (“Map” tab).
+770|My passport
+771|What others see of you: your bistro’s name, your first name, your level, your points, your district and your layout. Nothing else leaves your device.
+772|=
+773|Connection
+774|No server: you’re playing with computer neighbours. Everything works, but no other player can see you.
+775|Connect
+776|=
+777|Service
+778|Incidents
+779|Neighbourhood
+780|Secrets
+781|Chef rank
+782|Kitchen hand
+783|# points · Apprentice at #
+784|Next rank: Apprentice diploma
+785|# / # tiers collected
+786|Collect all (#)
+787|We’re rolling!
+788|Bronze earned: # customers served
+789|+# pts
+790|Delighted
+791|Bronze earned: # delighted customers
+792|Cheers!
+793|Bronze earned: # drinks served
+794|Helping hand
+795|Bronze earned: # helping hands in the dining room
+796|Nest egg
+797|Bronze earned: # coins earned
+798|Cash register
+799|Bronze: # tables cashed out
+800|pts
+801|Quick hands
+802|Bronze: # quick payments
+803|On a roll
+804|Bronze: # actions in a row
+805|Red carpet
+806|Bronze: # hurried customers delighted
+807|Small touches
+808|Bronze: # small touches
+809|Prep work
+810|Bronze: # prepared openings
+811|Right on time
+812|Bronze: # openings with the full bonus
+813|Bronze earned: # points in your best rush
+814|Firefighter
+815|Bronze: # fires put out
+816|Handyman
+817|Bronze: # breakdowns fixed
+818|Golden mop
+819|Bronze: # puddles mopped up
+820|Diplomat
+821|Bronze: # complaints soothed
+822|Catcher
+823|Bronze: # dine-and-dashers caught
+824|Nothing gets past me
+825|Bronze: # incidents handled
+826|Golden service
+827|Bronze: # gold medals
+828|Flawless
+829|Bronze: # gold medals in a row
+830|Starred
+831|Bronze: # end-of-day stars
+832|Happy birthday
+833|Bronze: # birthdays celebrated
+834|Good memory
+835|Bronze: # allergies reported to the kitchen
+836|Great chef
+837|Bronze earned: # dishes mastered to gold
+838|Jack of all trades
+839|Bronze earned: # dishes mastered
+840|Green thumb
+841|Bronze earned: # garden harvests
+842|Top recipes
+843|Bronze: # recipes at level #
+844|Dish of the day
+845|Bronze: # dishes of the day sold
+846|Made to order
+847|Bronze: # special orders
+848|Settled in
+849|Bronze earned: # pieces of furniture in the room
+850|Five stars
+851|Bronze earned: # rating
+852|Floor collection
+853|Bronze: # floors bought
+854|Wallpapers
+855|Bronze: # walls bought
+856|Gallery wall
+857|Bronze: # wall items
+858|Magic carpet
+859|Bronze: # rugs laid
+860|Growing up
+861|Bronze earned: level #
+862|Bronze earned: # story chapters
+863|Bronze earned: # regulars won over (three hearts)
+864|The brigade
+865|Bronze earned: # staff
+866|Loyal to the post
+867|Bronze earned: # days completed
+868|Good neighbours
+869|Bronze: # neighbours’ meals
+870|Town challenges
+871|Bronze: # duels
+872|Bronze: # calendar doors opened
+873|Bronze: # customers crowned by the charm
+874|Flipping crêpes
+875|Bronze: # crêpes flipped at Candlemas
+876|Secret achievement
+877|A story of kitchen reflexes…
+878|He already had one foot out the door…
+879|The till is heating up…
+880|Slippery everywhere…
+881|When everything happens at once…
+882|From the first customer to the last…
+883|Never stop…
+884|You have to dare the hardest.
+885|Very important customers…
+886|From breakfast to evening…
+887|A well-filled chest…
+888|Not one chair left…
+889|The first coffee in town…
+890|Christmas at Odette’s
+891|Forgotten doors can still be opened until January #.
+892|Yule log
+893|dessert, to put on the menu
+894|Hot chocolate
+895|in the drinks fridge
+896|The festive menu lasts until January #. The Christmas decorations you won are yours forever.
+897|Door for December #
+898|No photo yet.
+899|All January, a charm hides in the king cakes. Whoever finds it is king for the day!
+900|To find
+901|# / # charms
+902|· # king crowned this year
+903|The full collection gives you the charm display case, a wall decoration you can’t get any other way.
+904|Until February #, crêpes are all the rage at the bistro.
+905|Tap “Flip it!” when the cursor passes through the golden zone.
+906|Flip it! (# tries)
+907|Tradition says you flip your crêpe with a coin in your left hand, to be rich all year. Crêpes flipped: # · # more for the golden pan.
+908|Today’s weather: sunny
+909|Not a drop. Cold drinks and the ice cream sundae sell fast, and the terrace fills up.
+910|Tables on the pavement, in front of your bistro. Passers-by sit down for a drink: your staff serve them, or tap their bubble to serve them right away (and the tip goes up).
+911|Set up # tables · # coins
+912|Day # · closing in # min
+913|A day lasts one hour of play (# minutes at speed ×#). At closing: wages, electricity, groceries, and the report.
+914|Grandma Odette’s debt · # of # left
+915|Every evening, #% of your sales go to the bank. Once it’s all paid back, the bistro is yours.
+916|Pay back # early
+917|Today’s takings so far
+918|Tips
+919|Missions, story, rushes
+920|To pay tonight
+921|Wages
+922|· Rayan, apprentice
+923|· Adam, apprentice
+924|· Louis, expert
+925|· Lina, expert
+926|· Inès, apprentice
+927|· Camille, expert
+928|· Malik, expert
+929|Electricity
+930|· Dining room lighting and heating
+931|· Heated pass ×#
+932|· Cooker ×#
+933|· Oven ×#
+934|· Sink (hot water)
+935|· Drinks fridge
+936|Today’s groceries · #% of dish prices
+937|· your market neighbours give you a deal
+938|#% off
+939|Odette’s debt · #% of sales
+940|Expected result
+941|Last days
+942|Day # · # customers · takings #, costs #
+943|Every plugged-in machine adds to the electricity bill. An experienced employee serves faster, but their wage is due every evening, full room or not.
+944|Starter
+945|Main
+946|Dessert
+947|Morning
+948|Evening
+949|King cake
+950|Lettuce
+951|Tomato
+952|Flour
+953|Carrot
+954|Onion
+955|Potato
+956|Strawberry
+957|Chilli
+958|Apple
+959|Mushroom
+960|Basil
+961|Lemon
+962|Decor
+963|Doormat
+964|Round jute rug
+965|Round pompom rug
+966|Kilim
+967|Red Persian rug
+968|Large blue Persian
+969|Grand palace rug
+970|Berber rug
+971|Patchwork rug
+972|Nautical striped rug
+973|Round anchor rug
+974|Checkerboard rug
+975|Round star rug
+976|Sand garden
+977|Cowhide
+978|Kilim runner
+979|Picnic blanket
+980|Leaf rug
+981|Round sun rug
+982|Hopscotch
+983|Red carpet of honour
+984|Gold star rug
+985|Diamond rug
+986|Christmas rug
+987|Classic window
+988|Round window
+989|Arched window
+990|Green painting
+991|Pink painting
+992|Blue painting
+993|Sun painting
+994|Gilded mirror
+995|Clock
+996|Plant shelf
+997|Wall lamp
+998|Shuttered window
+999|Stained glass
+1000|Café poster

@@ -1,5 +1,5 @@
 /* =========================================================
-   LA LANGUE (v0.99.17) : première étape de la version anglaise
+   LA LANGUE (v0.99.17-18) : la version anglaise, étape par étape
    Réglages → Jeu → Langue. En anglais, les textes affichés sont traduits à la volée (dictionnaire
    de phrases exactes + quelques modèles pour les nombres). L'interface d'abord ; l'histoire suivra.
    ========================================================= */
@@ -49,12 +49,53 @@ const EN_SRC={
  // langue
  'Langue · Language':'Language · Langue'
 };
-const EN=new Map(); for(const k in EN_SRC) EN.set(lgN(k),EN_SRC[k]);
-const EN_RX=[[/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'Today\u2019s weather: '+({'grand soleil':'sunny','quelques nuages':'a few clouds','pluie':'rain'})[a]+'. '+(EN.get(lgN(b))||b)]];
-function lgTr(s){ if(LANG!=='en'||!s||!/[A-Za-zÀ-ÿ]/.test(s)) return null; const k=lgN(s); if(!k) return null; let r=EN.get(k);
- if(r===undefined&&/\d/.test(k)){ const nums=[]; const t=EN.get(k.replace(/\d+(?:[ .,]\d+)*/g,m=>(nums.push(m),'#'))); if(t!==undefined){ let i=0; r=t.replace(/#/g,()=>nums[i++]??''); } }
- if(r===undefined) for(const [rx,rep] of EN_RX){ if(rx.test(k)){ r=k.replace(rx,rep); break; } }
- if(r===undefined||r===k) return null; const lead=s.match(/^\s*/)[0], tail=s.match(/\s*$/)[0]; return lead+r+tail; }
+const EN=new Map(); for(const k in EN_SRC) EN.set(lgN(k),EN_SRC[k]); try{ for(const k in EN_UI) if(!EN.has(lgN(k))) EN.set(lgN(k),EN_UI[k]); }catch(e){}
+const LG_NUM=/\d+(?:[ .,]\d+)*/g;
+const EN_VAL=new Set(); for(const v of EN.values()) EN_VAL.add(lgN(v).replace(LG_NUM,'#'));
+const LG_FOR={'mon club de bridge':'my bridge club','mes ouvriers du fournil':'my bakery workers','les gens du marché':'the market folks',"l'équipage":'my crew','la réunion de la banque':'the bank meeting','la rédaction de la Gazette':'the Gazette newsroom','un dîner que je ne peux pas rater':'a dinner I can’t miss','le goûter de ma classe':'my class’s snack time','mes vieilles copines':'my old friends','ma brigade. Ne le répétez pas':'my brigade. Don’t tell anyone'};
+const lgFor=x=>LG_FOR[x]||x, lgDish=x=>lgName(x);
+const EN_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici demain soir, pour (.+)\. (?:Tu peux|Vous pouvez) me faire ça \?$/,(m,n,d,f)=>`Tell me… I’d need ${n} “${lgDish(d)}” by tomorrow evening, for ${lgFor(f)}. Can you do that for me?`],
+ [/^J'ai un service à (?:te|vous) demander : (\d+) « (.+?) », à livrer demain soir au plus tard\. C'est pour (.+)\.$/,(m,n,d,f)=>`I have a favour to ask: ${n} “${lgDish(d)}”, to deliver by tomorrow evening at the latest. It’s for ${lgFor(f)}.`],
+ [/^C'est pour (.+)\. (\d+) « (.+?) », d'ici demain soir : c'est faisable \?$/,(m,f,n,d)=>`It’s for ${lgFor(f)}. ${n} “${lgDish(d)}” by tomorrow evening: can you do it?`],
+ [/^Presque ! (.+)$/,(m,a)=>'Almost! '+lgAny(a)],
+ [/^(.+) adore ! \+(\d+)$/,(m,a,n)=>`${lgName(a)} loves it! +${n}`],
+ [/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'Today\u2019s weather: '+({'grand soleil':'sunny','quelques nuages':'a few clouds','pluie':'rain'})[a]+'. '+(EN.get(lgN(b))||b)]];
+// une phrase connue, ou connue à des nombres près (# dans le dictionnaire)
+// les noms (plats, ingrédients, voisins) deviennent @ : « @ a adoré : +# pièces, +# @. »
+let LG_NRE=null;
+function lgNames(){ if(LG_NRE!==null) return LG_NRE; const N=new Set(['le Capitaine','Capitaine Yann','M. Pinson','Mme Fourchette','Mme Pichon','Monsieur Albert','Victor Belmont','Mamie Odette']);
+ try{ for(const k in DISHM) N.add(DISHM[k].n); for(const d of DRINKS) N.add(d.n); for(const k in ING) N.add(ING[k].n); for(const k in NB){ N.add(NB[k].n); if(NB[k].s) N.add(NB[k].s); } }catch(e){}
+ const L=[...N].filter(Boolean).map(lgN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ try{ LG_NRE=new RegExp('(?<![A-Za-zÀ-ÿ])(?:'+L.join('|')+')(?![A-Za-zÀ-ÿ])','g'); }catch(e){ LG_NRE=false; } return LG_NRE; }
+const lgName=x=>{ const r=EN.get(lgN(x)); return r===undefined?x:r; };
+function lgLook(k){ let r=EN.get(k); if(r!==undefined) return r;
+ if(/\d/.test(k)){ const nums=[]; const t=EN.get(k.replace(LG_NUM,m=>(nums.push(m),'#'))); if(t!==undefined){ let i=0; return t.replace(/#/g,()=>lgNum(nums[i++]??'')); } }
+ const re=lgNames(); if(re){ const caps=[], nums=[]; const t=k.replace(re,m=>(caps.push(m),'@')); if(caps.length){ const t2=t.replace(LG_NUM,m=>(nums.push(m),'#')); const v=EN.get(t2); if(v!==undefined){ let i=0,j=0; return v.replace(/[#@]/g,c=>c==='#'?lgNum(nums[i++]??''):lgName(caps[j++]??'')); } } }
+ if(k.includes('ma grande')) return lgLook(k.replace(/ma grande/g,'mon grand'));
+ for(const [rx,rep] of EN_RX){ if(rx.test(k)) return k.replace(rx,rep); }
+ return undefined; }
+// un morceau qu'on peut laisser tel quel : sans lettres, déjà en anglais, un prénom, un sigle
+const lgKeep=p=>!/[A-Za-zÀ-ÿ]/.test(p)||EN_VAL.has(p.replace(LG_NUM,'#'))||/^[A-ZÀ-Ý][a-zà-ÿ'’-]+$/.test(p)||/^[A-Z0-9]{2,4}$/.test(p);
+function lgPart(p,d){ const r=lgLook(p); if(r!==undefined) return r; if(lgKeep(p)) return p; return lgComp(p,d+1); }
+// les textes composés : « Adore : Curry épicé », « Le Vieux-Port · MAR », « Truffe noire ×2 », « Rayan, apprenti »…
+function lgComp(k,d){ if(d>3) return undefined; let m;
+ const join=(parts,sep)=>{ const out=[]; for(const p of parts){ const r=lgPart(p,d); if(r===undefined) return undefined; out.push(r); } const t=out.join(sep); return t!==parts.join(sep)?t:undefined; };
+ if(k.includes(' · ')) return join(k.split(' · '),' · ');
+ if((m=k.match(/^([·♥✓✗•] )(.+)$/))){ const r=lgPart(m[2],d); return r!==undefined&&r!==m[2]?m[1]+r:undefined; }
+ if((m=k.match(/^(.+?) : (.+)$/))){ const a=lgPart(m[1],d), b=lgPart(m[2],d); if(a!==undefined&&b!==undefined&&(a!==m[1]||b!==m[2])) return a+': '+b; }
+ if((m=k.match(/^(.+) \(([^()]+)\)$/))){ const a=lgPart(m[1],d), b=lgPart(m[2],d); if(a!==undefined&&b!==undefined&&(a!==m[1]||b!==m[2])) return a+' ('+b+')'; }
+ if((m=k.match(/^(.+) (×\d+|\d+ ?\/ ?\d+)$/))){ const a=lgPart(m[1],d); if(a!==undefined&&a!==m[1]) return a+' '+m[2]; }
+ if(k.length<42&&k.includes(', ')) return join(k.split(', '),', ');
+ return undefined; }
+function lgAny(x){ const r=lgLook(x); if(r!==undefined) return r; const c=lgComp(x,1); return c===undefined?x:c; }
+const LGC=new Map();
+// les nombres à l'anglaise : 2 210 → 2,210 ; 4,3 → 4.3
+const lgNum=m=>/^\d+,\d{1,2}$/.test(m)?m.replace(',','.'):m.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g,'$1,');
+function lgTr(s){ if(LANG!=='en'||!s) return null;
+ if(!/[A-Za-zÀ-ÿ]/.test(s)){ const t=s.trim(); if(/^[+−-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+$|^\d+,\d$/.test(t)){ const r=s.replace(t,lgNum(t)); return r!==s?r:null; } return null; }
+ const k=lgN(s); if(!k) return null;
+ let r=LGC.get(k); if(r===undefined){ r=lgLook(k); if(r===undefined) r=lgComp(k,0); if(r===undefined||r===k) r=null; if(LGC.size>6000) LGC.clear(); LGC.set(k,r); }
+ if(r===null) return null; const lead=s.match(/^\s*/)[0], tail=s.match(/\s*$/)[0]; return lead+r+tail; }
 function lgNode(n){ if(n.nodeType===3){ const r=lgTr(n.nodeValue); if(r!==null&&r!==n.nodeValue) n.nodeValue=r; return; }
  if(n.nodeType!==1||n.closest&&n.closest('script,style,svg,textarea,input')) return;
  for(const a of ['aria-label','placeholder','title']){ const v=n.getAttribute&&n.getAttribute(a); if(v){ const r=lgTr(v); if(r!==null) n.setAttribute(a,r); } }
@@ -64,8 +105,10 @@ if(LANG==='en'){ try{ document.documentElement.lang='en';
  const go=()=>{ lgNode(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); };
  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go);
 }catch(e){ console.warn(e); } }
-// l'histoire reste en français pour l'instant : on le dit une fois
-if(LANG==='en'){ const f=scenePlay; scenePlay=function(o){ const r=f.apply(this,arguments); try{ const q=document.querySelector('#sc .scQ'); if(q&&!q.querySelector('.scEn')) q.insertAdjacentHTML('beforeend','<span class="scEn">Dialogue in French for now</span>'); }catch(e){} return r; }; }
+// l'histoire reste en français pour l'instant : les scènes de l'histoire le disent
+if(LANG==='en'){ const f=scenePlay; scenePlay=function(o){ const r=f.apply(this,arguments); try{ const q=document.querySelector('#sc .scQ'); if(q){ const e=q.querySelector('.scEn'); if(o&&o.story){ if(!e) q.insertAdjacentHTML('beforeend','<span class="scEn">Story in French for now</span>'); } else if(e) e.remove(); } }catch(e){} return r; }; }
+// les répliques déjà traduites s'écrivent directement en anglais (pas de bascule en fin de ligne)
+if(LANG==='en'){ const f=scT; scT=function(){ const r=f.apply(this,arguments); try{ const t=lgTr(r); return t===null?r:t; }catch(e){ return r; } }; }
 function langHTML(){ return `<h3>Langue · Language</h3><div class="avB"><button class="b${LANG==='fr'?'':' alt'}" data-a="lang" data-v="fr">Français</button><button class="b${LANG==='en'?'':' alt'}" data-a="lang" data-v="en">English (beta)</button></div><p class="sub">${LANG==='en'?'The English version is in progress: menus and tips first, the story next.':'La version anglaise est en cours : les menus et les conseils d’abord, l’histoire ensuite.'}</p>`; }
 ACT.lang=v=>{ if(v!=='fr'&&v!=='en') return; try{ localStorage.setItem('bv_lang',v); save(); }catch(e){} location.reload(); };
 { const f=optGameHTML; optGameHTML=function(){ return langHTML()+f(); }; }

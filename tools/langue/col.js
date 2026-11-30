@@ -1,0 +1,8 @@
+(()=>{ storyRecap.done=1; state.rap=0; state.n96=1; state.n97=1; state.n99=1; state.saga5=1; state.saga6=1; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){}; { let g=0; while(scOn&&g++<300){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } } modalQ.length=0; closeModal();
+const out=new Map(); const add=(t,src)=>{ if(!t) return; const k=lgN(t); if(!k||!/[A-Za-zÀ-ÿ]{2}/.test(k)) return; if(lgLook(k)!==undefined||lgComp(k,0)!==undefined) return; const k2=k.replace(LG_NUM,'#'); if(!out.has(k2)) out.set(k2,src); };
+const walk=(root,src)=>{ if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentElement&&n.parentElement.closest('script,style,svg')) continue; add(n.nodeValue,src);} root.querySelectorAll('[aria-label],[placeholder],[title]').forEach(e=>{ for(const a of ['aria-label','placeholder','title']){ const v=e.getAttribute(a); if(v) add(v,src+'@'+a); } }); };
+walk(document.body,'hud');
+for(const p of Object.keys(PANELS)){ if(['scene','scenes','stall','rapask','belmenu','showlist'].includes(p)) continue; const tabs=(typeof TABS!=='undefined'&&TABS[p])?TABS[p].map(t=>t[0]):[null]; for(const t of tabs){ try{ openPanel(p,t); walk(document.querySelector('#modal'),p+(t?':'+t:'')); }catch(e){ out.set('ERR '+p+':'+t+' '+e.message,'err'); } } }
+for(const t of ['img','son','confort','jeu','partie']){ try{ openPanel('settings',t); walk(document.querySelector('#modal'),'settings:'+t); }catch(e){} }
+closeModal();
+return JSON.stringify([...out.entries()]); })()

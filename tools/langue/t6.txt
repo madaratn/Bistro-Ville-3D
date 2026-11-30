@@ -1,0 +1,30 @@
+X|# ouvertures préparées|# prepared openings
+X|# petits gestes|# small touches
+X|C'est froid !|It’s cold!
+X|Cueilli ce matin !|Picked this morning!
+X|Goûtez-moi ça !|Have a taste of this!
+X|Goûte-moi ça !|Have a taste of this!
+X|Hm. Bonjour.|Hm. Hello.
+X|Hourra !|Hooray!
+X|Il y a un cheveu !|There’s a hair in it!
+X|J'ai un an de plus aujourd'hui !|I’m a year older today!
+X|J'avais dit sans oignons !|I said no onions!
+X|Je m'en vais !|I’m leaving!
+X|La cuisine attend son tour : il manque un plan de travail. Déco → Cuisine.|The kitchen is waiting its turn: a worktop is missing. Decor → Kitchen.
+X|La cuisine attend son tour : il manque une gazinière. Déco → Cuisine.|The kitchen is waiting its turn: a stove is missing. Decor → Kitchen.
+X|La cuisine attend son tour : il manque un passe-plat. Déco → Cuisine.|The kitchen is waiting its turn: a pass counter is missing. Decor → Kitchen.
+X|La fournée sort !|Fresh out of the oven!
+X|Ohé, du bistrot !|Ahoy, bistro!
+X|On fête mon anniversaire !|We’re celebrating my birthday!
+X|Pain chaud !|Warm bread!
+X|Plus que # petits gestes|Only # small touches
+X|Presque ! Petits gestes · Bronze|Almost! Small touches · Bronze
+X|Sans œufs, c'est possible ?|Could I have it without eggs?
+X|Sardines toutes fraîches !|Fresh sardines!
+X|Tant pis. Une prochaine fois, alors.|Never mind. Another time, then.
+X|Tant pis…|Oh well…
+X|Bronze|Bronze
+X|Argent|Silver
+X|Or|Gold
+X|Coup de feu|Rush
+X|Bas de laine|Nest egg

@@ -1,0 +1,340 @@
+0|Tap the screen to go back
+1|↶ Undo
+2|Done
+3|-
+4|Six new chapters after “The train to Lyon”: an old friend of Odette’s is about to close her seaside cabin in Marseille, and her great-nephew turns up with the bouillabaisse pot.
+5|-
+6|Six new chapters after “The big Sunday”: an old friend of Odette’s arrives from Lyon with her grandson, her quenelles and a secret from #.
+7|Let’s go
+8|A table wants to pay: tap its green bubble before the circle runs out. Your staff don’t touch the till: without you, they leave without paying. The faster you are, the bigger the tip.
+9|‹ My bistro
+10|Top view
+11|-
+12|Orders
+13|Watch the restaurant
+14|Open or close the restaurant
+15|Fold the catalogue
+16|Day and accounts
+17|Energy
+18|Turn the view
+19|Rush
+20|Service momentum
+21|Mini-games
+22|Game speed
+23|Today’s weather and terrace
+24|Today’s chalkboard
+25|The dish of the day is ordered twice as often and sells for more. Pick one whose mastery you want to raise, or a neighbour’s order.
+26|Cheese omelette
+27|Mastered
+28|Choose
+29|Spicy curry
+30|· not served at this time of day
+31|Strawberry cake
+32|Brunch plate
+33|Aperitif board
+34|Sushi platter
+35|Roast chicken
+36|Each chapter you finish puts a keepsake from the neighbourhood on Odette’s dresser. Your tips:
+37|Odette’s key ring
+38|Forty years in the same apron pocket. The big key is for the cellar.
+39|Albert’s napkin ring
+40|Engraved “A.”. He has his table, he has his napkin ring. That’s how it is.
+41|Lucien’s bread basket
+42|It arrives full at six and leaves empty at noon.
+43|Rosa’s tomatoes
+44|A jar from last summer. “I want that jar back,” said Rosa.
+45|The counter bell
+46|One ring: it’s ready. Two rings: it’s getting cold!
+47|The Captain’s trawler
+48|A model carved with a knife, one winter without fishing.
+49|The first coin earned
+50|Framed, to remember it all started with a single one.
+51|The brioche tin
+52|Dented on one side. So is the brioche, and nobody complains.
+53|Empty shelf
+54|The next keepsake arrives at the end of chapter #. # more to discover, one per chapter.
+55|Back to the story
+56|Belmont is buying up the street; you bring it back to life. Every project can be seen from the bistro and pays off forever.
+57|# / # projects
+58|Customers +#% · tips +#%
+59|Restore the old windmill
+60|Its sails turn above the rooftops again.
+61|customers +#%
+62|Bring the fountain back to life
+63|Water gushes on the square, and the ducks come back.
+64|Build a playground
+65|Swings, slide, sandpit: families linger.
+66|Fund the brass band and street parties
+67|Brass band, bike race, weddings: the street becomes a party.
+68|tips +#%
+69|Put a carousel on the square
+70|Children drag their parents here, and parents get hungry.
+71|Fireworks every evening
+72|In the evening, people come from far away for the show.
+73|Reopen the little train line
+74|The steam train runs over the viaduct again and brings travellers.
+75|A statue for Grandma Odette
+76|In the middle of the square, so no one forgets who kept this neighbourhood alive.
+77|customers +#% · tips +#%
+78|Across from the bistro, your neighbours keep shop. Drop by to say hello every day: the better they know you, the lower their prices.
+79|Lucien’s Bakehouse
+80|Friend
+81|Not greeted yet today
+82|Go there
+83|Rosa’s Baskets
+84|Neighbour
+85|The Captain’s Catch
+86|Albert’s Books
+87|Zoé’s lemonade
+88|The neighbours
+89|They come to eat at their own time, once their chapter is done. Serve them well: they leave a big tip, a little gift, and become friends. Their favourite dish on the menu counts double.
+90|Mr Albert
+91|Not coming today
+92|-
+93|# meals at your place
+94|=
+95|Expected around #:#
+96|-
+97|=
+98|-
+99|Captain Yann
+100|Expected around #:00
+101|-
+102|Mr Pinson
+103|-
+104|One more neighbour
+105|To meet after chapter #.
+106|# of # met. They come back more often if their favourite dish is on the menu, and every heart brings you a gift.
+107|Mrs Pichon
+108|Retired schoolteacher. Corrects the menu’s spelling in red pen.
+109|-
+110|# visits
+111|=
+112|Mechanic. Wants his steak rare and his coffee strong.
+113|=
+114|Student. Revises for her exams at the back table.
+115|Dr Morel
+116|Local doctor. Ten minutes to eat, not one more.
+117|=
+118|Florist. Always leaves a flower on the table.
+119|-
+120|=
+121|Postman. Knows everyone, and all the gossip.
+122|-
+123|=
+124|Night nurse. Comes for dinner when everyone else has lunch.
+125|-
+126|=
+127|Retired fisherman. Tells the same catch every time, a little bigger.
+128|=
+129|Ten years old. Counts his coins to treat himself to a burger on Wednesdays.
+130|=
+131|Cabaret singer. Celebrates her birthday four times a year.
+132|-
+133|=
+134|Bike courier. Eats for three, always in a hurry.
+135|-
+136|The Baroness
+137|Nobody knows where her title comes from. She leaves big tips.
+138|-
+139|Epic and legendary ingredients can’t be bought and don’t grow: you have to earn them. Each one elevates a dish.
+140|Black truffle
+141|Epic
+142|Finish # full days (“Today” list completed)
+143|# / # · in stock: #
+144|Saffron
+145|Launch # rushes
+146|Lobster
+147|Do # small touches in the dining room
+148|Tahitian vanilla
+149|Get Silver mastery on a dish
+150|Collect
+151|Wagyu beef
+152|Legendary
+153|Get Gold mastery on a dish
+154|Golden caviar
+155|Open the chest # days in a row
+156|White truffle
+157|Finish a season of the story
+158|Elevate a dish
+159|Not elevated yet · #
+160|Elevate
+161|Visit a showcase bistro for each style, then recreate it at home.
+162|Parisian
+163|Seaside
+164|Retro diner
+165|Japanese
+166|Chalet
+167|Industrial
+168|Riverside dance hall
+169|Palace
+170|-
+171|Write the dish of the day on the chalkboard
+172|Handle # incidents
+173|Serve # customers
+174|Delight # customers
+175|Launch the # rushes
+176|Tips, impatient customers, cooking: tap the bubbles in the dining room
+177|The day ends at #:00
+178|Season # · The neighbourhood
+179|# of # chapters finished · # notebook pages found
+180|The heart of the neighbourhood
+181|You #%
+182|#% The Belmont
+183|-
+184|Inès has an idea: get the whole neighbourhood to sign.
+185|Get # delighted customers to sign
+186|Step # · to discover
+187|What it pays
+188|Each step: # coins and # energy
+189|End of chapter: # coins, # energy
+190|A keepsake from the neighbourhood for Odette’s dresser:
+191|+#% tips
+192|A notebook page:
+193|+#% on the price of all your dishes, forever
+194|(already +#%)
+195|Step in progress…
+196|Replay the intro
+197|My scenes
+198|The notebook (#/#)
+199|The keepsakes
+200|Visit the Belmont
+201|Grandma Odette’s recipe notebook. Each finished chapter gives you back a page, and each page raises the price of all your dishes by #%: you’re at
+202|Monday’s onion soup
+203|“Always too many onions. That’s the secret: you have a good cry, and then you’re hungry.”
+204|Albert’s devilled eggs
+205|“For Albert, no parsley. He says he hates it. He’s lying, but you don’t cross a friend.”
+206|The bakery’s French toast
+207|“Nothing goes to waste. Especially not Lucien’s bread, he’d take offence.”
+208|Tuesday’s ratatouille
+209|“Each vegetable cooked separately. It takes time. Good things do.”
+210|Gratin dauphinois
+211|“No cheese, no egg. If anyone tells you otherwise, smile and don’t argue.”
+212|Friday’s fish soup
+213|“The little fish nobody wants make the best soup. Same goes for people.”
+214|Tarte Tatin
+215|“Botched on purpose. The first time it was an accident; since then it’s been a recipe.”
+216|Sunday morning brioche
+217|“You don’t measure butter. You stop when you feel ashamed.”
+218|Missing page
+219|To find in chapter #
+220|Energy #/#
+221|Full. Each helping hand in the dining room costs #
+222|. It refills on its own, and mini-games give some back.
+223|#/# today
+224|# minutes of frenzy: customers pour in, your helping hands are free and boost your streak. Costs #
+225|Launch
+226|#/# rounds
+227|Five little games, three rounds each per day. Every point gives back #
+228|and a few coins.
+229|Play
+230|Quick challenges
+231|They pop up during service, just above your goal. Several in a row: the bonus grows.
+232|Finish the # missions: # rare ingredients and a streak bonus. Current streak:
+233|# day
+234|Missions come back every day at midnight. Energy and rushes come back with each new bistro day.
+235|Tables
+236|Chairs
+237|Kitchen
+238|Bar
+239|Floors & Walls
+240|Expand
+241|Bistro table
+242|+# decor
+243|Red tablecloth table
+244|Blue tablecloth table
+245|Marble table
+246|Marble pedestal table
+247|Red gingham table
+248|Driftwood table
+249|Lagoon blue table
+250|Red laminate table
+251|Checkerboard table
+252|Bamboo table
+253|Black lacquer table
+254|Farmhouse table
+255|Green gingham table
+256|Steel table
+257|Wood and metal table
+258|Green folding table
+259|Mosaic table
+260|Ivory and gold table
+261|Glass and brass table
+262|Rattan bistro chair
+263|Black bistro chair
+264|Beach chair
+265|Wicker armchair
+266|Red diner chair
+267|Chrome stool
+268|Zaisu seat
+269|Bamboo stool
+270|Rush-seat chair
+271|Log stool
+272|Grey metal chair
+273|Yellow metal chair
+274|Green folding chair
+275|Wooden folding chair
+276|Medallion chair
+277|Emerald armchair
+278|Wooden chair
+279|Red chair
+280|Mint chair
+281|Waiting bench
+282|Velvet armchair
+283|Tip: a chair must touch a table (side by side, not diagonally) for a customer to sit on it.
+284|Stove
+285|Speed ×#
+286|Pro stove
+287|+# decor Speed ×#
+288|Oven
+289|Pizza oven
+290|Prep table
+291|Stainless worktop
+292|Sink
+293|Pass counter
+294|Holds # dishes
+295|Dish return
+296|Bin
+297|This equipment goes in the kitchen (tiled area). Every dish goes through the prep table
+298|, then the stove
+299|or the oven
+300|, before being placed on the pass
+301|at the edge of the kitchen, where waiters pick it up.
+302|Drinks fridge
+303|Chilled display case
+304|Cocktail bar
+305|Marble bar
+306|Green plant
+307|Odette’s dresser
+308|Bonsai
+309|Paper lamp
+310|Sweet dispenser
+311|Workshop spotlight
+312|Surfboard
+313|Wood stove
+314|Cactus
+315|Flower vase
+316|Coat stand
+317|Easel chalkboard
+318|Potted olive tree
+319|Lantern
+320|Candle barrel
+321|Candlelit side table
+322|Palm tree
+323|Folding screen
+324|Wine rack
+325|Bookcase
+326|Globe
+327|Birdcage
+328|Gramophone
+329|Upright piano
+330|Flower pot
+331|Floor lamp
+332|Jukebox
+333|Aquarium
+334|Fountain
+335|Golden statue
+336|Christmas tree
+337|Honey checkerboard
+338|In use
+339|Oak parquet

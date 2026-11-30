@@ -1,0 +1,340 @@
+340|Terracotta tiles
+341|Retro checkerboard
+342|Pink marble
+343|Whitewashed parquet
+344|Red checkerboard
+345|Tatami
+346|Old floorboards
+347|Polished concrete
+348|Garden slabs
+349|Black and gold marble
+350|Herringbone
+351|Walnut herringbone
+352|Chevron parquet
+353|Grey chevrons
+354|Hexagonal terracotta
+355|Black and white hexagons
+356|Mint hexagons
+357|Black cabochons
+358|Terracotta cabochons
+359|Diagonal checkerboard
+360|Pastel diamonds
+361|Basketweave parquet
+362|Oven bricks
+363|Ship’s deck
+364|Wide planks
+365|Bamboo
+366|Small mint checkerboard
+367|Small sunshine checkerboard
+368|Azure mosaic
+369|Roman mosaic
+370|Terrazzo
+371|Night terrazzo
+372|White marble
+373|Green marble
+374|Blue cement tiles
+375|Ochre cement tiles
+376|Floral tiles
+377|Fish scales
+378|Red carpet
+379|Midnight blue carpet
+380|Lawn
+381|Fine sand
+382|Bordered tatami
+383|Checker plate
+384|Versailles parquet
+385|Stone slabs
+386|Cobblestones
+387|Turquoise checkerboard
+388|Ebony parquet
+389|Honey parquet
+390|Apricot
+391|Mint stripes
+392|Brick
+393|Midnight blue
+394|Candy pink
+395|Bistro green
+396|Navy stripes
+397|Diner turquoise
+398|Washi paper
+399|Wood panelling
+400|Raw concrete
+401|Green trellis
+402|Burgundy and gold
+403|Lime white
+404|Terracotta
+405|Saffron yellow
+406|Sage green
+407|Teal
+408|Pearl grey
+409|Slate black
+410|Lilac
+411|Coral
+412|Powder pink
+413|Sage polka dots
+414|Pink polka dots
+415|Red gingham
+416|Blue gingham
+417|Harlequin
+418|White metro tiles
+419|Green metro tiles
+420|White brick
+421|Dark brick
+422|Marine panelling
+423|White cladding
+424|Logs
+425|Exposed stone
+426|Corrugated iron
+427|Cream wainscoting
+428|British green wainscoting
+429|Burgundy damask
+430|Royal blue damask
+431|Little flowers
+432|Jungle
+433|Japanese waves
+434|Cherry blossoms
+435|Bamboo grove
+436|Art deco fans
+437|Retro stars
+438|Chalkboard wall
+439|Blue zellige
+440|Emerald zellige
+441|Tartan
+442|Big top stripes
+443|Gold stripes
+444|Cane weave
+445|Tufted velvet
+446|Pink checkerboard border
+447|Red checkerboard border
+448|Mountain mural
+449|Paris mural
+450|Open sea mural
+451|Zen mural
+452|Countryside mural
+453|Sky and clouds
+454|Your restaurant currently measures
+455|tiles.
+456|# × # tiles
+457|Menu & recipes
+458|My menu
+459|Recipes
+460|Drinks
+461|Breakfast and brunch
+462|No dish of the day
+463|Tap to choose: it will be ordered more often and sell for more.
+464|Change
+465|# / # dishes
+466|#s cooking
+467|Remove
+468|Upgrade your recipes with ingredients: a higher-level dish earns more and makes customers happier.
+469|Lv. #
+470|All-butter croissant
+471|Flour #/#
+472|Milk #/#
+473|Butter #/#
+474|Upgrade
+475|+ Menu
+476|Toast and jam
+477|Strawberry #/#
+478|Fried eggs
+479|Egg #/#
+480|Fruit and yoghurt bowl
+481|Apple #/#
+482|Honey #/#
+483|À la carte
+484|Lettuce #/#
+485|Starters
+486|Garden salad
+487|Tomato #/#
+488|Vegetable soup
+489|Carrot #/#
+490|Onion #/#
+491|Cheese #/#
+492|Mains
+493|Pizza Margherita
+494|Basil #/#
+495|Homemade burger
+496|Meat #/#
+497|Spaghetti bolognese
+498|Steak and chips
+499|Potato #/#
+500|Chicken #/#
+501|Lemon #/#
+502|Rice #/#
+503|Fish #/#
+504|Prawn #/#
+505|Chilli #/#
+506|Ramen
+507|Desserts
+508|Sweet crêpe
+509|Ice cream sundae
+510|Apple tart
+511|Chocolate #/#
+512|Your customers can order a drink with their dish. Served quickly, it keeps them patient and earns a little extra.
+513|In the fridge
+514|Mineral water
+515|Soda
+516|Orange juice
+517|Iced coffee
+518|Iced tea
+519|Beer
+520|At the bar
+521|Set up a cocktail bar (level #). A bartender makes them faster.
+522|Glass of wine
+523|· #s to prepare
+524|Mojito
+525|Cosmopolitan
+526|Spritz
+527|Whisky
+528|Vegetable garden
+529|Grocery
+530|Pantry
+531|Plant seeds, wait for them to grow (even while the game is closed) and harvest your ingredients.
+532|Plant
+533|Some ingredients don’t grow in the garden: buy them here (or win them in the quiz). On the market square, your neighbours sell them cheaper, in batches of three.
+534|Cheese
+535|Uncommon
+536|In stock: #
+537|Egg
+538|Common
+539|Milk
+540|Meat
+541|Rare
+542|Chicken
+543|Rice
+544|Fish
+545|Butter
+546|Honey
+547|Prawn
+548|Chocolate
+549|-
+550|-
+551|-
+552|-
+553|-
+554|-
+555|-
+556|Tip: ingredients sometimes appear on the pavement
+557|— tap them to pick them up!
+558|Staff:
+559|· wages:
+560|# coins a day
+561|, paid every evening.
+562|Rayan · Cook
+563|Veteran
+564|level #/# · # a day · # d
+565|Retires in # days · you’ll need to hire
+566|Role
+567|Dismiss
+568|Adam · Waiter
+569|Louis · Waiter
+570|Expert
+571|Tired
+572|Lina · Cook
+573|Inès · Cleaner
+574|Apprentice
+575|Camille · Waiter
+576|Happy
+577|Malik · Cook
+578|Cook
+579|Waiter
+580|Bartender
+581|Cleaner
+582|waiter
+583|Cheap, full of goodwill, not very fast.
+584|Speed ×# · wage
+585|a day
+586|Hire · #
+587|Skilled
+588|Knows the trade. A steady pace.
+589|Fast and precise. Paid accordingly.
+590|Staff gain experience by working: they get faster, and ask for # more coins per level.
+591|Seniority
+592|Food quiz
+593|Questions left today: #. Right answer = # rare ingredients + # XP!
+594|Which nut is the base of marzipan?
+595|Walnut
+596|Pistachio
+597|Almond
+598|Hazelnut
+599|Restaurant rating
+600|: the higher the rating, the more customers come and the more patient they are.
+601|Decoration
+602|Buy furniture and decor (relative to the size of the restaurant).
+603|Menu quality
+604|Upgrade your recipes.
+605|Customer satisfaction
+606|Average satisfaction: #%. Serve fast!
+607|Cleanliness
+608|Penalty: −# (litter and dirty tables)
+609|Image quality
+610|For modest devices: less detail, smoother.
+611|High
+612|Balanced
+613|Light
+614|Image effects
+615|Unavailable in light quality
+616|Off
+617|Contact shadows
+618|Soft shading under furniture and characters
+619|Off
+620|Depth blur
+621|The top and bottom of the image soften, like a scale model
+622|Off
+623|Detailed characters
+624|Faces, hairstyles and outfits in high definition
+625|On
+626|#D actors in dialogue
+627|Characters act out the scene above the text
+628|Image sharpness
+629|Fewer pixels to draw: the game runs cooler and the battery lasts longer.
+630|Frames per second
+631|# frames per second save battery.
+632|Day / night cycle
+633|The light follows the game clock
+634|On
+635|Sound effects
+636|Effects volume
+637|Background music
+638|Gypsy swing · # bpm · tap the jukebox to change
+639|Next
+640|Off
+641|Music volume
+642|Character voices
+643|A little sound per syllable during dialogue, different for each character
+644|On
+645|Vibration
+646|Little haptic feedback
+647|Volume
+648|Text size
+649|Dialogue, windows and messages.
+650|Normal
+651|Large
+652|Very large
+653|Text speed
+654|How fast lines are written out.
+655|Slow
+656|Fast
+657|Instant
+658|Auto-advance dialogue
+659|The next line comes on its own, after time to read
+660|High contrast
+661|Darker text, stronger outlines
+662|Reduced motion
+663|Less movement in the interface
+664|-
+665|-
+666|-
+667|-
+668|Service pace
+669|Normal: you handle the till and the incidents, with rush hours at lunch and in the evening. It gets harder as the bistro grows.
+670|Relaxed
+671|Chef
+672|Christmas at Odette’s starts on December #
+673|Can’t wait? The game will pretend it’s December # (snow, calendar, Yule log).
+674|Celebrate Christmas early
+675|King cake (January) and Candlemas (early February)
+676|Can’t wait? The game will pretend it’s already here.
+677|Customers come in, sit down, order, eat and pay. Every morning, the prep is done before opening (chairs, delivery, cleaning, stoves…): tap the bubbles in the dining room; the door stays closed until everything is ready, and the clock is ticking. Then your staff handle the service, except the till (in normal or chef difficulty): when a table wants to pay, tap its green bubble before the circle runs out, or they leave without paying. Incidents (a pan on fire, a breakdown, a puddle, a customer complaining or slipping out without paying) and special requests (an allergic customer, a table changing its mind, a birthday) are waiting for you: tap their bubble before its circle runs out. Each one you handle gives you back # energy, and at the end of every service a medal rates your welcome, your reflexes and how much the customers enjoyed it. You can also lend a hand (# energy): tap a customer waiting at the door to seat them, a customer ready to order or pay, a dish ready on the pass and then the customer waiting for it, or a dirty table to clear it. Bubbles (tips, impatient customers) and litter are free. Upgrade your recipes with the garden and the market square, decorate the room, and follow the story: each chapter gives back a notebook page and a keepsake for the dresser. Drag to move around, pinch to zoom, turn the view with two fingers.
+678|Customers served:
+679|Coins earned:

@@ -1,0 +1,384 @@
+1001|Riviera poster
+1002|Decorative plates
+1003|Copper pans
+1004|Bottle shelf
+1005|Large mirror
+1006|Cuckoo clock
+1007|Coat hook
+1008|Bunting
+1009|String lights
+1010|Cup neon
+1011|Classic sign
+1012|Wooden sign
+1013|Black and gold sign
+1014|Striped sign
+1015|Neon sign
+1016|Menu chalkboard
+1017|Kakemono
+1018|Fan
+1019|Pipe shelf
+1020|Factory clock
+1021|Life ring
+1022|Japanese sign
+1023|Metal sign
+1024|Nautical sign
+1025|Dance hall sign
+1026|Palace sign
+1027|Countryside landscape
+1028|Still life
+1029|Painted bouquet
+1030|Family photo
+1031|The bistro in 1952
+1032|Child’s drawing
+1033|Cooking diploma
+1034|Grandma’s recipe
+1035|Cork board
+1036|Abstract canvas
+1037|Workshop blueprint
+1038|The tower at sunset
+1039|The bistro cat
+1040|Framed menu
+1041|Jazz poster
+1042|Seascape
+1043|Lighthouse poster
+1044|Old sea chart
+1045|Burger poster
+1046|Milkshake poster
+1047|Cocktail poster
+1048|Formal portrait
+1049|Red sun print
+1050|Wave print
+1051|Koi print
+1052|Snowy peaks
+1053|Mountain poster
+1054|Botanical plate
+1055|Bicycle poster
+1056|Market poster
+1057|Porthole
+1058|Shoji
+1059|Workshop glass wall
+1060|Flowered window
+1061|Palace window
+1062|Window with striped awning
+1063|Globe wall lamp
+1064|Candle sconce
+1065|Workshop cage lamp
+1066|Wall lantern
+1067|Paper lanterns
+1068|Party lanterns
+1069|“Open” neon
+1070|Heart neon
+1071|Cocktail neon
+1072|Pizza neon
+1073|Star neon
+1074|Marquee letters
+1075|Station clock
+1076|Sunburst clock
+1077|Diner clock
+1078|Sunburst mirror
+1079|Arched mirror
+1080|Bistro mirror
+1081|Porthole mirror
+1082|Cup shelf
+1083|Jar shelf
+1084|Book shelf
+1085|Spice rack
+1086|Utensil rail
+1087|Chopping boards
+1088|Garlic, chillies and herbs
+1089|Baguette basket
+1090|Teapot shelf
+1091|Knife rack
+1092|Potted herbs
+1093|Wall wine rack
+1094|Best bistro trophy
+1095|Retro radio
+1096|Ivy
+1097|Hanging plant
+1098|Living wall
+1099|Flower wreath
+1100|Rose trellis
+1101|Birdhouse
+1102|Boater hats
+1103|Flowered watering can
+1104|Anchor
+1105|Ship’s wheel
+1106|Crossed oars
+1107|Fishing net
+1108|Carved fish
+1109|Model sailboat
+1110|Vinyl records
+1111|Guitar
+1112|Licence plates
+1113|Checkered flag
+1114|Old telephone
+1115|Crossed skis
+1116|Antlers
+1117|Snowshoes
+1118|Alpine cowbell
+1119|Woven wall hanging
+1120|Gears
+1121|Fire extinguisher
+1122|Ventilation duct
+1123|Valve and pressure gauge
+1124|Noren
+1125|Wishing plaques
+1126|Wall ikebana
+1127|Coat of arms
+1128|Velvet drape
+1129|Lily tapestry
+1130|Barometer
+1131|Key board
+1132|Calendar
+1133|“Bon appétit” embroidery
+1134|Dartboard
+1135|Triptych
+1136|Frame wall
+1137|Apprentice diploma
+1138|Golden toque
+1139|Golden fire extinguisher
+1140|Three-star plaque
+1141|“Legend” neon
+1142|Paris cup
+1143|Christmas wreath
+1144|Christmas stockings
+1145|Charm display case
+1146|The golden pan
+1147|customers served
+1148|delighted customers
+1149|tables cashed out
+1150|quick payments
+1151|actions in a row
+1152|hurried customers delighted
+1153|drinks served
+1154|helping hands in the dining room
+1155|small touches
+1156|coins earned
+1157|fires put out
+1158|breakdowns fixed
+1159|puddles mopped up
+1160|complaints soothed
+1161|dine-and-dashers caught
+1162|incidents handled
+1163|gold medals
+1164|gold medals in a row
+1165|end-of-day stars
+1166|points in your best rush
+1167|dishes mastered to gold
+1168|dishes mastered
+1169|recipes at level 10
+1170|dishes of the day sold
+1171|special orders
+1172|garden harvests
+1173|pieces of furniture in the room
+1174|floors bought
+1175|walls bought
+1176|wall items
+1177|rugs laid
+1178|rating
+1179|level
+1180|Odette’s notebook
+1181|story chapters
+1182|My regulars
+1183|regulars won over (three hearts)
+1184|staff
+1185|days completed
+1186|neighbours’ meals
+1187|duels
+1188|prepared openings
+1189|openings with the full bonus
+1190|birthdays celebrated
+1191|allergies reported to the kitchen
+1192|Advent calendar
+1193|calendar doors opened
+1194|Long live the king!
+1195|customers crowned by the charm
+1196|crêpes flipped at Candlemas
+1197|The neighbourhood petition
+1198|Every signature on the street, and even a cat’s paw print.
+1199|The stew pot
+1200|It has fed three generations and it isn’t done yet.
+1201|The market crate
+1202|Saved from the square, with the day’s vegetables still inside.
+1203|The harbour lantern
+1204|It stayed lit all through the night of the storm.
+1205|The yellowed photo
+1206|The bistro, long ago. You can recognise the counter, and a smile.
+1207|The sauce pan
+1208|Copper, re-tinned ten times. The wine sauce remembers.
+1209|Mrs Fourchette’s article
+1210|Cut out of the newspaper. Read it when you have doubts.
+1211|Zoé’s drawing
+1212|The bistro in felt pen, with a sun in the corner and you at the door.
+1213|The brigade’s toque
+1214|The one you don’t give up for a better wage.
+1215|The recipe box
+1216|Cards stained with butter. The best ones are the dirtiest.
+1217|The party lantern
+1218|It hung above the longest table on the street.
+1219|The kitchen certificate
+1220|Spotless. Signed, stamped, put on display.
+1221|Odette’s tin box
+1222|It still smells of biscuits. Inside, there was half a page.
+1223|The gold-headed letter
+1224|You keep a challenge. Especially that one.
+1225|The pepper mill
+1226|Three turns, not one more. Odette still counts out loud.
+1227|The brigade’s teapot
+1228|The whole neighbourhood drank from it the week of the duel.
+1229|The candle from the night before
+1230|Lit when someone knocked on the window. Nobody blew it out.
+1231|The duel cup
+1232|Two kitchens, one street. It belongs a little to everyone.
+1233|The bound notebook
+1234|Every page, together at last, sewn back with kitchen string.
+1235|The Sunday tureen
+1236|Big enough for the whole street. We checked.
+1237|Jeanne’s letter
+1238|Posted from Lyon, in slanted handwriting. A hand that has kneaded a lot.
+1239|The bouchon glass
+1240|Thick as a thumb. It has heard thousands of “cheers”.
+1241|The Croix-Rousse pan
+1242|Black as a school blackboard, heavy as a memory.
+1243|The 1971 photo
+1244|Two girls in aprons outside a bouchon. Odette is pulling a face. So is Jeanne.
+1245|The contest candle
+1246|The one from 1971. Jeanne lit it again on the night of the tie.
+1247|The golden toque of 1971
+1248|It has travelled Lyon–Paris twice. It stays here now.
+1249|Nine’s telegram
+1250|Four lines, three STOPs, and a smell of the harbour.
+1251|Nine’s recipe box
+1252|Tin, dented, blue as the cove. It smells of saffron when you open it.
+1253|Kader’s pointu
+1254|A little painted wooden fishing boat. Kader carved it on the train journey.
+1255|The saffron jar
+1256|One pinch per pot, no more. Nine measures by eye.
+1257|The Cabanon photo, 1972
+1258|Odette, twenty years old, feet in the water, and a pot bigger than she is.
+1259|The bouillabaisse pot
+1260|It crossed France on the night train, on Kader’s lap. It goes back in first class.
+1261|The inheritance
+1262|Grandma Odette entrusts you with her bistro, her debts, and a recipe notebook missing every single page.
+1263|The neighbourhood
+1264|Belmont is buying up the street, shop after shop. The neighbours are counting on you.
+1265|The notebook’s secrets
+1266|Why does Victor Belmont have it in for this little bistro? The answer lies in the missing pages.
+1267|The big Sunday
+1268|One last page, torn in two. And the whole neighbourhood to feed.
+1269|The letter from Lyon
+1270|A childhood friend of Odette’s, recipes from the Croix-Rousse, and a story from 1971 nobody has ever told.
+1271|The Marseille telegram
+1272|A pot, an old friend from the harbour, and the year 1971 Odette never talked about.
+1273|The keys to the bistro
+1274|Forty years of Odette’s life, and now it’s yours.
+1275|Mr Albert’s table
+1276|The bistro’s oldest regular comes back to see what you’ve done with it.
+1277|Lucien’s bakehouse
+1278|The bakery next door opens at four. His coffee, though, is undrinkable.
+1279|Rosa’s vegetable garden
+1280|At the market, a grower has magnificent vegetables and a temper like a thistle.
+1281|A palace across the street
+1282|Trucks, chandeliers, a red carpet: someone is moving in next door. In a big way.
+1283|The Captain
+1284|At the harbour, an old sailor sells his fish to anyone who knows how to cook it.
+1285|The first instalment
+1286|Mr Pinson is back with his ledger. Today is the day we count.
+1287|Lucien’s rent
+1288|One morning, the bakery’s shutter stays down.
+1289|The petition
+1290|The price war
+1291|The Belmont puts all its menus at half price.
+1292|The market in danger
+1293|A sign on the square: “Future Belmont valet parking”.
+1294|The storm
+1295|The Captain’s boat took the wave side-on.
+1296|Mr Albert takes an old photo out of his wallet.
+1297|The apprentice
+1298|Odette finally tells her story.
+1299|The critic
+1300|Mrs Fourchette, the most feared pen in the region, is in town.
+1301|=
+1302|A kid hangs around outside the window every evening after school.
+1303|The poaching
+1304|The Belmont is hiring. Your staff, specifically.
+1305|The stolen pages
+1306|Inès has counted: three pages are missing that no one in the neighbourhood ever received.
+1307|The street party
+1308|Once a year, the street is covered with tables. This year, the treat is on you.
+1309|The sabotage
+1310|One morning, a rumour goes round the neighbourhood: someone saw a rat at the bistro.
+1311|The torn page
+1312|Odette takes half a sheet out of a tin box.
+1313|The challenge
+1314|A gold-headed letter arrives at the bistro.
+1315|The training
+1316|Odette puts her apron back on. Just for a few days, she says.
+1317|The neighbourhood brigade
+1318|The duel is coming, and everyone wants to be part of it.
+1319|The night before
+1320|At closing time, someone knocks on the window.
+1321|The duel
+1322|Two kitchens, one street, and the whole neighbourhood as judge.
+1323|The Sunday recipe
+1324|The two halves of the page, side by side at last.
+1325|Last Sunday of the month. The whole street is invited.
+1326|The letter
+1327|An envelope posted from Lyon, in handwriting Odette hasn’t seen in fifty years.
+1328|A little lady in a plum coat steps off the train from Lyon, with a big bag and a grandson.
+1329|The Croix-Rousse quenelles
+1330|Jeanne takes over the kitchen. Nobody dared to say no.
+1331|The secret of 1971
+1332|The night before the big Lyon contest, Odette disappeared. Tonight, she tells the story.
+1333|The bouchons’ rematch
+1334|Fifty years later, Jeanne demands the match that never took place.
+1335|The train to Lyon
+1336|Jeanne leaves. Mathis stays. And the notebook gains a page.
+1337|The telegram
+1338|=
+1339|A big lad in a cap steps off the night train, a pot in his arms.
+1340|The six o’clock fish
+1341|For a real bouillabaisse, you need a fish that was still swimming this morning. In Paris?
+1342|Nine’s pot
+1343|Three fish, a singing broth, and a recipe that can’t be written down.
+1344|Belmont fishes in troubled waters
+1345|Victor Belmont wants a “Cabanon Bouillabaisse” at the palace. With the name, and without Nine.
+1346|The Cabanon’s Midsummer
+1347|On 24 June, the Cabanon was meant to close. That evening, there’s a party in Paris and in Marseille at the same time.
+1348|Bring down the chairs
+1349|Put away the delivery
+1350|Sweep the room
+1351|Light the stoves
+1352|Peel the vegetables
+1353|Stock the fridge
+1354|Water the plants
+1355|Clean the windows
+1356|Set up the till
+1357|=
+1358|Mrs Fourchette
+1359|Grandma Odette
+1360|=
+X|Adore|Loves
+X|pas à la carte|not on the menu
+X|Maîtrise Bronze|Bronze mastery
+X|Maîtrise Argent|Silver mastery
+X|Maîtrise Or|Gold mastery
+X|Chapitre #/#|Chapter #/#
+X|voisin du jeu|computer neighbour
+X|Le Vieux-Port|Old Port
+X|Les Halles|Market Halls
+X|La Gare|Station Quarter
+X|La Butte|The Hill
+X|Les Jardins|The Gardens
+X|Le Belvédère|The Lookout
+X|Truffe noire|Black truffle
+X|Safran|Saffron
+X|Homard|Lobster
+X|Vanille de Tahiti|Tahitian vanilla
+X|Bœuf wagyu|Wagyu beef
+X|Caviar doré|Golden caviar
+X|Truffe blanche|White truffle
+X|Sucre|Sugar
+X|apprenti|apprentice
+X|confirmé|skilled
+X|expert|expert

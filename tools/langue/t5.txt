@@ -1,0 +1,232 @@
+0|# bronze
+1|# customers left angry (at most # for the star)
+2|# came in
+3|#:# · Evening and cocktails
+4|#:00: the door closes. The report comes once the last # customers have left.
+5|#:00 · Afternoon, free menu
+6|#:00 · Lunch service
+7|# openings with the full bonus
+8|# tiers already earned
+9|# coins right away · morale +#
+10|# neighbours’ meals
+11|+# a day, forever · morale +#
+12|+# coins · +# energy
+13|+# coins · +# energy · streak ×#
+14|+# coins · their prices drop at the market
+15|Day off tomorrow · morale +#
+16|Oh, and the register! You never signed it. The owner’s name on the first page: it’s tradition.
+17|Ah, there you are! I’ve been sorting through my old papers, and I found three house habits.
+18|@ ♥ +#
+19|Forgotten allergy!
+20|Birthday
+21|Forgotten birthday
+22|Afternoon, free menu
+23|Broken plate!
+24|Back to work!
+25|Pay rise
+26|With real lemons!
+27|Ouch!
+28|Traditional baguette!
+29|Daily report #
+30|Bonus #:#
+31|Done!
+32|I made it myself!
+33|It’s my birthday today!
+34|It’s for the bank meeting. # “@” by tomorrow evening: can you do it?
+35|It’s for my bakery workers. # “@” by tomorrow evening: can you do it?
+36|It’s a birthday! Tap the pink bubble twice to bring the candle cake: the table will be delighted, and generous.
+37|@ loved it: +# coins, +# @.
+38|Tourist coach
+39|This customer changed their mind. Tap the blue bubble before their dish is ready: the kitchen starts over with the new one.
+40|This customer is slipping out without paying! Tap the orange bubble before they reach the door.
+41|Every customer who leaves angry and every missed incident lowers your rating. It goes back up when service runs smoothly.
+42|Hurried customer delighted! +#
+43|Customers served
+44|@’s order
+45|Start day #
+46|Hygiene inspection
+47|Hygiene inspection in # seconds
+48|Inspection passed
+49|Today’s groceries (#% of dishes)
+50|Ribbit!
+51|Morning croissants!
+52|One last thing. In the neighbourhood, people will ask your opinion, and sometimes place orders. Answer however you like: they’ll remember.
+53|Odette’s debt (# left)
+54|Tell me… I’d need # “@” by tomorrow evening, for my bakery workers. Can you do that for me?
+55|Give # helping hands in the dining room
+56|CHALLENGE
+57|Challenge missed
+58|Challenge complete!
+59|Repairman: −#
+60|Expenses
+61|In the till
+62|Collect # coins
+63|A few more good meals and you’ll be inseparable.
+64|Talk with Louis
+65|And in the evening, I rate the service out of three stars: the welcome, the treat, the momentum. Three stars, and you sleep like a log.
+66|There you go!
+67|Closed. The # customers still here are finishing their meal.
+68|Morning queue
+69|Rush hours
+70|Hm. You didn’t overcook them. That’s something.
+71|Hop!
+72|Spotless!
+73|Incidents handled
+74|Ingredients bought
+75|Settle into a district, my dear, and go and see the neighbours. A guild is a table of owners who stick together: join one, or found your own.
+76|I’ve changed my mind: @!
+77|I was counting on it for tonight… Never mind. I’ll manage another way.
+78|I can’t eat that!
+79|Noted: a serious establishment. And the sauce, between us, is remarkable.
+80|I’m allergic to shellfish!
+81|I’m allergic to nuts!
+82|Day # · #:00.
+83|Day # · #:00. Prep first: # tasks before opening.
+84|Day off
+85|Happy birthday!
+86|The welcome
+87|The chalkboard: every morning, you write the dish of the day on it. It sells twice as fast, and for more. You’ll find it in your menu.
+88|The inspector is coming. Pick up the litter: two pieces at most, or it’s a fine.
+89|The momentum
+90|Momentum: as long as your customers leave happy, tips keep climbing. A single one leaving angry, and it all drops back to zero.
+91|The till.
+92|The critic watches the service for # seconds. Delighted customers, and it’s a good review.
+93|The kitchen is waiting its turn: an oven is missing. Decor → Kitchen.
+94|The kitchen has slowed down. Tap the lightning bolt to reset the circuit breaker.
+95|The puddle dried up
+96|The day costs more than it brings in. Check your wages and your machines.
+97|The prep
+98|The dining room needs you
+99|The dining room has caught up: the tiles shine, the shadows are softer. If your phone struggles, everything can be adjusted in More, then Settings.
+100|The Captain hangs up his cap. The tide is in, and so is he.
+101|The bistro is closed for the night and the clock stays at #:00. Make the most of it to redecorate: day # only starts when you decide (this button, or the sign on the door). In the morning, the prep awaits you before opening.
+102|The bistro got all dressed up
+103|The “Town” button is on the left of the screen. Every customer served counts for your week, your guild and the district it defends.
+104|The coach leaves. The tourists left # doubled tips.
+105|The power came back on its own.
+106|The repairman came by: # coins. Next time, four little taps with the wrench will do.
+107|The next one is coming.
+108|The treat
+109|Special requests.
+110|Incidents.
+111|Dishes are waiting on the pass: you’re missing a waiter. Staff → Hire.
+112|Lemonade! One coin!
+113|@ arrives, covered in flour up to the elbows: the last batch is out.
+114|Early bird
+115|@ loved it: +# coins.
+116|@ sits down, puts his ledger away… and orders. This time, he’s here for lunch.
+117|Bad review
+118|@ is here
+119|@ leaves without having seen much. She’ll be back.
+120|@ loved it (their favourite dish is on your menu): +# coins, +# XP.
+121|@ pushes the door open. Noon sharp, as always.
+122|Bronze medal · +#
+123|Service medals
+124|Rating up
+125|New: the market square, across from the bistro. Drag the view to stroll around the neighbourhood, and tap your neighbours to say hello.
+126|New outfits, new hairstyles: the whole team has been to the tailor, Chef. The customers too, it seems.
+127|Night · closed
+128|OPEN
+129|Odette says “my girl”
+130|Odette says “my boy”
+131|Odette always kept the table by the window for me. You do too, it seems.
+132|Whoa!
+133|Oops!
+134|Open at #:#, right on time! +# coins, +# energy.
+135|Opening
+136|Open!
+137|Open less than # seconds after prep starts
+138|Power cut
+139|Power cut!
+140|Perfect! Put it on the chalkboard, it’ll go faster.
+141|Perfect! Put it on the chalkboard, it’ll go faster.
+142|Left without paying! −#
+143|Left without paying (till)
+144|No lactose for me!
+145|Nobody at the till?
+146|Burnt dish!
+147|Only # coins earned
+148|Only # points in your best rush
+149|Take the batch · #
+150|Almost! Nest egg · Silver
+151|Almost! Rush · Silver
+152|Bonus
+153|Service bonus:
+154|Catch of the day!
+155|When a table wants to pay, tap its green bubble before the circle runs out, or they leave without paying. The faster you are, the bigger the tip.
+156|What goes on the chalkboard today?
+157|Collect # tips
+158|Look at this! We’ve all had our portraits redone. See? I blink now. And I really talk to you.
+159|Nothing changes · morale −#
+160|@ has packed up her stall. She’s come to see what you do with her vegetables.
+161|@ comes by with her wheelbarrow
+162|@, from the vegetable garden
+163|Result of the day
+164|Wages (# staff)
+165|Spotless dining room. The inspector congratulates you.
+166|Lunch service
+167|Decent service
+168|Service needs work
+169|Sign
+170|Evening and cocktails
+171|Achievement unlocked!
+172|Secret achievement!
+173|Your reputation.
+174|There you are again, my dear! The bistro was waiting for you. Shall we carry on?
+175|Your achievements have arrived
+176|Here, I put my best flour aside for you. Don’t tell the others.
+177|Tomatoes from the garden!
+178|Your staff
+179|Tap the cake above the table to offer it (# coins). The table will remember.
+180|Tap the bubbles in the dining room. Until everything is done, the door stays closed, and the clock is ticking. Open quickly to get the punctuality bonus.
+181|Tap to continue
+182|Tap to collect
+183|Tap them before their circle runs out. Some need several taps. Each one handled gives you back # energy.
+184|All set! Flip the “Open” sign at the bottom left.
+185|Thirty people get off at once. Tips are doubled for two minutes.
+186|Three for two!
+187|Too hard, or not hard enough? Settings → Game → Difficulty.
+188|Too late to change
+189|A birthday in the dining room
+190|A good book feeds you too.
+191|A good meal ashore is worth three days of fine weather.
+192|A tourist coach!
+193|An allergic customer! Tap the turquoise bubble to warn the kitchen before their dish arrives, or they won’t be able to eat it and will leave angry.
+194|An allergic customer, a table changing its mind, a birthday: tap their bubble to warn the kitchen or make them happy.
+195|A hurried customer, gold badge above their head. Seat them, take their order and serve them fast: if they leave happy, they pay almost double.
+196|A customer is complaining. Tap the purple bubble to apologise and offer them a coffee, or they’ll leave angry without paying.
+197|A loyal neighbour
+198|A puddle! Tap it to mop it up before someone slips: a waiter who slips can break the plate.
+199|A machine breaks down. Tap the wrench four times to fix it, or the repairman will come… and he’s expensive.
+200|Spilled glass!
+201|There, my dear. Now it’s official.
+202|See my achievements
+203|XP
+204|order
+205|thanks to everything you’ve done at the bistro. Your rewards are waiting: collect them to climb the chef ranks and unlock exclusive decorations.
+206|best streak: # happy customers (# needed)
+207|average satisfaction: #%
+208|average satisfaction: #% (# needed)
+209|streak broken
+210|“Count on me: # “@”, tomorrow evening at the latest.”
+211|“Count on me: # “@”, tomorrow evening at the latest.”
+212|“I picked too much this morning. I’ll give you the batch at half price, but it’s now or never.”
+213|“Not this time, the kitchen is already full.”
+214|“Boss, I won’t lie to you: I’m getting tired. Something would have to change.”
+215|“A bistro, my dear, doesn’t open like a tin of sardines. Every morning, you get everything ready before you turn the sign. No prep, no customers!”
+216|“From today, my dear, you’re on the till. And a bistro is never quiet: a pan catching fire, a spilled glass, a grumbling customer… Your staff can’t do everything.”
+217|· +# points · to collect
+218|To deliver before tonight · # coins · put it on the chalkboard to go faster
+219|To collect
+220|Your turn to answer
+221|It’s burning! Tap the red flame three times before its circle runs out, or the dish goes in the bin.
+222|Special edition of the Gazette! The whole town now fits on a single map: every bistro has its address, and so does yours.
+223|Momentum broken
+224|Momentum ×#
+225|at lunch and early evening: customers flood in. At the end of each service, a medal.
+226|♥ @
+227|✓ Treat
+228|✗ Welcome
+229|✗ Reflexes
+230|✗ Treat
+X|le Capitaine|the Captain
