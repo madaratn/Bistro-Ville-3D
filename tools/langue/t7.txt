@@ -1,0 +1,129 @@
+0|Mrs Fourchette, critic
+1|Inès, from the Gazette
+2|Mr Pinson, banker
+3|Lucien, the baker
+4|Rosa, the market gardener
+5|-
+6|-
+7|-
+8|-
+9|-
+10|Every friendship heart would have counted
+11|First day, {{N}}. Don’t try to do everything: open the door, serve what comes, and watch my two old-timers work. Give them a hand when things get stuck.
+12|I’ll come back tonight for the first report. Takings on one side; wages, electricity and the loan on the other. We’ll see which way the scales tip.
+13|“You’ll have a coffee while you wait, Mr Pinson?”
+14|A… coffee? The regulations don’t provide for… Fine. A small one. No sugar. And you didn’t see me drink it.
+15|“This house doesn’t give credit, Mr Pinson. Neither do you, I believe.”
+16|… Touché. I note that the house has some spirit.
+17|And keep an eye on the little smile at the top of the screen: that’s your momentum. Every customer who leaves happy makes it grow, and the tips with it. A single one who leaves angry, and it all drops back to zero.
+18|Reopen the bistro: serve 15 customers
+19|Do you hear that? Forks, laughter… This room has been silent for far too long.
+20|Delight 8 customers
+21|One delighted customer brings two more. One angry customer scares off ten. That’s all the accounting I know.
+22|Collect 300 coins
+23|It’s not much. But it’s more than yesterday, and yesterday there was nothing. I’ll be back.
+24|Here, I kept the first page for you. The others, you’ll have to go and find. Each one is waiting with someone who mattered to this bistro.
+25|Thirty-two years I’ve sat at the same table, {{young man|young lady}}. The third one as you come in. Odette always kept my seat for me. Let’s see if you deserve my coming back.
+26|“Your table will be waiting for you every day, Mr Albert.”
+27|Hm. Odette said the same thing. She kept her word for thirty-two years.
+28|“Here, the best table goes to whoever comes first. Come early.”
+29|Ha! That’s exactly what Odette told me, the first year. I’ll be there at opening time.
+30|Albert looks like a bear, but he’s the one who lent me the money for my first stove. Look after him. And greet people yourself now and then: they remember it.
+31|Roll up your sleeves: 8 helping hands in the dining room
+32|Hm. You came to greet me yourself. Odette did that too.
+33|Mr Albert sits down: give him a treat
+34|The service is correct. I’m not saying good. I’m saying correct.
+35|Delight 12 customers
+36|Well. All right. It was good.
+37|She gave me this “for the day someone takes over”. I kept it in my wallet for eleven years. It’s a little creased.
+38|Hello, {{neighbour|neighbour}}! Lucien, the baker. Odette bought my bread, and I came to drink her coffee, because mine… let’s not talk about it. Shall we pick up where we left off?
+39|Lucien’s bread is half my recipes. And his morning workers are half my till. Serve them drinks and they’ll come back for lunch.
+40|And remember the chalkboard! Every morning I wrote the dish of the day on it. People order it twice as often, and pay a little more for it. You’ll find it in your menu.
+41|Serve 8 drinks to the early birds
+42|Ah! A real coffee. I live again. My lads are coming, get some tables ready.
+43|Sell 6 dishes of the day (choose it on the chalkboard, in the menu)
+44|They all had the dish of the day. Tomorrow I’ll bring you twice the bread.
+45|Collect 500 coins
+46|I was just passing by. I note that the till is ringing. Carry on.
+47|By the way! Odette left me this, tucked behind my kneading trough. “For the days when there’s yesterday’s bread left,” she used to say.
+48|So, what about my coffees this week? How much do I owe you?
+49|“Nothing at all. The coffee’s on me: just save me your best baguettes.”
+50|Deal! You’ll get the first batch, still warm. Always.
+51|“We’ll settle up at the end of the month: your bread for my coffee.”
+52|Square deal. Here, a down payment in flour.
+53|So you’re the new one at the bistro? Odette came every Tuesday. She squeezed all my tomatoes and only ever bought three. I adored her.
+54|Before I sell you anything: can you tell a ripe tomato when you see one?
+55|“Honestly? No. But I learn fast, if someone’s willing to show me.”
+56|Finally, someone honest. By the smell, {{lad|lass}}. You smell a ripe tomato before you see it.
+57|“It’s heavy, it smells of sunshine, and it didn’t come off a lorry.”
+58|Well, well. Someone raised you right. Or you listened to Odette, which comes to the same thing.
+59|I’ll sell you my vegetables if you prove you know where they come from. Plant, water, harvest. We’ll see after that.
+60|Harvest the vegetable garden twice
+61|Not bad, for someone with clean hands.
+62|Serve 30 customers
+63|Plates coming back empty. My vegetables are in good hands.
+64|Build your momentum to 10 happy customers in a row (tips ×1.2)
+65|Rosa called me. She said “{{he|she}} manages”. Coming from her, that’s a declaration of love.
+66|Here. She wrote it on a paper bag from my stall, one rainy day. I had it laminated.
+67|Inès, from the Gazette. Have you seen? Starred chef Victor Belmont is opening “The Belmont” a stone’s throw from you. Red carpet, valet parking, lobsters in a tank. Any comment?
+68|Ah, so you’re the little canteen next door. Charming. Rustic. When all your customers are at my place, I might take you on as a dishwasher.
+69|“Welcome to the neighbourhood, chef. Come and eat one day: it’s on me.”
+70|… You’re inviting me. Me. How quaint.
+71|“Keep your dishwashing job. We’ll see who ends up doing it at whose place.”
+72|Oh, some character. Character comes at a price. I’ll send you the bill.
+73|… Victor. So he’s back. Don’t worry about him for now, {{N}}. Look after your dining room.
+74|Serve 35 customers despite the competition
+75|Chef, we lost a few curious folks who went to see the chandeliers. But the regulars stayed.
+76|Hit 120 points in a rush
+77|I was in the dining room. Everyone was running about and nobody waited. I’ll mention it.
+78|Delight 20 customers
+79|This dish… this way of plating… Where did you get this recipe? Never mind. A mere coincidence.
+80|He recognised the dish, didn’t he? One day I’ll tell you. Not today. Here, this one was in my button box.
+81|They call me Captain. I fish, Odette cooked, and on Fridays the whole harbour ate at her place. Since she hung up her apron, my fish goes to people who drown it in cream.
+82|The boat comes in at noon sharp. If your dining room holds up when my lads land starving, you’ll get my catch.
+83|And in the evening, look closely at your report: I rated every service out of three stars. The welcome, the treat, the momentum. Three stars, and you sleep like a log.
+84|Launch a rush for the fishermen’s return
+85|Twelve sailors served without a single complaint. Now that’s holding the helm.
+86|Serve 12 drinks
+87|A thirsty sailor is a grumpy sailor. You learn fast.
+88|Earn 2 service stars in the evening report
+89|Harbour Fridays are back! I could feel it all the way from my place.
+90|She slipped it into a bottle, for fun. I fished it out of my hold two years ago.
+91|Here we are. The bank wants to see a serious instalment, or I close you down. I knew Odette, you know. I’d take no pleasure in it.
+92|And… your coffee the other day was very good. That won’t appear in the report.
+93|You told me the house gave no credit. I appreciated the frankness. My management, less so.
+94|Pinson isn’t a bad man. He’s afraid of his boss, like everyone. Show him a full room and a good rating, and he’ll find the words for his bank.
+95|Collect 1,500 coins for the instalment
+96|The sum is all there. I… didn’t expect that.
+97|Mr Pinson stays for lunch: give him a treat
+98|I told that banker what I thought of your blanquette. At length. He had more bread.
+99|Reach a 3.2 ★ rating
+100|I’m putting “establishment in recovery” in my report. It’s the finest compliment a bank knows how to pay.
+101|The first instalment is paid. And here. Your grandmother gave me this the day she signed her loan. “So you know what your money is for,” she said.
+102|One season, and the bistro can breathe. But Victor hasn’t tried anything yet. Be careful: he doesn’t know how to lose. I know that better than anyone.
+103|“So you know him that well? Tell me.”
+104|Not tonight, {{N}}. But you’re right to ask. Soon.
+105|“Tell me whenever you like, Grandma.”
+106|You’ve always known how to wait. That’s a cook’s quality. Soon, I promise.
+107|Belmont has bought my building. My rent triples next month. Thirty years in my bakehouse… All I can do is fold.
+108|He’s buying up the street. He’s always wanted that: for everything to belong to him. Help Lucien hold on. A neighbourhood without a baker isn’t a neighbourhood any more.
+109|“Take this for the rent. You can pay me back in brioches.”
+110|You… no. Really? … I’ll make you brioches for the rest of my days.
+111|“I’ll put your name in big letters on my chalkboard. My customers will become yours.”
+112|Advertising! Nobody has ever advertised my bread before.
+113|Serve 45 customers with Lucien’s bread
+114|You wrote “Lucien’s Bread” on the chalkboard? In big letters? … I’ve got something in my eye.
+115|Sell 10 dishes of the day, served with his bread
+116|People are asking where to buy the brioche. I’m reopening tomorrow, rent or no rent.
+117|Give 12 helping hands in the dining room
+118|Chef, the queue goes all the way to the bakery. They’re buying their bread while they wait for a table!
+119|I can hold on another month thanks to you. Here, Odette dictated this one to me over the phone one Sunday at five in the morning.
+120|And you never once made me pay for a coffee. I don’t forget things like that.
+121|Belmont wants to turn the street into a “gastronomic gallery”. No bakery, no market. I’m starting a petition, but I need people who are happy to be here to sign it.
+122|“I’ll sign first. In big letters, right at the top of the page.”
+123|Now that’s a signature you can see from across the street. Exactly what we need.
+124|“I’ll get it signed myself, table by table, with the coffee.”
+X|♥ Le quartier rembourse # pièces de ta dette|♥ The neighbourhood pays back # coins of your debt
+X|♥ Le quartier t'offre # pièces pour le banquet|♥ The neighbourhood gives you # coins for the banquet
+X|# cœurs d'amitié ont compté|# friendship hearts counted
+X|# cœur d'amitié ont compté|# friendship heart counted

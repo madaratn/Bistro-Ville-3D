@@ -1,0 +1,125 @@
+0|A petition served with coffee. Nobody will say no.
+1|You fill your dining room, I’ll take care of the pens.
+2|Get 35 delighted customers to sign
+3|Thirty-five signatures, and the lady at the back signed twice.
+4|Serve 50 customers
+5|The town hall called me back. They’re “taking note”. It’s a start.
+6|Survive a rush during the neighbourhood meeting
+7|I spoke up at the meeting. First time in thirty-two years.
+8|Three hundred and twelve signatures. Belmont is furious. Oh, and a reader dropped this off at the paper for me: she had it from Odette.
+9|The fête quiche
+10|“Eaten standing up, while talking too loudly.”
+11|Luxury for all! A tasting menu at canteen prices. I lose money on every plate, and I don’t care: I have more of it than you do.
+12|He wants to bleed you dry. Don’t lower your prices: look after your customers. People know very well what a smile is worth.
+13|“I’m not lowering anything. But at my place, the coffee comes free with the bill.”
+14|A free coffee is remembered longer than a discount.
+15|“I’m not lowering anything, I’m going up a notch: pressed tablecloths and warm plates.”
+16|There you go. You don’t answer a price. You answer with a plate.
+17|Collect 2,500 coins without slashing your prices
+18|Your figures are holding up. The Belmont’s, between you and me… let’s not talk about them.
+19|Build your momentum to 18 happy customers in a row (tips ×1.3)
+20|Customers are coming back from his place, chef. They say the food is good but nobody dares laugh.
+21|Serve 18 drinks
+22|I told the harbour: anyone who goes to Belmont’s pays more for their fish. Funnily enough, they’re all here.
+23|“The Belmont is raising its prices for technical reasons.” I put it on page three, in tiny print. He still called the paper to shout.
+24|This one comes from my sister. She had it framed in her kitchen.
+25|Pot-au-feu
+26|“There’s nothing to do, and you have to do it for four hours.”
+27|They want to tarmac the market square! Forty years I’ve been setting up my stall here! If the market goes, your vegetables will come by lorry, from who knows where.
+28|The mayor is coming for lunch on Saturday. Let him taste what the square gives him.
+29|“I’ll serve him your ratatouille, and tell him where every vegetable comes from.”
+30|Make sure you tell him the courgettes grew three hundred metres from his town hall.
+31|“I’ll seat him in the window, facing the square. Let him look at what he wants to tarmac.”
+32|Ha! The market right under his nose for the whole meal. You’re a crafty one, you are.
+33|Harvest the vegetable garden 4 times
+34|Now those are baskets with style. I’ll put them in my window with your name.
+35|Delight 40 customers
+36|The mayor had seconds of ratatouille. Twice.
+37|Hit 180 points in a rush on market day
+38|The mayor is “reviewing the car park file”. In mayor-speak, that means it’s buried.
+39|The market stays! Here, I was saving this for a big day. This is one.
+40|Soupe au pistou
+41|“Only in summer. In winter, you wait for summer.”
+42|The hull is cracked. No boat, no fishing; no fishing, I sell. And guess who has already made an offer for my mooring.
+43|When my oven gave out in 1987, the whole harbour chipped in. We’ll do the same: a big dinner, and the takings go to the boat.
+44|“Tonight, everything goes to the boat. Down to the last tip.”
+45|Everything? … I don’t know what to say. I never know what to say, but this is worse.
+46|“Half for the boat, half for the staff, who’ll be working late tonight.”
+47|That’s fair. A crew has to be paid. I’d do the same.
+48|Fundraising dinner: serve 60 customers
+49|There are people here I hadn’t seen in twenty years. Even the customs officer came.
+50|Raise 3,000 coins for the boat
+51|That pays for the hull and the paint. I… I don’t know how to say thank you. I know how to fish.
+52|Give 15 helping hands in the dining room
+53|Chef, you served as much as we did tonight. That meant something to us.
+54|The boat goes back to sea on Monday. I’ve renamed her “The Odette”. And this is for you.
+55|On the hull, in smaller letters, I had the bistro’s name painted. You gave everything that night. The sea doesn’t forget.
+56|Lean-day bouillabaisse
+57|“With whatever the sea was willing to give. Nobody gives orders to the sea.”
+58|I was sorting my papers. Look: the bistro’s kitchen, twenty-five years ago. Odette, and next to her, that tall skinny boy in an apron.
+59|She called him “my little one”. He was gifted, my God he was gifted. And one morning, he stopped coming. She never spoke of it again.
+60|Delight 45 customers
+61|He made a wine sauce, that boy… I never had anything like it. Until last week, at Belmont’s.
+62|Survive 2 rushes
+63|Chef, you’ve been staring at that photo for an hour. The customers are staring at their empty plates.
+64|Earn 4 service stars in the evening reports
+65|You’ve seen the photo. So you already know, don’t you? Come and see me tomorrow.
+66|On the back of the photo, there’s a recipe. And a first name, signed in a careful child’s handwriting: Victor.
+67|Blanquette
+68|“White. If it has taken on colour, it’s another dish, a delicious one, but it’s no longer a blanquette.”
+69|Victor was seventeen when he knocked on my door. Not a penny to his name, and hands… hands like I’ve never seen since. I taught him everything. Everything but one thing.
+70|The last page of the notebook. The Sunday recipe. He wanted it for a competition. I said no. He left that very evening.
+71|You never forced me to talk. That’s why I’m telling you today.
+72|She told you her version, I imagine. She judged me unworthy. So I built a palace, right across the street, so she’d see it every morning.
+73|“She didn’t judge you unworthy. She still talks about you in the present tense.”
+74|… In the present tense.
+75|You’re lying. Kind people always lie.
+76|“You built a palace so she’d see it. She fed a whole street for nothing. Who won?”
+77|Nobody has spoken to me like that since… since her.
+78|Reach a 3.6 ★ rating
+79|I didn’t judge him unworthy. I judged him in a hurry. That’s not the same thing. But I should have told him so.
+80|Serve 65 customers
+81|You cook like her. It drives me mad.
+82|Hit 220 points in a rush
+83|Chef… Belmont stood outside the window for the whole service. He wasn’t looking at the dining room. He was looking at the kitchen.
+84|That page, we wrote it together, four hands, him and me. I could never give it to anyone. You keep it.
+85|The last page is mine. I’ll have it. By any means necessary.
+86|Victor’s wine sauce
+87|“Recipe by V., corrected by O. He was right about the shallot. Don’t tell him.”
+88|Good day. I’ll come to your place at rush hour, unannounced. I rate the kitchen, the dining room, and how you hold up when things heat up. Mr Belmont warmly recommended I come. He seemed very sure of himself.
+89|She has closed three restaurants with a single adjective. But she gave me sixteen out of twenty in 1994. She likes people who don’t cheat.
+90|“We change nothing. Same menu, same checked tablecloths.”
+91|That’s what I did in 1994. She found it “restful”.
+92|“We pull out all the stops: flowers on every table and impeccable service.”
+93|As long as you don’t touch the kitchen. She sees the flowers. She judges the plate.
+94|Hit 250 points in a rush
+95|Interesting. Nobody ran, and everyone was served.
+96|Mrs Fourchette takes a table: give her a treat
+97|I’ll come back. It’s my habit when I’m torn between two words.
+98|Reach a 3.8 ★ rating
+99|I’ve chosen my word. You’ll read it on Sunday.
+100|“Worth coming back.” That’s my article. Three words. As for the Belmont… the lobster was lukewarm. Oh, and here: Odette sent me this to apologise for a collapsed soufflé. I never published it.
+101|You didn’t change anything for me. That’s rare, and it’s noted.
+102|You put out flowers. I hate being flattered. They were well chosen.
+103|Eggs en cocotte
+104|“For the days when someone important is coming and there’s nothing left.”
+105|Hello. I want to be a pastry chef. I asked at Mr Belmont’s, he said he doesn’t take “children without a diploma”. Who do you take?
+106|“You start tomorrow. Here, the first rule is to taste everything.”
+107|EVERYTHING? Even the cream? Especially the cream?
+108|“Show me first. A crème anglaise, right here, right now.”
+109|Here? In front of you? … It set! I was shaking, but it set!
+110|How old is she, fifteen? Victor was seventeen. Keep her. And grow your brigade: an apprentice learns best surrounded by others.
+111|Have at least 5 staff on your team
+112|I’ve got an apron with my name on it! Well, it says “Zoë” with two dots, but never mind.
+113|Serve 25 drinks with her first desserts
+114|A lady asked who made the floating island. I said “the house”. Did I do right?
+115|Serve 70 customers
+116|She learns fast, chef. And she breaks fewer eggs than on the first day.
+117|Grandma Odette gave me a page! She said it was the first thing she ever taught anyone. I’ll lend it to you, but I want it back.
+118|Floating island
+119|“Don’t stir. Wait. That’s the hardest thing to learn.”
+120|My dear little ones: tailor-made uniforms, double wages, and never another checked tablecloth. Who’s with me?
+121|Chef… the offer is tempting, we won’t lie. But we like it here. Just show us we’re a real brigade.
+122|“I can’t double your wages. But from tonight, we share the tips.”
+123|The tips? All of them? … Chef, at Belmont’s they don’t even know there are any.
+124|“Go and see his place. You’ll come back: here, we call you by your first name.”

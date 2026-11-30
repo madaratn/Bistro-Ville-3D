@@ -1,0 +1,120 @@
+0|Panisse
+1|“Chickpea flour, water, salt. Cook it, let it cool, cut it into chips. And burn your fingers, that’s compulsory. N.”
+2|Nine gave me the recipe. Well, she gave me a tin box. Inside, there’s a single line: “Ask Odette.”
+3|Me? But she’s the one who… Oh. Oh, the crafty old thing.
+4|The broth has to boil hard, otherwise the oil won’t blend in: “when it boils, you turn it down”. The fish is served on the side. And saffron, a pinch, no more. She measured by eye.
+5|“Call her. Right now. Fifty years is enough: we’ve said it once already.”
+6|You’re right. Pass me the phone… Hello, Nine? It’s the girl from Lyon. Yes. Yes, I know. Me too. Don’t cry, you’ll split the rouille.
+7|“Write to her. She sent you a telegram: she likes words that last.”
+8|A letter, then. A real one, long, with crossings-out. She’ll count them, she counts everything. I’ll start with: “Sorry about your birthday. I ate the pot fifty years too late.”
+9|Delight 120 customers
+10|A bouillabaisse in Paris? I’ll taste it, I taste everything. But I warn you: the last one I ate outside Marseille made me want to write a very nasty book. I wrote it.
+11|Reach a 4.4 rating
+12|The pot is singing. Listen. Nine says a good bouillabaisse sounds like a crowd applauding.
+13|Reach a streak of 38
+14|That’s it, I remember everything. The smell of the harbour, the gulls, Nine singing out of tune while scaling fish. You never lose a recipe. You just let it sleep.
+15|She’s crying on the phone. She says it’s the rouille. She doesn’t have any rouille to hand.
+16|Tell her the Cabanon won’t close as long as the pot is singing somewhere.
+17|Nine’s bouillabaisse
+18|“At least three fish, a broth at a rolling boil, the fish served on the side. The rest can’t be written down: ask Odette. N.”
+19|Bouillabaisse! The word of the season. I made the old lady in Marseille an offer: I buy the Cabanon name. “Cabanon Bouillabaisse, by Victor Belmont”. Has a ring to it, no?
+20|She said no? Tell me she said no.
+21|She said: “Come and taste it first.” I hate being answered with a recipe.
+22|Then we do as we did for Jeanne’s bouchons: a duel. Your bouillabaisse against ours, with Mrs Fourchette to judge.
+23|Win 2 rounds of the duel against Belmont
+24|My chef added lobster. And gold leaf. A fishermen’s soup? Not at my place.
+25|He put gold in the soup! Nine will make herself ill over it. Or crack a good joke. Surely a good joke.
+26|Serve 170 customers
+27|Verdict: his shines, yours sings. We eat with our mouths, Mr Belmont, not with our eyes. The Cabanon name is not for sale. I’ll put that in writing.
+28|Fine. I lost. Again. But I learnt something: bouillabaisse can’t be bought. It’s inherited.
+29|I’ll still try scorpionfish at the palace. Without the name. With gold.
+30|Navettes
+31|“Boat-shaped biscuits with orange blossom. In Marseille, we eat them at Candlemas, so the year sails smoothly. N.”
+32|Nine has made her decision. She wants you all to hear it. I’m putting her on speaker.
+33|Good evening, Paris! Nine here. I’m eighty-seven, my knees creak, and my pot is at your place. So here it is: the Cabanon isn’t closing. Kader is taking it over in September.
+34|Nine! We talked about this, I… Fine. All right. But on one condition: once a year, we make the Paris bouillabaisse. The Captain’s.
+35|And you, the girl from Lyon: next time you leave somewhere without saying goodbye, I’ll come and fetch you myself. On the night train. With the pot.
+36|The Marseille evening: serve 150 customers
+37|Tomorrow’s headline: “One pot, two cities, zero grudges”. Inès has developed a taste for three-part headlines.
+38|Delight 130 customers
+39|Sixty years I’ve been eating here, and I’d never tasted a soup that sings. I’ll have more. And I’m keeping my napkin ring, thank you.
+40|Collect 12,000 coins: the pot goes home in first class
+41|A first-class ticket for a pot. I filed it as a “cultural investment”. The tax inspector will be moved.
+42|Thank you, {{N}}. Odette told me about you. She says you always add one more chair. At the Cabanon, we say: “Always add one more plate.” Same thing.
+43|The pot leaves tomorrow, with Kader. But the recipe stays here, in the notebook. And in my head. And now in yours.
+44|Nine’s page
+45|“Odette, you left without saying goodbye, like I did at your age. We’re even. The pot still sings. N.”
+46|Epilogue · The Marseille telegram
+47|The night train to Marseille left at 10:47 pm. Kader waved with the pot all the way to the end of the platform.
+48|=
+49|She calls on Sundays, just after Jeanne. The two have never met. They already bicker over the phone, and adore each other.
+50|She put Odette’s letter on the Cabanon’s sideboard, next to the pot. She counted the crossings-out: twenty-three.
+51|The Cabanon reopens in September. On the chalkboard, right at the bottom: “Paris bouillabaisse, first Sunday in June. Ask the Captain.”
+52|He received a crate of scorpionfish by night train, with a card: “No grated cheese. N.” He framed it.
+53|His Channel bouillabaisse has a name now: “the Boulonnaise”. Nine tasted it and said “hmm”. He takes it as a medal.
+54|Her book has one more chapter: “It sings”. She wrote it in one night, spoon in hand.
+55|The gold-leaf scorpionfish lasted only three weeks on the palace menu. He calls it a “limited edition”.
+56|Table three. The saffron is kept next to the salt. She doesn’t put it in anything, but sometimes she opens the tin, just for the smell.
+57|You kept the draft of your reply: “WE’RE COMING STOP”. You’ve never been to Marseille. Not yet.
+58|You learnt to finish Nine’s sentences. “Unless… we keep it alive.” She said that was the right answer.
+59|On the counter, a postcard from Brittany: “Odette, my crêpe pan has become too big for me. Annick.” Season 7 is in the works.
+60|=
+61|Mr Albert pushes the door open. Noon sharp, as always.
+62|You know, {{young man|young lady}}, I came here before you were born. Well… I’ll be back.
+63|I told the whole neighbourhood the house was well run. Don’t make a liar of me.
+64|Lucien arrives, covered in flour up to the elbows: the last batch is out.
+65|I feed people at six, you at noon. We make a team, don’t we?
+66|As long as my oven is hot, you’ll never run out of bread. Baker’s word.
+67|Rosa has packed up her stall. She’s come to see what you do with her vegetables.
+68|Fine. I’ll bring you my finest tomatoes, but you save me a plate.
+69|You cook my vegetables like Odette did. There, I’ve said it, I won’t say it again.
+70|I saved you the finest catch from the fish auction. Between us, ship’s boy.
+71|As long as my boat floats, your kitchen will have fresh fish.
+72|Mr Pinson sits down, puts his ledger away… and orders. This time, he’s here for lunch.
+73|The bank doesn’t eat here. I do. Here’s something to round off the instalment.
+74|I’ve never seen a file turn around like yours. Or a steak like that.
+75|Inès, from the Gazette, settles in with her notepad for breakfast.
+76|I’m putting three lines about you in tomorrow’s Gazette. Nice ones.
+77|Readers are asking for your address. I’m giving it to them, too bad for you.
+78|If I ever write a book about this neighbourhood, it will start at this table.
+79|Mrs Fourchette comes in. She isn’t here to judge tonight: she’s here for dinner.
+80|I never come back twice. Let’s say this is an exception.
+81|A critic shouldn’t have a favourite table. I have one.
+82|You cook the way you’d tell a story. Carry on with yours.
+83|Zoé comes out of school and drops by for a snack, her schoolbag on her back.
+84|I made you a drawing! That’s you, there, with the tall toque.
+85|When I grow up, I’ll work here. Will you save me a spot?
+86|Mum says it’s the best snack in the neighbourhood. I say in the world.
+87|Grandma Odette sits down in the dining room. On the other side of the counter, for once.
+88|It’s strange being served here. Strange, and very sweet.
+89|Don’t change a thing, {{N}}. Or rather, do: change whatever you like, it’s your place.
+90|Forty years I’ve been waiting to eat here in peace. Thank you.
+91|=
+92|Victor Belmont comes in, without his suit. He asked for a table like everyone else.
+93|I didn’t come to compare. I came to eat. That’s new, for me.
+94|Odette was right about the shallot. And you’re right about the rest.
+95|Save me a table on Sundays. I’ll do the dishes on Mondays.
+96|-
+97|-
+98|-
+99|-
+100|-
+101|your reputation is rising
+102|-
+103|A friend for life
+104|-
+105|-
+106|-
+107|Came today
+108|At a table right now
+109|Couldn’t come today
+110|-
+X|@ vient d'entrer. À toi de jouer : accueil, commande, assiette, addition.|@ just came in. Your turn: welcome, order, plate, bill.
+X|@ repart avec le sourire. Va voir la suite.|@ leaves with a smile. Go and see what happens next.
+X|@ repart sans sourire. Une table l'attend tout à l'heure : soigne mieux l'accueil.|@ leaves without a smile. A table is waiting for them later: take better care of the welcome.
+X|@ repart sans sourire. Soigne mieux la prochaine visite.|@ leaves without a smile. Take better care of the next visit.
+X|+# énergie|+# energy
+X|ta réputation monte|your reputation is rising
+X|Attendu vers|Expected around
+X|Il te faudrait # pièces|You’d need # coins
+X|− # pièces|− # coins

@@ -1,0 +1,347 @@
+0|Reflexes
+1|-
+2|-
+3|no incidents
+4|Treat
+5|-
+6|Bronze medal
+7|Silver medal
+8|Gold medal
+9|You’re on the till
+10|The game is still slow on this phone: light mode will turn on next time you launch it.
+11|-
+12|light mode
+13|no effects
+14|-
+15|No errors recorded.
+16|-
+17|-
+18|This morning’s delivery!
+19|Checkmate.
+20|In my day…
+21|Zoé’s lemonade
+22|of the day
+23|And we’re rolling!
+24|Cluck cluck cluck!
+25|Got a bite!
+26|Listen… The village brass band is marching down the street!
+27|The bike race is passing the bistro!
+28|A wedding! The procession honks as it goes by.
+29|Image effects turned off to keep the game smooth.
+30|Display lightened to keep the game smooth.
+31|A storm is brewing over the harbour. Everyone takes shelter at your place.
+32|-
+33|Long live the newlyweds!
+34|Morning, boss! Everything’s fresh out of the oven.
+35|A good bistro starts with good butter.
+36|Picked this morning, not a minute before.
+37|You look better than my lettuces.
+38|The sea was generous.
+39|Fresh, ship’s boy. Nothing but fresh.
+40|I saved a nice one for you.
+41|Hm. Do you read, at least?
+42|A cookbook gets dirty. That’s what it’s for.
+43|I squeeze the lemons myself!
+44|One coin a glass. That’s cheap, right?
+45|Mum says I’ll be a boss, like you.
+46|-
+47|a great friend
+48|a friend
+49|You’ve greeted all your neighbours today. They adore you!
+50|-
+51|-
+52|-
+53|-
+54|-
+55|-
+56|Open: passers-by are sitting down.
+57|Closed: it’s raining.
+58|Closed while the shower lasts.
+59|Closed: it opens from 10 am to 9 pm.
+60|Closed: the bistro is closed.
+61|Closed for now.
+62|-
+63|One more table on the terrace!
+64|The terrace is set up! It opens from 10 am to 9 pm, when it isn’t raining.
+65|-
+66|Vegetables
+67|-
+68|-
+69|-
+70|-
+71|-
+72|-
+73|-
+74|-
+75|Customers are already waiting at the door! Don’t keep them waiting too long.
+76|9 am and the door is still closed: the morning customers are moving on!
+77|11 am! The clock is waiting for you: finish the prep to open.
+78|not open today
+79|-
+80|-
+81|This town is full
+82|A profile couldn’t be saved.
+83|The connection to the town was interrupted: reload the page to get it back.
+84|The town is full: no more room for new profiles.
+85|The town is getting too many requests: trying again in a few minutes.
+86|The server isn’t responding right now.
+87|The town isn’t responding right now.
+88|Decor → Walls → Wall decor
+89|Decor → Floors → Rugs
+90|Decor → Decor (in your storage)
+91|-
+92|-
+93|The big door for the 24th!
+94|-
+95|-
+96|-
+97|Come back tomorrow for the next door!
+98|Glows, richer colours
+99|-
+100|-
+101|-
+102|-
+103|Copied!
+104|Copy the code
+105|🎬 My scenes
+106|-
+107|Previously…
+108|-
+109|Your vegetable garden is ready
+110|Grandma Odette: “The vegetables are just waiting for you. Come and pick them!”
+111|An Advent calendar door is waiting for you
+112|The bistro is waiting for you
+113|Grandma Odette: “The regulars are asking after you. Shall we reopen?”
+114|Pinson is back for another round. All that’s missing is you!
+115|Chez Odette reminders
+116|Garden ready, Advent calendar, the bistro is waiting for you
+117|-
+118|Notifications are blocked: allow them for Chez Odette in your phone’s settings.
+119|Reminders don’t work on this phone.
+120|-
+121|-
+122|The photo couldn’t be taken on this device.
+123|-
+124|My bistro in Chez Odette
+125|Share your photo
+126|-
+127|Wait a moment, then try again.
+128|Press and hold the photo to save it.
+129|=
+130|-
+131|-
+132|-
+133|That’s not their order…
+134|They haven’t chosen yet…
+135|-
+136|The customers are still at the table
+137|-
+138|-
+139|Wait. The bistro register: you haven’t signed it yet. It’s tradition, the owner’s name on the first page.
+140|Before anything else: the bistro register. The owner’s name on the first page, it’s been tradition for forty years.
+141|-
+142|♥ The neighbourhood will remember
+143|★ Now that’s panache
+144|-
+145|-
+146|Head waiter
+147|Starred chef
+148|Neighbourhood legend
+149|Legend of Paris
+150|Put out a fire in under a second
+151|Catch a dine-and-dasher less than a second from the door
+152|Big clean-up
+153|Mop up 3 puddles in 10 seconds
+154|Chaos under control
+155|Handle 6 incidents in 30 seconds
+156|Zero angry
+157|Finish a day without a single angry customer (at least 80 served, normal or chef difficulty)
+158|Reach a streak of 60 actions
+159|Win a gold medal in chef difficulty
+160|Treated like royalty
+161|Delight 3 hurried customers in the same service
+162|Golden day
+163|Win 4 gold medals in the same day
+164|Grandma’s treasure
+165|Have 100,000 coins in the till
+166|Every seat taken at the same time (at least 12)
+167|-
+168|-
+169|-
+170|You’re right at the top!
+171|-
+172|-
+173|-
+174|Walls → Wall decor
+175|=
+176|=
+177|=
+178|=
+179|=
+180|=
+181|less than an hour
+182|-
+183|Cream checkerboard
+184|Cream
+185|=
+186|Which country does paella come from?
+187|Which cheese goes on a pizza Margherita?
+188|Comté
+189|Guacamole is made from…
+190|What is the most expensive spice in the world (by weight)?
+191|Which vegetable are chips made from?
+192|Ratatouille is a speciality of which region?
+193|What does “al dente” mean for pasta?
+194|Very well cooked
+195|Grilled
+196|Camembert is a cheese from…
+197|What makes bread dough rise?
+198|Yeast
+199|Salt
+200|Sugar
+201|Tiramisu is a dessert that is…
+202|French
+203|Which basic ingredient is used for a risotto?
+204|Rice
+205|Wheat
+206|Barley
+207|Corn
+208|Sauerkraut is made from…
+209|Celery
+210|Which fruit is used to make cider?
+211|Apples
+212|Grapes
+213|Plums
+214|Cherries
+215|At what temperature does water boil at sea level?
+216|Bouillabaisse is a speciality of…
+217|Which tree does chocolate come from?
+218|The cacao tree
+219|The coffee tree
+220|The vanilla plant
+221|The palm tree
+222|Hummus is made from…
+223|Broad beans
+224|Parisian macarons contain ground…
+225|Which country produces the most coffee in the world?
+226|Brazil
+227|Ethiopia
+228|Chantilly cream is cream that is…
+229|Whipped and sweetened
+230|Curdled
+231|Salted
+232|Pesto genovese is mainly made with…
+233|Which country does sushi come from?
+234|Korea
+235|Which vegetable gives borscht its colour?
+236|Beetroot
+237|Tomato
+238|Pepper
+239|Red cabbage
+240|Tarte Tatin is a tart that is…
+241|Upside-down, with apples
+242|With strawberries
+243|With lemon
+244|With chocolate
+245|📖 One more spot on the menu
+246|👥 One more spot on the team
+247|Level up!
+248|Spot taken or outside the restaurant.
+249|That would block the way!
+250|Not enough coins!
+251|Decor mode: tap a piece of furniture to select it
+252|You need at least one stove!
+253|Market
+254|👥 My staff
+255|⭐ Restaurant rating
+256|-
+257|-
+258|-
+259|-
+260|-
+261|Earn coins by serving your customers!
+262|Welcome to Bistro Ville!
+X|Médaille de bronze|Bronze medal
+X|Médaille d'argent|Silver medal
+X|Médaille d'or|Gold medal
+X|# imprévu réglé|# incident handled
+X|# imprévus réglés|# incidents handled
+X|# clients ravis à #|# customers delighted at #
+X|Ouvre ce lien dans ton navigateur : @|Open this link in your browser: @
+X|Une averse ! Tout le monde sort son parapluie.|A shower! Out come the umbrellas.
+X|@ te considère maintenant comme un grand ami|@ now considers you a great friend
+X|@ te considère maintenant comme un ami|@ now considers you a friend
+X|Jour # · # h. La mise en place d'abord : # tâches avant d'ouvrir.|Day # · #:00. Prep first: # tasks before opening.
+X|Ouvert à # h #, juste à temps : +# pièces.|Open at #:#, just in time: +# coins.
+X|Ouvert à # h #. Les clients du matin sont allés ailleurs…|Open at #:#. The morning customers went elsewhere…
+X|# entré|# came in
+X|# entrés, # fâché|# came in, # angry
+X|# entré, # fâché|# came in, # angry
+X|+# énergie (déco de Noël)|+# energy (Christmas decoration)
+X|Case du # décembre|Door for December #
+X|Une déco de Noël t'attend : @|A Christmas decoration awaits you: @
+X|Là où tu en étais :|Where you left off:
+X|Garde le doigt appuyé # secondes sur le panneau pour ouvrir|Hold your finger on the sign for # seconds to open
+X|Touche maintenant le client qui l'attend|Now tap the customer who’s waiting for it
+X|Tu as trouvé : @|You found: @
+X|Ce client attend : @|This customer is waiting for: @
+X|@ t'apprécie davantage|@ likes you more
+X|♥ @ t'apprécie davantage|♥ @ likes you more
+X|# pièces récupérées !|# coins collected!
+X|@ ajouté au menu !|@ added to the menu!
+X|Récolte : +#|Harvest: +#
+X|Pas encore ! Il reste :|Not yet! Still to do:
+X|Espagne|Spain
+X|Italie|Italy
+X|Portugal|Portugal
+X|Mexique|Mexico
+X|Avocat|Avocado
+X|Petits pois|Peas
+X|Concombre|Cucumber
+X|Courgette|Courgette
+X|Cannelle|Cinnamon
+X|Poivre|Pepper
+X|Patate douce|Sweet potato
+X|Navet|Turnip
+X|Bretagne|Brittany
+X|Normandie|Normandy
+X|Cuites mais encore fermes|Cooked but still firm
+X|Crues|Raw
+X|Savoie|Savoy
+X|Corse|Corsica
+X|L'huile|Oil
+X|Italien|Italian
+X|Espagnol|Spanish
+X|Grec|Greek
+X|Chou|Cabbage
+X|Poireau|Leek
+X|Pois chiches|Chickpeas
+X|Lentilles|Lentils
+X|Haricots rouges|Kidney beans
+X|Coco|Coconut
+X|Colombie|Colombia
+X|Cuite|Cooked
+X|Persil|Parsley
+X|Thym|Thyme
+X|Coriandre|Coriander
+X|Japon|Japan
+X|Chine|China
+X|Thaïlande|Thailand
+X|Impeccable|Spotless
+X|# journée de service|# day of service
+X|# journées de service|# days of service
+X|# page retrouvée|# page found
+X|# pages retrouvées|# pages found
+X|# cœur d'amitié|# friendship heart
+X|# cœurs d'amitié|# friendship hearts
+X|# étoile de service|# service star
+X|# étoiles de service|# service stars
+X|# page du carnet|# notebook page
+X|# pages du carnet|# notebook pages
+X|J'attends mon verre !|I’m waiting for my drink!
+X|La cuisine attend son tour : il manque une plaque de cuisson. Déco → Cuisine.|The kitchen is waiting its turn: a hob is missing. Decor → Kitchen.
+X|La cuisine attend son tour : il manque un poste. Déco → Cuisine.|The kitchen is waiting its turn: a workstation is missing. Decor → Kitchen.
+X|Plus que #|Only #
+X|meilleure série : # client content (il en faut #)|best streak: # happy customer (# needed)
+X|Ton prénom|Your first name
+X|Ton prénom (facultatif)|Your first name (optional)

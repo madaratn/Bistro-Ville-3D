@@ -1,0 +1,294 @@
+0|-
+1|Perfect egg with black truffle
+2|Cooked for 64 minutes at low temperature, golden soldiers in brown butter.
+3|Scallops and caviar
+4|Lightly seared scallops, cauliflower cream, oscietra caviar.
+5|Roast blue lobster
+6|Straight from the tank, coral butter, bisque whipped to order.
+7|Line-caught sea bass in scales
+8|Crispy potato scales, champagne sauce.
+9|Grilled Wagyu beef
+10|Vine-cutting embers, rich jus, soufflé potatoes.
+11|Stuffed under the skin, carved at the table on the side cart.
+12|Aged cheese trolley
+13|Thirty cheeses from master affineurs, served on request.
+14|Grand Marnier soufflé
+15|Whipped to order, flambéed before your eyes.
+16|Chocolate sphere with gold leaf
+17|A shell melting under hot caramel, praline heart.
+18|Vintage champagne
+19|By the glass, poured from the dining room fountain.
+20|Velvet curtains and tall windows
+21|Five arched bays over two metres high, draped in garnet velvet held back by gilded tiebacks.
+22|Decor
+23|Veined black and white marble, each slab ringed with a brass inlay. Polished every morning.
+24|Glass wine cellar
+25|Three hundred bottles at temperature, floor to ceiling. The sommelier climbs up on a ladder.
+26|Equipment
+27|Champagne bar
+28|Carrara marble counter, backlit shelves, a silver bucket always full.
+29|Copper cooking range
+30|Eight burners, four ovens, made to measure. The pans are tinned by hand.
+31|Gilded brass hood
+32|It extracts for the whole brigade without a sound, and shines like a jewel.
+33|Flame rotisserie
+34|Six Bresse chickens turn in front of a real wood fire, all day long.
+35|Plates wait there under copper lamps and silver cloches. Nothing leaves lukewarm. Well, almost.
+36|Lobster tank
+37|Blue lobsters arrive from Brittany twice a week. The customer picks their own.
+38|Champagne fountain
+39|A pyramid of forty crystal coupes. Champagne flows from the top, morning till night.
+40|Golden statues
+41|Two winged victories in gold leaf guard the entrance. Belmont says they look like him.
+42|Concert grand piano
+43|A pianist plays every evening, on a mahogany stage. Never the same piece twice.
+44|Dessert trolley
+45|Fine tarts, opéras, religieuses, soufflés: it rolls from table to table and nobody can resist it.
+46|Marble fireplace
+47|A real wood fire under a gold-leaf mirror. The best tables are right in front.
+48|Six chandeliers, over three thousand hand-cut crystals. The biggest weighs as much as a piano.
+49|Clothed tables and velvet armchairs
+50|White tablecloths down to the floor, silver cutlery, a candlestick on every table. The armchairs are hand-upholstered.
+51|The palace next door is still under construction… Come back at chapter 5.
+52|Finish the rush first 🔥
+53|Welcome to the Belmont ★★★★★ — tap the ✦ to discover everything
+54|Three stars, twelve cookbooks, and a very firm opinion of your bistro. He inspects every plate at the pass before it goes out.
+55|Realistic characters unavailable
+56|Twenty years ago
+57|At Odette’s, the queue went all the way down the street. The biggest dining room in town, a brigade of eleven, and the best plates in town.
+58|The great dining room
+59|The wood stove roared all winter. Copper on the walls, barrels, lanterns, checked tablecloths: people came as much for the decor as for the food.
+60|At the stoves
+61|In the kitchen, Grandma Odette ran everything. Weddings, birthdays, family Sundays: the whole neighbourhood has a memory at her table.
+62|Then one winter…
+63|Odette falls seriously ill. The treatment costs a fortune. She pays for everything, without telling anyone.
+64|The decline
+65|Without her at the stoves, the dining room empties. The piano has to be sold, then the copper pans, then the tables. The cooks leave one by one. The stars fall.
+66|One morning
+67|Mr Pinson, from the bank, arrives with a repossession notice. The bistro owes fifty thousand coins. He has come to take the keys.
+68|Opening the file, he discovers that Odette has put the bistro in your name. No one can seize it… if you accept the inheritance. And the debt that comes with it.
+69|At the hospital
+70|“You’ve just finished your studies, you have your whole life ahead of you. I’m not forcing you into anything. But I opened this bistro with a second-hand stove and three chairs. It deserves better than a padlock.”
+71|Your turn
+72|“One last thing. My recipe notebook: I gave its pages to the people of the neighbourhood. Find them. And never let anyone leave hungry.”
+73|I accept the challenge
+74|coins
+75|-
+76|-
+77|-
+78|-
+79|-
+80|-
+81|-
+82|-
+83|-
+84|-
+85|-
+86|-
+87|-
+88|-
+89|-
+90|-
+91|-
+92|-
+93|-
+94|-
+95|-
+96|kitchen
+97|Pot-au-feu
+98|tonight
+99|every Sunday
+100|Snacks at all hours
+101|Neighbourhood dance
+102|appétit
+103|-
+104|This rug is already down. Use the eraser to remove it.
+105|No room to turn it here.
+106|First choose a rug below.
+107|-
+108|-
+109|-
+110|-
+111|-
+112|Not enough room here for this rug.
+113|Not enough coins
+114|-
+115|-
+116|-
+117|A fine review
+118|“An address worth remembering.” — Mrs Fourchette
+119|+60 coins
+120|-
+121|Mrs Fourchette purses her lips: “Could do better.” Your rating drops a little.
+122|+40 coins
+123|-
+124|-
+125|-
+126|You need 15 coins to offer the cake.
+127|Power restored!
+128|A new regular
+129|A loyal regular
+130|-
+131|She’s taking notes…
+132|She’s watching
+133|She’s soaking up the atmosphere
+134|The crown
+135|The star
+136|The croissant
+137|The Eiffel Tower
+138|The neighbourhood cat
+139|The coffee cup
+140|The baguette
+141|The cheese
+142|The strawberry
+143|The moon
+144|The violin
+145|Collection complete! The charm display case awaits you in Decor → Walls → Wall decor.
+146|-
+147|-
+148|King cake
+149|Your menu is full: remove a dish from the Menu, then come back.
+150|King cake is on the menu.
+151|Crêpes are on the menu.
+152|Candlemas
+153|-
+154|-
+155|One more try?
+156|Try again tomorrow.
+157|Epiphany
+158|“February 2nd is Candlemas: crêpes for everyone! And here, we flip them with a coin in our left hand. It brings luck, they say.”
+159|-
+160|-
+161|-
+162|-
+163|-
+164|too few customers today
+165|-
+166|-
+167|-
+168|-
+169|nobody left angry
+170|-
+171|-
+172|-
+173|-
+174|-
+175|-
+176|-
+177|-
+178|-
+179|-
+180|-
+181|-
+182|friends
+183|An order
+184|-
+185|-
+186|Order delivered
+187|-
+188|Order missed
+189|-
+190|-
+191|The duel! The Belmont’s score is shown next to yours. Beat it before the end.
+192|-
+193|-
+194|Stop the cursor in the green zone.
+195|The table’s order
+196|Remember the dishes, then repeat the sequence.
+197|Quick eye
+198|Quickly find the requested dish.
+199|The bill, please
+200|Add up the table’s total.
+201|Express dishwashing
+202|Tap the dirty plates, not the clean ones.
+203|-
+204|You’ve played all your rounds for today. The mini-games come back tomorrow morning.
+205|-
+206|-
+207|Missed…
+208|Your turn: repeat the sequence in order
+209|Who finished the tomatoes again?
+210|Great week, guild! Let’s keep it up.
+211|Full service this lunchtime, my feet didn’t touch the ground.
+212|The district is ours if we hold on until Sunday.
+213|A helping hand for anyone who wants one, I’m at the stove.
+214|My dish of the day is selling like hot cakes.
+215|Welcome to the newcomers, the soup is hot.
+216|Shall we aim for the last tier this week?
+217|just now
+218|🏙️ The town
+219|Given
+220|Favourite
+221|Give your guild a name of at least three letters.
+222|Choose two to four letters for the crest.
+223|That name is already taken.
+224|-
+225|-
+226|One moment, the board isn’t a counter.
+227|Your request is posted on the guild board.
+228|-
+229|Helping hand given: +30 coins, +10 points.
+230|-
+231|Connecting to the server…
+232|Back to the computer neighbours.
+233|This save can’t be read.
+234|Your profile has left the town.
+235|The town
+236|It’s burning!
+237|Complaint
+238|Order change
+239|Gluten-free, please!
+240|Too salty!
+241|You forgot my bread!
+242|My fork is dirty!
+243|It’s not cooked enough!
+244|-
+245|Caught! +1 ⚡
+246|Fixed! +1 ⚡
+247|Mopped! +1 ⚡
+248|Thanks, that’s kind
+249|Apology accepted! +1 ⚡
+250|Thanks, noted!
+251|Kitchen warned! +1 ⚡
+252|Order changed! +1 ⚡
+253|-
+254|-
+255|-
+256|-
+257|Nobody remembered my birthday…
+258|-
+259|-
+260|12 small touches: +20 coins. Your customers love it!
+261|-
+262|The hurried customer waited too long
+263|-
+264|nobody left angry
+X|Tapis repris sous la cuisine : +#|Rug taken back from under the kitchen: +#
+X|Disponible au niveau #|Available at level #
+X|Pas plus de # tapis dans la salle.|No more than # rugs in the dining room.
+X|Mme Fourchette fait la moue : « Peut mieux faire. » La note baisse un peu.|Mrs Fourchette purses her lips: “Could do better.” Your rating drops a little.
+X|# déchets : # pièces d'amende.|# pieces of litter: a # coin fine.
+X|@ est venu # fois|@ came # times
+X|La fève ! Un client devient roi du jour : +# pièces.|The charm! A customer becomes king for the day: +# coins.
+X|Oups, elle est retombée à côté ! Encore un essai ?|Oops, it landed beside the pan! One more try?
+X|Oups, elle est retombée à côté ! Tu retenteras demain.|Oops, it landed beside the pan! Try again tomorrow.
+X|Élan : # d'affilée, pourboires ×#. Prochain palier à #. Un client qui part fâché brise la série.|Momentum: # in a row, tips ×#. Next tier at #. A customer leaving angry breaks the streak.
+X|Élan : # d'affilée, pourboires ×#. Un client qui part fâché brise la série.|Momentum: # in a row, tips ×#. A customer leaving angry breaks the streak.
+X|# client reparti fâché (au plus # pour l'étoile)|# customer left angry (at most # for the star)
+X|# clients repartis fâchés|# customers left angry
+X|# client reparti fâché|# customer left angry
+X|# soirs à trois étoiles d'affilée|# three-star evenings in a row
+X|Commande acceptée : # pièces à la clé|Order accepted: # coins at stake
+X|+# pièces · + # énergie|+# coins · + # energy
+X|Commande manquée : # sur #|Order missed: # of #
+X|+# pièces · +# énergie|+# coins · +# energy
+X|Les mini-jeux reviennent dans #|The mini-games come back in #
+X|Tu as déjà joué # fois à ce jeu aujourd'hui. Il revient demain.|You’ve already played this game # times today. It comes back tomorrow.
+X|La confrérie « @ » est fondée !|The guild “@” is founded!
+X|+# énergie, merci la confrérie !|+# energy, thanks to the guild!
+X|Palier de confrérie : +#|Guild tier: +#
+X|Rattrapé ! +#|Caught! +#
+X|Série ×#|Streak ×#
+X|Client pressé ravi ! +#|Hurried customer delighted! +#
+X|# fâché|# angry
+X|Commande acceptée|Order accepted

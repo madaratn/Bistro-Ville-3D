@@ -1,0 +1,125 @@
+0|May the best one win. Meaning me.
+1|Cook as if it were a Tuesday. That’s all I ask of you.
+2|First round: a rush of 320 points
+3|The Belmont: flawless technique. The bistro: I helped myself to seconds. That’s not like me.
+4|Win 3 rounds against Belmont (rushes)
+5|The ballot boxes are full. We’re counting.
+6|Delight 75 customers: the neighbourhood votes
+7|The neighbourhood has voted. The bistro wins. Narrowly on technique, by a mile on everything else.
+8|… I lost. Here. The bottom of the page. Twenty-five years I’ve reread it every night without being able to cook it. I was missing the top. Above all, I was missing something else.
+9|And order your cups. Two hundred coffees, my treat. A Belmont pays his debts.
+10|You said it would be read by two. Did you really mean it?
+11|“Keep your half, chef. Come and read it with us.”
+12|Victor. Stay. We’ll read this page together. All three of us.
+13|“You fought well. Your wine sauce deserves its place in the notebook.”
+14|… You kept it. With my name.
+15|Seven-hour leg of lamb
+16|“Seven hours. Not six. Time is an ingredient.”
+17|At the top, my ingredients. A hen, vegetables, bread. Nothing else. Victor, read the bottom.
+18|“To be cooked for everyone who is hungry, without asking who they are. Always add one more chair.” … That’s all? No technique? No secret?
+19|That’s the secret, my little one. You wanted the recipe to win a competition. It’s only good for filling a table. So let’s fill it.
+20|You kept a chair for him at the party. You already knew the recipe.
+21|Expand the dining room: at least 16 seats
+22|I’ll give up my table for the occasion. Once. Don’t get used to it.
+23|You kept it for me every day, as promised. Today, I lend it gladly.
+24|You had me getting up early for months to get it. It made me feel young again.
+25|Serve 110 customers
+26|Hand me an apron. No, not that one, it’s checked. … Fine. Give it here.
+27|Collect 7,000 coins to host the banquet
+28|You’re going to spend all that feeding people for free? The bank disapproves. I’ll bring the wine.
+29|There it is, whole. It’s been waiting twenty-five years.
+30|“To be cooked for everyone who is hungry, without asking who they are. Always add one more chair.”
+31|On the front page tomorrow: “The bistro and the palace cook together.” I never thought I’d write that.
+32|My forty cooks are in the dining room. They’re serving. They can’t carry three plates, it’s a disaster. I’ve never laughed so much.
+33|Come on. One last time, like before. Open the door wide.
+34|The banquet: serve 120 guests
+35|The bread held out! Just barely!
+36|Survive 3 rushes: starter, main, dessert
+37|My floating island went first! Before Mr Belmont’s dessert! He said “well played, kid”.
+38|Delight 90 guests
+39|Thirty-two years I’ve eaten here. That was the best Sunday. And I’ve known a few.
+40|I’m keeping the palace. But on Mondays, it’s closed. Could I… come and cook here on Mondays? I’ll do the dishes if I have to.
+41|You told me we’d see who ended up doing the dishes at whose place. Well, there you go. We’ve seen.
+42|You invited me to eat, on the very first day. It took me a while to answer.
+43|The bistro is yours, {{N}}. For good. As for me, I have a chair at table three, next to Albert, and I fully intend to use it.
+44|Breaking news: a letter has just arrived for you. Posted from Lyon. “I knew Odette in 1971. I hear you’re looking for recipes…” To be continued.
+45|The blank page
+46|“This one is for you. Write your own. — O.”
+47|Epilogue
+48|The lanterns stayed up all summer. Nobody had the heart to take them down.
+49|He always arrives first, out of habit. His table no longer needs keeping: nobody would dare sit there.
+50|He has his table, his napkin ring, and lately a small copper plaque with his name. He claims it embarrasses him.
+51|He delivers to the bistro before anyone else, every morning. He has never sent a bill for the brioches.
+52|The bakery has doubled its window. On your chalkboard, it still says “Lucien’s Bread”.
+53|The market has gained six stalls. Rosa inspects every crate that comes into your place and sometimes delivers a verdict. It is rarely negative.
+54|“The Odette” goes out in all weathers. On the hull, the bistro’s name has already been repainted twice.
+55|“The Odette” comes in at noon sharp. On Fridays, the whole harbour eats at your place.
+56|She got her diploma. She hung it in the kitchen, next to the floating island page, which she never gave back.
+57|He has retired from the bank. He now keeps the accounts for the street party. They’re accurate to the penny.
+58|She has written a book. The last chapter is called “Worth coming back”.
+59|On Mondays, a three-star chef washes dishes in a neighbourhood bistro. He sings out of tune. Nobody dares tell him.
+60|Table three, next to Albert. She tastes everything, says nothing, and smiles when she thinks nobody is looking.
+61|And you
+62|In the neighbourhood, they call it “everyone’s bistro”. You never refused anyone a chair.
+63|In the neighbourhood, they call it “the big table”. You never bowed your head, nor lowered your standards.
+64|In the neighbourhood, they simply say “our place”. It’s the finest name a bistro can have.
+65|Your story
+66|Chez Odette
+67|A story by Fargati Production. Thank you for playing, and for taking your time.
+68|Always add one more chair.
+69|The bistro stays open. The neighbours will keep coming, and the notebook still has blank pages.
+70|Jeanne, from Lyon
+71|Mathis, her grandson
+72|The famous letter from Lyon. I read it first, occupational hazard. Sorry. Well, not that sorry.
+73|That handwriting… Jeanne. Jeanne Morel. It’s been more than fifty years.
+74|“My dear old Odette, I’m selling my bouchon in the Croix-Rousse. Before I go, I want to know who you left your kitchen to. I’m coming up to Paris next month. Brace yourself: I’m as hard to please as ever. Jeanne.”
+75|“Let’s write to her right away. Let her come, the door is open.”
+76|You’re right. Fifty years is enough. Pass me a pen… and a flowery envelope. She loved flowers.
+77|“Hard to please? Let her come. We’ll show her what the bistro is worth.”
+78|You’ll get along well with her. Or very badly. Probably both.
+79|Serve 110 customers: the bistro must run smoothly
+80|We worked together at the Petit Canut, in 1969. She peeled faster than me. She reminded me every morning.
+81|Delight 80 customers
+82|Jeanne Morel? A little dark-haired woman with a loud laugh? She came by here once, in 1971. She was looking for Odette. She wouldn’t wait.
+83|Collect 8,000 coins to welcome her properly
+84|A guest from Lyon? Plan for wine. Lots of it. I say that for the balance of the accounts.
+85|I left Lyon one night, without a word. She never forgave me. And I never explained.
+86|She’s coming. This time, I’ll have to tell her.
+87|Cervelle de canut
+88|“Fromage blanc, herbs, shallot, and a good dose of bad faith. J.”
+89|So this is Odette’s bistro. Smaller than in my dreams. And cleaner than in my nightmares.
+90|Grandma, be nice. Hello! Mathis, her grandson. I’m a cook too. Well, I try. She says I try.
+91|Jeanne.
+92|… Odette.
+93|We’ll talk later. First, I taste. Show me your dining room on a busy night, {{N}}. And no cheating.
+94|So you’re {{the young man|the young lady}} who beat Belmont? We’ll see if you can handle a real rush.
+95|A rush of 300 points, under Jeanne’s eyes
+96|Your waiter carries three plates without a tremble. At the Petit Canut, that was me. They called me “the octopus”.
+97|A flawless streak of 35
+98|She smiled. I saw it! She’ll say she didn’t, but I saw it.
+99|Reach a 4.3 ★ rating
+100|It’s good. Don’t tell anyone. Especially not Odette.
+101|Well. You know your trade, {{N}}. Odette chose well. She always chose well… except when it came to leaving.
+102|Jeanne, let me explain…
+103|Not tonight. Tonight I’m tired, and I’ve eaten well. Tomorrow.
+104|Lyonnaise salad
+105|“Lardons, a soft-boiled egg, bread rubbed with garlic, and a vinaigrette with a bit of a bite. Like me. J.”
+106|Your cooks are good, but they’ve never made a quenelle in their lives. You can tell by their wrists.
+107|Chef, she’s reorganised the whole cold room. In order of… we’re not quite sure. But everything is better.
+108|She does that everywhere. Back home, she reorganised the fire station. They thanked her.
+109|“Teach us, Jeanne. The whole brigade is listening.”
+110|Finally, someone reasonable. Come closer, little ones. We start with butter. Lots of butter.
+111|“A contest: your quenelle against our dish of the day.”
+112|A contest? With me? … I like {{this lad|this lass}}, Odette. Nerve, and clean hands.
+113|Watch out: {{he|she}} beat Belmont.
+114|Harvest the vegetable garden 8 times: fresh herbs are needed
+115|Herbs for the Lyonnaise lady? I saved you the chives from the shady corner. I only give them to good people.
+116|Sell 12 dishes of the day
+117|Your quenelle stands up, {{N}}. It’s a little pale. Like Odette in 1970, in the morning.
+118|Serve 120 customers
+119|Grandma said “not bad”. In our family, that’s a medal.
+120|Odette, do you remember the night we made three hundred quenelles for the butcher’s wedding?
+121|You put salt instead of sugar in the cream. The groom cried.
+122|He cried because it was good!
+123|“Butter is not up for discussion. Neither is the quenelle. J.”
+124|In 1971, there was the great bouchon contest. The first prize was enough to open your own restaurant. Jeanne and I were finalists. Both of us.

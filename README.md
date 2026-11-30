@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.18
+# Chez Odette — prototype v0.99.19
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,12 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.19 : l’histoire en anglais, la version anglaise est complète
+- **Les six saisons et les 40 chapitres** sont traduits, avec les choix, les épilogues, les visites des voisins, les pages du carnet, les souvenirs, le prologue, le Belmont, les fêtes, le quiz et les derniers messages rares. Les répliques s’écrivent directement en anglais ; {{prénom}} et les accords (il/elle) suivent le joueur.
+- Réglages → Jeu → Langue : **Français / English** (fin du « bêta »). Les nombres s’écrivent à l’anglaise, et l’onglet « Partie » devient « Progress » pour ne pas doublonner avec « Game ».
+- La fiche Play Store en anglais (`store/fiche-en.md`) peut maintenant être ajoutée dans la Play Console.
+- Outils : `tools/langue/` contient les textes source, les traductions (fichiers `t*.txt`) et les scripts qui vérifient qu’il ne manque rien (0 réplique de l’histoire sans traduction).
 
 ### v0.99.18 : l’interface en anglais
 - En **English (bêta)**, toute l’interface est traduite : les fenêtres (menu, boutique et ses quelque 400 meubles, sols et murs, équipe, comptes, succès, habitués, jardin, ville, réglages), les annonces du service, les bulles des clients, les médailles, le bilan du soir, les commandes des voisins et les conseils d’Odette. Les nombres s’écrivent à l’anglaise (2,210 ; 4.3).

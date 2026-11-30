@@ -1,0 +1,110 @@
+0|The night before, I heard Jeanne on the phone, in the booth on the corner. Her mother was ill. They needed money, a lot of it. She was crying.
+1|So I took the night train to Paris. Without telling anyone. If I didn’t show up, she would win. That’s all.
+2|… And here I was, holding it against you for fifty years. I won that contest thinking you were afraid of me.
+3|“You’ve lost fifty years. Don’t lose one more evening.”
+4|You’re right, {{N}}. Come here, old girl. Come here.
+5|“You were the two best. The contest never knew which one.”
+6|Oh, we’ll find out. But tomorrow. Tonight, we hug.
+7|Earn 4 service stars
+8|Thirty-two years I’ve known Odette, and she never told me that. It doesn’t surprise me, coming from her.
+9|Give 20 helping hands in the dining room
+10|Grandma cried while peeling the onions. She says it was the onions. There weren’t any onions.
+11|Delight 90 customers
+12|Odette gave up a contest for a friend? … And I thought everything was there to be won. I’m going back to my pans. Pensive.
+13|I’m not selling my bouchon any more. I’m giving it to Mathis. But first, he’ll learn here, at your place, {{N}}. Six months. Odette, will you keep an eye on him?
+14|With pleasure. I’ll watch him the way you watched me: very closely, and criticising everything.
+15|Saucisson brioché
+16|“For Odette, who left without eating. I kept it for you. Fifty years, it keeps. J.”
+17|Odette. You and me. A table each, the same menu. The neighbourhood tastes and decides. We owe it to 1971.
+18|At our age? … I accept. But {{N}} plates my dishes.
+19|I’ll judge. I didn’t sleep a wink, I reread my notes. I was at the 1971 contest, you know. I was nineteen and wearing a very bad hat.
+20|It’ll make the front page. “The two grannies of the Croix-Rousse.” No. “The match of the century.” No, not that either… Still looking.
+21|Survive 2 rushes: Jeanne’s round, then Odette’s
+22|Jeanne: formidable precision. Odette: outrageous generosity. I cannot decide. I’m having seconds.
+23|Serve 30 drinks: the Lyon pots are going round
+24|A Lyon pot! That one holds its own at sea. I’ll have the same again, ship’s boy.
+25|Reach a 4.4 ★ rating: the neighbourhood votes
+26|Verdict: a perfect tie. For the first time in my career, I refuse to choose. Some things can’t be decided.
+27|A tie! Fifty years for a tie!
+28|It’s the only fair result, Jeanne. We’ve always been tied.
+29|Er… Grandma? The 1971 prize, do you still have it? The golden toque?
+30|I’ve always kept it with me. It wasn’t mine.
+31|Praline tart
+32|“Red like Odette’s cheeks when she lost. She never lost. J.”
+33|My train leaves tonight. Before that, I want one last service. The finest. I’m sitting at table three, next to Albert. Don’t go easy on me.
+34|I warn you, madam: I talk a lot during dessert.
+35|So do I. We’ll see who cracks first.
+36|Chef, I start tomorrow at six. Grandma says if I’m late, she’ll know it all the way from Lyon. I think she’s right.
+37|Jeanne’s last service: serve 130 customers
+38|She tasted my bread and said “correct”. Odette says it’s a compliment. I find that hard to believe.
+39|The finest service: earn 5 stars
+40|Mathis’s apron hangs next to mine. I’ve already taught him three kitchen words. I can’t repeat any of them.
+41|Delight 95 customers
+42|Odette… you made good food with your life. And good people.
+43|Here, {{N}}. The golden toque of 1971. It belonged to Odette, and Odette would have given it to you anyway. So I’m skipping a step.
+44|Take it. And keep it safe: it has already travelled Lyon–Paris twice.
+45|And here’s my notebook. The Croix-Rousse recipes. It was time they met Odette’s.
+46|Breaking news: a telegram. Yes, they still exist. It comes from Marseille, addressed to “the bistro of the Sunday recipe”. Shall I read it to you? … Later. Jeanne’s train is leaving.
+47|Jeanne’s page
+48|“To Odette, who let me win. To you, who brought us back together. The rest is just butter. J.”
+49|Epilogue · The letter from Lyon
+50|The 9:12 pm train left on time. Jeanne waved all the way to the end of the platform, then took out a saucisson brioché sandwich.
+51|She calls Odette every Sunday. They talk for an hour, argue for ten minutes and hang up laughing.
+52|She framed Inès’s article, the one about the tie. She tells all her customers she won.
+53|=
+54|He arrives at five to six. He botched three quenelles and nailed the fourth. Zoé says he’s “not bad, for someone from Lyon”.
+55|Table three. On Sundays, the phone rings at noon sharp. She pretends to be annoyed, and picks up on the first ring.
+56|Her book has a new chapter: “A tie”. It’s the shortest, and her favourite.
+57|She found her headline, too late for the front page: “Fifty years late, not one second of resentment”.
+58|He put a quenelle on the palace menu. He calls it “the Jeanne”. Nobody dared tell him she didn’t approve.
+59|The golden toque of 1971 hangs above the pass. On the day of the contest, you looked at it for a long time.
+60|The golden toque of 1971 hangs above the pass. You never wear it. You often look at it.
+61|To be continued
+62|A telegram is waiting on the counter, posted from Marseille. It begins with “ODETTE STOP”.
+63|Nine, from the Cabanon
+64|Kader, her great-nephew
+65|A telegram! The postman says it’s the first since 1998. He asked to see your face when you opened it.
+66|Nine… Antoinette Ferraro. The Cabanon, in the Vallon des Pêcheurs, in Marseille. After Lyon, in 1971, that’s where I ended up. One year. The best year of my life, and I never told anyone.
+67|“Answer her right away: WE’RE COMING STOP.”
+68|We can’t close the bistro, but we can answer her. “WE’RE COMING STOP”. She’ll understand: where we come from, that means “we’re waiting for you”.
+69|“UNLESS what? Ask her what she really wants.”
+70|Same old Nine: she starts her sentences and leaves you to finish them. I’ll ask her. She’ll love being asked.
+71|Serve 150 customers: Marseille is watching
+72|She woke me at five to go to the harbour. “Fish doesn’t wait, my lovely.” I didn’t wait either. I was twenty.
+73|Delight 110 customers
+74|Ferraro? The Cabanon? I ate there in 1974, on a stopover. The best soup on the coast. The owner threw me out because I asked for grated cheese.
+75|Collect 10,000 coins for the pot’s journey
+76|A telegram, a pot, a journey… I can sense transport costs coming. I’m opening a “Marseille” line in the accounts. As a precaution.
+77|I left Marseille the way I left Lyon: one night, without a word. She had put a pot on to heat for my birthday. I never ate it.
+78|The answer came this morning: “I’M SENDING THE LAD STOP”. The lad? What lad?
+79|Rouille
+80|“Garlic, saffron, chilli, olive oil and a little breadcrumb. The spoon should stand up in it. N.”
+81|Hello, everyone! Kader, Nine’s great-nephew. The pot is hers. She said: “If you break it, don’t come back.” So I carried it on my lap, from Marseille to Paris.
+82|The lad! The last time I saw you, you fitted inside that pot.
+83|Thirty-two years, Mrs Odette. And I have a mission: Nine wants to know whether bouillabaisse can live anywhere other than the Cabanon. I say no. In Paris, fish travels by lorry. Back home, at six o’clock, it’s still swimming.
+84|His accent is so cool. Can he stay?
+85|Hit 320 points in a rush: show him the Paris pace
+86|Not bad, the pace. At the Cabanon, we serve two hundred covers on Sundays, with three tables and some rocks. We count the waves, not the minutes.
+87|Give your staff 25 helping hands
+88|Someone from Marseille? Finally, someone who’ll understand my suffering over the quenelle. Grandma Jeanne called: she says hello to Nine. And that quenelles are better.
+89|Serve 40 drinks
+90|Your lemonade is very good. But careful: in Marseille, the aperitif lasts from noon to half past twelve. And that’s when we’re in a hurry.
+91|Fine. I admit it: your bistro has something. It smells of family cooking, not catalogue cooking.
+92|Then stay a while. Show us how Nine does it. And I’ll show you how we do it here.
+93|Fish soup
+94|“The little rockfish, the ones nobody wants. They’re the ones that give all the flavour. Just like in life. N.”
+95|Scorpionfish, weever, John Dory, conger, gurnard. You need at least three. Do you have that in Paris?
+96|I have the day’s vegetables and a cousin at Rungis market. But fish, that’s the Captain’s department.
+97|I still have a friend on a trawler, in Boulogne. But scorpionfish is from the Mediterranean, my boy. Not the Channel.
+98|“The Captain is right: we’ll make the bouillabaisse with what the sea here gives us.”
+99|A northern bouillabaisse? Nine will scream. Or else she’ll laugh. She always says: “Bouillabaisse is the fishermen’s soup. You put in what you had.”
+100|“We’ll bring the scorpionfish from Marseille, on the night train, like the pot.”
+101|On the night train? That’s madness. I like it. I know a ticket inspector who has owed me a favour since 1981.
+102|Harvest the vegetable garden 10 times: the soup needs vegetables
+103|Fennel, tomatoes, potatoes, onions. Bouillabaisse is the sea, but it’s also the garden. Kader says Nine grows her fennel on the roof.
+104|Sell 14 dishes of the day
+105|For the rouille, you need good toasted bread. I’ll make you garlic croutons. Kader taught me a word: “fada”. I don’t know what it means, but I love it.
+106|Earn 5 service stars
+107|Your service is professional work. At the Cabanon, Nine serves. She puts the plate down, says “eat”, and nobody argues.
+108|I found a photo in my cabin. The Cabanon, 1972. Look who’s holding the pot.
+109|That’s me… My God, how thin I was. And happy.

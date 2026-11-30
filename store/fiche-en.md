@@ -1,6 +1,6 @@
 # Chez Odette · Play Store listing (English)
 
-To add in the Play Console (Grow → Store presence → Store listings → Add a translation → English) **once the game is fully translated**. Until then, keep the French listing only: English-speaking players would find a game that is still partly in French.
+To add in the Play Console (Grow → Store presence → Store listings → Add a translation → English). The game is fully translated since v0.99.19 (Settings → Game → Language).
 
 ## App name (11/30)
 Chez Odette

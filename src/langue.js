@@ -96,19 +96,25 @@ function lgTr(s){ if(LANG!=='en'||!s) return null;
  const k=lgN(s); if(!k) return null;
  let r=LGC.get(k); if(r===undefined){ r=lgLook(k); if(r===undefined) r=lgComp(k,0); if(r===undefined||r===k) r=null; if(LGC.size>6000) LGC.clear(); LGC.set(k,r); }
  if(r===null) return null; const lead=s.match(/^\s*/)[0], tail=s.match(/\s*$/)[0]; return lead+r+tail; }
-function lgNode(n){ if(n.nodeType===3){ const r=lgTr(n.nodeValue); if(r!==null&&r!==n.nodeValue) n.nodeValue=r; return; }
- if(n.nodeType!==1||n.closest&&n.closest('script,style,svg,textarea,input')) return;
- for(const a of ['aria-label','placeholder','title']){ const v=n.getAttribute&&n.getAttribute(a); if(v){ const r=lgTr(v); if(r!==null) n.setAttribute(a,r); } }
- const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); let t; const L=[]; while((t=w.nextNode())) L.push(t); for(const x of L){ const r=lgTr(x.nodeValue); if(r!==null&&r!==x.nodeValue) x.nodeValue=r; } }
+// quelques mots changent de sens selon l'endroit : l'onglet « Partie » des réglages (sauvegarde, nouvelle partie)
+const EN_TABV={partie:'Progress'};
+function lgCtx(x){ const p=x.parentElement; if(p&&p.dataset&&p.dataset.a==='tab'&&EN_TABV[p.dataset.v]&&LANG==='en') return EN_TABV[p.dataset.v]; return null; }
+function lgNode(n){ if(n.nodeType===3){ if(n.parentElement&&n.parentElement.closest('[translate="no"]')) return; const c=lgCtx(n); if(c){ if(n.nodeValue!==c) n.nodeValue=c; return; } const r=lgTr(n.nodeValue); if(r!==null&&r!==n.nodeValue) n.nodeValue=r; return; }
+ if(n.nodeType!==1||n.closest&&n.closest('script,style,svg,[translate="no"]')) return;
+ const lgAt=e=>{ for(const a of ['aria-label','placeholder','title']){ const v=e.getAttribute&&e.getAttribute(a); if(v){ const r=lgTr(v); if(r!==null) e.setAttribute(a,r); } } };
+ lgAt(n); if(n.querySelectorAll) n.querySelectorAll('[placeholder],[aria-label],[title]').forEach(lgAt);
+ if(n.closest&&n.closest('textarea,input')) return;
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT); let t; const L=[]; while((t=w.nextNode())) L.push(t); for(const x of L){ if(x.parentElement&&x.parentElement.closest('[translate="no"]')) continue; const c=lgCtx(x); if(c){ if(x.nodeValue!==c) x.nodeValue=c; continue; } const r=lgTr(x.nodeValue); if(r!==null&&r!==x.nodeValue) x.nodeValue=r; } }
 if(LANG==='en'){ try{ document.documentElement.lang='en';
  const mo=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') lgNode(m.target); else for(const n of m.addedNodes) lgNode(n); } });
  const go=()=>{ lgNode(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); };
  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go);
 }catch(e){ console.warn(e); } }
-// l'histoire reste en français pour l'instant : les scènes de l'histoire le disent
-if(LANG==='en'){ const f=scenePlay; scenePlay=function(o){ const r=f.apply(this,arguments); try{ const q=document.querySelector('#sc .scQ'); if(q){ const e=q.querySelector('.scEn'); if(o&&o.story){ if(!e) q.insertAdjacentHTML('beforeend','<span class="scEn">Story in French for now</span>'); } else if(e) e.remove(); } }catch(e){} return r; }; }
 // les répliques déjà traduites s'écrivent directement en anglais (pas de bascule en fin de ligne)
-if(LANG==='en'){ const f=scT; scT=function(){ const r=f.apply(this,arguments); try{ const t=lgTr(r); return t===null?r:t; }catch(e){ return r; } }; }
-function langHTML(){ return `<h3>Langue · Language</h3><div class="avB"><button class="b${LANG==='fr'?'':' alt'}" data-a="lang" data-v="fr">Français</button><button class="b${LANG==='en'?'':' alt'}" data-a="lang" data-v="en">English (beta)</button></div><p class="sub">${LANG==='en'?'The English version is in progress: menus and tips first, the story next.':'La version anglaise est en cours : les menus et les conseils d’abord, l’histoire ensuite.'}</p>`; }
+if(LANG==='en'){ const f=scT; scT=function(s){
+ // d'abord le texte brut ({{N}} et {{il|elle}} encore en place), puis le texte final
+ try{ const raw=String(s), t=EN.get(lgN(raw)); if(t!==undefined&&t!==raw) return f.call(this,t).replace(/\bmon grand\b|\bma grande\b/g,'my dear'); }catch(e){}
+ const r=f.apply(this,arguments); try{ const t=lgTr(r); return t===null?r:t; }catch(e){ return r; } }; }
+function langHTML(){ return `<h3>Langue · Language</h3><div class="avB"><button class="b${LANG==='fr'?'':' alt'}" data-a="lang" data-v="fr" translate="no">Français</button><button class="b${LANG==='en'?'':' alt'}" data-a="lang" data-v="en">English</button></div><p class="sub">${LANG==='en'?'The whole game, story included, is in English. Spotted a mistake? Tell us in “Your feedback”.':'Tout le jeu, histoire comprise, existe en anglais. Une coquille ? Dis-le dans « Ton avis ».'}</p>`; }
 ACT.lang=v=>{ if(v!=='fr'&&v!=='en') return; try{ localStorage.setItem('bv_lang',v); save(); }catch(e){} location.reload(); };
 { const f=optGameHTML; optGameHTML=function(){ return langHTML()+f(); }; }
