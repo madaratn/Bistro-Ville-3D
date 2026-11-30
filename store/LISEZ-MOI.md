@@ -33,6 +33,18 @@ Tu préfères faire ta clé toi-même (Android Studio) ? Ajoute alors les secret
 4. **Test fermé** : crée la piste, envoie l'AAB, ajoute la liste de tes testeurs (adresses Gmail), partage-leur le lien d'inscription, puis attends 14 jours avec au moins 12 inscrits.
 5. **Production** : demande l'accès à la production, envoie l'AAB et soumets à l'examen (quelques jours).
 
+## Recruter tes testeurs
+Vise une vingtaine de personnes avec un téléphone Android (il en faut au moins 12 inscrites pendant 14 jours de suite). Message prêt à envoyer :
+
+> Salut ! Je sors mon premier jeu sur Android : Chez Odette, un jeu de bistrot (cuisine, service, déco et une vraie histoire), gratuit et sans pub. Avant la sortie, Google me demande 12 testeurs pendant 14 jours. Tu veux bien m'aider ?
+> 1. Envoie-moi l'adresse Gmail de ton téléphone Android.
+> 2. Je t'envoie un lien : touche « Devenir testeur », puis installe le jeu depuis le Play Store.
+> 3. Reste inscrit 14 jours et garde le jeu installé. Une petite partie de temps en temps m'aide beaucoup.
+>
+> Un bug, une idée ? Dans le jeu : Plus → « Ton avis », ou Réglages → Partie. Merci !
+
+Dans le jeu, « Ton avis » permet d'écrire sur GitHub, de laisser un avis privé sur le Play Store (testeurs inscrits) ou de copier un rapport (version, téléphone, dernières erreurs) à coller dans un message. Rien n'est envoyé sans le joueur.
+
 ## Bon à savoir
 - Identifiant de l'application : `com.fargati.chezodette`. Il ne pourra plus jamais changer une fois publié.
 - Le jeu vise Android 16 (API 36), comme l'exige Google depuis le 31 août 2026 (Capacitor 8).
