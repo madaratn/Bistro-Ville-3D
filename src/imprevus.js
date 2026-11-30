@@ -10,7 +10,7 @@ const incPatMul=()=>{ const D=incDiff(); if(D===0) return 1; const p=Math.min(1,
 // heures de pointe : midi pile et le début de soirée, les clients arrivent en masse
 const incPkOK=()=>incDiff()>0&&!!state.tuto&&dayOf().n>=3&&!dayOf().night&&!dayOf().closing;
 const incPeak=()=>{ if(!incPkOK()) return false; const h=gameHour(); return (h>=12&&h<13.5)||(h>=19.5&&h<21); };
-const incFlowMul=()=>{ const D=incDiff(); if(D===0) return 1; return (1+.15*Math.min(1,incP())+(D===2?.1:0))*(incPeak()?(D===2?1.6:1.45):1); };
+const incFlowMul=()=>{ const mf=(typeof meteoFlow==='function'?meteoFlow():1), D=incDiff(); if(D===0) return mf; return mf*(1+.15*Math.min(1,incP())+(D===2?.1:0))*(incPeak()?(D===2?1.6:1.45):1); };
 // la caisse : en normal et en chef, c'est le joueur qui encaisse (l'équipe n'y touche plus)
 const incCash=()=>incDiff()>0&&incOn();
 const incCashTime=()=>{ const p=Math.min(1,incP()); return incDiff()===2?Math.max(8,12-4*p):Math.max(11,18-7*p); };

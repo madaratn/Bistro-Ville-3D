@@ -756,7 +756,7 @@ function updFx(dt){
  for(const p of parts){ p.t-=dt; p.sp.position.x+=p.vx*dt; p.sp.position.y+=p.vy*dt; p.sp.position.z+=p.vz*dt; p.vy-=p.grow?-.1*dt:3*dt; const k=p.t/p.T; p.sp.material.opacity=Math.min(1,k*2)*(p.grow?.6:1); p.sp.scale.setScalar(p.size*(p.grow?1+(1-k)*p.grow:1)); if(p.t<=0){ fxRoot.remove(p.sp); p.sp.material.dispose(); } }
  parts=parts.filter(p=>p.t>0);
  steamAcc+=dt; if(steamAcc>.22){ steamAcc=0; for(const a of crew) if(a.job&&a.job.s==='work'&&a.job.st){ const S2=a.job.st, o=fObjs.get(S2.id); if(o&&o.g.userData.steamAt){ const v=o.g.localToWorld(_sv.copy(o.g.userData.steamAt)); spawnPart(GLOW,'#ffffff',v.x+rnd(-.04,.04),v.y,v.z+rnd(-.04,.04),rnd(-.05,.05),.45,rnd(-.05,.05),1.1,.18,2.2,false); } } }
- try{ incFx(dt); }catch(e){} try{ mepFx(dt); }catch(e){} try{ noelFx(dt); }catch(e){} updCars(dt);
+ try{ incFx(dt); }catch(e){} try{ mepFx(dt); }catch(e){} try{ noelFx(dt); }catch(e){} try{ meteoFx(dt); }catch(e){} updCars(dt);
 }
 
 /* --- synchronisation scène / jeu --- */
@@ -918,6 +918,7 @@ function updOverlay(){
  for(const a of (ED?[]:crew)) if(a.job&&a.job.s==='work'&&a.job.st){ const s=a.job.st, o=a.job.o, pr=1-a.job.t/a.job.T; const e=ovPut('k'+s.id,s.x+.5,1.3,s.y+.5,'ob',`<div class="ck"><span>${foodIcon(DISHM[o.dish].e)}</span><i class="si">${STEP_IC[o.steps[o.si].k]||''}</i></div>`); if(e) e.style.setProperty('--p',(pr*100).toFixed(0)+'%'); }
  for(const a of (ED?[]:crew)) if(a.job&&a.job.s==='mix'&&a.job.st&&a.job.d){ const s=a.job.st, pr=1-a.job.t/a.job.T; const e=ovPut('m'+s.id,s.x+.5,1.45,s.y+.5,'ob',`<div class="ck"><span>${foodIcon(DRINKM[a.job.d.k].e)}</span><i class="si">🍸</i></div>`); if(e) e.style.setProperty('--p',(pr*100).toFixed(0)+'%'); }
  for(const f of floaters){ ovPut('f'+f.id,f.x+.5,1.25,f.y+.5,'ob',f.coin?`<div class="flt coinp"><i class="coin sm"></i>${f.s}</div>`:`<div class="flt" style="color:${f.c||'#3a2a1f'}">${f.s}</div>`); }
+ try{ if(!ED) terrOv(); }catch(e){}
  for(const [k,e] of ovEls) if(!ovUsed.has(k)){ e.remove(); ovEls.delete(k); }
 }
 

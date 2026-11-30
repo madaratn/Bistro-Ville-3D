@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.15
+# Chez Odette — prototype v0.99.16
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,14 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.16 : la météo du jour et la terrasse
+- **La météo du jour** (un petit badge à gauche de l’horloge) : soleil, nuages ou pluie, tirés selon la saison réelle (plus de soleil l’été, plus de pluie l’hiver).
+  - soleil : pas d’averse, les boissons fraîches et la coupe glacée partent vite ;
+  - nuages : une averse de temps en temps ;
+  - pluie : les passants se réfugient chez toi (+12 % de clients) et prennent volontiers la soupe, le ramen ou le curry. L’annonce d’averse ne revient plus toutes les minutes.
+- **La terrasse** (dans Plus, à partir du niveau 4) : 2 tables sur le trottoir devant la façade, puis 3 et 4 (1 500, 2 500 et 4 000 pièces ; il faut une façade assez large). Ouverte de 10 h à 21 h quand il ne pleut pas. Les passants s’assoient et commandent une boisson : l’équipe les sert d’elle-même, ou tu touches leur bulle pour servir tout de suite (pourboire plus gros). Ils paient en partant ; s’ils attendent trop, ils s’en vont. Les passants du trottoir marchent un peu plus loin du mur pour laisser la place aux tables.
+- Les clients de la terrasse rapportent des pièces et comptent dans les boissons servies, mais pas dans les objectifs « clients servis » : ceux-là restent ceux de la salle.
 
 ### v0.99.15 : saison 6, « Le télégramme de Marseille »
 - **Six chapitres** après « Le train de Lyon » : un télégramme arrive de Marseille. Nine, qui avait recueilli Odette en 1971 dans son Cabanon du vallon des Pêcheurs, va fermer, et la bouillabaisse avec elle. Son petit-neveu Kader monte à Paris par le train de nuit, la marmite sur les genoux. Le Capitaine Yann s’en mêle, Victor Belmont veut racheter le nom du Cabanon, et tout se termine par une Saint-Jean entre Paris et Marseille.

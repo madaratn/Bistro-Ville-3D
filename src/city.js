@@ -7,7 +7,7 @@ const cityWin=new THREE.MeshStandardMaterial({color:'#ffe9c4',roughness:.15,meta
 const cityGlass=new THREE.MeshStandardMaterial({color:'#9fc4d6',roughness:.08,metalness:.3,emissive:'#ffd79a',emissiveIntensity:.05});
 const bulbMat=new THREE.MeshStandardMaterial({color:'#fff3c4',emissive:'#ffd36a',emissiveIntensity:.6});
 let cWin=[], cSill=[], cChim=[];
-const C_NEAR_E=()=>S+1.2, C_NEAR_W=()=>S+1.8, C_FAR_E=()=>S+4.7, C_FAR_W=()=>S+5.3;
+const C_NEAR_E=()=>S+(terrLane()?1.5:1.2), C_NEAR_W=()=>S+(terrLane()?2.05:1.8), C_FAR_E=()=>S+4.7, C_FAR_W=()=>S+5.3;
 function signBoard(txt,bg,fg,w,h,font){ return canvasTex(512,Math.round(512*h/w),(x,W,H)=>{ x.fillStyle=bg; rrect(x,4,4,W-8,H-8,Math.min(28,H/3)); x.fill(); x.strokeStyle='rgba(255,255,255,.55)'; x.lineWidth=5; rrect(x,14,14,W-28,H-28,Math.min(20,H/4)); x.stroke(); x.fillStyle=fg; x.font=(font||'600 ')+Math.round(H*.48)+'px '+FONT; x.textAlign='center'; x.textBaseline='middle'; x.fillText(txt,W/2,H/2+3); }); }
 // maison de village : crépi chaud, colombages, volets, jardinières, toit de tuiles à deux pans
 let cShut=[], cBox=[], cFlw=[];
