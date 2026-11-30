@@ -18,7 +18,7 @@ THE SERVICE IS YOU
 • On sunny days, open your terrace on the pavement.
 
 A REAL STORY
-• 6 seasons and 40 chapters, with dialogue and choices that matter.
+• 7 seasons and 46 chapters, with dialogue and choices that matter.
 • A starred chef wants to buy up the street, shop by shop. Your neighbours are counting on you.
 • Find the pages of Odette’s notebook and uncover the secret of 1971.
 

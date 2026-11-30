@@ -92,4 +92,4 @@ function storyEpilogue6(){ const f=state.fl||{};
   ['#','Mamie Odette','Table trois. Le safran est rangé à côté du sel. Elle n’en met nulle part, mais elle ouvre parfois la boîte, juste pour l’odeur.'],
   ['#',meN()||'Et toi',f.telegramme===0?'Tu as gardé le brouillon de ta réponse : « ON ARRIVE STOP ». Tu n’es jamais allé à Marseille. Pas encore.':'Tu as appris à finir les phrases de Nine. « Sauf si… on la garde vivante. » Elle a dit que c’était la bonne réponse.'],
   ['#','Ton histoire',`${(state.story&&state.story.pages)||SAGA.length} pages du carnet · ${fmt(state.served||0)} clients servis · ${(n=>n+' journée'+(n>1?'s':''))(Math.max(1,dayOf().n-1))} de service`],
-  ['#','À suivre','Sur le comptoir, une carte postale de Bretagne : « Odette, ma crêpière est devenue trop grande pour moi. Annick. » La saison 7 est en préparation.']]; }
+  ['#','À suivre','Sur le comptoir, une carte postale de Bretagne : « Odette, ma crêpière est devenue trop grande pour moi. Annick. »']]; }

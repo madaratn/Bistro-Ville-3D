@@ -108,7 +108,7 @@ def segments(lit, tpl):
     for p in parts:
         p = re.sub(r'\s+', ' ', p.replace(' ', ' ').replace(' ', ' ')).strip()
         p = re.sub(r'&nbsp;|&thinsp;', ' ', p).strip()
-        if len(p) < 3 or not re.search('[a-zà-ÿ]{2}', p):
+        if len(p) < 3 or not re.search('[a-zà-ÿ]{2}|[A-ZÀ-Ý]{3}', p):
             continue
         if re.fullmatch(r'[#\s\W\d]*', p):
             continue

@@ -18,7 +18,7 @@ LE SERVICE, C’EST TOI
 • Heures de pointe, médailles de service, clients pressés : chaque journée se joue au geste près.
 
 UNE VRAIE HISTOIRE
-• 6 saisons et 40 chapitres, avec des dialogues et des choix qui comptent.
+• 7 saisons et 46 chapitres, avec des dialogues et des choix qui comptent.
 • Un chef étoilé veut racheter la rue, commerce après commerce. Les voisins comptent sur toi.
 • Retrouve les pages du carnet d’Odette et découvre le secret de 1971.
 

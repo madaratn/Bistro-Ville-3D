@@ -69,7 +69,9 @@ function souvBuild(g,ud){ const n=souvN(), wood=M('#7a4a2a',{roughness:.55}), dk
  for(const x of [-.455,.455]) g.add(mesh(B(.035,.98,.2),wood,x,1.02,Z-.07));
  const ys=[.535,.79,1.03,1.27]; for(let r=1;r<4;r++) g.add(mesh(B(.9,.022,.2),wood,0,ys[r]-.011,Z-.07,false));
  g.add(mesh(RB(1,.07,.26,.02),dk,0,1.535,Z-.06)); g.add(mesh(RB(.3,.09,.03,.012),brass,0,1.6,Z-.02,false));   // la corniche et sa plaque
- const objs=[]; for(let i=0;i<n;i++){ const S=SOUV[i], r=Math.floor(i/7), c=i%7; objs.push(souvObj(g,S[0],S[1],-.36+c*.12+(r>=5?.06:0),r<4?ys[3-r]:r===4?1.572:.535,Z-.06+(r===3?.08:r===4?.05:r>=5?.23:0))); }   // (6e rangée : devant, sur le plateau)
+ const objs=[]; for(let i=0;i<n;i++){ const S=SOUV[i], r=Math.floor(i/7), c=i%7;
+  if(i>=35){ const k=i-35, f=k%2, cc=Math.floor(k/2); objs.push(souvObj(g,S[0],S[1],-.33+cc*.13+(f?.065:0),.535,Z+(f?.21:.12))); continue; }   // (à partir du 36e : devant, sur le plateau, en quinconce sur deux rangs)
+  objs.push(souvObj(g,S[0],S[1],-.36+c*.12,r<4?ys[3-r]:1.572,Z-.06+(r===3?.08:r===4?.05:0))); }
  for(const o of objs) o.scale.setScalar(1.12);
  ud.souvLast=objs[n-1]||null;
  try{ bakeByMat(g,new Set(ud.souvLast?[ud.souvLast]:[]),null); }catch(e){ console.warn('bake',e); } ud.anim=(T)=>{ const o=ud.souvLast; if(o){ const k=1.12*(1+.1*Math.max(0,Math.sin(T*2.4))); o.scale.setScalar(k); } };

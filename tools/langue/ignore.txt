@@ -53,3 +53,10 @@ Cinq ambiances à des tempos différents : swing, bossa, valse musette, jazz lou
 ##Tu peux de nouveau poser tes meubles.
 Un frigo t'est offert#. Eau, soda, jus, bière… puis cocktails au niveau 5 avec un barman.
 L'agent d'entretien vide les restes dans la poubelle# puis dépose la vaisselle au retour plonge, jamais sur le passe-plat.
+// Enseignes peintes dans le décor 3D (une rue française : elles restent en français)
+CINÉMA LUMIÈRE
+LE BELMONT
+LE BISTROT
+LES SOMMETS
+CAFÉ · LIQUEURS
+TROIS ÉTOILES
