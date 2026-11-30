@@ -15,7 +15,7 @@ def R(old,new):
 R(" if(Math.abs(dx+dy)>.01) a.back=(dx+dy)<0;"," if(Math.abs(dx+dy)>.01) a.back=(dx+dy)<0;\n if(dx||dy){ a.hx=dx; a.hy=dy; }")
 R("function faceTo(a,f){ const dx=f.x-a.x, dy=f.y-a.y;","function faceTo(a,f){ const dx=f.x-a.x, dy=f.y-a.y; a.hx=dx; a.hy=dy;")
 R("const TW=64, TH=32, WH=66;","")
-R("<p class=\"sub center\">Bistro Ville — prototype v0.2</p>","<p class=\"sub center\">Chez Odette — prototype v0.99.23</p>")
+R("<p class=\"sub center\">Bistro Ville — prototype v0.2</p>","<p class=\"sub center\">Chez Odette — prototype v0.99.24</p>")
 exec(open('src/logic_patch.py').read())
 exec(open('src/deco_patch.py').read())
 exec(open('src/bar_patch.py').read())
@@ -136,7 +136,7 @@ assert head.count('<title>Bistro Ville</title>')==1
 import base64 as _b64
 _ic=_b64.b64encode(open('brand/icone-96.png','rb').read()).decode()
 head=head.replace('<title>Bistro Ville</title>','<title>Chez Odette</title><link rel="icon" type="image/png" href="data:image/png;base64,'+_ic+'"><link rel="apple-touch-icon" href="data:image/png;base64,'+_ic+'">')
-head=head.replace('</style>',css.replace('</style>','')+open('src/deco.css').read()+open('src/calm.css').read()+open('src/ui2.css').read()+'</style>',1)
+head=head.replace('</style>',css.replace('</style>','')+open('src/deco.css').read()+open('src/calm.css').read()+open('src/ui2.css').read()+open('src/tablette.css').read()+'</style>',1)
 old_eb='<div id="editbar" class="hide">\n  <div id="einfo"></div>\n  <div class="erow" id="ebtns"></div>\n</div>'
 assert old_eb in head
 head=head.replace(old_eb,'<div id="editbar" class="hide">\n  <div id="esel" class="hide"></div>\n  <div id="edock">\n    <button id="ecol" data-e="col" aria-label="Replier le catalogue"><i></i></button>\n    <div id="etabs"></div>\n    <div id="eitems"></div>\n    <div id="efoot"><button class="b alt sm" id="eundo" data-e="undo">↶ Annuler</button><span id="ehint"></span><button class="b green sm" data-e="done">✔ Terminer</button></div>\n  </div>\n</div>')

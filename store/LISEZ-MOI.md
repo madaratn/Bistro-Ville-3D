@@ -24,7 +24,8 @@ Tu préfères faire ta clé toi-même (Android Studio) ? Ajoute alors les secret
 ## 4. Dans la Play Console
 1. **Créer l'application** : nom « Chez Odette », langue par défaut français, jeu, gratuit.
 2. **Fiche du Store** : textes et images de `store/fiche.md` et du dossier `store/`.
-   - **Traduction anglaise** (Fiche du Store → Gérer les traductions → anglais) : textes de `store/fiche-en.md`, captures de `store/captures-en/` et bannière `store/banniere-en-1024x500.png`. L'icône est la même dans les deux langues.
+   - **Tablettes** (facultatif, mais conseillé : le jeu s'adapte aux grands écrans depuis la v0.99.24) : cases « Captures d'écran pour tablette 7 pouces » et « 10 pouces », avec `store/captures-tablette-7/` et `store/captures-tablette-10/` (1920 × 1080, en paysage). Google conseille au moins 4 captures pour les grands écrans ; il y en a 6.
+   - **Traduction anglaise** (Fiche du Store → Gérer les traductions → anglais) : textes de `store/fiche-en.md`, captures de `store/captures-en/`, `store/captures-tablette-7-en/` et `store/captures-tablette-10-en/`, et bannière `store/banniere-en-1024x500.png`. L'icône est la même dans les deux langues.
 3. **Contenu de l'application** :
    - Règles de confidentialité : https://madaratn.github.io/Bistro-Ville-3D/privacy.html
    - Publicités : non. Accès à l'application : aucun identifiant nécessaire.

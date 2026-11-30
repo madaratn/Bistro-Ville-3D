@@ -43,6 +43,8 @@ Rajoute toujours une chaise.
 - Icône 512 × 512 : `icone-512.png`
 - Bannière 1024 × 500 : `banniere-1024x500.png`
 - Captures téléphone 1080 × 1920 (dans cet ordre) : `captures/1-service.png`, `2-demandes-speciales.png`, `3-histoire.png`, `4-mise-en-place.png`, `5-succes.png`, `6-noel.png` (à retirer en dehors des fêtes si tu préfères)
+- Captures tablette 7 pouces, 1920 × 1080 en paysage : `captures-tablette-7/1-service.jpg`, `2-demandes-speciales.jpg`, `3-histoire.jpg`, `4-deco.jpg`, `5-menu.jpg`, `6-noel.jpg`
+- Captures tablette 10 pouces, mêmes noms : dossier `captures-tablette-10/`
 
 ## Catégorie et coordonnées
 - Application ou jeu : Jeu · Catégorie : Simulation

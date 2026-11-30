@@ -7,6 +7,8 @@
 - fond de fenêtre sombre (derrière la barre d'état sur les vieux téléphones)
 - autorisation de vibrer : sans elle, les vibrations du jeu ne font rien dans l'appli
 - taille du texte : le jeu a son propre réglage ; la taille de police du système ne déforme plus l'interface
+- orientation : portrait sur téléphone (le paysage y est trop serré) ; sur tablette, pliable ouvert ou Chromebook,
+  l'écran tourne librement (le jeu a une mise en page pour les grands écrans)
 """
 import glob, json, os, shutil
 
@@ -72,13 +74,15 @@ elif 'android:allowBackup=' not in s:
 assert 'android:allowBackup="true"' in s, 'AndroidManifest.xml : allowBackup introuvable'
 open(p, 'w').write(s)
 
-# 3) taille du texte
+# 3) taille du texte et orientation
 app_id = json.load(open('capacitor.config.json'))['appId']
 m = A + '/java/' + app_id.replace('.', '/') + '/MainActivity.java'
 assert os.path.isfile(m), 'MainActivity.java introuvable : ' + m
 with open(m, 'w') as f:
     f.write(f'''package {app_id};
 
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 
@@ -86,6 +90,7 @@ public class MainActivity extends BridgeActivity {{
     @Override
     protected void onCreate(Bundle savedInstanceState) {{
         super.onCreate(savedInstanceState);
+        orientation(getResources().getConfiguration());
         // Le jeu a son propre réglage de taille du texte : la police du système ne déforme pas l'interface.
         try {{
             getBridge().getWebView().getSettings().setTextZoom(100);
@@ -93,7 +98,23 @@ public class MainActivity extends BridgeActivity {{
             // sans gravité : on garde le réglage du téléphone
         }}
     }}
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {{
+        super.onConfigurationChanged(newConfig);
+        orientation(newConfig);   // un pliable qu'on ouvre ou qu'on referme
+    }}
+
+    // Téléphone : portrait, le paysage y est trop serré. Tablette, pliable ouvert, Chromebook : l'écran tourne librement.
+    private void orientation(Configuration c) {{
+        int o = c.smallestScreenWidthDp < 600 ? ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+        try {{
+            if (getRequestedOrientation() != o) setRequestedOrientation(o);
+        }} catch (Exception e) {{
+            // sans gravité : l'orientation reste celle du système
+        }}
+    }}
 }}
 ''')
 
-print('Finitions Android : écran de démarrage, fond sombre, vibrations, icône des rappels, taille du texte.')
+print('Finitions Android : écran de démarrage, fond sombre, vibrations, icône des rappels, taille du texte, orientation.')

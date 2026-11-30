@@ -41,5 +41,6 @@ Always add one more chair.
 
 ## Images
 - Phone screenshots (1080 × 1920): `store/captures-en/` (service, special requests, story, morning prep, achievements, Christmas).
+- Tablet screenshots (1920 × 1080, landscape): `store/captures-tablette-7-en/` for 7-inch tablets and `store/captures-tablette-10-en/` for 10-inch tablets (service, special requests, story, decor, menu, Christmas).
 - Feature graphic (1024 × 500): `store/banniere-en-1024x500.png`.
 - App icon: `store/icone-512.png` (same as French).

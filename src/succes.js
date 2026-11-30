@@ -204,5 +204,6 @@ function achBtn(){ let b=document.getElementById('sAch'); if(!b){ b=document.cre
  const n=achUnclaimed(), i=b.querySelector('i'); if(i._n!==n){ i._n=n; i.textContent=n>9?'9+':n; i.classList.toggle('hide',!n); b.classList.toggle('glow',n>0); }
  b.classList.toggle('hide',mode!=='play'||!state.tuto); }
 try{ INC_HUD.push('#sAch'); }catch(e){}
+setInterval(()=>{ try{ if(state&&mode!=='play') achBtn(); }catch(e){} },1000);   // hors du service (mode déco…), le bouton s'efface aussi
 // un « +80 » qui s'envole du bouton touché
 function achPop(el,t){ if(!el) return; const r=el.getBoundingClientRect(), e=document.createElement('b'); e.className='acPop'; e.textContent=t; e.style.left=(r.left+r.width/2)+'px'; e.style.top=(r.top)+'px'; document.body.appendChild(e); setTimeout(()=>e.remove(),1100); }

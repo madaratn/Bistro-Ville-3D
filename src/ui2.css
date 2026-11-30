@@ -1198,3 +1198,5 @@ body.showroom #mepBar,body.visit #mepBar,body.scn #mepBar,body.cine #mepBar,body
 .f2Bar{height:10px;border-radius:999px;background:#efe4d2;overflow:hidden;margin-top:8px;width:100%}.f2Bar i{display:block;height:100%;background:var(--fc);border-radius:999px}
 .f2Pic{width:46px;height:46px;flex:none;margin-right:10px;display:flex;align-items:center;justify-content:center}.f2Pic img,.f2Pic svg{width:44px;height:44px;object-fit:contain}
 .f2Pre{flex-wrap:wrap;gap:6px}
+/* v0.99.24 : la bulle d'un client qui a une demande spéciale se décale à droite de l'icône de la demande */
+.say.sayI{left:46px}

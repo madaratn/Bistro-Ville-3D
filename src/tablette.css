@@ -1,0 +1,17 @@
+/* v0.99.24 : grands écrans (tablettes en paysage, grandes tablettes, pliables ouverts, Chromebook).
+   Rien ne change sur téléphone : ces règles ne s'appliquent qu'à partir de 900 px de large et 500 px de haut. */
+@media (min-width:900px) and (min-height:500px){
+ /* les fenêtres profitent de la place : plus larges, trois plats par rangée */
+ .sheet{max-width:min(780px,90vw)}
+ .dGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ /* le catalogue du mode déco montre plus d'objets d'un coup */
+ #edock{max-width:min(1060px,94vw)}
+ /* les dialogues restent lisibles : la boîte ne s'étire plus sur toute la largeur */
+ .scStage{box-sizing:border-box;max-width:880px;margin:0 auto}
+ #sc.act .scStage::before{left:calc(440px - 50vw);right:calc(440px - 50vw)}   /* l'ombre sous les personnages garde toute la largeur de l'écran */
+ .scLog{padding-left:max(16px,calc(50% - 440px));padding-right:max(16px,calc(50% - 440px))}
+}
+/* les mini-jeux grandissent un peu quand l'écran est grand dans les deux sens (tablette de 10 pouces, Chromebook) */
+@media (min-width:700px) and (min-height:700px){
+ .mgB{transform:scale(1.25)}
+}

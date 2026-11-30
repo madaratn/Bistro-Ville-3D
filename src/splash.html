@@ -1,4 +1,4 @@
-<div id="splash"><div class="spGlow"></div>
+<div id="splash" translate="no"><div class="spGlow"></div>
 <svg class="spLogo" viewBox="0 0 200 200" aria-hidden="true">
  <defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e5484d"/></linearGradient>
  <linearGradient id="spD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a14"/><stop offset="1" stop-color="#140c09"/></linearGradient></defs>
@@ -34,6 +34,11 @@
 @keyframes spSt{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.35) rotate(40deg)}}
 </style>
 <div class="spBar"><i></i></div><div class="spTxt">Chargement…</div></div>
-<script>(function(){var s=document.getElementById('splash'),t=s&&s.querySelector('.spTxt'),done=false;function msg(m){if(t&&document.getElementById('splash')){t.innerHTML=m;t.style.color='#ffd27a';t.style.padding='0 18px';t.style.lineHeight='1.4';}}
-window.addEventListener('error',function(e){if(done)return;if(!document.getElementById('splash'))return;done=true;msg('Le jeu n\u2019arrive pas à démarrer sur cet appareil.<br><small style="opacity:.7">'+String(e&&e.message||'erreur').slice(0,90)+'</small>');});
-setTimeout(function(){if(document.getElementById('splash')&&!done)msg('Chargement plus long que prévu…<br><small style="opacity:.7">Sur un appareil ancien, cela peut prendre jusqu\u2019à une minute.</small>');},14000);})();</script>
+<script>(function(){var s=document.getElementById('splash'),t=s&&s.querySelector('.spTxt'),done=false;
+// l'écran de chargement choisit sa langue comme le jeu (src/langue.js) : réglage du joueur, sinon langue du téléphone dans l'appli
+var L='fr';try{var v=localStorage.getItem('bv_lang');if(v==='en'||v==='fr')L=v;else{var C=window.Capacitor;if(C&&typeof C.getPlatform==='function'&&C.getPlatform()==='android')L=String(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en';}}catch(e){}
+var T={fr:['Chargement…','Le jeu n\u2019arrive pas à démarrer sur cet appareil.','Chargement plus long que prévu…','Sur un appareil ancien, cela peut prendre jusqu\u2019à une minute.','erreur'],en:['Loading…','The game can\u2019t start on this device.','Loading is taking longer than expected…','On an older device, it can take up to a minute.','error']}[L];
+if(t)t.textContent=T[0];
+function msg(m){if(t&&document.getElementById('splash')){t.innerHTML=m;t.style.color='#ffd27a';t.style.padding='0 18px';t.style.lineHeight='1.4';}}
+window.addEventListener('error',function(e){if(done)return;if(!document.getElementById('splash'))return;done=true;msg(T[1]+'<br><small style="opacity:.7">'+String(e&&e.message||T[4]).slice(0,90)+'</small>');});
+setTimeout(function(){if(document.getElementById('splash')&&!done)msg(T[2]+'<br><small style="opacity:.7">'+T[3]+'</small>');},14000);})();</script>

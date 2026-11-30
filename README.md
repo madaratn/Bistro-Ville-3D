@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.23
+# Chez Odette — prototype v0.99.24
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,13 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.24 : version tablette
+- **Grands écrans** (tablettes en paysage, grandes tablettes, pliables ouverts, Chromebook ; à partir de 900 × 500) : fenêtres plus larges avec trois plats par rangée, catalogue du mode déco élargi, boîte de dialogue limitée en largeur et centrée, journal des dialogues centré. Les mini-jeux grandissent d’un quart sur les écrans d’au moins 700 × 700. Rien ne change sur téléphone (`src/tablette.css`).
+- **Orientation (Android)** : portrait sur téléphone, où le paysage est trop serré ; sur tablette, pliable ouvert ou Chromebook, l’écran tourne librement. Le blocage en portrait des workflows est remplacé par un réglage dans `MainActivity` (`tools/android_finish.py`), qui suit aussi un pliable qu’on ouvre ou qu’on referme. Sur Android 16 et plus, les grands écrans ignorent de toute façon les blocages d’orientation.
+- **La Ville** : sur grand écran, la carte remplit toute la fenêtre (elle se calait sur une largeur de téléphone) et suit la rotation de l’écran.
+- **Bulles** : quand un client a une demande spéciale (anniversaire, allergie, changement d’avis…), sa bulle de parole se décale à droite de l’icône au lieu de passer dessous. Le bouton des succès disparaît aussi en mode déco, comme les autres boutons de côté.
+- **Captures Play Store pour tablettes**, en français et en anglais : 6 captures 1920 × 1080 en paysage pour les tablettes 7 pouces (`store/captures-tablette-7/`) et 10 pouces (`store/captures-tablette-10/`), et leurs versions `-en`. Fiches, guide et document de la fiche à jour.
 
 ### v0.99.23 : sauvegarde automatique, fêtes de toute l’année
 - **La partie suit le joueur d’un téléphone à l’autre.** Sur Android, elle est aussi copiée dans les réglages de l’appli (`@capacitor/preferences`), que la sauvegarde Google du téléphone emporte (`allowBackup`). Sur un nouveau téléphone (même compte Google, sauvegarde activée), le jeu la retrouve tout seul au premier lancement et le dit. « Nouvelle partie » efface aussi cette copie. Réglages → Partie l’explique, et la politique de confidentialité le précise (l’éditeur n’y a pas accès).

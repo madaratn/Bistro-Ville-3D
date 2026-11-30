@@ -908,7 +908,7 @@ function updOverlay(){
  for(const c of (ED?[]:custs)){
   const h=(c.sitting?1.3:1.18)*(c.kidF?.82:1);
   if(c.st==='wait'&&c.order&&(simT-(c.order.t0||0)<4||c.pat<50||(picked&&picked.o.c===c))){ const dk=c.drink&&!c.drink.cancel&&c.drink.st!=='served'?`<i class="dk">${foodIcon(DRINKM[c.drink.k].e)}</i>`:''; const e=ovPut('c'+c.id,c.fx+.5,h,c.fy+.5,'ob',`<div class="bb${picked&&picked.o.c===c?' pk':''}"><span>${foodIcon(DISHM[c.order.dish].e)}</span>${dk}</div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`hsl(${c.pat*1.2},72%,48%)`); } }
-  if(c.say) ovPut('s'+c.id,c.fx+.5,c.sitting?1.2:1.1,c.fy+.5,'ob','<div class="say">'+c.say+'</div>');
+  if(c.say){ let inc=false; try{ inc=incs.some(x=>!x.done&&x.c===c); }catch(e){} ovPut('s'+c.id,c.fx+.5,c.sitting?1.2:1.1,c.fy+.5,'ob','<div class="say'+(inc?' sayI':'')+'">'+c.say+'</div>'); }   // une demande spéciale en cours : la bulle se décale pour ne pas passer sous son icône
   if(c.st==='look'&&c.grp&&c.grp.lead!==c){}
   else if(c.st==='look'){ ovPut('c'+c.id,c.fx+.5,1.18,c.fy+.5,'ob','<div class="th">'+(c.t>.6?'🤔':'👀')+'</div>'); }
   else if(c.st==='order'&&!c.orderBy&&c.ordT>2.5){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>📝</span></div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`hsl(${c.pat*1.2},62%,52%)`); } }
