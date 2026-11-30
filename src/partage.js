@@ -66,7 +66,7 @@ function phTake(){ if(PH.busy) return; PH.busy=true; closeModal();
  const to=setTimeout(fail,4000);
  setTimeout(()=>{ PH.req=u=>{ clearTimeout(to); if(!u) return fail(); phCompose(u,res=>{ PH.busy=false; if(!res) return fail(); PH.img=res; try{ sfx('coin'); }catch(e){} openPanel('photo'); }); }; },300); }
 function phCanShare(){ try{ if(APP_CAP) return true; if(!navigator.canShare) return false; return navigator.canShare({files:[new File([new Uint8Array(1)],'x.jpg',{type:'image/jpeg'})]}); }catch(e){ return false; } }
-PANELS.photo=()=>({title:'Photo du bistrot',html:PH.img?`<div class="phBox"><img src="${PH.img}" alt="Photo de ton bistrot"></div><div class="avB">${phCanShare()?'<button class="b" data-a="phShare">Partager</button>':''}${APP_CAP?'':'<button class="b'+(phCanShare()?' alt':'')+'" data-a="phSave">Enregistrer</button>'}<button class="b alt" data-a="phAgain">Reprendre</button></div><p class="sub center">Astuce : avec le mode « Regarder » (l’œil, en haut), la vue se promène toute seule. Attends un joli cadrage, puis reprends la photo.</p>`:'<p class="center sub">Aucune photo pour l’instant.</p>'});
+PANELS.photo=()=>({title:'Photo du bistrot',html:PH.img?`<div class="phBox"><img src="${PH.img}" alt="Photo de ton bistrot"></div><div class="avB">${phCanShare()?'<button class="b" data-a="phShare">Partager</button>':''}${phCanSave()?'<button class="b'+(phCanShare()?' alt':'')+'" data-a="phSave">Enregistrer</button>':''}<button class="b alt" data-a="phAgain">Reprendre</button></div><p class="sub center">Astuce : avec le mode « Regarder » (l’œil, en haut), la vue se promène toute seule. Attends un joli cadrage, puis reprends la photo.</p>`:'<p class="center sub">Aucune photo pour l’instant.</p>'});
 PICON.photo=['photo','#9fe8c0','#2fae6e','#1c7d4a'];
 ICONS.photo='<path d="M4 8h3.2l1.8-2.5h6l1.8 2.5H20v11H4z"/><circle cx="12" cy="13.2" r="3.6"/>';
 ACT.phShare=()=>{ const u=PH.img; if(!u) return; const b64=u.split(',')[1];
@@ -74,8 +74,15 @@ ACT.phShare=()=>{ const u=PH.img; if(!u) return; const b64=u.split(',')[1];
    .then(r=>APP_CAP.nativePromise('Share','share',{title:'Mon bistrot chez Odette',text:'Mon bistrot dans Chez Odette',files:[r.uri],dialogTitle:'Partager ta photo'}))
    .catch(e=>{ const m=String((e&&e.message)||e); if(!/cancel/i.test(m)){ console.warn(e); toast('Partage impossible.'); } }); return; }
  try{ const bin=atob(b64), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
-  const f=new File([a],'chez-odette.jpg',{type:'image/jpeg'}); navigator.share({files:[f],title:'Mon bistrot chez Odette'}).catch(()=>{}); }catch(e){ ACT.phSave(); } };
-ACT.phSave=()=>{ try{ const a=document.createElement('a'); a.href=PH.img; a.download='chez-odette.jpg'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast('Appuie longuement sur la photo pour l’enregistrer.'); } };
+  const f=new File([a],'chez-odette.jpg',{type:'image/jpeg'}); navigator.share({files:[f],title:'Mon bistrot chez Odette'}).catch(e=>{ if(!e||e.name!=='AbortError') ACT.phSave(); }); }catch(e){ ACT.phSave(); } };
+// dans la visionneuse d'artefacts, l'enregistrement passe par sa propre demande de confirmation
+let PH_DL=null; const PH_CL=()=>{ try{ return !!(window.claude&&typeof window.claude.use==='function'); }catch(e){ return false; } };
+try{ if(PH_CL()) window.claude.use('downloads').then(d=>{ PH_DL=d||null; try{ if(ui.panel==='photo') renderPanel(); }catch(e){} }).catch(()=>{}); }catch(e){}
+const phCanSave=()=>!APP_CAP&&(!!PH_DL||!PH_CL());
+ACT.phSave=()=>{ const u=PH.img; if(!u) return;
+ if(PH_DL){ const bin=atob(u.split(',')[1]), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
+  PH_DL.save({filename:'chez-odette.jpg',data:a}).then(()=>toast('Photo enregistrée.')).catch(e=>{ const c=e&&e.code; if(c==='declined') return; toast(c==='rate_limited'?'Patiente un instant, puis réessaie.':'Enregistrement impossible ici.'); }); return; }
+ try{ const l=document.createElement('a'); l.href=u; l.download='chez-odette.jpg'; document.body.appendChild(l); l.click(); l.remove(); }catch(e){ toast('Appuie longuement sur la photo pour l’enregistrer.'); } };
 ACT.phAgain=()=>phTake();
 { const f=ACT.go; ACT.go=function(v){ if(v==='photo'){ closeModal(); phTake(); return; } return f.apply(this,arguments); }; }
 MORE.push(['photo','Photo du bistrot','photo','#9fe8c0','#2fae6e','#1c7d4a']);
