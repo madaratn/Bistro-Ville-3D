@@ -1,0 +1,326 @@
+0|Chicken cooked in a bladder
+1|Checkerboard marble floor
+2|Heated marble pass
+3|Crystal chandeliers
+4|Your rival
+5|Not in your shop yet
+6|Twenty years ago…
+7|Deed of ownership
+8|Signed: Odette, three years ago
+9|Debt to take over
+10|This is what’s left. Of the whole brigade, only # and # are still here. They’re not very fast any more, and they promised Odette to hold on for a month, no more. After that, you’ll need to hire.
+11|Crosswise
+12|Lengthwise
+13|Rug direction
+14|No rugs in this style.
+15|Not here yet. A dish on the menu might tempt them…
+16|-
+17|Collection complete! The charm display case is in Decor → Walls → Wall decor.
+18|-
+19|Come back tomorrow for three new tries
+20|· # more for the golden pan
+21|-
+22|Flipped on the first try! +# coins.
+23|“In January, we draw kings, {{N}}! A charm hides in the king cake: whoever finds it wears the crown. My grandmother used to slip porcelain charms in, I kept them all… well, almost.”
+24|King cake.
+25|-
+26|The charm.
+27|About one slice in five hides it: the customer becomes king for the day, crown on their head, and leaves you a nice tip.
+28|The collection.
+29|Twelve charms to find. All together, they get you the charm display case. The gold button, on the left.
+30|Crêpes are all the rage.
+31|-
+32|Flip the crêpe.
+33|Three tries a day: flip it at the right moment to win coins.
+34|The golden pan.
+35|Five crêpes flipped, and it’s yours, as a wall decoration.
+36|of the king cake
+37|Preview # on
+38|The game pretends it’s #.
+39|Yesterday’s. Tap to change it.
+40|my bridge club
+41|my bakery workers
+42|the market folks
+43|the bank meeting
+44|the Gazette newsroom
+45|a dinner I can’t miss
+46|my class’s snack time
+47|my brigade. Don’t tell anyone
+48|-
+49|-
+50|-
+51|-
+52|-
+53|-
+54|The # “#” are ready? You’re a lifesaver. Here you go, and keep the change.
+55|The # “#” are ready? You’re a lifesaver. Here you go, and keep the change.
+56|To deliver by tomorrow evening
+57|To deliver by tonight
+58|-
+59|Round won
+60|Fancy a little break?
+61|Every point earned gives you back 1 energy point, and a few coins.
+62|# rounds per game per day.
+63|Back to service
+64|No luck this time.
+65|Try # of 3 · tap the screen at the right moment
+66|Round # of 3 · watch closely…
+67|# of 6 · find:
+68|Table # of 3 · how much do they owe?
+69|Tap the plates
+70|, leave the clean ones.
+71|The town is waking up…
+72|Nobody holds this district
+73|no guild is scoring points here
+74|Your bistro
+75|A computer neighbour
+76|this week
+77|favourites
+78|Reward received
+79|Last week: #
+80|of #
+81|No guilds yet.
+82|Every week, the guild that scores the most points in a district holds it the following week: its members based there get 5% more tips.
+83|up for grabs
+84|Nobody is scoring points here yet this week.
+85|Found a guild
+86|Join a guild
+87|of the guilds
+88|Goal of the week
+89|-
+90|-
+91|Ask for a helping hand: each member who answers gives you back 2 energy.
+92|Collect +# ⚡
+93|Ask for a helping hand
+94|asks for a helping hand
+95|Nobody has written anything yet.
+96|The board
+97|The members
+98|Sure? Tap again to disband
+99|Disband the guild
+100|Sure? Tap again to leave
+101|Leave the guild
+102|Sure? Tap again
+103|Restore my game
+104|A saved game is waiting for you
+105|Level #, saved #. Restoring it replaces the current game on this device.
+106|You’re there
+107|300 coins. Your points for the week follow you, but now count for your new district.
+108|You’re playing on this page’s shared database: the people you invite live in the same town.
+109|You can see the town, but your access to this page doesn’t let you write to it. Ask its owner for “contributor” access.
+110|Sure? Your profile will be erased from the town
+111|Leave the town
+112|“From today, {{N}}, you’re on the till. And a bistro is never quiet: a pan catching fire, a spilled glass, a grumbling customer… Your staff can’t do everything.”
+113|“From today, {{N}}, you’re on the till. Your staff serve and clear tables, but the money is yours to collect.”
+114|Every customer who leaves angry or without paying lowers your rating. It goes back up when service runs smoothly.
+115|Tomorrow, the dining room has more surprises in store…
+116|“A bistro, {{N}}, is never quiet: a pan catching fire, a spilled glass, a grumbling customer… Your staff can’t do everything.”
+117|Relaxed: no incidents, patient customers. Your staff handle the till and everything else, like before.
+118|Chef: a busy till, incidents galore, impatient customers, a fragile reputation. For those who still find it too easy. Medals pay 50% more.
+119|-
+120|Recent errors (#):
+121|This link can’t be opened here.
+122|-
+123|the latest errors (none so far)
+124|The report contains the game version, your phone and #. Nothing is sent automatically: you paste it wherever you like, for example in a message.
+125|-
+126|Best price in the neighbourhood
+127|Hello! +3 coins for today’s visit.
+128|Today’s delivery
+129|-
+130|Each friendship tier with a shopkeeper also lowers your daily groceries by 1%. With the neighbours, no middleman: it’s cheaper than the shop, and it goes straight into your stock. The delivery changes every day.
+131|Book of the day
+132|Annotated recipes: #
+133|Your cooks progress as if they had served it 6 more times. One book a day.
+134|All the dishes on your menu are already mastered. Albert has nothing left to teach you… for now.
+135|Already had one
+136|Energy full
+137|Homemade lemonade
+138|A big, ice-cold glass
+139|Gives back 3 energy points for your helping hands. One glass a day.
+140|The other stalls
+141|Greeted today
+142|None of your dishes fits this service: customers take what there is, without enthusiasm.
+143|Add a dish
+144|Today’s weather: #.
+145|The terrace stays closed, but passers-by take shelter with you (+12% customers) and order soup.
+146|Today’s weather: #
+147|At level #
+148|-
+149|Expand the dining room for one more table
+150|One more table at level #
+151|One more table · # coins
+152|-
+153|No more bonus
+154|All set!
+155|“A bistro, {{N}}, doesn’t open like a tin of sardines. Every morning, you get everything ready before you turn the sign. No prep, no customers!”
+156|A table awaits them at your place, forever.
+157|-
+158|will now come and eat at your place, around
+159|Online town (claude.ai)
+160|Online town, visiting only
+161|Online town (server)
+162|One door a day until December 24th.
+163|“Christmas is coming, {{N}}! Out come the garlands, the hot chocolate goes on, and every morning we open a door of the calendar. My mother already did it this way, right here.”
+164|The Advent calendar.
+165|One door a day until the 24th: coins, energy, ingredients, and five Christmas decorations you can’t get the rest of the year (the tree on the 24th). The red button, on the left.
+166|The festive menu.
+167|-
+168|Snow and hats.
+169|The neighbourhood turns white, and your staff put on red hats.
+170|Open the calendar
+171|Christmas preview on
+172|The game pretends it’s December #.
+173|Everything is on: contact shadows, reflections, detailed characters.
+174|A good compromise: smoother, almost as beautiful.
+175|Custom setting.
+176|-
+177|Sure? Tap again to replace
+178|Sure? Tap again to erase everything
+179|The opening scenes of the chapters you’ve lived through. Your choices are replayed just as you made them.
+180|No scenes yet: the story starts with your very first service.
+181|There you are again, {{N}}! The bistro was waiting for you. Shall we carry on?
+182|The door for December # is ready to open at Odette’s.
+183|Odette lets you know when your vegetable garden is ready, when a calendar door is waiting, or if the bistro misses you. At most one reminder a day, between 10 am and 8 pm.
+184|Grandma Odette: “Would you like me to let you know when your garden is ready, or when a calendar door is waiting for you? At most once a day, and never at night, I promise.”
+185|You can change your mind in Settings → Game.
+186|Tip: with “Watch” mode (the eye, at the top), the view wanders on its own. Wait for a nice shot, then retake the photo.
+187|My bistro at Odette’s
+188|-
+189|-
+190|-
+191|There. It’s signed, it’s official: the bistro is in your hands, {{N}}.
+192|-
+193|It’s set up in your dining room. You can move it in Decor mode, and tap it to reread your keepsakes.
+194|It’s waiting in your storage: open Decor to place it.
+195|Each chapter you finish, a keepsake from the neighbourhood comes to rest on it. You already have
+196|as long as the piece is in the dining room.
+197|See the keepsakes
+198|Keepsake # of #
+199|Cash out 6 tables in 10 seconds
+200|-
+201|-
+202|-
+203|A computer guild, so you can measure yourself against someone even when playing solo.
+204|You’ve been removed from your guild.
+205|Your guild has been disbanded.
+206|The town is slow to respond: meanwhile, here are the computer neighbours.
+207|The town isn’t responding any more: reload the page to get it back.
+208|A saved game is waiting for you: The town, Me tab.
+209|Your access to this page doesn’t let you settle in: you stay as a visitor.
+210|You’re only visiting here: ask for “contributor” access to settle in.
+211|This district is full: choose another one.
+212|Moving costs 300 coins.
+213|Visiting
+214|Favourite given
+215|First set up your bistro in town.
+216|Five favourites a day, no more: choose wisely.
+217|Favourite sent! +3 points for your week.
+218|-
+219|Well done, you’ve reached level #!
+220|Unlocked:
+221|Tap a tile to place:
+222|— tap a free tile to move it
+223|✔ In use
+224|No more room for tables and decor
+225|🎉 Your restaurant is at its maximum size!
+226|Cooks prepare dishes at the stoves, then put them on a counter where the waiters pick them up.
+227|Menu slots:
+228|. Customers order at random from these dishes.
+229|➕ Add dishes from the “Recipes” tab.
+230|✔ On the menu
+231|Choose a seed
+232|for plot #:
+233|Harvest: # · #
+234|New plots at level #.
+235|Some ingredients don’t grow in the garden: buy them here (or win them in the quiz).
+236|Your pantry is empty.
+237|Tip: ingredients sometimes appear on the pavement ✨ — tap them to pick them up!
+238|. Staff gain experience by working and get faster.
+239|Change role
+240|A new spot opens up at level #.
+241|🧹 Cleaners pick up litter and clear tables: a clean restaurant gets a better rating.
+242|You’ve answered all of today’s questions!
+243|Come back tomorrow to win more ingredients.
+244|— the higher the rating, the more customers come and the more patient they are.
+245|Penalty: -# (litter and dirty tables)
+246|Follows your phone’s real time
+247|🎯 Recenter the camera
+248|🪙 Coins earned:
+249|👥 Staff:
+250|Customers come in, sit down and order a dish from your menu. Your cooks cook, your waiters serve. Earn coins and XP, decorate with the Shop, grow ingredients in the Garden to improve your recipes and raise your restaurant’s rating! Drag to move around, pinch (or scroll) to zoom.
+251|You’ve just opened your very first restaurant,
+252|. Here’s how it works:
+253|Customers come in from the street, sit down and order a dish from your
+254|prepares the dish at the stove, your
+255|brings it. Serve quickly before customers lose patience!
+256|Grow ingredients in the
+257|(or win them in the
+258|) to improve your recipes.
+259|Buy furniture and decorate in
+260|mode to raise your
+261|Drag to move around, pinch to zoom. Your game saves automatically.
+262|While you were away (#), your staff kept
+263|and earned
+264|Thanks, team!
+X|La fève ! Un client devient roi du jour, et tu gagnes « @ » (#/#).|The charm! A customer becomes king for the day, and you win “@” (#/#).
+X|· # roi couronné cette année|· # king crowned this year
+X|· # rois couronnés cette année|· # kings crowned this year
+X|La tradition : on fait sauter sa crêpe une pièce dans la main gauche, pour être riche toute l'année. Crêpes réussies : #.|Tradition says you flip your crêpe with a coin in your left hand, to be rich all year. Crêpes flipped: #.
+X|Au menu jusqu'au 31 janvier. Les clients en raffolent.|On the menu until January 31st. Customers love it.
+X|Au menu (déjà ajoutée) jusqu'au 31 janvier. Les clients en raffolent.|On the menu (already added) until January 31st. Customers love it.
+X|Au menu (ajoute-la depuis le Menu) jusqu'au 31 janvier. Les clients en raffolent.|On the menu (add it from the Menu) until January 31st. Customers love it.
+X|Elles sont au menu, les clients en commandent bien plus jusqu'au 9 février.|They’re on the menu: customers order far more of them until February 9th.
+X|Mets-les au menu : les clients en commandent bien plus jusqu'au 9 février.|Put them on the menu: customers order far more of them until February 9th.
+X|les clients en commandent bien plus jusqu'au 9 février.|customers order far more of them until February 9th.
+X|Elles sont au menu,|They’re on the menu,
+X|Mets-les au menu :|Put them on the menu:
+X|(déjà ajoutée)|(already added)
+X|(ajoute-la depuis le Menu)|(add it from the Menu)
+X|de la galette des rois|of the king cake
+X|de la Chandeleur|of Candlemas
+X|# points marqués ensemble|# points scored together
+X|# points marqués ensemble (objectif atteint)|# points scored together (goal reached)
+X|Ta demande court encore # min : # membre t'a répondu.|Your request runs for # more min: # member has answered.
+X|Ta demande court encore # min : # membres t'ont répondu.|Your request runs for # more min: # members have answered.
+X|les # dernières erreurs|the last # errors
+X|la dernière erreur|the last error
+X|les # dernière erreur|the last # error
+X|Tu en as #|You have #
+X|# client servi en terrasse aujourd'hui.|# customer served on the terrace today.
+X|# clients servis en terrasse aujourd'hui.|# customers served on the terrace today.
+X|Ta façade n'a de la place que pour # table : agrandis la salle pour les autres.|Your frontage only has room for # table: expand the dining room for the others.
+X|Ta façade n'a de la place que pour # tables : agrandis la salle pour les autres.|Your frontage only has room for # tables: expand the dining room for the others.
+X|La bûche de Noël et le chocolat chaud, jusqu'au 6 janvier.|The Yule log and hot chocolate, until January 6th.
+X|La bûche de Noël (déjà ajoutée à ton menu) et le chocolat chaud, jusqu'au 6 janvier.|The Yule log (already added to your menu) and hot chocolate, until January 6th.
+X|La bûche de Noël (ajoute-la depuis le Menu) et le chocolat chaud, jusqu'au 6 janvier.|The Yule log (add it from the Menu) and hot chocolate, until January 6th.
+X|(déjà ajoutée à ton menu)|(already added to your menu)
+X|Les cases oubliées s'ouvrent encore jusqu'au 6 janvier.|Forgotten doors can still be opened until January 6th.
+X|# à ouvrir !|# to open!
+X|Joyeux Noël !|Merry Christmas!
+X|# palier déjà gagné|# tier already earned
+X|Au prochain rang : @|Next rank: @
+X|Météo du jour : pluie|Today’s weather: rain
+X|Météo du jour : quelques nuages|Today’s weather: a few clouds
+X|La terrasse reste fermée, mais les passants se réfugient chez toi (+# % de clients) et prennent la soupe.|The terrace stays closed, but passers-by take shelter with you (+#% customers) and order soup.
+X|Un temps de saison : la terrasse se remplit doucement.|Typical weather for the season: the terrace fills up slowly.
+X|Pas une goutte. Les boissons fraîches et la coupe glacée partent vite, et la terrasse se remplit.|Not a drop. Cold drinks and the ice cream sundae sell fast, and the terrace fills up.
+X|La terrasse ouvre ; une averse de temps en temps la ferme le temps de passer.|The terrace opens; the odd shower closes it while it passes.
+X|Tout le jeu, histoire comprise, existe en anglais. Une coquille ? Dis-le dans « Ton avis ».|The whole game, story included, is in English. Spotted a mistake? Tell us in “Your feedback”.
+X|500 pièces. Tu choisis son nom, ses trois lettres et son blason ; les autres joueurs pourront la rejoindre.|500 coins. You choose its name, its three letters and its crest; other players will be able to join.
+X|La case du #er décembre est prête à ouvrir chez Odette.|The door for December # is ready to open at Odette’s.
+X|Case du #er décembre|Door for December #
+X|Le jeu fait comme si on était le #er décembre.|The game pretends it’s December #.
+X|Rappels de Chez Odette|Chez Odette reminders
+X|Une case par jour jusqu'au # décembre. # à ouvrir !|One door a day until December #th. # to open!
+X|Les cases oubliées s'ouvrent encore jusqu'au # janvier. # à ouvrir !|Forgotten doors can still be opened until January #th. # to open!
+X|Touche pour ouvrir|Tap to open
+X|Paprika|Paprika
+X|Mozzarella|Mozzarella
+X|Roquefort|Roquefort
+X|Cheddar|Cheddar
+X|Marseille|Marseille
+X|Lyon|Lyon
+X|Lille|Lille
+X|Bordeaux|Bordeaux
+X|Auvergne|Auvergne

@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.20
+# Chez Odette — prototype v0.99.21
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,12 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.21 : Noël vérifié, images anglaises, garde-fou de traduction
+- **Noël** (dès le 1er décembre) vérifié en français et en anglais : l’annonce d’Odette, le calendrier de l’Avent, les cases, les récompenses, la neige et les bonnets. En français, « Case du 1er décembre » (et non « 1 décembre »).
+- En anglais, les rappels du téléphone et le texte de partage de la photo sont traduits eux aussi, ainsi que les derniers textes repérés (fêtes, terrasse, Ville et confréries, mini-jeux, mode déco, équipe, anciennes nouveautés).
+- **Images Play Store en anglais** : 6 captures (`store/captures-en/`) et la bannière (`store/banniere-en-1024x500.png`).
+- **Garde-fou de traduction** : `python3 tools/langue/verif.py` vérifie que chaque texte du jeu (code assemblé, fenêtres, histoire) a sa traduction anglaise, et échoue s’il en manque une. À lancer avant chaque version.
 
 ### v0.99.20 : l’appli parle la langue du téléphone
 - Sur Android, tant que le joueur n’a rien choisi, le jeu s’ouvre dans la langue du téléphone : français si le téléphone est en français, anglais sinon. Le choix fait dans Réglages → Jeu → Langue reste prioritaire. La version web garde le français par défaut.

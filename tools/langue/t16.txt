@@ -1,0 +1,310 @@
+0|The kitchen can’t be any smaller.
+1|The kitchen can’t be any bigger.
+2|The kitchen can’t block the entrance.
+3|Kitchen equipment goes in the kitchen.
+4|The pass counter must be at the edge of the kitchen, on the dining room side.
+5|The dish return must be at the edge of the kitchen, on the dining room side.
+6|The fridge goes in the dining room or at the edge of the kitchen, door facing the room.
+7|The bin goes in the dining room or at the edge of the kitchen.
+8|The kitchen is reserved for kitchen equipment.
+9|Not enough room for a stove.
+10|Not enough room for the pass counter.
+11|-
+12|🧊 In the fridge
+13|Set up a drinks fridge (Decor → Bar).
+14|🍸 At the bar
+15|Out of energy ⚡ It comes back fast (1 every 20 seconds). Challenges and mini-games give some back too.
+16|Give 8 helping hands
+17|Win a gold medal in service
+18|Give 15 helping hands
+19|Score 150 points in a rush
+20|Score 280 points in a rush
+21|Earn 400 coins
+22|Open the restaurant first.
+23|Your 3 rushes for today are done. They come back on the next bistro day.
+24|🔥 Rush! Welcome, take orders, serve and collect payment by tapping the customers.
+25|streak ×#
+26|😠 Customers left angry:
+27|Medal #
+28|👆 Helping hands:
+29|🔗 Best streak:
+30|Reward:
+31|⚠️ Placed, but a chair is now out of reach: no customer will be able to sit on it.
+32|⚠️ Placed, but a table is out of reach: it can’t be cleared.
+33|⚠️ Placed, but the fridge, the bar or the bin is out of reach.
+34|That would block the entrance!
+35|That would cut the kitchen in two!
+36|The cook could no longer reach one of their stations.
+37|The waiters could no longer reach the pass counter.
+38|A chair would become out of reach.
+39|A table would become out of reach.
+40|The fridge, the bar or the bin would become out of reach.
+41|-
+42|Served # times. Your cooks know it by heart: it sells for #% more and is prepared #% faster.
+43|Tip: put a dish return at the edge of the kitchen for the dirty dishes (Decor → Equipment).
+44|Decor items
+45|Push two tables together: they become one big table, for groups.
+46|Put the chair against a table (not diagonally). Benches serve as a waiting area.
+47|Equipment goes in the kitchen (orange area). The pass counter and dish return go on its edge; the bin in the dining room or on the edge.
+48|The fridge goes in the dining room or at the edge of the kitchen. The bar makes cocktails (lv. 5).
+49|Tap a corner of the floor plan or drag the handle ⤡ in the scene.
+50|Decor raises your restaurant’s ★ rating.
+51|Tap a floor or a wall to apply it.
+52|Stored items can be placed again for free.
+53|↶ Undone
+54|You need at least one stove!
+55|You need at least one pass counter!
+56|Tile taken
+57|It’s 11 pm: no reopening tonight. The report comes as soon as the room is empty.
+58|Closed. The room is empty: you can rearrange it.
+59|The room is empty: time to rearrange.
+60|New room in place: meals in progress are paid for and service resumes.
+61|The whole room
+62|Reset the floor
+63|Windows, signs
+64|Wall decor
+65|No wallpaper in this style.
+66|Nothing in this style here.
+67|📦 Your storage is empty.
+68|Select an item, then “Store” to keep it aside and place it again for free.
+69|# · choose below what you want here
+70|# · tap a tile to place it
+71|A Christmas present · drag it to move it
+72|One keepsake per chapter · drag it to move it
+73|Drag it to move it
+74|✔ Touching a table
+75|⚠️ Must touch a table
+76|This stretch of wall is taken by the kitchen.
+77|The sign already takes this spot.
+78|Showcase restaurant
+79|The list · #
+80|Drag it or tap a free tile to move it.
+81|Tap a tile to place it.
+82|Tap an item in the room to select it.
+83|Choose below what you want in this spot.
+84|Tap a circle on the wall to place or remove.
+85|Tap a window, a painting, the sign or a + on the wall.
+86|Tap a rug to take it back: half the price is refunded.
+87|Tap the floor to roll out the rug. Furniture goes on top.
+88|Choose a rug. Tapping a placed rug turns it.
+89|Choose a floor, then tap the tiles one by one.
+90|Tap a floor to apply it to the whole room.
+91|The Christmas tree can’t be sold. You can put it in your storage.
+92|Odette’s dresser can’t be sold. You can put it in your storage.
+93|The town opens up
+94|Settle into a district, {{N}}, and go and see the neighbours. A guild is a table of owners who stick together: join one, or found your own.
+95|Something new at the bistro
+96|There, {{N}}. Now it’s official.
+97|A new story
+98|Grandma Odette’s inheritance
+99|The story has been completely rewritten: 28 chapters, to play at your own pace. Your # wins against Belmont earn you
+100|in compensation.
+101|Tap the “Closed” sign to open the bistro
+102|The debt is paid off!
+103|The bistro is yours, for good.
+104|“Fifty thousand coins… I never thought I’d see this day. No more banker, no more instalments: every evening, everything you earn stays in the till. I’m proud of you, #.”
+105|a worktop
+106|a hob
+107|Orders are piling up: another cook would help. Staff → Hire.
+108|Orders are piling up. A more experienced cook, or a shorter menu, would ease the kitchen.
+109|Dishes are waiting on the pass: your waiters are swamped.
+110|There’s no fridge in the room any more: no drinks are going out. Check Decor → Storage.
+111|Sink (hot water)
+112|Dining room lighting and heating
+113|About to leave
+114|Leaving tonight
+115|# · you’ll need to hire
+116|-
+117|Day off today
+118|Retiring soon
+119|“Boss, I have to tell you: in three days, I’m hanging up my apron. I promised Odette I’d hold on until then. Find someone to replace me, and I’ll show them the ropes.”
+120|See the staff
+121|“There, it’s my last night. Twenty years in this kitchen… Take care of the bistro, and say hello to Odette for me. You’re in good hands: your own.”
+122|“I warned you. All the best.”
+123|“I can’t take it any more, boss. Too many people, not enough appreciation. I’m giving you three days to replace me.”
+124|You can still keep them from the Staff screen, with a bonus of # coins.
+125|“I’ve been here # days. Could we talk about my situation?”
+126|The account is overdrawn. While it’s in the red, you can’t buy or hire. Cut costs or fill the room.
+127|We’re not losing money. That’s something, {{N}}. Tomorrow we’ll do better.
+128|Great day! The till is ringing and everyone gets paid.
+129|Purchases and hiring
+130|Keep them · # bonus
+131|Full staff. A new spot opens up at level #.
+132|Debt paid off · the bistro is yours
+133|· make friends with the market shopkeepers to pay less
+134|Day # · level # · # coins
+135|Start again from the beginning
+136|Discover the bistro’s story
+137|Coming soon
+138|Unlocks at the end of the story
+139|Coins, service, buttons
+140|The bistro’s atmosphere
+141|Day and night
+142|Glows, depth blur, richer colours
+143|Light mode
+144|For older phones: less detail, smoother
+145|There’s only one save. Your current game (day #, level #) will be erased for good.
+146|You’ve finished the story: multiplayer is coming in a future version.
+147|First finish Grandma Odette’s story. Then you’ll be able to visit your friends’ bistros and invite them to yours.
+148|Fully booked tonight
+149|At Odette’s, the queue went all the way down the street. Thirty tables, a brigade of twelve, and the best plates in town.
+150|The good years
+151|Weddings, birthdays, family Sundays… The whole neighbourhood has a memory at Grandma Odette’s table.
+152|Without her in the kitchen, the dining room empties. The cooks leave one by one. The stars fall, the lights go out.
+153|Mr Pinson, from the bank, turns up with a repossession notice. The bistro owes fifty thousand coins. He has come to take the keys.
+154|The last loyal ones
+155|Of the whole brigade, only # and # are left. They’re not very fast any more, and they promised Odette to hold on for another month, no more. After that, you’ll need to hire.
+156|I opened this bistro forty years ago, with a second-hand stove and three odd chairs. The whole neighbourhood has eaten here at one time or another.
+157|But my knees can’t keep up any more. So I’m entrusting it to you. You spent every summer in my kitchen: you already know the essentials. Never let anyone leave hungry.
+158|When Odette announced she was leaving, almost the whole brigade left. Only the two of us are left: # in the kitchen, # in the dining room. We’re apprentices, we’re not very fast… but we’re staying.
+159|Pinson, from the bank. The bistro owes fifty thousand coins and the till is almost empty. Every evening, you’ll have to pay wages, electricity and the loan instalment. I’ll be watching the accounts closely.
+160|Hire as soon as you can. An apprentice is cheap; someone experienced works better, but their wage is due every evening. And keep an eye on your machines: each one adds to the bill.
+161|One last thing. My recipe notebook… I gave its pages to the people of the neighbourhood, one by one. Find them. You’ll understand why.
+162|Go on. Open the door. The rest you’ll learn by serving.
+163|Open the bistro
+164|Story: a new chapter awaits you
+165|Day over. See you tomorrow!
+166|You can keep the bistro running, but there are no more goals to complete today.
+167|See you tomorrow
+168|All done
+169|You’ve wrapped up everything for today. End-of-day bonus: +50 coins.
+170|and a new chest
+171|# rushes
+172|to restart
+173|Each friendship tier with a shopkeeper also lowers your daily groceries by 1%. With the neighbours, no middleman: it’s cheaper than the grocery, and it goes straight into your pantry. The delivery changes every day.
+174|On the chalkboard
+175|Grandma Odette will give you the dresser at the end of the first chapter.
+176|Your tips:
+177|Place the dresser in your dining room
+178|(Decor) to get the tips bonus.
+179|-
+180|-
+181|Choose the rare ingredient to pair with this dish. Epic: +15% on its price. Legendary: +30%. The choice is final for this ingredient.
+182|You don’t have any epic or legendary ingredients yet.
+183|Not elevated yet
+184|Everything you need for this decor. Recommended level: #.
+185|Already yours
+186|Decorate in this style
+187|tap to continue the story
+188|Ready: tap to collect
+189|Everything’s done for today. The story, though, continues whenever you like.
+190|Everything’s done for today. Come back tomorrow for more!
+191|Victor Belmont’s kitchen · three stars
+192|not on your menu
+193|None of these dishes is on your menu yet. For now.
+194|The Belmont’s menu
+195|The story starts right after the tutorial.
+196|# of # · #
+197|The neighbourhood first
+198|Head held high
+199|Both at once
+200|Your way of doing things
+201|♥ Heart #
+202|-
+203|You’ve finished “The Marseille telegram”.
+204|The pot sings in Marseille, the Cabanon reopens in September, and the saffron is kept next to the salt.
+205|Grandma Odette’s epilogue
+206|The Lyon epilogue
+207|The Marseille epilogue
+208|A postcard has arrived from Brittany… Season 7 is in the works.
+209|What’s next is waiting for you: no delay between chapters.
+210|Start the chapter
+211|Next step
+212|Finish the chapter
+213|-
+214|Grandma Odette’s recipe notebook. Each finished chapter gives you back a page, and each page raises the price of all your dishes by 2%
+215|: you’re at
+216|Full. Each helping hand in the dining room costs 1 ⚡. It refills on its own, and mini-games give some back.
+217|2 minutes of frenzy: customers pour in, your helping hands are free and boost your streak. Costs # ⚡.
+218|Five little games, three rounds each per day. Every point gives back 1 ⚡ and a few coins.
+219|This equipment goes in the kitchen (tiled area). Every dish goes through the prep table 🔪, then the stove 🔥 or the oven ♨️, before being placed on the pass 🛎️ at the edge of the kitchen, where waiters pick it up.
+220|Penalty: −# (customers who left angry or without paying, missed incidents). It goes back up on its own when service runs smoothly, and a gold medal wipes part of it out.
+221|Want to correct the register? Here, take my pen. It smudges a bit.
+222|The bistro register: the owner’s name on the first page. It’s tradition.
+223|There. It’s signed, it’s official, {{N}}.
+224|The neighbourhood says thank you
+225|Aaah, that feels good! +3 energy.
+226|Rosa’s batch
+227|Fresh from the garden
+228|Dish elevated
+229|Chapter complete
+230|You’ve finished the story. Well done, and thank you for taking your time.
+231|What’s next is waiting for you:
+232|+# coins · +5 energy ·
+233|all your dishes sell for 2% more
+234|This code isn’t a Chez Odette save. Check that it’s complete.
+235|This code can’t be saved on this device.
+236|View reset to default
+237|The rush is underway!
+238|Open the restaurant first to launch a rush.
+239|Welcome home! I’ll show you around in two minutes. You can skip whenever you like, and replay this tour later from the More button.
+240|Your bistro is closed. Tap this button to open: customers only come when the door is open.
+241|Your coins. Every customer served brings some in. Every evening, you pay wages, electricity and Odette’s debt.
+242|Game time. A day lasts an hour (twenty minutes at speed ×3): breakfast, lunch, afternoon, then evening. At 11 pm the door closes; the report comes once the last customer has left.
+243|In the dining room, your waiter takes orders and your cook prepares them. You tap the bubbles that pop up: a tip to collect, an impatient customer to reassure, a dish to save. Tap the litter too, to clean up.
+244|Your energy. It powers rushes and helping hands. It refills on its own (1 every 20 seconds), each incident solved gives 1 back, and it’s full again every morning.
+245|Speed. Tap to switch to ×2 or ×3 when you want the day to go faster.
+246|Your staff. Your two old-timers won’t stay long: this is where you hire. An apprentice is cheap; an expert works better but gets paid every evening.
+247|Decor. Move furniture, change walls and floors, pick a style: you can even do it during service. A lovely room raises your rating.
+248|Your current goal. Tap it to see the “Today” list. During service, one-minute quick challenges pop up just above it.
+249|There, you know the essentials. The rest you’ll learn by serving. And remember: nobody leaves here hungry.
+250|In
+251|mode, pick your furniture from the catalogue below, drag it to move it and adjust the kitchen area to raise your
+252|Evening bossa
+253|Your restaurant now has a
+254|: stoves, oven, prep table, sink and pass counter.
+255|-
+256|See the kitchen
+257|Breakfast from 8 to 11 am, lunch until 2 pm, free menu in the afternoon, evening and cocktails from 6:30 pm. New morning dishes and an aperitif board await you in Menu → Recipes.
+258|Change the viewing angle
+259|The ↻ button on the right turns the view a quarter turn (double tap: default view). With two fingers: twist them to rotate freely, slide them up or down to tilt the camera.
+260|Real 3D images
+261|Ingredients, the Belmont’s starred dishes and the story characters are now modelled in 3D, in the menus as well as in the dining room.
+262|Visit the Belmont
+263|Tap the palace next door (or “Visit” in 📖 Story) to step into your rival’s place: chandeliers, lobster tank, grand piano, copper kitchen… Tap the ✦ to discover everything.
+264|The big story begins: 6 seasons, 40 chapters, new neighbours and a recipe notebook to rebuild page by page. Each chapter is played in three steps, at your own pace.
+265|The jukebox changes the music
+266|-
+267|Customers come in through the red awning and leave through the green awning, on the right. Keep that tile free: if it’s blocked, everyone goes back out through the entrance.
+268|Your turn!
+269|Tap customers to welcome them, take their order, serve them and collect payment. Each action costs 1 ⚡ (20 maximum, 1 more every 20 seconds, full every morning). Launch a
+270|rush
+271|🔥 (3 a day) for a 2-minute rush, and complete your
+272|3 daily missions
+273|Lend a hand
+274|Tap a dish ready on the pass, then the customer waiting for it, to serve it yourself. Tap a dirty, empty table to clear it. Each action earns 1 XP.
+275|Your dining room grows to 9×9 for free. You can also rotate every item, even before placing it.
+276|A lively neighbourhood
+277|A bar with a terrace, a cinema and a shopping arcade surround your restaurant. Passers-by come and go, and your customers arrive from the neighbourhood and head back into it. At the entrance, only one group is seated at a time: the others wait on the benches.
+278|-
+279|Layout repaired
+280|-
+281|-
+282|Table service
+283|Waiters greet and seat customers, take orders on a tablet (they show up on the kitchen screen) and bring the bill. An extra staff spot awaits you.
+284|Clearing and dishwashing
+285|Once the customers have left, the table is cleared with a tub, the dishes go to the dish return and a cook washes them.
+286|Decor mode revamped
+287|Catalogue at the bottom of the screen, drag and drop, rotate, storage, undo, and an adjustable kitchen (corner and size).
+288|The eye-shaped button hides the interface: the camera wanders around your restaurant.
+289|Bin and dish return
+290|-
+291|Everyone waits for the other to pass or steps aside in narrow passages. The fridge can also go at the edge of the kitchen.
+X|· # objet rangé dans la réserve 📦|· # item put in storage 📦
+X|· # objets rangés dans la réserve 📦|· # items put in storage 📦
+X|🧹 # objet bloquait le passage : rangé dans ta réserve.|🧹 # item was blocking the way: put in your storage.
+X|🧹 # objets bloquaient le passage : rangés dans ta réserve.|🧹 # items were blocking the way: put in your storage.
+X|A posé sa démission : part dans # jour|Has handed in their notice: leaving in # day
+X|A posé sa démission : part dans # jours|Has handed in their notice: leaving in # days
+X|À chaque chapitre terminé, un souvenir du quartier se pose dans le vaisselier d'Odette.|Each chapter you finish puts a keepsake from the neighbourhood on Odette’s dresser.
+X|Le prochain souvenir arrive à la fin du chapitre #.|The next keepsake arrives at the end of chapter #.
+X|Fin du chapitre : # pièces, 5 d'énergie|End of chapter: # coins, 5 energy
+X|Fin du chapitre : # pièces, 5 d'énergie et le souvenir|End of chapter: # coins, 5 energy and the keepsake
+X|Tes réponses comptent : le cœur ramène le quartier chez toi, le panache fait grimper les pourboires.|Your answers count: heart brings the neighbourhood to your door, panache makes tips climb.
+X|Seuls les cuisiniers y entrent. Les serveurs récupèrent les plats au passe-plat. L'ancien matériel t'a été remboursé.|Only cooks go in. Waiters pick up dishes at the pass counter. Your old equipment has been refunded.
+X|Cinq ambiances à des tempos différents : swing, bossa, valse musette, jazz lounge, tarentelle. Touche le juke-box pour passer à la suivante.|Five moods at different tempos: swing, bossa, musette waltz, lounge jazz, tarantella. Tap the jukebox to switch to the next one.
+X|Un frigo t'est offert. Eau, soda, jus, bière… puis cocktails au niveau 5 avec un barman.|A fridge is on the house. Water, soda, juice, beer… then cocktails at level 5 with a bartender.
+X|L'agent d'entretien vide les restes dans la poubelle puis dépose la vaisselle au retour plonge, jamais sur le passe-plat.|The cleaner empties the leftovers into the bin, then drops the dishes at the dish return, never on the pass counter.
+X|Tu peux de nouveau poser tes meubles.|You can place your furniture again.
+X|Alsace|Alsace
+X|Provence|Provence

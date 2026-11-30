@@ -60,6 +60,7 @@ const EN_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici dema
  [/^J'ai un service à (?:te|vous) demander : (\d+) « (.+?) », à livrer demain soir au plus tard\. C'est pour (.+)\.$/,(m,n,d,f)=>`I have a favour to ask: ${n} “${lgDish(d)}”, to deliver by tomorrow evening at the latest. It’s for ${lgFor(f)}.`],
  [/^C'est pour (.+)\. (\d+) « (.+?) », d'ici demain soir : c'est faisable \?$/,(m,f,n,d)=>`It’s for ${lgFor(f)}. ${n} “${lgDish(d)}” by tomorrow evening: can you do it?`],
  [/^Presque ! (.+)$/,(m,a)=>'Almost! '+lgAny(a)],
+ [/^(.+?) (\d+) clients? servis? en terrasse(?:, dont (\d+) aujourd'hui)?\.$/,(m,w,n,t)=>`${lgAny(w)} ${n} customer${n==='1'?'':'s'} served on the terrace${t?`, ${t} of them today`:''}.`],
  [/^(.+) adore ! \+(\d+)$/,(m,a,n)=>`${lgName(a)} loves it! +${n}`],
  [/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'Today\u2019s weather: '+({'grand soleil':'sunny','quelques nuages':'a few clouds','pluie':'rain'})[a]+'. '+(EN.get(lgN(b))||b)]];
 // une phrase connue, ou connue à des nombres près (# dans le dictionnaire)
@@ -112,6 +113,12 @@ if(LANG==='en'){ try{ document.documentElement.lang='en';
  const go=()=>{ lgNode(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); };
  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go);
 }catch(e){ console.warn(e); } }
+// ce qui sort du jeu (notifications, partage) : traduit aussi
+if(LANG==='en'){ const T=x=>{ try{ const r=lgTr(x); return r===null?x:r; }catch(e){ return x; } };
+ try{ if(typeof APP_CAP!=='undefined'&&APP_CAP&&typeof APP_CAP.nativePromise==='function'){ const np=APP_CAP.nativePromise.bind(APP_CAP);
+  APP_CAP.nativePromise=function(plugin,method,o){ try{ if(o&&plugin==='LocalNotifications'){ if(Array.isArray(o.notifications)) o=Object.assign({},o,{notifications:o.notifications.map(n=>Object.assign({},n,n.title?{title:T(n.title)}:{},n.body?{body:T(n.body)}:{}))}); if(o.name||o.description) o=Object.assign({},o,o.name?{name:T(o.name)}:{},o.description?{description:T(o.description)}:{}); }
+   else if(o&&plugin==='Share') o=Object.assign({},o,o.title?{title:T(o.title)}:{},o.text?{text:T(o.text)}:{},o.dialogTitle?{dialogTitle:T(o.dialogTitle)}:{}); }catch(e){} return np(plugin,method,o); }; } }catch(e){}
+ try{ if(navigator.share){ const ns=navigator.share.bind(navigator); navigator.share=function(d){ try{ if(d) d=Object.assign({},d,d.title?{title:T(d.title)}:{},d.text?{text:T(d.text)}:{}); }catch(e){} return ns(d); }; } }catch(e){} }
 // les répliques déjà traduites s'écrivent directement en anglais (pas de bascule en fin de ligne)
 if(LANG==='en'){ const f=scT; scT=function(s){
  // d'abord le texte brut ({{N}} et {{il|elle}} encore en place), puis le texte final

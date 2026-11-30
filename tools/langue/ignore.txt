@@ -1,0 +1,55 @@
+// Textes volontairement laissés tels quels, ou traduits par une règle de langue.js (le garde-fou les ignore).
+// Noms et marques
+Fredoka,"Trebuchet MS",sans-serif
+"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif
+Français
+English
+OK
+Chez Odette · prototype v#
+// Commandes des voisins : traduites par les règles EN_RX de langue.js (le plat et la raison varient)
+Dites-moi… Il me faudrait # d'ici demain soir, pour #. Vous pouvez me faire ça ?
+Dis-moi… Il me faudrait # d'ici demain soir, pour #. Tu peux me faire ça ?
+J'ai un service à vous demander : #, à livrer demain soir au plus tard. C'est pour #.
+J'ai un service à te demander : #, à livrer demain soir au plus tard. C'est pour #.
+C'est pour #. #, d'ici demain soir : c'est faisable ?
+« # sur moi : #, demain soir au plus tard. »
+# · # pièces#
+// Gabarits à pluriels (# roi# couronné#…) : leurs formes réelles sont au dictionnaire
+· # roi# couronné# cette année
+La tradition : on fait sauter sa crêpe une pièce dans la main gauche, pour être riche toute l'année. Crêpes réussies : ##.
+Au menu# jusqu'au 31 janvier. Les clients en raffolent.
+#les clients en commandent bien plus jusqu'au 9 février.
+# points marqués ensemble#
+Ta demande court encore # min : # membre# t'# répondu.
+les # dernière# erreur#
+#Tu en as ##
+# # client# servi# en terrasse#.
+Ta façade n'a de la place que pour # table# : agrandis la salle pour les autres.
+La bûche de Noël# et le chocolat chaud, jusqu'au 6 janvier.
+# palier# déjà gagné#
+Plus que # #
+#Au prochain rang : #
++# pièces#
+## pièces
+# de service · # clients servis · # pages retrouvées · # cœur# d'amitié · # de service
+# pages du carnet · # clients servis · # de service
+La fève ! Un client devient roi du jour, et tu gagnes « # » (#/#).
+// Rapport technique copié par le joueur (reste en français pour le développeur)
+Chez Odette # · # Jour # · niveau # · # clients servis Appareil : # Écran : #×# · #
+**Ce qui s'est passé, ou ton idée :** **Ce que tu attendais :** --- #
+// Réglage musique : nom du morceau variable
+# # · # bpm · touche le juke-box pour changer
+// Gabarits à pluriels du script assemblé (formes réelles au dictionnaire)
+· # objet# rangé# dans la réserve 📦
+🧹 # objet# bloquai# le passage : rangé# dans ta réserve.
+A posé sa démission : part dans # jour#
+À chaque chapitre terminé, un souvenir du quartier se pose dans le vaisselier d’Odette. #
+Le prochain souvenir arrive à la fin du chapitre #.#
+Tes réponses comptent : le cœur ramène le quartier chez toi#, le panache fait grimper les pourboires#.
+Fin du chapitre : # pièces, 5 d’énergie#
+Seuls les cuisiniers y entrent. Les serveurs récupèrent les plats au passe-plat. L'ancien matériel t'a été remboursé#.
+Cinq ambiances à des tempos différents : swing, bossa, valse musette, jazz lounge, tarentelle. Touche le juke-box pour passer à la suivante#.
+# objet# qui bloquai# le passage # été rangé# dans ta réserve (Déco → Réserve).
+##Tu peux de nouveau poser tes meubles.
+Un frigo t'est offert#. Eau, soda, jus, bière… puis cocktails au niveau 5 avec un barman.
+L'agent d'entretien vide les restes dans la poubelle# puis dépose la vaisselle au retour plonge, jamais sur le passe-plat.

@@ -12,7 +12,7 @@ function rapHour(ts){ const d=new Date(ts), h=d.getHours()+d.getMinutes()/60; if
 function rapGarden(){ let best=0; const now=Date.now(); for(const p of (state.garden||[])){ const I=p&&ING[p.k]; if(!I||!I.g) continue; const t=p.at+I.g.t*1000; if(t>now+5*60e3&&(!best||t<best)) best=t; } return best; }
 function rapPlan(){ const now=Date.now(), L=[];
  const g=rapGarden(); if(g) L.push({id:7101,at:rapHour(g),title:'Ton potager est prêt',body:'Mamie Odette : « Les légumes n’attendent que toi. Viens les cueillir ! »'});
- if(typeof NOEL_ON!=='undefined'&&NOEL_ON){ const d=new Date(now); d.setDate(d.getDate()+1); d.setHours(10,0,0,0); if(d.getMonth()===11&&d.getDate()<=24) L.push({id:7102,at:d.getTime(),title:'Une case du calendrier t’attend',body:`La case du ${d.getDate()} décembre est prête à ouvrir chez Odette.`}); }
+ if(typeof NOEL_ON!=='undefined'&&NOEL_ON){ const d=new Date(now); d.setDate(d.getDate()+1); d.setHours(10,0,0,0); if(d.getMonth()===11&&d.getDate()<=24) L.push({id:7102,at:d.getTime(),title:'Une case du calendrier t’attend',body:`La case du ${d.getDate()===1?'1er':d.getDate()} décembre est prête à ouvrir chez Odette.`}); }
  L.push({id:7103,at:rapHour(now+24*3600e3),title:'Le bistrot t’attend',body:'Mamie Odette : « Les habitués demandent après toi. On rouvre ? »'});
  L.push({id:7104,at:rapHour(now+72*3600e3),title:'Chez Odette',body:'Pinson a remis le couvert. Il ne manque plus que toi !'});
  L.sort((a,b)=>a.at-b.at); const out=[], days=new Set();

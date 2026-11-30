@@ -38,3 +38,8 @@ MADE FOR YOU
 • Three difficulty levels.
 
 Always add one more chair.
+
+## Images
+- Phone screenshots (1080 × 1920): `store/captures-en/` (service, special requests, story, morning prep, achievements, Christmas).
+- Feature graphic (1024 × 500): `store/banniere-en-1024x500.png`.
+- App icon: `store/icone-512.png` (same as French).

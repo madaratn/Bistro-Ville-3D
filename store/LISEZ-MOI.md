@@ -24,6 +24,7 @@ Tu préfères faire ta clé toi-même (Android Studio) ? Ajoute alors les secret
 ## 4. Dans la Play Console
 1. **Créer l'application** : nom « Chez Odette », langue par défaut français, jeu, gratuit.
 2. **Fiche du Store** : textes et images de `store/fiche.md` et du dossier `store/`.
+   - **Traduction anglaise** (Fiche du Store → Gérer les traductions → anglais) : textes de `store/fiche-en.md`, captures de `store/captures-en/` et bannière `store/banniere-en-1024x500.png`. L'icône est la même dans les deux langues.
 3. **Contenu de l'application** :
    - Règles de confidentialité : https://madaratn.github.io/Bistro-Ville-3D/privacy.html
    - Publicités : non. Accès à l'application : aucun identifiant nécessaire.
@@ -48,4 +49,5 @@ Dans le jeu, « Ton avis » permet d'écrire sur GitHub, de laisser un avis priv
 ## Bon à savoir
 - Identifiant de l'application : `com.fargati.chezodette`. Il ne pourra plus jamais changer une fois publié.
 - Le jeu vise Android 16 (API 36), comme l'exige Google depuis le 31 août 2026 (Capacitor 8).
+- Le jeu est en français et en anglais : sur Android, il s'ouvre dans la langue du téléphone (français si le téléphone est en français, anglais sinon), et le joueur peut changer dans Réglages → Jeu → Langue.
 - L'APK de test (onglet Releases) s'installe désormais comme une application à part : pour garder ta partie, copie ton code de sauvegarde dans l'ancienne (Réglages → Partie → Sauvegarde) et colle-le dans la nouvelle.

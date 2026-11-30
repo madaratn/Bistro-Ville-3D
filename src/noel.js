@@ -84,12 +84,12 @@ function noelOpen(d){ const S2=noelS(); d=+d; if(!noelOn()||!(d>=1&&d<=noelDay()
  if(R.ing) for(const [k,q] of R.ing){ state.inv[k]=(state.inv[k]||0)+q; its.push(rwIng(k,q)); }
  if(R.it){ S2.items[R.it]=1; if(R.it==='noelTree'){ state.store=state.store||{}; state.store.noelTree=(state.store.noelTree||0)+1; } const I=NOEL_IT[R.it]; its.push({img:I.img(),n:I.n+' (déco de Noël)',r:4}); }
  try{ stAdd('noel'); }catch(e){} save(); renderPanel(); noelBtnT=0;
- rewardShow({title:d===24?'La grande case du 24 !':'Case du '+d+' décembre',sub:R.it?'Une déco de Noël t’attend : '+NOEL_IT[R.it].w+'.':(d<24?'Reviens demain pour la case suivante !':'Joyeux Noël !'),items:its}); }
+ rewardShow({title:d===24?'La grande case du 24 !':'Case du '+(d===1?'1er':d)+' décembre',sub:R.it?'Une déco de Noël t’attend : '+NOEL_IT[R.it].w+'.':(d<24?'Reviens demain pour la case suivante !':'Joyeux Noël !'),items:its}); }
 function noelIc(R){ if(R.it){ const im=NOEL_IT[R.it].img(); return im?`<img src="${im}" alt="">`:deEmo('🎁'); } if(R.ing) return deEmo(ING[R.ing[0][0]].e); if(R.co) return '<i class="coin sm"></i>'; return deEmo('⚡'); }
 function noelPanel(){ const S2=noelS(), D=noelDay(), now=noelNow(), dec=now.getMonth()===11, left=noelTodo();
  let h=`<div class="nlHd"><div class="nlTr">${deEmo('🎄')}</div><div class="nlT"><b>Noël chez Odette</b><span>${dec&&now.getDate()<=24?'Une case par jour jusqu’au 24 décembre.':'Les cases oubliées s’ouvrent encore jusqu’au 6 janvier.'}${left?' '+left+' à ouvrir !':''}</span></div></div><div class="nlG">`;
  for(let d=1;d<=24;d++){ const got=S2.got[d], can=!got&&d<=D, R=NOEL_R[d];
-  h+=`<button class="nlC${got?' got':''}${can?' can':''}${R.it?' big':''}${d===D&&!got?' today':''}" data-a="noelopen" data-v="${d}"${can?'':' disabled'} aria-label="Case du ${d} décembre"><b>${d}</b>${got?`<i>${noelIc(R)}</i>`:can?'<em>Ouvrir</em>':'<u></u>'}</button>`; }
+  h+=`<button class="nlC${got?' got':''}${can?' can':''}${R.it?' big':''}${d===D&&!got?' today':''}" data-a="noelopen" data-v="${d}"${can?'':' disabled'} aria-label="Case du ${d===1?'1er':d} décembre"><b>${d}</b>${got?`<i>${noelIc(R)}</i>`:can?'<em>Ouvrir</em>':'<u></u>'}</button>`; }
  h+=`</div><div class="nlM"><div><span>${foodThumbs['🪵']?`<img src="${foodThumbs['🪵']}" alt="">`:''}</span><p><b>Bûche de Noël</b>dessert, à mettre au menu</p></div><div><span>${foodThumbs['🧋']?`<img src="${foodThumbs['🧋']}" alt="">`:''}</span><p><b>Chocolat chaud</b>au frigo à boissons</p></div></div>
  <p class="center sub">La carte de fête dure jusqu’au 6 janvier. Les décos de Noël gagnées restent à toi pour toujours.</p>`;
  return {title:'Calendrier de l’Avent',html:h}; }
@@ -168,7 +168,7 @@ function noelFx(dt){
 // ---------- réglages : l'aperçu de Noël ----------
 function noelOptHTML(){ let ov=null; try{ ov=localStorage.getItem('bv_noel'); if(ov&&!(new Date(ov+'T12:00:00')>new Date())) ov=null; }catch(e){}
  const real=new Date(), nov=real.getMonth()===10;
- if(ov) return `<h3>Noël</h3><div class="row col"><div class="info"><div class="t">Aperçu de Noël activé</div><div class="sub">Le jeu fait comme si on était le ${noelNow().getDate()} décembre.</div></div><button class="b" data-a="noelreal">Revenir à la date du jour</button></div>`;
+ if(ov) return `<h3>Noël</h3><div class="row col"><div class="info"><div class="t">Aperçu de Noël activé</div><div class="sub">Le jeu fait comme si on était le ${noelNow().getDate()===1?'1er':noelNow().getDate()} décembre.</div></div><button class="b" data-a="noelreal">Revenir à la date du jour</button></div>`;
  if(nov) return `<h3>Noël</h3><div class="row col"><div class="info"><div class="t">Noël chez Odette commence le 1er décembre</div><div class="sub">Envie d’y goûter tout de suite ? Le jeu fera comme si on était le 1er décembre (neige, calendrier, bûche).</div></div><button class="b" data-a="noelpre">Fêter Noël en avance</button></div>`;
  return ''; }
 ACT.noelpre=()=>{ try{ localStorage.setItem('bv_noel',new Date().getFullYear()+'-12-01'); save(); }catch(e){} location.reload(); };
