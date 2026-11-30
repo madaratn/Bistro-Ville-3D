@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.13
+# Chez Odette — prototype v0.99.14
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,12 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.14 : la galette des rois et la Chandeleur
+- **La galette des rois** (du 2 au 31 janvier) : la galette au menu, et une part sur cinq environ cache la fève (jamais plus de cinq galettes sans). Le client devient roi du jour, couronne dorée sur la tête, et laisse un beau pourboire. Douze fèves à collectionner (la couronne, le croissant, la tour Eiffel, le chat du quartier… et Mamie Odette) ; la collection complète offre la vitrine des fèves, une déco murale.
+- **La Chandeleur** (du 1er au 9 février) : les crêpes font fureur. « Fais sauter la crêpe » : trois essais par jour, des pièces quand elle retombe dans la poêle, et la poêle d’or (déco murale) après cinq crêpes réussies.
+- En saison, les clients commandent beaucoup la galette ou les crêpes. Un bouton doré, à gauche, ouvre la fête. Deux succès de plus : « Vive le roi ! » et « Crêpes qui sautent ».
+- **Aperçu** : Réglages → Jeu → Fêtes d’hiver, « Voir la galette » ou « Voir la Chandeleur ». Le jeu fait comme si on y était, et un bouton ramène à la date du jour.
 
 ### v0.99.13 : rappels sur le téléphone, photo du bistrot
 - **Rappels** (appli Android, au choix) : Odette prévient quand le potager est prêt, quand une case du calendrier de l’Avent attend, ou si le bistrot s’ennuie du joueur (1 jour, puis 3 jours sans venir). Au plus un rappel par jour, entre 10 h et 20 h, programmés en quittant l’appli et effacés au retour. La question est posée une fois, au jour 3 ; on change d’avis dans Réglages → Jeu. Pas d’alarme exacte : Android n’a rien à demander de plus.

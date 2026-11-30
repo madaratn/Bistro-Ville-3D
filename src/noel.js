@@ -3,7 +3,7 @@
 // introuvables le reste de l'année, la neige dans le quartier, la bûche et le chocolat chaud à la carte, des bonnets rouges.
 // Pour tester une date : localStorage.bv_noel = '2026-12-05'.
 
-function noelNow(){ const now=new Date(); try{ const o=localStorage.getItem('bv_noel'); if(o){ const d=new Date(o+'T12:00:00'); if(!isNaN(d)&&d>now) return d; } }catch(e){} return now; }   // l'aperçu s'efface tout seul quand la vraie date le rattrape
+function noelNow(){ const now=new Date(); try{ const o=localStorage.getItem('bv_noel')||localStorage.getItem('bv_fete'); if(o){ const d=new Date(o+'T12:00:00'); if(!isNaN(d)&&d>now) return d; } }catch(e){} return now; }   // l'aperçu s'efface tout seul quand la vraie date le rattrape
 function noelOn(){ const d=noelNow(), m=d.getMonth(); return m===11||(m===0&&d.getDate()<=6); }
 const noelYear=()=>{ const d=noelNow(); return d.getMonth()===0?d.getFullYear()-1:d.getFullYear(); };
 const noelDay=()=>{ const d=noelNow(); return d.getMonth()===11?Math.min(24,d.getDate()):(d.getMonth()===0&&d.getDate()<=6?24:0); };   // dernière case ouvrable
