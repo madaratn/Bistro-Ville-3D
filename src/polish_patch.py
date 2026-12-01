@@ -14,7 +14,7 @@ RX("$('#rate').textContent=(Math.round(rating*10)/10).toFixed(1);","$('#rate').t
 RX("<p class=\"center\"><b>${st} / 5</b> — plus la note est haute,","<p class=\"center\"><b>${String(st).replace('.',',')} / 5</b> : plus la note est haute,")
 RX("`Satisfaction moyenne : ${Math.round(state.sat)}%. Sers vite !`","`Satisfaction moyenne : ${Math.round(state.sat)} %. Sers vite !`")
 RX("`Malus : -${rParts.dirt.toFixed(1)} (déchets et tables sales)`","`Malus : −${rParts.dirt.toFixed(1).replace('.',',')} (déchets et tables sales)`")
-RX("sg=v=>(v>=0?'+':'−')+Math.abs(v);\n  let html=`<div class=\"sagaH\"><div class=\"sagaS\" style=\"color:#c9772e\">${d.night?","sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v));\n  let html=`<div class=\"sagaH\"><div class=\"sagaS\" style=\"color:#c9772e\">${d.night?")
+RX("sg=v=>(v>=0?'+':'−')+Math.abs(v);\n  let html=`<div class=\"sagaH\"><div class=\"sagaS\" style=\"color:#c9772e\">${d.night?","sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v));\n  let html=`<div class=\"sagaH\"><div class=\"sagaS\" style=\"color:#a46125\">${d.night?")
 RX("Dette de Mamie Odette · reste ${debtLeft()} sur ${DEBT0}</div>","Dette de Mamie Odette · reste ${fmt(debtLeft())} sur ${fmt(DEBT0)}</div>")
 RX("Rembourser ${Math.min(5000,debtLeft(),Math.floor(state.coins/1000)*1000)} d’avance</button>","Rembourser ${fmt(Math.min(5000,debtLeft(),Math.floor(state.coins/1000)*1000))} d’avance</button>")
 RX("<span>Jour ${h.n} · ${h.served} clients · recettes ${h.rev}, charges ${h.cost}</span>","<span>Jour ${h.n} · ${h.served} clients · recettes ${fmt(h.rev)}, charges ${fmt(h.cost)}</span>")

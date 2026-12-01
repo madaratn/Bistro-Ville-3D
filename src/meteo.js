@@ -65,7 +65,7 @@ function meteoFx(dt){
   if(e&&!sp){ sp=emoSprite(e,.22); fxRoot.add(sp); TERR.sp.set(s,sp); }
   if(sp){ sp.visible=!!e; if(e){ setEmo(sp,e); sp.position.set(s.tx+(s.x-s.tx)*.45,.78,s.z); } } } }
 function terrOv(){ for(const s of TERR.seats){ const o=s.ord; if(!o||o.served||!s.w||!s.w.sit) continue; const D=DRINKM[o.k];
- const e=ovPut('tr'+s.i,s.x,1.25,s.z,'ob',`<div class="bb"><span>${D?D.e:'🥤'}</span></div>`); if(e){ e.style.setProperty('--p',o.pat.toFixed(0)+'%'); e.style.setProperty('--c',`hsl(${o.pat*1.2},62%,52%)`); } } }
+ const e=ovPut('tr'+s.i,s.x,1.25,s.z,'ob',`<div class="bb"><span>${D?D.e:'🥤'}</span></div>`); if(e){ e.style.setProperty('--p',o.pat.toFixed(0)+'%'); e.style.setProperty('--c',`${patC(o.pat,1.2,62,52)}`); } } }
 { const f=tap; tap=function(sx,sy){ try{ if(mode==='play'&&!visit.on){ for(const s of TERR.seats){ if(s.ord&&!s.ord.served&&s.w&&s.w.sit&&near(sx,sy,s.x,1.25,s.z,Math.max(34,innerHeight*.05))){ terrServe(s,true); return; } } } }catch(e){ console.warn(e); } return f(sx,sy); }; }
 
 // ---------- le panneau, le badge météo, le menu Plus ----------

@@ -36,6 +36,7 @@ MADE FOR YOU
 • Plays offline, no account needed.
 • No ads, no in-app purchases.
 • Three difficulty levels.
+• Comfortable for everyone: larger text, high contrast, colour-blind friendly colours, reduced motion.
 • In English, French and Spanish.
 
 Always add one more chair.

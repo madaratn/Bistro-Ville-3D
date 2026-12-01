@@ -4,7 +4,7 @@ import asyncio,json,sys,os,subprocess,shutil,time
 from playwright.async_api import async_playwright
 GAME=sys.argv[1] if len(sys.argv)>1 else '/tmp/dbg.html'; SAVE=sys.argv[2] if len(sys.argv)>2 else '/tmp/aud/save97.json'; PORT=8791; URL='http://127.0.0.1:%d'%PORT
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHROME=os.environ.get('CHROME','/usr/bin/google-chrome'); OUT=os.environ.get('OUT_DIR','/tmp/aud'); os.makedirs(OUT,exist_ok=True)
+CHROME=os.environ.get('CHROME') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None); OUT=os.environ.get('OUT_DIR','/tmp/aud'); os.makedirs(OUT,exist_ok=True)
 if not os.path.exists(GAME) or not os.path.exists(SAVE): sys.exit('usage : python3 '+sys.argv[0]+' jeu_debug.html sauvegarde.json  (la sauvegarde est le contenu de la clé bistroville_v2)')
 ok=[]; ko=[]
 def check(name,cond,extra=''):
@@ -21,7 +21,8 @@ async def main():
         await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_server',%s); localStorage.setItem('bistroville_v2',%s); sessionStorage.setItem('x','1'); }"%(json.dumps(URL),json.dumps(sv)))
         pg.on('pageerror',lambda e,n=name:errs.append(n+': '+str(e)[:200]))
         await pg.goto('file://'+GAME); P[name]=pg
-      await asyncio.sleep(9)
+      for _pg in P.values(): await _pg.wait_for_function("()=>document.readyState==='complete'&&!document.getElementById('splash')",timeout=120000)   # le jeu est prêt
+      await asyncio.sleep(1)
       D=lambda n,c: P[n].evaluate("c=>window.__dbg(c)",c)
       async def until(n,expr,want,t=24):
         r=None

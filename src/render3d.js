@@ -907,13 +907,13 @@ function updOverlay(){
  const ED=mode==='edit';
  for(const c of (ED?[]:custs)){
   const h=(c.sitting?1.3:1.18)*(c.kidF?.82:1);
-  if(c.st==='wait'&&c.order&&(simT-(c.order.t0||0)<4||c.pat<50||(picked&&picked.o.c===c))){ const dk=c.drink&&!c.drink.cancel&&c.drink.st!=='served'?`<i class="dk">${foodIcon(DRINKM[c.drink.k].e)}</i>`:''; const e=ovPut('c'+c.id,c.fx+.5,h,c.fy+.5,'ob',`<div class="bb${picked&&picked.o.c===c?' pk':''}"><span>${foodIcon(DISHM[c.order.dish].e)}</span>${dk}</div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`hsl(${c.pat*1.2},72%,48%)`); } }
+  if(c.st==='wait'&&c.order&&(simT-(c.order.t0||0)<4||c.pat<50||(picked&&picked.o.c===c))){ const dk=c.drink&&!c.drink.cancel&&c.drink.st!=='served'?`<i class="dk">${foodIcon(DRINKM[c.drink.k].e)}</i>`:''; const e=ovPut('c'+c.id,c.fx+.5,h,c.fy+.5,'ob',`<div class="bb${picked&&picked.o.c===c?' pk':''}"><span>${foodIcon(DISHM[c.order.dish].e)}</span>${dk}</div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`${patC(c.pat,1.2,72,48)}`); } }
   if(c.say){ let inc=false; try{ inc=incs.some(x=>!x.done&&x.c===c); }catch(e){} ovPut('s'+c.id,c.fx+.5,c.sitting?1.2:1.1,c.fy+.5,'ob','<div class="say'+(inc?' sayI':'')+'">'+c.say+'</div>'); }   // une demande spéciale en cours : la bulle se décale pour ne pas passer sous son icône
   if(c.st==='look'&&c.grp&&c.grp.lead!==c){}
   else if(c.st==='look'){ ovPut('c'+c.id,c.fx+.5,1.18,c.fy+.5,'ob','<div class="th">'+(c.t>.6?'🤔':'👀')+'</div>'); }
-  else if(c.st==='order'&&!c.orderBy&&c.ordT>2.5){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>📝</span></div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`hsl(${c.pat*1.2},62%,52%)`); } }
+  else if(c.st==='order'&&!c.orderBy&&c.ordT>2.5){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>📝</span></div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`${patC(c.pat,1.2,62,52)}`); } }
   else if(c.st==='bill'&&!c.billBy&&c.billT>2&&!incCash()){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>🧾</span></div>`); if(e){ e.style.setProperty('--p','100%'); e.style.setProperty('--c','#c9b79c'); } }
-  else if(c.st==='queue'&&c.pat<55){ const e=ovPut('c'+c.id,c.fx+.5,h,c.fy+.5,'ob',`<div class="bb"><span>⏳</span></div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`hsl(${c.pat*1.2},72%,48%)`); } }
+  else if(c.st==='queue'&&c.pat<55){ const e=ovPut('c'+c.id,c.fx+.5,h,c.fy+.5,'ob',`<div class="bb"><span>⏳</span></div>`); if(e){ e.style.setProperty('--p',c.pat.toFixed(0)+'%'); e.style.setProperty('--c',`${patC(c.pat,1.2,72,48)}`); } }
  }
  for(const a of (ED?[]:crew)) if(a.job&&a.job.s==='work'&&a.job.st){ const s=a.job.st, o=a.job.o, pr=1-a.job.t/a.job.T; const e=ovPut('k'+s.id,s.x+.5,1.3,s.y+.5,'ob',`<div class="ck"><span>${foodIcon(DISHM[o.dish].e)}</span><i class="si">${STEP_IC[o.steps[o.si].k]||''}</i></div>`); if(e) e.style.setProperty('--p',(pr*100).toFixed(0)+'%'); }
  for(const a of (ED?[]:crew)) if(a.job&&a.job.s==='mix'&&a.job.st&&a.job.d){ const s=a.job.st, pr=1-a.job.t/a.job.T; const e=ovPut('m'+s.id,s.x+.5,1.45,s.y+.5,'ob',`<div class="ck"><span>${foodIcon(DRINKM[a.job.d.k].e)}</span><i class="si">🍸</i></div>`); if(e) e.style.setProperty('--p',(pr*100).toFixed(0)+'%'); }
@@ -949,7 +949,7 @@ function updRail(dt){
   railX.innerHTML=railOpen?vis.map(it=>`<div class="tk${it.ok?' ready':''}${it.dr?' dr':''}" data-t="${it.id}"><b>${foodIcon(it.e)}</b><span class="st">${stepsOf(it)}</span><span class="tp"><s data-k="${it.id}"></s></span></div>`).join(''):'';
  }
  for(const it of vis){ for(const e of $('#rail').querySelectorAll(`s[data-k="${it.id}"]`)) e.style.width=Math.round(it.p*100)+'%';
-  const t=railX.querySelector(`[data-t="${it.id}"]`); if(t) t.style.setProperty('--c',`hsl(${Math.round(it.pat*1.1)},55%,55%)`); }
+  const t=railX.querySelector(`[data-t="${it.id}"]`); if(t) t.style.setProperty('--c',`${patC(it.pat,1.1,55,55)}`); }
 }
 
 /* --- mode « Regarder » : plus d'interface, la caméra flâne dans le restaurant --- */

@@ -1,0 +1,51 @@
+/* v0.99.26 · Accessibilité
+   1. Zones de toucher : chaque bouton se touche sur au moins 48 × 48 px (la recommandation d'Android),
+      sans changer son dessin : une zone invisible dépasse autour des petits boutons.
+   2. Contrastes : les petits textes atteignent au moins 4,5:1 sur leur fond (norme WCAG AA).
+   3. Les trois plus petits boutons ronds (réglages, fermer, météo) passent à 40 px. */
+
+button{position:relative}
+button::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+
+#top .pill.round{width:40px;height:40px}
+#mx{width:40px;height:40px}
+#sMeteo{width:40px;height:40px}
+
+/* textes secondaires : un brun plus soutenu */
+:root{--muted:#785f47}
+.svcT i{color:#785f47}
+.svcT i small{opacity:1}
+.mstR em,.inDeed span,.tiO span,#tut .tuBtns span{color:#796043}
+.dCard.lock .dNm{color:#7a6550}
+.sagaE.lock{opacity:.78}
+.tier.t0{color:#3d6cb1}
+.tier.t2{color:#935b08}
+.ecard .ep{color:#a56200}
+
+/* pastilles et étiquettes sur fond coloré */
+#goal .gl{background:#996a3e}
+#sAch i,.acTd{background:#d04146}
+.dHead em{background:#b84a33}
+.pdjB i{color:#3a2412}
+.svB.m{color:#3a2412}
+.svB.d{background:#348352}
+.svB.a{background:#4176b3}
+#estyle button.on{background:#c45119}
+
+/* la Ville : noms des quartiers et emblèmes des confréries sur un fond assez sombre pour le texte blanc */
+.vD{background:var(--c);background:color-mix(in srgb,var(--c) 66%,#000)}
+/* bilan de la journée et comptes */
+.bilan .bh{color:#785f47}
+.bilan .bl.sub{opacity:1;color:#785f47}
+/* pastilles rouges des compteurs */
+:root{--bad:#d04146}
+/* verts des récompenses et des voisins */
+#dx.msg b.ok,.sagaR u,.nbC small.nbOn,.souvC u{color:#17703c}
+/* les onglets défilent : leur bande grandit de 6 px en haut et en bas (sans bouger la page) pour que la zone de toucher tienne */
+#tabs{padding-top:6px;padding-bottom:6px;margin-top:12px;margin-bottom:2px}
+/* la carte de la Ville est réduite : la zone de toucher des bistrots est agrandie d'autant, pour rester à 48 px à l'écran */
+#vWorld button::after{width:max(100%,calc(48px / var(--mz,1)));height:max(100%,calc(48px / var(--mz,1)))}
+/* champ du nom du bistrot */
+#rname{min-height:48px;box-sizing:border-box}
+/* raretés des ingrédients : pastille assombrie pour le texte blanc */
+.rar{background:var(--rc);background:color-mix(in srgb,var(--rc) 60%,#000)}

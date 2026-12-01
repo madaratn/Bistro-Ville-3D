@@ -19,7 +19,8 @@ import asyncio, json, os, re, subprocess, sys, time
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.abspath(os.path.join(ICI, '..', '..'))
-CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+CHROME = os.environ.get('CHROME') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)   # sinon le Chromium de Playwright
+PRET = "()=>document.readyState==='complete'&&!document.getElementById('splash')"   # le jeu est prêt : l'écran de chargement est parti
 DBG = os.environ.get('VERIF_OUT', '/tmp/verif_langue.html')
 LANGUE = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('en', 'es') else 'en'
 # le jeu reste en français ; le dictionnaire contrôlé est celui de LANGUE (src/langue.js lit bv_lgcheck)
@@ -149,7 +150,7 @@ async def fetes_dans_le_jeu(p, sv):
         ctx = await b.new_context(viewport={'width': 360, 'height': 684}, has_touch=True, is_mobile=True)
         pg = await ctx.new_page()
         await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); localStorage.setItem(%s,%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), json.dumps(cle), json.dumps(d), LS_LANGUE))
-        await pg.goto('file://' + DBG); await pg.wait_for_timeout(7000)
+        await pg.goto('file://' + DBG); await pg.wait_for_function(PRET, timeout=120000); await pg.wait_for_timeout(500)
         D = lambda js: pg.evaluate("c=>window.__dbg('('+c+')()')", js)
         for t, src in await D(JS_FETE):
             vus.setdefault(t, src)
@@ -164,7 +165,7 @@ async def dans_le_jeu(statiques):
         ctx = await b.new_context(viewport={'width': 360, 'height': 684}, has_touch=True, is_mobile=True)
         pg = await ctx.new_page()
         await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), LS_LANGUE))
-        await pg.goto('file://' + DBG); await pg.wait_for_timeout(7000)
+        await pg.goto('file://' + DBG); await pg.wait_for_function(PRET, timeout=120000); await pg.wait_for_timeout(500)
         D = lambda js, arg=None: pg.evaluate("([c,a])=>window.__dbg('('+c+')('+JSON.stringify(a)+')')", [js, arg])
         res = {'code': await D(JS_STATIQUE, statiques), 'fenetres': await D(JS_FENETRES), 'histoire': await D(JS_HISTOIRE)}
         # une partie jouée en accéléré : bulles, messages, scènes, choix, tout ce qui passe à l'écran

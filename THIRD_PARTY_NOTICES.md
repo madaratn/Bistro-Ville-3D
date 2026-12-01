@@ -33,3 +33,4 @@ peut pas être vendue seule. Texte de la licence : https://openfontlicense.org
 ## Outils de fabrication (non distribués avec le jeu)
 
 esbuild (MIT) pour assembler le fichier, Capacitor (MIT) pour l'emballage mobile.
+Pour les tests automatiques (`tests/`) : Playwright (Apache-2.0) et axe-core (MPL-2.0, Deque Systems).

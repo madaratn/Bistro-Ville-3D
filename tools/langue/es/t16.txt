@@ -1,4 +1,4 @@
-# lot 19 : textes courts trouvés par le garde-fou élargi (mots seuls, exclamations, bulles), et la nouvelle de la version
+# lot 19 : textes courts trouvés par le garde-fou élargi (mots seuls, exclamations, bulles), nouveautés des versions 0.99.25 et 0.99.26
 3832|Al fondo a la izquierda
 3833|Al fondo a la derecha
 3834|Delante a la izquierda
@@ -237,3 +237,18 @@
 4067|El personal de limpieza tira las sobras al cubo de basura (instalado junto a la cocina) y luego deja la vajilla en el retorno, nunca en el pase.
 4068|El personal de limpieza tira las sobras al cubo de basura (en tu reserva) y luego deja la vajilla en el retorno, nunca en el pase.
 4069|Fin del capítulo: # monedas, # de energía y la estatua dorada de Belmont
+4070|nota #
+4071|Día # · nota # · # clientes servidos
+4072|Colores para daltónicos
+4073|La paciencia de los clientes va del azul al naranja, en lugar del verde al rojo
+4074|Deseleccionar
+4075|Anterior
+4076|Recoger la propina
+4077|Tranquilizar al cliente
+4078|Acelerar el plato en la cocina
+4079|Ofrecer la tarta
+4080|Restablecer la corriente
+4081|Nombre del bistró
+4082|Más cómodo para todos
+4083|Todos los botones se tocan con más facilidad, los textos pequeños se leen mejor y Ajustes → Comodidad ofrece colores para daltónicos. Los lectores de pantalla también anuncian todos los botones.
+4084|Día # · nota #

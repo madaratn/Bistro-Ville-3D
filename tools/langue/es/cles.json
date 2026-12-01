@@ -20348,5 +20348,80 @@
 "Fin du chapitre : # pièces, # d’énergie, la Statue dorée de Belmont",
 "End of chapter: # coins, # energy, Belmont’s golden statue",
 "x:t19.txt"
+],
+[
+"note #",
+"rating #",
+"x:t19.txt"
+],
+[
+"Jour # · note # · # clients servis",
+"Day # · rating # · # customers served",
+"x:t19.txt"
+],
+[
+"Couleurs pour daltoniens",
+"Colour-blind friendly colours",
+"x:t19.txt"
+],
+[
+"La patience des clients va du bleu à l’orange, au lieu du vert au rouge",
+"Customers’ patience goes from blue to orange instead of green to red",
+"x:t19.txt"
+],
+[
+"Désélectionner",
+"Deselect",
+"x:t19.txt"
+],
+[
+"Précédent",
+"Previous",
+"x:t19.txt"
+],
+[
+"Ramasser le pourboire",
+"Pick up the tip",
+"x:t19.txt"
+],
+[
+"Rassurer le client",
+"Reassure the customer",
+"x:t19.txt"
+],
+[
+"Accélérer le plat en cuisine",
+"Speed up the dish in the kitchen",
+"x:t19.txt"
+],
+[
+"Offrir le gâteau",
+"Offer the cake",
+"x:t19.txt"
+],
+[
+"Rétablir le courant",
+"Restore the power",
+"x:t19.txt"
+],
+[
+"Nom du bistrot",
+"Bistro name",
+"x:t19.txt"
+],
+[
+"Plus confortable pour tous",
+"More comfortable for everyone",
+"x:t19.txt"
+],
+[
+"Chaque bouton se touche plus facilement, les petits textes se lisent mieux, et Réglages → Confort propose des couleurs pour daltoniens. Les lecteurs d’écran annoncent aussi tous les boutons.",
+"Every button is easier to tap, small text is easier to read, and Settings → Comfort now offers colour-blind friendly colours. Screen readers also announce every button.",
+"x:t19.txt"
+],
+[
+"Jour # · note #",
+"Day # · rating #",
+"x:t19.txt"
 ]
 ]

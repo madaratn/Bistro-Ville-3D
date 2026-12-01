@@ -18,7 +18,7 @@ const teamStars=s=>{ const r=teamRank(s); return r?'<span class="gal" title="Anc
 const teamMul=s=>(1+.04*(s.vet?0:teamRank(s)))*(s.vet?1:(s.mo===undefined?1:s.mo<30?.9:s.mo>80?1.05:1));
 function teamFix(){ const n=dayNow(); if(!state.teamV){ state.teamV=1; if(n<=20) state.staff.slice(0,2).forEach((s,i)=>{ if((s.q||0)===0||s.q===undefined){ s.vet=1; s.leave=Math.max(n+8,20+i*3+Math.floor(Math.random()*8)); } }); }
  for(const s of state.staff){ if(s.d0===undefined) s.d0=s.vet?1:n; if(s.mo===undefined) s.mo=70; } }
-const teamMood=s=>s.mo>=75?['Ravi','#27a05c']:s.mo>=50?['Content','#6fae3a']:s.mo>=30?['Fatigué','#e0a02a']:['Au bord du départ','#e5484d'];
+const teamMood=s=>s.mo>=75?['Ravi','#1f814a']:s.mo>=50?['Content','#4f7d29']:s.mo>=30?['Fatigué','#93691b']:['Au bord du départ','#cb4044'];
 function teamInfo(s){ const n=dayNow(); if(s.vet) return `<div class="sub tmN">${s.leave-n<=0?'Part ce soir':'Prend sa retraite dans '+(s.leave-n)+' jour'+(s.leave-n>1?'s':'')} · il faudra recruter</div>`;
  const m=teamMood(s); return `<div class="tmM"><span class="bar"><i style="width:${Math.max(4,s.mo)}%;background:${m[1]}"></i></span><em style="color:${m[1]}">${m[0]}</em></div>`+(s.quit?`<div class="sub tmN">A posé sa démission : part dans ${Math.max(0,s.quit-n)} jour${s.quit-n>1?'s':''}</div>`:teamOff(s)?'<div class="sub tmN">En repos aujourd’hui</div>':''); }
 function teamGo(s,txt){ state.staff=state.staff.filter(x=>x!==s); resetSim(); crew=crew.filter(a=>a.s!==s); try{ assignHomes(); }catch(e){} }

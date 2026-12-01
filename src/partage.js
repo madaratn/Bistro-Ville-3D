@@ -55,7 +55,9 @@ function phCompose(src,done){ const im=new Image();
   const s=Math.max(pw/im.width,ph/im.height), dw=im.width*s, dh=im.height*s; x.drawImage(im,px+(pw-dw)/2,py+(ph-dh)/2,dw,dh); x.restore();
   x.strokeStyle='rgba(94,55,25,.35)'; x.lineWidth=4; phRR(x,px,py,pw,ph,22); x.stroke();
   const name=state.name||'Chez Odette'; x.fillStyle='#3e2210'; x.textAlign='left'; x.textBaseline='alphabetic'; phFit(x,name,pw-16,66,700); x.fillText(name,px+8,py+ph+94);
-  const sub=`Jour ${dayOf().n} · note ${(+(rating||0)).toFixed(1).replace('.',',')} · ${(state.served||0).toLocaleString('fr-FR')} clients servis`;
+  const nSv=state.served||0, jr=dayOf().n, nt=(+(rating||0)).toFixed(1).replace('.',',');
+  let sub=nSv>1?`Jour ${jr} · note ${nt} · ${nSv.toLocaleString('fr-FR')} clients servis`:`Jour ${jr} · note ${nt}`;   // avant le 2e client, pas de compteur (« 1 clients »)
+  try{ if(LANG!=='fr'){ const t=lgTr(sub); if(t) sub=t; } }catch(e){}   // la légende de la photo, dans la langue du jeu
   x.fillStyle='#8a5730'; phFit(x,sub,pw-16,36,500); x.fillText(sub,px+8,py+ph+148);
   x.textAlign='right'; x.fillStyle='#c0392b'; x.font='700 32px Fredoka,system-ui,sans-serif'; x.fillText('Chez Odette',W-60,H-56);
   x.fillStyle='#a07a55'; x.font='500 22px Fredoka,system-ui,sans-serif'; x.fillText('Fargati Production',W-60,H-28);

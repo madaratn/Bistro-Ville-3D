@@ -3,10 +3,10 @@
 // ceux de l'appareil (mode léger, effets, personnages) restent propres au téléphone.
 const VOL={s:null,m:null};
 function volBus(k){ if(!VOL[k]){ VOL[k]=AC.createGain(); VOL[k].gain.value=optG(k==='s'?'vs':'vm',1); VOL[k].connect(AC.destination); } return VOL[k]; }
-function optApply(){ const b=document.body, fs=optG('fs',0); b.classList.toggle('fs1',fs===1); b.classList.toggle('fs2',fs===2); b.classList.toggle('rm',!!optG('rm',0)); b.classList.toggle('hc',!!optG('hc',0)); }
+function optApply(){ const b=document.body, fs=optG('fs',0); b.classList.toggle('fs1',fs===1); b.classList.toggle('fs2',fs===2); b.classList.toggle('rm',!!optG('rm',0)); b.classList.toggle('hc',!!optG('hc',0)); b.classList.toggle('cb',!!optG('cb',0)); }
 function optAO(on){ if(GFX.aoOn===on) return; GFX.aoOn=on; try{ localStorage.setItem('bv_ao',on?'1':'0'); }catch(e){} if(GFX.comp){ try{ for(const p of GFX.comp.passes) if(p.dispose) p.dispose(); GFX.comp.dispose(); }catch(e){} GFX.comp=null; GFX.ao=null; } }
 function optQual(){ const r=optG('res',0); return LITE?2:(GFX.on&&GFX.aoOn&&r===0&&HD.on)?0:(GFX.on&&!GFX.aoOn&&r===1)?1:-1; }
-function optSet(k,v){ optS(k,v); if(k==='res'){ try{ resize(); }catch(e){} } if(k==='fs'||k==='rm'||k==='hc') optApply(); if(k==='vs'&&VOL.s) VOL.s.gain.value=v; if(k==='vm'&&VOL.m) VOL.m.gain.value=v; }
+function optSet(k,v){ optS(k,v); if(k==='res'){ try{ resize(); }catch(e){} } if(k==='fs'||k==='rm'||k==='hc'||k==='cb') optApply(); if(k==='vs'&&VOL.s) VOL.s.gain.value=v; if(k==='vm'&&VOL.m) VOL.m.gain.value=v; }
 const oRow=(t,sub,ctl,cls)=>`<div class="row ${cls||''}"><div class="info"><div class="t">${t}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>${ctl||''}</div>`;
 const oTog=(a,on,l1,l0,dis)=>`<button class="b sm ${on?'green':'alt'}" data-a="${a}" ${dis?'disabled':''}>${on?(l1||'Activé'):(l0||'Coupé')}</button>`;
 const oSeg=(k,vals,cur,act)=>`<div class="oSeg">${vals.map(([v,l])=>`<button class="${v===cur?'on':''}" data-a="${act||'opt'}" data-v="${act?v:k+':'+v}">${l}</button>`).join('')}</div>`;
@@ -34,6 +34,7 @@ function optTabHTML(T){ let h='';
   h+=`<div class="row col"><div class="info"><div class="t">Vitesse du texte</div><div class="sub">La vitesse à laquelle les répliques s’écrivent.</div></div>${oSeg('txt',[[0,'Lente'],[1,'Normale'],[2,'Rapide'],[3,'Immédiate']],optG('txt',1))}</div>`;
   h+=oRow('Dialogues en avance automatique','La réplique suivante arrive toute seule, le temps de lire',oTog('optauto',!!optG('auto',0)));
   h+=oRow('Contraste renforcé','Textes plus sombres, contours plus marqués',oTog('opthc',!!optG('hc',0)));
+  h+=oRow('Couleurs pour daltoniens','La patience des clients va du bleu à l’orange, au lieu du vert au rouge',oTog('optcb',!!optG('cb',0)));
   h+=oRow('Animations réduites','Moins de mouvements dans l’interface',oTog('optrm',!!optG('rm',0),'Activées','Coupées'));
  }
  return h; }

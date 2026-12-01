@@ -146,7 +146,6 @@ BONJOUR
 CIEL
 TERRE
 LÉGENDE
-Jour # · note # · # clients servis
 // Noms techniques (touches, extensions, méthodes, balises)
 CANVAS
 INPUT
@@ -166,3 +165,4 @@ Preferences
 // Nouveautés « Agencement réparé » : la phrase réelle se termine par « Tu peux de nouveau poser tes meubles. » (au dictionnaire)
 # objets qui bloquaient le passage ont été rangés dans ta réserve (Déco → Réserve).
 # objet qui bloquait le passage a été rangé dans ta réserve (Déco → Réserve).
+BUTTON

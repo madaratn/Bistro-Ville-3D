@@ -1,0 +1,71 @@
+# Lance tous les tests de Chez Odette et fait le bilan.
+#   python3 tests/lancer.py                 tous les tests du jeu (une dizaine de minutes)
+#   python3 tests/lancer.py --langues       + le garde-fou de traduction, en anglais et en espagnol
+#   python3 tests/lancer.py --vite          sans la partie accélérée ni le multijoueur
+#   python3 tests/lancer.py retour fetes    seulement les tests dont le nom contient ces mots
+# Sort en erreur (code 1) si un test échoue. Les captures d'écran vont dans TESTS_SORTIE (par défaut /tmp/chez-odette-tests).
+import os, subprocess, sys, time
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(ICI)
+sys.path.insert(0, ICI)
+from commun import SORTIE, PARTIES  # noqa: E402
+
+PY = sys.executable
+DEBUG = os.path.join(SORTIE, 'jeu_debug.html')
+TESTS = [
+    # (nom, commande, long ?)
+    ('démarrage', [PY, 't_demarrage.py'], False),
+    ('jeu publié', [PY, 't_publie.py'], False),
+    ('langues', [PY, 't_langues.py'], False),
+    ('accessibilité', [PY, 't_acces.py'], False),
+    ('retour Android', [PY, 't_retour.py'], False),
+    ('rappels et photo', [PY, 't_partage.py'], False),
+    ('sauvegarde Google', [PY, 't_sauvegarde.py'], False),
+    ('fêtes', [PY, 't_fetes.py'], False),
+    ('saison 7', [PY, 't_histoire7.py'], False),
+    ('partie accélérée', [PY, 't_partie.py'], True),
+    ('multijoueur', [PY, os.path.join(RACINE, 'tools', 'mp_test.py'), DEBUG, os.path.join(PARTIES, 'ancienne.json')], True),
+    ('multijoueur claude.ai', [PY, os.path.join(RACINE, 'tools', 'mp_test_claude.py'), DEBUG, os.path.join(PARTIES, 'ancienne.json')], True),
+]
+LANGUES = [
+    ('traduction anglaise', [PY, os.path.join(RACINE, 'tools', 'langue', 'verif.py')], True),
+    ('traduction espagnole', [PY, os.path.join(RACINE, 'tools', 'langue', 'verif.py'), 'es'], True),
+]
+
+
+def construire():
+    t = time.time()
+    subprocess.run([PY, 'src/build3d.py'], cwd=RACINE, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run([PY, 'src/build3d.py'], cwd=RACINE, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, DEBUG='1', OUT=DEBUG))
+    print('jeu construit (publié et version de test) en %.0f s' % (time.time() - t), flush=True)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    liste = TESTS + (LANGUES if '--langues' in sys.argv else [])
+    if '--vite' in sys.argv:
+        liste = [t for t in liste if not t[2]]
+    if args:
+        liste = [t for t in liste if any(a.lower() in t[0].lower() or a.lower() in ' '.join(t[1]).lower() for a in args)]
+    construire()
+    env = dict(os.environ, JEU_DEBUG=DEBUG, TESTS_SORTIE=SORTIE, OUT_DIR=SORTIE)
+    bilan = []
+    for nom, cmd, _ in liste:
+        t = time.time()
+        r = subprocess.run(cmd, cwd=ICI, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        ok = r.returncode == 0; d = time.time() - t
+        bilan.append((nom, ok, d))
+        print('%s  %-24s %4.0f s' % ('ok    ' if ok else 'ÉCHEC ', nom, d), flush=True)
+        if not ok or '-v' in sys.argv:
+            lignes = [l for l in r.stdout.splitlines() if l.strip() and 'agent-proxy' not in l]
+            for l in lignes[-30:]:
+                print('        ' + l)
+    ko = [n for n, ok, _ in bilan if not ok]
+    print('\n%d tests, %d réussis, %d échoués%s' % (len(bilan), len(bilan) - len(ko), len(ko), (' : ' + ', '.join(ko)) if ko else ''))
+    print('captures d’écran : ' + SORTIE)
+    sys.exit(1 if ko else 0)
+
+
+if __name__ == '__main__':
+    main()

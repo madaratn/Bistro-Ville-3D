@@ -1,0 +1,51 @@
+name: Tests
+
+# À chaque envoi sur main (et à la demande) : le jeu est reconstruit depuis les sources, puis joué par
+# les tests de tests/lancer.py (démarrage, langues, accessibilité, bouton retour, rappels, sauvegarde,
+# fêtes, histoire, partie accélérée, multijoueur) et contrôlé par le garde-fou de traduction (anglais, espagnol).
+# En cas d'échec, les captures d'écran des tests sont jointes à l'exécution.
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'tests/**', 'tools/**', 'server/**', 'build/package*.json', '.github/workflows/tests.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Outils (esbuild et three.js pour construire, axe-core et Playwright pour tester)
+        run: |
+          npm ci --prefix build --no-audit --no-fund
+          npm ci --prefix tests --no-audit --no-fund
+          pip install playwright==1.63.0
+          if [ ! -x /usr/bin/google-chrome ]; then python -m playwright install --with-deps chromium; fi
+          fc-list | grep -qi "noto color emoji" || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji)
+      - name: Tests du jeu et garde-fou de traduction
+        env:
+          TESTS_SORTIE: ${{ runner.temp }}/captures
+          VERIF_PARTIE: '60'
+        run: python3 tests/lancer.py --langues
+      - name: Captures d'écran des tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-des-tests
+          path: ${{ runner.temp }}/captures/*.png
+          if-no-files-found: ignore

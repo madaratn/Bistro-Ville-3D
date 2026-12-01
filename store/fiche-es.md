@@ -9,7 +9,7 @@ Chez Odette
 ## Descripción breve (78/80)
 Hereda el bistró de la abuela Odette: cocina, sirve, decora, vive su historia.
 
-## Descripción completa (1845/4000)
+## Descripción completa (1954/4000)
 La abuela Odette te deja su bistró de barrio… con sus deudas, sus clientes de siempre y un cuaderno de recetas al que le faltan todas las páginas. ¡Te toca llevar la casa!
 
 EL SERVICIO ERES TÚ
@@ -37,6 +37,7 @@ PENSADO PARA TI
 • Se juega sin conexión y sin cuenta.
 • Sin anuncios ni compras dentro de la aplicación.
 • Tres dificultades: Relajado, Normal y Chef.
+• Cómodo para todos: texto más grande, contraste reforzado, colores para daltónicos y animaciones reducidas.
 • En español, francés e inglés.
 
 Siempre cabe una silla más.

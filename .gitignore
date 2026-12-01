@@ -5,3 +5,4 @@ build/main.js
 *.zip
 server/data/
 __pycache__/
+build/charsData.js

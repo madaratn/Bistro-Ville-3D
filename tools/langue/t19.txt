@@ -243,3 +243,18 @@ X|Un frigo t'est offert, déjà installé dans la salle. Eau, soda, jus, bière�
 X|Un frigo t'est offert, il t'attend dans ta réserve (Déco). Eau, soda, jus, bière… puis cocktails au niveau 5 avec un barman.|A fridge is on the house: it’s waiting in your storage (Decor). Water, soda, juice, beer… then cocktails at level 5 with a bartender.
 X|L'agent d'entretien vide les restes dans la poubelle (installée près de la cuisine) puis dépose la vaisselle au retour plonge, jamais sur le passe-plat.|The cleaner empties the leftovers into the bin (set up near the kitchen), then drops the dishes at the dish return, never on the pass counter.
 X|L'agent d'entretien vide les restes dans la poubelle (dans ta réserve) puis dépose la vaisselle au retour plonge, jamais sur le passe-plat.|The cleaner empties the leftovers into the bin (in your storage), then drops the dishes at the dish return, never on the pass counter.
+X|note #|rating #
+X|Jour # · note # · # clients servis|Day # · rating # · # customers served
+X|Jour # · note #|Day # · rating #
+X|Couleurs pour daltoniens|Colour-blind friendly colours
+X|La patience des clients va du bleu à l’orange, au lieu du vert au rouge|Customers’ patience goes from blue to orange instead of green to red
+X|Désélectionner|Deselect
+X|Précédent|Previous
+X|Ramasser le pourboire|Pick up the tip
+X|Rassurer le client|Reassure the customer
+X|Accélérer le plat en cuisine|Speed up the dish in the kitchen
+X|Offrir le gâteau|Offer the cake
+X|Rétablir le courant|Restore the power
+X|Nom du bistrot|Bistro name
+X|Plus confortable pour tous|More comfortable for everyone
+X|Chaque bouton se touche plus facilement, les petits textes se lisent mieux, et Réglages → Confort propose des couleurs pour daltoniens. Les lecteurs d’écran annoncent aussi tous les boutons.|Every button is easier to tap, small text is easier to read, and Settings → Comfort now offers colour-blind friendly colours. Screen readers also announce every button.
