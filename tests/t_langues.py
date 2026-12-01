@@ -8,6 +8,7 @@ R = Resultats('langues (français, anglais, espagnol)')
 ANDROID = "window.Capacitor={getPlatform:()=>'android',addListener:()=>({remove(){}}),nativePromise:()=>Promise.resolve({})};"
 TEL = lambda l: "Object.defineProperty(navigator,'language',{get:()=>'%s'}); " % l
 CHARGEMENT = {'fr': 'Chargement…', 'en': 'Loading…', 'es': 'Cargando…'}
+LENT = {'fr': 'Chargement plus long que prévu…', 'en': 'Loading is taking longer than expected…', 'es': 'La carga está tardando más de lo previsto…'}   # après 14 s
 
 
 async def jeu(p, nom, init, attendu, avant=''):
@@ -41,7 +42,7 @@ async def chargement(p, nom, init, attendu):
     except Exception:
         pass
     parti = await pg.evaluate("!document.getElementById('splash')")
-    R.ok('chargement, %s : « %s »' % (nom, CHARGEMENT[attendu]), t == CHARGEMENT[attendu] and parti, (t, parti))
+    R.ok('chargement, %s : « %s »' % (nom, CHARGEMENT[attendu]), (t == CHARGEMENT[attendu] or t.startswith(LENT[attendu])) and parti, (t, parti))
     await b.close()
 
 

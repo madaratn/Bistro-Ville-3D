@@ -14,7 +14,10 @@ window.Capacitor={ getPlatform:()=>'android', addListener:(p,e,cb)=>{ window.__c
      if(m==='get') return Promise.resolve({value:P[o.key]===undefined?null:P[o.key]});
      if(m==='set'){ P[o.key]=o.value; sessionStorage.setItem('__prefs',JSON.stringify(P)); return Promise.resolve({}); }
      if(m==='remove'){ delete P[o.key]; sessionStorage.setItem('__prefs',JSON.stringify(P)); return Promise.resolve({}); } }
-   return Promise.resolve({}); } };"""
+   return Promise.resolve({}); } };
+// tous les messages (toasts) affichés depuis le démarrage : sur une machine lente, un conseil peut déjà avoir remplacé le premier
+window.__toasts=[]; new MutationObserver(()=>{ const t=document.getElementById('toast'), s=t&&t.textContent;
+  if(s&&window.__toasts[window.__toasts.length-1]!==s) window.__toasts.push(s); }).observe(document,{subtree:true,childList:true,characterData:true});"""
 
 
 async def lancer(p, nom, init, etapes):
@@ -31,7 +34,7 @@ async def lancer(p, nom, init, etapes):
 
 async def nouveau_telephone(pg, D):
     await pg.wait_for_timeout(3000)
-    r = json.loads(await D("JSON.stringify({level:state.level,coins:state.coins,toast:document.querySelector('#toast')?.textContent||'',local:!!localStorage.getItem(SAVE_KEY)})"))
+    r = json.loads(await D("JSON.stringify({level:state.level,coins:state.coins,toast:(window.__toasts||[]).join(' | '),local:!!localStorage.getItem(SAVE_KEY)})"))
     R.ok('nouveau téléphone : la partie revient de la sauvegarde Google', r['level'] == NIV and r['coins'] >= PIECES * 0.9 and r['local'], r)
     R.ok('nouveau téléphone : le joueur est prévenu', 'sauvegarde' in r['toast'], r['toast'])
 
