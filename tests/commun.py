@@ -45,8 +45,8 @@ PRET = "()=>document.readyState==='complete'&&!!document.body&&!document.getElem
 async def charger(pg, chemin, apres=1000):
     """Ouvre le jeu et attend qu'il soit prêt (l'écran de chargement est parti), puis encore « apres » ms.
     Sur une machine plus lente (celle de GitHub), le chargement prend plus de temps : on attend jusqu'à 2 minutes."""
-    await pg.goto(url(chemin))
-    await pg.wait_for_function(PRET, timeout=120000)
+    await pg.goto(url(chemin), wait_until='commit', timeout=120000)
+    await pg.wait_for_function(PRET, timeout=150000)
     await pg.wait_for_timeout(apres)
 
 

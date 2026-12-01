@@ -21,6 +21,12 @@ ECRANS = [
     ('déco', "closeModal(); enterEdit()"), ('déco, table choisie', "(()=>{ const f=state.furn.find(f=>kindOf(f)==='table'); sel=f; editUI(); })()"),
     ('scène et choix', "(()=>{ exitEdit(); sceneQ({lines:[['o','Te revoilà, mon grand ! On reprend ?'],['?','x',[['Oui',{}],['Non',{}]]]]}); })()"),
 ]
+# attend la fin des fondus et des glissements en cours (6 s au plus), puis met au repos les animations en boucle
+CALME = """async()=>{ const fin=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getComputedTiming().iterations!==Infinity);
+ await Promise.race([Promise.all(fin.map(a=>a.finished.catch(()=>0))), new Promise(r=>setTimeout(r,6000))]);
+ window.__boucles=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getComputedTiming().iterations===Infinity);
+ window.__boucles.forEach(a=>{ a.pause(); a.currentTime=0; }); return window.__boucles.length; }"""
+REPRISE = "()=>{ (window.__boucles||[]).forEach(a=>{ try{ a.play(); }catch(e){} }); window.__boucles=[]; }"
 AUSSI = ('menu', 'équipe', 'histoire', 'la Ville', 'réglages · jeu', 'comptes', 'déco')   # en anglais et en espagnol
 
 ZONES = r"""(()=>{ const out=[]; const sel='button,a[href],[role=button],input,select,textarea';
@@ -62,6 +68,7 @@ async def langue(p, lg, ecrans):
             await D("(()=>{ " + js + "; return 1 })()")
         await pg.wait_for_timeout(900)
         await pg.evaluate("()=>{ const t=document.querySelector('#toast'); if(t) t.classList.remove('on'); }")
+        await pg.evaluate(CALME)
         ax = await pg.evaluate("async R=>{ const r=await axe.run(document,{runOnly:{type:'rule',values:R}}); return r.violations.map(v=>v.id+' ×'+v.nodes.length+' : '+v.nodes.slice(0,3).map(n=>n.target.join(' ')+' '+((n.any[0]||n.all[0]||{}).message||'').replace(/^Element has insufficient color contrast of /,'contraste ').slice(0,90)).join(' | ')) }", REGLES)
         R.ok('%s · %s : axe-core sans défaut' % (lg, nom), not ax, ax[:3])
         z = await pg.evaluate(ZONES)
@@ -72,6 +79,7 @@ async def langue(p, lg, ecrans):
             ax = ax or fr
         if ax or z:
             await pg.screenshot(path=os.path.join(SORTIE, 'acces_%s_%s.png' % (lg, nom.replace(' ', '_').replace('’', '').replace('·', ''))))
+        await pg.evaluate(REPRISE)
         if nom not in ('jeu', 'déco', 'déco, table choisie', 'scène et choix'):
             await D("closeModal(); 1")
     await b.close()
