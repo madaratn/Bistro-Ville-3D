@@ -1,7 +1,11 @@
 /* ===== v0.56 : prologue en vraie 3D — le grand bistrot d'Odette simulé pour de bon, puis son déclin ===== */
 let cine=null;
 const cineEase=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-function cineWorldReset(){ custs=[]; orders=[]; trash=[]; items=[]; floaters=[]; dirty.clear(); stoveBusy.clear(); cleaning.clear(); if(typeof moms!=='undefined') moms=[]; picked=null; rush=null; }
+function cineWorldReset(){ custs=[]; orders=[]; trash=[]; items=[]; floaters=[]; dirty.clear(); stoveBusy.clear(); cleaning.clear(); if(typeof moms!=='undefined') moms=[]; picked=null; rush=null;
+ // v0.99.27 : rien du grand bistrot d'autrefois ne reste dans la vraie partie. Ses commandes de boissons restaient,
+ // et juste après la première scène le serveur les portait une à une à des tables vides, en allers-retours sans fin.
+ drinkOrders=[]; barBusy.clear(); fridgeOpen.clear(); dishStack.clear(); freeSince.clear();
+ try{ incClear(); }catch(e){} try{ city.walkers=city.walkers.filter(w=>w.end!=='resto'); }catch(e){} }
 function cineGolden(){
  const g=newState(); state=g; g.name='Chez Odette'; g.size=14; g.level=12; g.coins=50000; g.tuto=true; g.prolog=1; g.open=true; g.sound=false; g.sat=96; g.music=false; g.floor=9; g.wall=9; g.ownF=[0,9]; g.ownW=[0,9];
  g.story={v:2,ch:0,step:0,seen:0,base:{},pages:0,started:1}; g.menu=['salade','pizza','burger','steak','crepe','tarte','omelette','pates'];

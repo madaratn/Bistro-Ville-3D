@@ -16,6 +16,7 @@ DEBUG = os.path.join(SORTIE, 'jeu_debug.html')
 TESTS = [
     # (nom, commande, long ?)
     ('démarrage', [PY, 't_demarrage.py'], False),
+    ('prologue en 3D', [PY, 't_prologue.py'], False),
     ('jeu publié', [PY, 't_publie.py'], False),
     ('langues', [PY, 't_langues.py'], False),
     ('accessibilité', [PY, 't_acces.py'], False),
