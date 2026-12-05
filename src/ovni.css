@@ -1,0 +1,18 @@
+/* v0.99.28 : la soucoupe volante (src/ovni.js) */
+#evb.ov .ovP{display:grid;place-items:center;background:#eaffef;color:#1f5e33}
+#evb.ov .ovP svg{width:32px;height:32px}
+#evb.ov em{display:block;font-style:normal;font-weight:800;font-size:14px;color:#1f6e35;filter:none;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:3px}
+#evb.ov em.urg{color:#b3261e;animation:ovUrg .8s ease-in-out infinite}
+@keyframes ovUrg{50%{transform:scale(1.07)}}
+#evb.ov.mini .ovP{display:none}
+.ovPor{display:grid;place-items:center;border-color:#2a9a4b;background:#eaffef;color:#1f5e33}
+.ovPor svg{width:50px;height:50px}
+#ovW{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-weight:800;font-size:19px;color:#eafff0;background:radial-gradient(circle at 50% 45%,rgba(18,48,30,.78),rgba(4,12,8,.96))}
+#ovW.on{display:flex;animation:ovWin .45s ease-out both}
+#ovW i{display:block;width:72px;height:72px;color:#eafff0;animation:ovSpin .9s linear infinite reverse}
+#ovW i svg{width:100%;height:100%}
+@keyframes ovSpin{to{transform:rotate(360deg)}}
+@keyframes ovWin{from{opacity:0;transform:scale(1.1)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ #ovW i,#evb.ov em.urg{animation:none} }
+body.rm #ovW i,body.rm #evb.ov em.urg{animation:none}
+.mom.photo{background:linear-gradient(180deg,#8ff0a8,#23853f)}

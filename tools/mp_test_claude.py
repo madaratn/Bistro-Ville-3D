@@ -32,7 +32,7 @@ async def main():
       for name in ['A','B']:
         ctx=await b.new_context(viewport={'width':360,'height':684},has_touch=True,is_mobile=True); pg=await ctx.new_page()
         await pg.add_init_script(MOCK%(json.dumps(URL),json.dumps('secret-de-test-pour-'+name+'-0123456789')))
-        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); sessionStorage.setItem('x','1'); }"%json.dumps(sv))
+        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bistroville_v2',%s); sessionStorage.setItem('x','1'); }"%json.dumps(sv))
         pg.on('pageerror',lambda e,n=name:errs.append(n+': '+str(e)[:200])); pg.on('console',lambda m,n=name: errs.append(n+' C:'+m.text[:160]) if m.type=='error' and 'net::' not in m.text and '403' not in m.text else None)
         await pg.goto('file://'+GAME,wait_until='commit',timeout=120000); P[name]=pg
       for _pg in P.values(): await _pg.wait_for_function("()=>document.readyState==='complete'&&!document.getElementById('splash')",timeout=150000)   # le jeu est prêt

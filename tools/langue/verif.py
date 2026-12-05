@@ -149,7 +149,7 @@ async def fetes_dans_le_jeu(p, sv):
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         ctx = await b.new_context(viewport={'width': 360, 'height': 684}, has_touch=True, is_mobile=True)
         pg = await ctx.new_page()
-        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); localStorage.setItem(%s,%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), json.dumps(cle), json.dumps(d), LS_LANGUE))
+        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bistroville_v2',%s); localStorage.setItem(%s,%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), json.dumps(cle), json.dumps(d), LS_LANGUE))
         await pg.goto('file://' + DBG, wait_until='commit', timeout=120000); await pg.wait_for_function(PRET, timeout=150000); await pg.wait_for_timeout(500)
         D = lambda js: pg.evaluate("c=>window.__dbg('('+c+')()')", js)
         for t, src in await D(JS_FETE):
@@ -164,7 +164,7 @@ async def dans_le_jeu(statiques):
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         ctx = await b.new_context(viewport={'width': 360, 'height': 684}, has_touch=True, is_mobile=True)
         pg = await ctx.new_page()
-        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bistroville_v2',%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), LS_LANGUE))
+        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bistroville_v2',%s); %s sessionStorage.setItem('x','1'); }" % (json.dumps(sv), LS_LANGUE))
         await pg.goto('file://' + DBG, wait_until='commit', timeout=120000); await pg.wait_for_function(PRET, timeout=150000); await pg.wait_for_timeout(500)
         D = lambda js, arg=None: pg.evaluate("([c,a])=>window.__dbg('('+c+')('+JSON.stringify(a)+')')", [js, arg])
         res = {'code': await D(JS_STATIQUE, statiques), 'fenetres': await D(JS_FENETRES), 'histoire': await D(JS_HISTOIRE)}

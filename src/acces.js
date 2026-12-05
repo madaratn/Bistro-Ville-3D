@@ -5,7 +5,7 @@ const ACC_SYM={'✕':'Fermer','×':'Fermer','↻':'Pivoter','‹':'Précédent',
 const ACC_E={desel:'Désélectionner',cancel:'Annuler',prot:'Pivoter'};   // data-e (mode déco)
 const ACC_A={fire:'Renvoyer'};                                          // data-a
 const ACC_ID={pSet:'Réglages',mx:'Fermer'};
-const ACC_MOM={tip:'Ramasser le pourboire',calm:'Rassurer le client',cook:'Accélérer le plat en cuisine',cake:'Offrir le gâteau',fuse:'Rétablir le courant'};   // bulles à toucher en salle
+const ACC_MOM={tip:'Ramasser le pourboire',calm:'Rassurer le client',cook:'Accélérer le plat en cuisine',cake:'Offrir le gâteau',fuse:'Rétablir le courant',photo:'Encaisser la photo'};   // bulles à toucher en salle
 function accT(s){ try{ if(LANG!=='fr'){ const r=lgTr(s); if(r) return r; } }catch(e){} return s; }
 function accNom(b){
  if(b.hasAttribute('aria-label')) return;

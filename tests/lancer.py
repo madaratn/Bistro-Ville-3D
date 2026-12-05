@@ -24,6 +24,7 @@ TESTS = [
     ('rappels et photo', [PY, 't_partage.py'], False),
     ('sauvegarde Google', [PY, 't_sauvegarde.py'], False),
     ('fêtes', [PY, 't_fetes.py'], False),
+    ('soucoupe volante', [PY, 't_ovni.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),
     ('partie accélérée', [PY, 't_partie.py'], True),
     ('multijoueur', [PY, os.path.join(RACINE, 'tools', 'mp_test.py'), DEBUG, os.path.join(PARTIES, 'ancienne.json')], True),

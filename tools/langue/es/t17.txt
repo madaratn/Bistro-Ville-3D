@@ -1,0 +1,36 @@
+# lot 20 : la soucoupe volante (version 0.99.28)
+4085|¡Un platillo volante!
+4086|Aterriza delante del bistró…
+4087|El reto de los extraterrestres
+4088|Falta # moneda
+4089|Faltan # monedas
+4090|Gana # monedas en # minutos
+4091|Mensaje del espacio
+4092|Un extraterrestre
+4093|«¡Terrícolas! Nuestra nave tiene hambre de sus monedas. Ganen # en # minutos. Si no, haremos retroceder el tiempo y su día volverá a empezar desde el principio.»
+4094|Los curiosos se agolpan para fotografiar el platillo: toca sus burbujas para cobrar y mantén el comedor en marcha.
+4095|Aceptar el reto
+4096|¡Empieza el reto! Durante # minutos, el tiempo sigue a velocidad normal.
+4097|Empieza el reto: ¡llegan los curiosos!
+4098|Cobrar la foto
+4099|¡Rápido, terrícolas!
+4100|Tic tac…
+4101|¡Bip bip!
+4102|¡Más monedas!
+4103|Ñam…
+4104|«¡Bravo, terrícolas! El mejor bistró de la galaxia. Volveremos.»
+4105|+# XP, +# de energía
+4106|¡Demasiado tarde, terrícolas!
+4107|«# moneda de #… ¡Hacemos retroceder el tiempo!»
+4108|«# monedas de #… ¡Hacemos retroceder el tiempo!»
+4109|El día # vuelve a empezar desde el principio: todo lo que ha pasado hoy se borra.
+4110|Retroceder en el tiempo
+4111|Los extraterrestres hacen retroceder el tiempo…
+4112|El día vuelve a empezar
+4113|De vuelta a la mañana del día #. El platillo se ha ido y no volverá hoy.
+4114|El platillo se marcha refunfuñando. Uf, no ha podido hacer retroceder el tiempo.
+4115|Encuentro en la tercera fase
+4116|Superar el reto de un platillo volante
+4117|Una luz extraña sobre el bistró…
+4118|Una luz extraña en el cielo
+4119|Unos vecinos juran haber visto un platillo volante sobre el barrio. Si aterriza delante del bistró, mantén la calma: dicen que les encantan los retos…

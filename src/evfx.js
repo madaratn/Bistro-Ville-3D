@@ -43,6 +43,7 @@ function evFxStart(k,E){ evFx={k,E,t:0,objs:[],acts:[]}; const F=evFx; evSplash(
   const r=mesh(new THREE.RingGeometry(.3,.4,28),new THREE.MeshBasicMaterial({color:'#b388ff',transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false}),0,.03,0,false); r.rotation.x=-Math.PI/2; add3(r); F.ring=r; }
  else if(k==='panne'){ F.sp=[KR.x0+KR.w-.5,KR.y0+.4]; F.cd=[]; for(const f of state.furn) if(kindOf(f)==='table'){ const g=new THREE.Group(); g.add(mesh(CY(.025,.025,.09,8),evM('#fff6e0'),0,.045,0)); g.add(mesh(SP(.02,6,5),evM('#ffd23f',{emissive:'#ff9a20',emissiveIntensity:3}),0,.11,0,false)); const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:'#ffb347',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); sp.position.y=.14; sp.scale.setScalar(1.5); g.add(sp); g.position.set(f.x+.5,.78,f.y+.5); g.userData.sp=sp; g.userData.ph=Math.random()*6; add3(g); F.cd.push(g); } }
  else if(k==='hygiene'){ const a=evActor({skin:'#e8c4a0',hair:'#3a3a3a',body:'#ffffff',pants:'#2f3a4a',gl:true,hat:null,skirt:false},DX-10,S+1,evClip); F.acts.push(a); F.ins=a; evWait(a,Math.max(0,E.T-9)); evGo(a,[[DX-1,S+1]],1.15); evWait(a,.1,q=>{ q.rotT=Math.PI/2; }); F.rings=[]; }
+ else if(k==='ovni'){ ovniFxStart(F); }
  else if(k==='rosa'){ const a=evActor({skin:'#d9a67c',hair:'#6b3f22',body:'#4f9a54',pants:'#6b4a33',skirt:true,gl:false,hat:null},DX+9,S+1,()=>{ const g=evHat('#e8c36a',.24)(); g.add(evBarrow()); return g; }); F.acts.push(a); F.solo=1;
   evGo(a,[[DX+1,S+1]],2.6); evWait(a,1,q=>{ q.rotT=Math.PI; q.hop=.5; sparkle(q.fx,q.fy,6,'#7bd66c'); }); evWait(a,14); evGo(a,[[DX+10,S+1]],1.4); }
 }
@@ -60,6 +61,7 @@ function evFxTick(dt){ const T=performance.now()/1000;
  if(!F.solo&&!F.out&&ev!==F.E) evFxOut();
  F.t+=dt; if(F.out) F.ot+=dt;
  for(const a of F.acts) if(!a.dead) evActTick(a,dt);
+ if(F.k==='ovni') return ovniFxTick(F,dt,T);
  if(F.k==='car'){ const b=F.bus; if(!F.out){ if(F.bx<F.stop){ F.bx=Math.min(F.stop,F.bx+Math.max(1.2,Math.min(6,(F.stop-F.bx)*1.6))*dt); if(F.bx>=F.stop){ sfx('pop'); F.arr=1; } } else { b.position.y=Math.sin(T*9)*.004; if(Math.random()<dt*2.2) spawnPart(GLOW,'#ffffff',F.bx+rnd(-1.3,1.3),.85,S+2.1,0,0,0,.22,.7,0,true); } }
    else if(F.ot>2.6){ F.bx+=Math.min(6,1+(F.ot-2.6)*3)*dt; if(Math.random()<dt*8) spawnPart(GLOW,'#cfcfcf',F.bx-1.7,.25,S+2.55,-.4,.2,0,.9,.2,2.5,false); }
    b.position.x=F.bx; b.userData.door.visible=!(F.arr&&!(F.out&&F.ot>2.2)); if(F.out&&F.bx>S+26) return evFxEnd(); return; }

@@ -10,7 +10,7 @@ def readt(files):
       n,v=ln.split('|',1); n=int(n); assert n not in tr,(f,n); tr[n]=v
   return tr,extra
 D={}
-for keysf,files in [('all.json',['t1.txt','t2.txt','t3.txt','t4.txt']),('play_tpl.json',['t5.txt'])]+[(f'k{n}.json',[f't{n}.txt']) for n in range(6,20) if __import__('os').path.exists(f'k{n}.json')]:
+for keysf,files in [('all.json',['t1.txt','t2.txt','t3.txt','t4.txt']),('play_tpl.json',['t5.txt'])]+[(f'k{n}.json',[f't{n}.txt']) for n in range(6,40) if __import__('os').path.exists(f'k{n}.json')]:
   K=json.load(open(keysf)); K=[k[0] if isinstance(k,list) else k for k in K]
   tr,extra=readt(files)
   miss=[i for i in range(len(K)) if i not in tr]; assert not miss,(keysf,miss[:10])

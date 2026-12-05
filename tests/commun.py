@@ -74,10 +74,13 @@ def dates_des_fetes():
     return res
 
 
-def init_partie(sv=None, extra='', leger=True, calme=True):
+def init_partie(sv=None, extra='', leger=True, calme=True, ovni=False):
     """Script lancé avant la page : vide le stockage une seule fois, puis installe la partie donnée.
-    calme : le jeu fait comme si on était le 15 septembre (aucune fête, pas de Noël)."""
+    calme : le jeu fait comme si on était le 15 septembre (aucune fête, pas de Noël).
+    ovni : la soucoupe volante peut passer (sinon elle reste au loin : un défi raté rechargerait la page en plein test)."""
     s = "if(!sessionStorage.getItem('x')){ localStorage.clear(); "
+    if not ovni:
+        s += "localStorage.setItem('bv_ovni_off','1'); "
     if leger:
         s += "localStorage.setItem('bv_lite','1'); "
     if calme:

@@ -9,7 +9,7 @@ const EVS={
  panne:{n:'Panne de courant !',t:'La cuisine tourne au ralenti. Touche l’éclair pour remettre le disjoncteur.',d:45,c:'#f2a81d',w:2},
  hygiene:{n:'Contrôle d’hygiène dans 25 secondes',t:'L’inspecteur arrive. Ramasse les déchets : deux au maximum, sinon c’est l’amende.',d:25,c:'#27a05c',w:2},
  rosa:{n:'Rosa passe avec sa brouette',t:'',d:0,c:'#4f9a54',w:2,who:'r'}};
-function evPick(){ const ks=Object.keys(EVS).filter(k=>k!==(state.evLast||'')&&(k!=='hygiene'||trash.length>0||Math.random()<.5)&&(k!=='anniv'||custs.some(c=>c.st==='eat'||c.st==='wait'||c.st==='menu'))); let tot=ks.reduce((s,k)=>s+EVS[k].w,0), r=Math.random()*tot; for(const k of ks){ r-=EVS[k].w; if(r<=0) return k; } return ks[0]; }
+function evPick(){ const ks=Object.keys(EVS).filter(k=>k!=='ovni'&&k!==(state.evLast||'')&&(k!=='hygiene'||trash.length>0||Math.random()<.5)&&(k!=='anniv'||custs.some(c=>c.st==='eat'||c.st==='wait'||c.st==='menu'))); let tot=ks.reduce((s,k)=>s+EVS[k].w,0), r=Math.random()*tot; for(const k of ks){ r-=EVS[k].w; if(r<=0) return k; } return ks[0]; }
 function evStart(k){ const E=EVS[k]; state.evLast=k; const d=dayOf(); d.ev=(d.ev||0)+1; ev={k,t:E.d,T:E.d,sat:[],n:0}; sfx('level');
  if(k==='car'){ ev.sp=5; }
  else if(k==='anniv'){ const c=custs.find(c=>c.st==='eat')||custs.find(c=>c.st==='wait'||c.st==='menu'); if(c){ ev.m=momAdd('cake',c.fx+.5,1.35,c.fy+.5,E.d,{c}); } else { ev=null; return; } }
@@ -22,17 +22,20 @@ function evEnd(why){ const E=ev; if(!E) return; ev=null; document.body.classList
   else { state.sat=Math.max(0,state.sat-3); calcRating(); toast(n<2?'Mme Fourchette repart sans avoir vu grand-chose. Elle reviendra.':'Mme Fourchette fait la moue : « Peut mieux faire. » La note baisse un peu.'); } }
  else if(E.k==='hygiene'){ if(trash.length<=2){ earn(40); state.sat=Math.min(100,state.sat+3); calcRating(); rewardShow({chest:false,title:'Contrôle réussi',sub:'Salle impeccable. L’inspecteur te félicite.',items:[{coin:1,n:'+40 pièces'},{xp:1,n:'Note en hausse'}]}); } else { state.coins-=30; sfx('bad'); toast('L’inspecteur compte '+trash.length+' déchets : 30 pièces d’amende.'); } }
  else if(E.k==='panne'&&why!=='fix') toast('Le courant est revenu tout seul.');
+ else if(E.k==='ovni'){ try{ ovniEnd(E,why); }catch(e){ console.warn(e); } }
  else if(E.k==='car') toast(!E.n?'Le car repart : les touristes n’ont pas eu le temps de passer à table.':E.n===1?'Le car repart. Les touristes ont laissé 1 pourboire doublé.':'Le car repart. Les touristes ont laissé '+E.n+' pourboires doublés.');
  const b=$('#evb'); if(b) b.classList.add('hide'); hud(); }
 function evBanner(){ let b=$('#evb'); if(!b){ b=document.createElement('div'); b.id='evb'; document.body.appendChild(b); } const E=EVS[ev.k];
  b.className=''; b.style.setProperty('--ec',E.c); b.innerHTML=`${E.who?`<span class="evP"><img src="${foodThumbs['who:'+E.who]||''}" alt=""></span>`:''}<div><b>${E.n}</b><span>${E.t}</span><i class="evBar"><u></u></i></div>`; }
 function evTick(dt){ if(warming||cine||mode!=='play'||!state.tuto) return;
- if(ev){ ev.t-=dt; if(ev.k==='car'&&ev.sp>0&&ev.t<ev.T-(5-ev.sp)*6){ ev.sp--; spawnT=0; }
+ if(ev){ if(ev.k==='ovni'){ ovniTick(dt); return; } ev.t-=dt; if(ev.k==='car'&&ev.sp>0&&ev.t<ev.T-(5-ev.sp)*6){ ev.sp--; spawnT=0; }
   if((ev.k==='anniv'||ev.k==='panne')&&ev.m&&!moms.includes(ev.m)&&ev.t>0){ return evEnd('gone'); }
   const u=document.querySelector('#evb .evBar u'); if(u) u.style.width=Math.max(0,100*ev.t/ev.T)+'%'; if(ev.t<=0) evEnd('time'); return; }
+ if(ovniSched(dt)) return;
  if(!isOpen()||rush||visit.on||ui.panel||tutS) return; evT-=dt; if(evT>0) return; evT=300+Math.random()*240; const d=dayOf(); if((d.ev||0)>=5||custs.length<2) { evT=60; return; } evStart(evPick()); }
 function evMeal(c,d,price,sat){ if(ev&&ev.k==='critique') ev.sat.push(sat); if(ev&&ev.k==='car'&&sat>55) ev.n++; regMeal(c,d,price,sat); }
-function evMom(m,gx,gy){ if(m.k==='cake'){ if(state.coins<15){ toast('Il faut 15 pièces pour offrir le gâteau.'); moms.push(m); m.t=Math.max(m.t,4); return true; } state.coins-=15; const tip=40+Math.round(Math.random()*20); earn(tip); state.sat=Math.min(100,state.sat+2); for(const k of custs) if(m.c&&(k===m.c||(k.grp&&k.grp===m.c.grp))){ k.pat=100; k.mood='happy'; k.hop=.5; } floatAt(gx,gy,'Joyeux anniversaire ! +'+tip,null,true); sparkle(gx,gy,10,'#ff9ec4'); sfx('level'); if(ev&&ev.m===m){ ev.m=null; evEnd('fix'); } return true; }
+function evMom(m,gx,gy){ if(m.k==='photo') return ovniPhoto(m,gx,gy);
+ if(m.k==='cake'){ if(state.coins<15){ toast('Il faut 15 pièces pour offrir le gâteau.'); moms.push(m); m.t=Math.max(m.t,4); return true; } state.coins-=15; const tip=40+Math.round(Math.random()*20); earn(tip); state.sat=Math.min(100,state.sat+2); for(const k of custs) if(m.c&&(k===m.c||(k.grp&&k.grp===m.c.grp))){ k.pat=100; k.mood='happy'; k.hop=.5; } floatAt(gx,gy,'Joyeux anniversaire ! +'+tip,null,true); sparkle(gx,gy,10,'#ff9ec4'); sfx('level'); if(ev&&ev.m===m){ ev.m=null; evEnd('fix'); } return true; }
  if(m.k==='fuse'){ floatAt(gx,gy,'Courant rétabli !','#e0a02a'); sparkle(gx,gy,8,'#ffd23f'); sfx('level'); addXP(3); if(ev&&ev.m===m){ ev.m=null; evEnd('fix'); } return true; }
  return false; }
 // ===================== LES HABITUÉS =====================
