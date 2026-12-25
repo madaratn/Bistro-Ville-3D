@@ -1,0 +1,3 @@
+# lot 21 : la langue suit le téléphone (version 0.99.29)
+4120|El juego habla tu idioma
+4121|Chez Odette ahora sigue el idioma de tu teléfono. Para cambiarlo: Ajustes → Juego → Idioma. Tu elección se guarda con tu partida.

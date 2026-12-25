@@ -3,10 +3,18 @@
    Réglages → Jeu → Langue. Hors du français, les textes affichés sont traduits à la volée (dictionnaire
    de phrases exactes + quelques modèles pour les nombres) : src/langue_en.js, src/langue_es.js.
    ========================================================= */
-// la langue choisie dans les réglages ; à défaut, dans l'appli Android, celle du téléphone (français, espagnol, sinon anglais)
+// la langue choisie dans les réglages ; à défaut, celle du téléphone ou du navigateur (français, espagnol, sinon anglais).
+// Le choix est gardé deux fois : à part (bv_lang) et dans la partie (state.lang), qui voyage avec la sauvegarde en ligne.
+// Dans l'appli Claude, le stockage du navigateur peut repartir de zéro : le choix seul s'y perdait, et le jeu revenait au français.
 const LANGS=['fr','en','es'];
-const LANG=(()=>{ try{ const v=localStorage.getItem('bv_lang'); if(LANGS.includes(v)) return v;
- if(typeof APP_CAP!=='undefined'&&APP_CAP){ const n=String(navigator.language||'fr').toLowerCase(); return n.startsWith('fr')?'fr':n.startsWith('es')?'es':'en'; } }catch(e){} return 'fr'; })();
+const LG_CHOIX=(()=>{ try{ const v=localStorage.getItem('bv_lang'); if(LANGS.includes(v)) return v; }catch(e){}
+ try{ const o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(o&&LANGS.includes(o.lang)) return o.lang; }catch(e){}
+ return ''; })();
+const lgAppareil=()=>{ try{ const n=String(navigator.language||(navigator.languages&&navigator.languages[0])||'fr').toLowerCase(); return n.startsWith('fr')?'fr':n.startsWith('es')?'es':'en'; }catch(e){ return 'fr'; } };
+// sur le web, sous un robot de test (navigator.webdriver), le français reste la langue par défaut, sauf pour le test qui vérifie celle du navigateur (bv_lang_auto)
+const LANG=LG_CHOIX||((()=>{ try{ return !!navigator.webdriver&&!(typeof APP_CAP!=='undefined'&&APP_CAP)&&!localStorage.getItem('bv_lang_auto'); }catch(e){ return false; } })()?'fr':lgAppareil());
+// une fois la partie chargée, les deux copies du choix se complètent (choix fait avant cette version, ou partie reprise en ligne)
+if(LG_CHOIX){ const t=setInterval(()=>{ try{ if(!state) return; clearInterval(t); if(state.lang!==LG_CHOIX){ state.lang=LG_CHOIX; save(); } localStorage.setItem('bv_lang',LG_CHOIX); }catch(e){} },700); }
 // la langue du dictionnaire : celle du joueur ; en français, celle que contrôle le garde-fou (tools/langue/verif.py), l'anglais par défaut
 const LG_T=LANG!=='fr'?LANG:(()=>{ try{ const v=localStorage.getItem('bv_lgcheck'); if(v==='en'||v==='es') return v; }catch(e){} return 'en'; })();
 const lgN=s=>String(s).replace(/[  ]/g,' ').replace(/’/g,"'").replace(/\s+/g,' ').trim();
@@ -136,6 +144,20 @@ function lgTr(s){ if(LANG==='fr'||!s) return null;
  if(r===null) return null; const lead=s.match(/^\s*/)[0], tail=s.match(/\s*$/)[0]; return lead+r+tail; }
 // quelques mots changent de sens selon l'endroit : l'onglet « Partie » des réglages (sauvegarde, nouvelle partie)
 const EN_TABV=LG_T==='es'?{}:{partie:'Progress'};   // en espagnol, « Juego » et « Partida » se distinguent d'eux-mêmes
+// les écrits du décor 3D (ardoises, panneaux, affiches, tapis) sont dessinés dans des images : la traduction de la page ne les voit pas.
+// Les dessins passent leurs textes par lgW : les mots propres au décor sont ici, le reste vient du dictionnaire (noms des boutiques…).
+const LG_MONDE={
+ en:{'MENU':'MENU','Plat':'Dish','du jour':'of the day','Soupe maison':'Homemade soup','Quiche':'Quiche','Tarte fine':'Thin tart','CUISINE':'KITCHEN','COMMANDES':'ORDERS','en cours':'in progress','Aucune commande':'No orders','• BISTROT •':'• BISTRO •','depuis 1952':'since 1952',
+  'DIPLÔME':'DIPLOMA','de cuisine':'in cooking','d’apprenti cuisinier':'apprentice cook','TROIS ÉTOILES':'THREE STARS','LÉGENDE':'LEGEND','LE BISTROT':'THE BISTRO','ce soir':'tonight','maison':'homemade','LES SOMMETS':'THE PEAKS','MARCHÉ':'MARKET','tous les dimanches':'every Sunday',
+  'VINS':'WINES','CAFÉ · LIQUEURS':'COFFEE · LIQUEURS','Casse-croûte à toute heure':'Snacks all day long','BEAU':'FAIR','PLUIE':'RAIN','VARIABLE':'CHANGE','JUILLET':'JULY','Bal du quartier':'Street party','Bon':'Bon','appétit':'appétit','BONJOUR':'HELLO','CIEL':'SKY','TERRE':'EARTH',
+  'BILLETS':'TICKETS','CINÉMA LUMIÈRE':'LUMIÈRE CINEMA','LE BELMONT':'THE BELMONT','Galerie Soleil':'Soleil Gallery'},
+ es:{'MENU':'MENÚ','Plat':'Plato','du jour':'del día','Soupe maison':'Sopa casera','Quiche':'Quiche','Tarte fine':'Tarta fina','CUISINE':'COCINA','COMMANDES':'COMANDAS','en cours':'en curso','Aucune commande':'Ninguna comanda','• BISTROT •':'• BISTRÓ •','depuis 1952':'desde 1952',
+  'DIPLÔME':'DIPLOMA','de cuisine':'de cocina','d’apprenti cuisinier':'de aprendiz de cocina','TROIS ÉTOILES':'TRES ESTRELLAS','LÉGENDE':'LEYENDA','LE BISTROT':'EL BISTRÓ','ce soir':'esta noche','maison':'caseras','LES SOMMETS':'LAS CUMBRES','MARCHÉ':'MERCADO','tous les dimanches':'todos los domingos',
+  'VINS':'VINOS','CAFÉ · LIQUEURS':'CAFÉ · LICORES','Casse-croûte à toute heure':'Tentempiés a todas horas','BEAU':'BUENO','PLUIE':'LLUVIA','VARIABLE':'VARIABLE','JUILLET':'JULIO','Bal du quartier':'Baile del barrio','Bon':'Buen','appétit':'provecho','BONJOUR':'HOLA','CIEL':'CIELO','TERRE':'TIERRA',
+  'BILLETS':'ENTRADAS','CINÉMA LUMIÈRE':'CINE LUMIÈRE','LE BELMONT':'EL BELMONT','Galerie Soleil':'Galería Soleil'}};
+// la langue du joueur, lisible de partout (même avant que ce fichier ne soit exécuté : alors le français)
+function lgL(){ try{ return LANG; }catch(e){ return 'fr'; } }
+function lgW(s){ try{ if(LANG==='fr'||!s) return s; const t=LG_MONDE[LANG]; if(t&&Object.prototype.hasOwnProperty.call(t,s)) return t[s]; const r=lgTr(s); return r===null?s:r; }catch(e){ return s; } }
 function lgCtx(x){ const p=x.parentElement; if(p&&p.dataset&&p.dataset.a==='tab'&&EN_TABV[p.dataset.v]&&LANG!=='fr') return EN_TABV[p.dataset.v]; return null; }
 function lgNode(n){ if(n.nodeType===3){ if(n.parentElement&&n.parentElement.closest('[translate="no"]')) return; const c=lgCtx(n); if(c){ if(n.nodeValue!==c) n.nodeValue=c; return; } const r=lgTr(n.nodeValue); if(r!==null&&r!==n.nodeValue) n.nodeValue=r; return; }
  if(n.nodeType!==1||n.closest&&n.closest('script,style,svg,[translate="no"]')) return;
@@ -162,5 +184,5 @@ if(LANG!=='fr'){ const LG_DEAR=LANG==='es'?['mi niño','mi niña']:['my dear','m
 function langHTML(){ const B=(v,l)=>`<button class="b${LANG===v?'':' alt'}" data-a="lang" data-v="${v}" translate="no">${l}</button>`;
  const sub={fr:'Tout le jeu, histoire comprise, existe en anglais et en espagnol. Une coquille ? Dis-le dans « Ton avis ».',en:'The whole game, story included, is in English. Spotted a mistake? Tell us in “Your feedback”.',es:'Todo el juego, historia incluida, está en español. ¿Has visto un error? Dínoslo en «Tu opinión».'}[LANG];
  return `<h3 translate="no">Langue · Language · Idioma</h3><div class="avB">${B('fr','Français')}${B('en','English')}${B('es','Español')}</div><p class="sub" translate="no">${sub}</p>`; }
-ACT.lang=v=>{ if(!LANGS.includes(v)) return; try{ localStorage.setItem('bv_lang',v); save(); }catch(e){} location.reload(); };
+ACT.lang=v=>{ if(!LANGS.includes(v)) return; try{ if(state){ state.lang=v; save(); } }catch(e){} try{ localStorage.setItem('bv_lang',v); }catch(e){} location.reload(); };
 { const f=optGameHTML; optGameHTML=function(){ return langHTML()+f(); }; }

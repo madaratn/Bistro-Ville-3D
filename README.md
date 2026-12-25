@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.28
+# Chez Odette — prototype v0.99.29
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,14 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.29 : la langue choisie ne se perd plus
+- **Le problème** : dans l’appli Claude, le jeu choisi en anglais repassait en français quand on le rouvrait. Le choix n’était gardé que dans le stockage du navigateur, qui peut y repartir de zéro, et sur le web la langue par défaut était toujours le français, même sur un téléphone en anglais.
+- **La langue par défaut suit le téléphone ou le navigateur**, sur le web comme dans l’appli Android : français, espagnol, sinon anglais. Un choix fait dans Réglages → Jeu → Langue passe toujours avant.
+- **Le choix est gardé deux fois** : à part, comme avant, et dans la partie elle-même. Il suit donc la sauvegarde en ligne et la partie reprise depuis La Ville. Les choix faits avant cette version sont recopiés dans la partie au premier lancement. L’écran de chargement suit les mêmes règles.
+- **Les écrits du décor 3D sont traduits** : pancarte « OUVERT / FERMÉ », ardoises « Plat du jour » (rue, chevalet, mur), « CUISINE », écran des commandes, enseignes des boutiques, affiches, tapis, diplômes, banderole de l’avion. Ils sont dessinés dans des images, que la traduction de la page ne voit pas : ils passent maintenant par `lgW` (`src/langue.js`).
+- Un mot dans « Quoi de neuf ? » prévient le joueur dont le jeu change de langue tout seul (traduit en anglais et en espagnol, lot 21).
+- Sous un robot de test, le web garde le français par défaut (comme avant) ; `bv_lang_auto` lui fait suivre la langue du navigateur. `tests/t_langues.py` vérifie la langue du navigateur, le choix gardé quand le stockage est vidé, le passage à l’espagnol, l’écran de chargement et les écrits du décor en anglais et en espagnol.
 
 ### v0.99.28 : une soucoupe volante devant le bistrot
 - **Nouvel événement** (`src/ovni.js`, `src/ovni.css`) : une soucoupe volante descend du ciel et se pose devant le bistrot. Un extraterrestre en sort avec un défi : gagner une somme en 2 minutes, sinon il remonte le temps et la journée recommence depuis le début.

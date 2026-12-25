@@ -35,8 +35,12 @@
 </style>
 <div class="spBar"><i></i></div><div class="spTxt">Chargement…</div></div>
 <script>(function(){var s=document.getElementById('splash'),t=s&&s.querySelector('.spTxt'),done=false;
-// l'écran de chargement choisit sa langue comme le jeu (src/langue.js) : réglage du joueur, sinon langue du téléphone dans l'appli
-var L='fr';try{var v=localStorage.getItem('bv_lang');if(v==='en'||v==='fr'||v==='es')L=v;else{var C=window.Capacitor;if(C&&typeof C.getPlatform==='function'&&C.getPlatform()==='android'){var n=String(navigator.language||'fr').toLowerCase();L=n.indexOf('fr')===0?'fr':n.indexOf('es')===0?'es':'en';}}}catch(e){}
+// l'écran de chargement choisit sa langue comme le jeu (src/langue.js) : réglage du joueur (à part, ou gardé dans la partie),
+// sinon langue du téléphone ou du navigateur (sur le web, un robot de test reste en français, sauf bv_lang_auto)
+var L='fr';try{var ok=function(v){return v==='en'||v==='fr'||v==='es';};var v=localStorage.getItem('bv_lang');
+if(!ok(v)){try{var o=JSON.parse(localStorage.getItem('bistroville_v2')||'null');v=o&&o.lang;}catch(e){}}
+if(ok(v))L=v;else{var C=window.Capacitor,app=!!(C&&typeof C.getPlatform==='function'&&C.getPlatform()==='android');
+if(app||!navigator.webdriver||localStorage.getItem('bv_lang_auto')){var n=String(navigator.language||(navigator.languages&&navigator.languages[0])||'fr').toLowerCase();L=n.indexOf('fr')===0?'fr':n.indexOf('es')===0?'es':'en';}}}catch(e){}
 var T={fr:['Chargement…','Le jeu n\u2019arrive pas à démarrer sur cet appareil.','Chargement plus long que prévu…','Sur un appareil ancien, cela peut prendre jusqu\u2019à une minute.','erreur'],en:['Loading…','The game can\u2019t start on this device.','Loading is taking longer than expected…','On an older device, it can take up to a minute.','error'],es:['Cargando…','El juego no consigue arrancar en este dispositivo.','La carga está tardando más de lo previsto…','En un dispositivo antiguo, puede tardar hasta un minuto.','error']}[L];
 if(t)t.textContent=T[0];
 function msg(m){if(t&&document.getElementById('splash')){t.innerHTML=m;t.style.color='#ffd27a';t.style.padding='0 18px';t.style.lineHeight='1.4';}}

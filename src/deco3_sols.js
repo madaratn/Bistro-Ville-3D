@@ -13,7 +13,7 @@ const hsh=(a,b)=>{ const v=Math.sin(a*127.1+b*311.7)*43758.5453; return v-Math.f
 const dot=(x,X,Y,R,c)=>{ x.fillStyle=c; x.beginPath(); x.arc(X,Y,R,0,7); x.fill(); };
 const grad=(x,w,h,...st)=>{ const g=x.createLinearGradient(0,0,0,h); st.forEach((c,i)=>g.addColorStop(i/(st.length-1),c)); x.fillStyle=g; x.fillRect(0,0,w,h); };
 const hillF=(x,w,h,base,amp,f,ph,col)=>{ x.fillStyle=col; x.beginPath(); x.moveTo(0,h); for(let X=0;X<=w;X+=4) x.lineTo(X,base-amp*Math.sin(X/w*f+ph)); x.lineTo(w,h); x.fill(); };
-const tx=(x,t,X,Y,s,c,wt)=>{ x.fillStyle=c; x.font=(wt||700)+' '+s+'px '+FONT; x.textAlign='center'; x.textBaseline='middle'; x.fillText(t,X,Y); };
+const tx=(x,t,X,Y,s,c,wt)=>{ x.fillStyle=c; x.font=(wt||700)+' '+s+'px '+FONT; x.textAlign='center'; x.textBaseline='middle'; x.fillText(lgW(t),X,Y); };   // lgW : dans la langue du joueur
 
 /* ---------- sols : un motif est un carreau qui se répète ----------
    FCELL : les pièces d'un carreau (polygones en unités de carreau, débordant au besoin) et leur couleur (0 = a, 1 = b, -1 = au hasard).

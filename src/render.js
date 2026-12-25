@@ -162,7 +162,7 @@ function drawWalls(){
  // ardoise
  ctx.save(); const mp=iso(0,3); ctx.translate(mp[0],mp[1]-42); ctx.transform(1,-.5,0,1,0,0);
  ctx.fillStyle='#8b5a34'; rr(-31,-19,62,40,6); ctx.fill(); ctx.fillStyle=vg(-16,16,'#33423a','#26322c'); rr(-28,-16,56,34,4); ctx.fill();
- ctx.fillStyle='#fff'; ctx.font='600 8px '+FONT; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('MENU',0,-10);
+ ctx.fillStyle='#fff'; ctx.font='600 8px '+FONT; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(lgW('MENU'),0,-10);
  state.menu.slice(0,6).forEach((id,i)=>emo(DISHM[id].e,-17+(i%3)*17,2+Math.floor(i/3)*11,9));
  ctx.restore();
 }
