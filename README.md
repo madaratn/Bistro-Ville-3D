@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.29
+# Chez Odette — prototype v0.99.30
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,14 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.30 : rien ne bloque plus le personnel
+- **Le personnel passe partout** (`src/passage_patch.py`). Avant, seuls les tables, chaises, plantes, fleurs, lampes et poubelles se longeaient ; les objets de déco (tonneaux, piano, chevalet, palmier…) et les meubles de cuisine fermaient le passage.
+- **Il contourne quand le détour est court** : longer un obstacle coûte autant que 5 cases de plus, et l’enjamber autant que 9. Sinon, il passe quand même.
+- **Un quart de case lui suffit** : il longe l’obstacle au bord de la case, du côté où il y a le plus de place. Le passage se voit : il se met de profil, lève son plateau (ou son bac) au-dessus de la tête, serre les bras et ralentit.
+- **Un gros meuble de cuisine sans aucune place à côté** (comptoir, fourneau, évier…), il l’enjambe d’un saut, plateau toujours levé.
+- Les clients gardent leurs règles (ils se faufilent seulement entre tables, chaises et plantes), et le chef reste dans sa cuisine.
+- Nouveau test `tests/t_passage.py` : longer, contourner, enjamber, se faufiler entre deux tables, chef en cuisine, table derrière la déco, et une traversée complète (bord de case, pose, plateau, allure).
 
 ### v0.99.29 : la langue choisie ne se perd plus
 - **Le problème** : dans l’appli Claude, le jeu choisi en anglais repassait en français quand on le rouvrait. Le choix n’était gardé que dans le stockage du navigateur, qui peut y repartir de zéro, et sur le web la langue par défaut était toujours le français, même sur un téléphone en anglais.
@@ -48,7 +56,7 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 - Nouveau test `tests/t_prologue.py` : les machines de test ont peu de cœurs, le jeu y choisissait le mode léger (prologue en images), si bien que le prologue en 3D n’était jamais joué. Ce test force la 3D, lit le prologue jusqu’au bout, offre le café à M. Pinson et vérifie que le serveur attend les mains vides.
 
 ### v0.99.26 : tests automatiques, accessibilité
-- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 14 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
+- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 15 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, passages du personnel, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
 - **Tests sur GitHub** (`.github/workflows/tests.yml`) : à chaque envoi sur `main` qui touche le code, GitHub reconstruit le jeu et lance tous les tests et les deux garde-fous, sur deux machines en parallèle (une demi-heure environ) ; en cas d’échec, les captures d’écran sont jointes à l’exécution.
 - **Accessibilité** (`src/acces.css`, `src/acces.js`, contrôlée par `tests/t_acces.py` avec axe-core) : chaque bouton se touche dans un carré d’au moins 48 × 48 px (zone invisible autour des petits boutons, carte de la Ville comprise, quel que soit le zoom) ; petits textes, pastilles et badges assez contrastés (4,5:1 au moins) ; chaque bouton à icône a un nom lu par les lecteurs d’écran (Fermer, Réglages, Pivoter, gestes en salle…), dans la langue du jeu.
 - **Couleurs pour daltoniens** (Réglages → Confort) : la patience des clients (bulles, rail des bons, terrasse) va du bleu à l’orange au lieu du vert au rouge. La longueur de l’anneau dit toujours le temps qui reste, et chaque imprévu a son pictogramme.

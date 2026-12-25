@@ -136,6 +136,11 @@ function animCharC(a,o,dt,T){
   const sqz=a.path&&a.path[0]&&a.path[0].length>2||Math.abs(a.fx-a.x)>.05||Math.abs(a.fy-a.y)>.05&&a.y<S; const f=1-Math.exp(-dt/(free?(sqz?.12:.3):.09)), ox=o.vx, oz=o.vz; o.vx+=(tx-o.vx)*f; o.vz+=(tz-o.vz)*f;
   const sp=dt>0?Math.hypot(o.vx-ox,o.vz-oz)/dt:0; o.spd=(o.spd||0)+(sp-(o.spd||0))*Math.min(1,dt*10); o.wph=(o.wph||0)+o.spd*dt*6.4;
   o.ry=lerpAng(o.ry,free&&sp>.15?Math.atan2(o.vx-ox,o.vz-oz):(a.rot===undefined?(a.rotT??0):a.rot),Math.min(1,dt*(free?7:9))); }
+ // se faufiler (1), longer un obstacle (2), l'enjamber (3) : le personnel passe de profil, plateau levé (v0.99.30)
+ { const n0=a.path&&a.path[0]&&a.path[0].length>2?a.path[0]:null, inOb=a.y<S&&inRest(a.x,a.y)&&blocked(a.x,a.y);
+  const m=a.moving&&!a.seq&&k<.2?Math.max(n0?(n0[4]||1):0,inOb?(a.sqm||1):0):0;
+  o.sqm=m; o.sqK=(o.sqK||0)+((m>1&&a.s?1:m===1&&a.s?.5:0)-(o.sqK||0))*Math.min(1,dt*7);
+  if(m){ const ox=n0?n0[2]:a.fx-a.x, oy=n0?n0[3]:a.fy-a.y; o.sqR=Math.hypot(ox,oy)>.05?Math.atan2(ox,oy):o.ry; o.sqC=n0?[n0[0],n0[1]]:[a.x,a.y]; } }
  let px=o.vx+.5, pz=o.vz+.5;
  if(a.wspot) o.ox=a.wspot.ox;
  if(a.seatGeo){}
@@ -151,7 +156,8 @@ function animCharC(a,o,dt,T){
  if(a.hop>0){ a.hop-=dt; y+=Math.sin((1-a.hop/.5)*Math.PI)*.07; }
  if(a.scoot>.01) y+=a.scoot*.02;
  if(a.yOff) y+=a.yOff;
- o.root.position.set(px+o.sx,y,pz+o.sz); o.root.rotation.y=o.ry;
+ if(o.sqm===3&&o.sqC&&a.s){ const dc=Math.hypot(a.fx-o.sqC[0],a.fy-o.sqC[1]); y+=.95*Math.sqrt(Math.max(0,1-(dc/.85)**2)); }   // le saut par-dessus le comptoir (environ 0,9 de haut)
+ o.root.position.set(px+o.sx,y,pz+o.sz); o.root.rotation.y=(o.sqK||0)>.01?lerpAng(o.ry,o.sqR??o.ry,o.sqK*.9):o.ry;   // de profil le long de l'obstacle
  if(o.hd&&k>.01&&!a.seatGeo){ o.root.position.x+=Math.sin(o.ry)*.05*k; o.root.position.z+=Math.cos(o.ry)*.05*k; }      // assis : le dos ne traverse pas le dossier
  // ----- pose cible -----
  const seated=k>.5&&a.sitting, talking=a.talk&&a.sitting, laughing=a.grp&&a.grp.laugh>0&&a.sitting, still=!a.moving&&k<.3;
@@ -192,6 +198,7 @@ function animCharC(a,o,dt,T){
  if(a.s){
   const stK=job&&job.st?kindOf(job.st):null;
   if(a.carry||a.tub){ aL=aR=1.15; zL=zR=-.05; if(a.carry&&a.arr>0&&!a.moving){ lean=.25; aL=aR=1.0; } }
+  if((o.sqK||0)>.55){ const e=Math.min(1,(o.sqK-.55)/.45); if(a.carry||a.tub){ aL=aR=1.15+1.55*e; zL=zR=-.05; } else { aL=aR=.12; zL=zR=-.3*e; } lean-=.06*e; }   // on se fait mince : plateau au-dessus de la tête, bras serrés
   if(a.tab){ aL=1.15; aR=1.2+(a.tab===1?Math.max(0,Math.sin(T*7))*.18:0); zL=zR=-.1; pit=.3+Math.max(0,Math.sin(T*2.2))*.1; }
   if(still&&!a.carry&&!a.tab){
    if(job&&job.s==='work'){ pit=.3;
@@ -243,6 +250,8 @@ function animCharC(a,o,dt,T){
  o.smile.visible=!op; o.open.visible=op; o.smile.rotation.z=sad?0:Math.PI; o.smile.position.y=sad?.06:.085; o.open.scale.y=laughing?1.25:.8; }
  // objets
  o.tray.visible=!!a.carry; if(a.carry) setFood(o.tray,o.tsp,a.carry,.022);
+ { const e=Math.max(0,Math.min(1,((o.sqK||0)-.55)/.45)); if(o.trY===undefined){ o.trY=o.tray.position.y; o.trZ=o.tray.position.z; o.tbY=o.tub.position.y; o.tbZ=o.tub.position.z; }
+  o.tray.position.y=o.trY+.48*e; o.tray.position.z=o.trZ-.21*e; o.tub.position.y=o.tbY+.42*e; o.tub.position.z=o.tbZ-.19*e; }
  o.tub.visible=!!a.tub&&!a.carry&&!a.wipe; o.tubPl.visible=a.tub===2;
  o.tab.visible=a.tab===1; o.tpe.visible=a.tab===2;
  o.menuB.visible=a.st==='menu'&&a.sitting&&k>.6;
