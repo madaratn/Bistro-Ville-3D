@@ -8,3 +8,6 @@ RX(" if(!state.ac26){ state.ac26=1;",
    " if(!state.ov28){ state.ov28=1; if(loaded) NEWS.push(`<div class=\"row\"><div class=\"emo\">🛸</div><div class=\"info\"><div class=\"t\">Une drôle de lumière dans le ciel</div><div class=\"sub\">Des voisins jurent avoir vu une soucoupe volante au-dessus du quartier. Si elle se pose devant le bistrot, garde ton sang-froid : il paraît qu’ils aiment les défis…</div></div></div>`); }\n if(!state.ac26){ state.ac26=1;")
 # -- pendant la visite de la soucoupe, le temps reste en vitesse normale
 RX("const gameSpeed=()=>{ const s=state.speed|0;","const gameSpeed=()=>{ if(typeof ev!=='undefined'&&ev&&ev.k==='ovni') return 1; const s=state.speed|0;")
+# -- pendant le défi, les autres fenêtres attendent (l'offre de Rosa, un succès… cachaient les bulles des photos alors que le chrono tournait)
+RX("function nextModal(){ if(scOn) return;",
+   "function nextModal(){ if(scOn) return; if(modalQ.length&&typeof ev!=='undefined'&&ev&&ev.k==='ovni'&&ev.ph==='go'){ clearTimeout(nextModal._o); nextModal._o=setTimeout(nextModal,1500); return; }")

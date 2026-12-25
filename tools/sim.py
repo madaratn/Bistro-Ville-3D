@@ -5,7 +5,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking'])
     pg=await b.new_page(viewport={'width':300,'height':300})
-    await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); sessionStorage.setItem('x','1'); }")
+    await pg.add_init_script("if(window.name!=='bv_test'){ window.name='bv_test'; localStorage.clear(); localStorage.setItem('bv_lite','1'); }")
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
     D=lambda c: pg.evaluate("c=>window.__dbg(c)",c)
     await pg.goto('file://'+HTML); await pg.wait_for_timeout(7000)

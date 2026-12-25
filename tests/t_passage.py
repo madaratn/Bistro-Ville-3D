@@ -1,5 +1,6 @@
-# Le personnel passe partout (v0.99.30) : il contourne un obstacle quand le détour est court ; sinon il le longe au plus près
-# (un quart de case lui suffit), de profil et plateau levé, ou il enjambe un comptoir. Les clients gardent leurs règles,
+# Le personnel passe partout (v0.99.30), sans jamais sauter (v0.99.31) : il contourne un obstacle quand le détour est court ;
+# sinon il le longe au plus près (un quart de case lui suffit), de profil, plateau levé. Un gros meuble de cuisine sans place
+# à côté : il fait le tour, même loin, et ne s'y glisse que s'il n'y a aucun autre chemin. Les clients gardent leurs règles,
 # et le chef reste dans sa cuisine.
 import asyncio, json
 from playwright.async_api import async_playwright
@@ -26,16 +27,21 @@ async def main():
         await D("(%s)('barrel')" % RANGEE)
         s = json.loads(await D(CHEMIN % 's'))
         c = json.loads(await D(CHEMIN % 'd'))
-        R.ok('rangée de tonneaux : le serveur passe en longeant un tonneau', s and any(len(n) == 5 and n[4] == 2 and n[1] == 9 and abs(abs(n[2]) - .38) < .01 for n in s), s)
+        R.ok('rangée de tonneaux : le serveur passe en longeant un tonneau', s and any(len(n) == 5 and n[4] == 2 and n[1] == 9 and abs(abs(n[2]) - .47) < .01 for n in s), s)
         R.ok('rangée de tonneaux : les clients, eux, ne passent pas', c is None, c)
         # 2) un seul tonneau : le détour est court, on le contourne
         await D("(()=>{ state.furn=state.furn.filter(f=>!(f.y===9&&f.x!==6)); rebuildOcc(); return 1; })()")
         s = json.loads(await D(CHEMIN % 's'))
         R.ok('un seul tonneau : le serveur le contourne', s and all(len(n) == 2 for n in s) and len(s) <= 3, s)
-        # 3) une rangée de comptoirs : on l'enjambe
+        # 3) une rangée de comptoirs avec un passage tout au bout : il fait le tour, même loin
+        await D("(%s)('counter')" % RANGEE)
+        await D("(()=>{ state.furn=state.furn.filter(f=>!(f.y===9&&f.x===0)); rebuildOcc(); return 1; })()")
+        s = json.loads(await D(CHEMIN % 's'))
+        R.ok('rangée de comptoirs ouverte au bout : le serveur fait le tour', s and any(n[:2] == [0, 9] and len(n) == 2 for n in s) and not any(len(n) == 5 and n[4] >= 2 for n in s), s)
+        # … et d'un mur à l'autre, sans aucun autre chemin : il se glisse entre deux comptoirs (dernier recours), sans sauter
         await D("(%s)('counter')" % RANGEE)
         s = json.loads(await D(CHEMIN % 's'))
-        R.ok('rangée de comptoirs : le serveur l’enjambe', s and any(len(n) == 5 and n[4] == 3 for n in s), s)
+        R.ok('rangée de comptoirs fermée : il passe quand même, en longeant', s and any(len(n) == 5 and n[4] == 2 for n in s) and not any(len(n) == 5 and n[4] > 2 for n in s), s)
         # 4) entre deux tables : se faufiler (déjà possible) reste moins cher que longer le tonneau
         await D("""(()=>{ state.furn=state.furn.filter(f=>f.y!==9); for(let x=0;x<S;x++) state.furn.push({id:9000+x,t:x===5||x===7?'table':'barrel',x,y:9,r:0}); rebuildOcc(); return 1; })()""")
         s = json.loads(await D(CHEMIN % 's'))
@@ -55,15 +61,25 @@ async def main():
         t = json.loads(await D("""JSON.stringify((()=>{ window.__upd=update; update=function(){};
           const w=crew.find(c=>c.s.role==='waiter'); w.job=null; w.x=w.fx=5; w.y=w.fy=7; w.carry=DISHM.omelette.e; w.ghostT=999;
           w.path=bfs(5,7,(x,y)=>x===5&&y===11,false,'s'); const o=aObjs.get(w), T0=performance.now()/1000;
-          let k=0, bord=0, pose=0, plateau=0, lent=9, v0=0;
+          let k=0, bord=0, pose=0, plateau=0, mince=1, lent=9, v0=0, yLibre=0, yPasse=0;
           for(;k<600&&w.path.length;k++){ moveCore(w,.03); animCharC(w,o,.03,T0+k*.03);
             if(Math.round(w.fy)===9&&Math.abs(w.fy-9)<.2) bord=Math.max(bord,Math.abs(w.fx-5));
-            if(Math.round(w.fy)===9) { pose=Math.max(pose,o.sqK||0); plateau=Math.max(plateau,o.tray.position.y-o.trY); lent=Math.min(lent,w.v>0.2?w.v:9); }
-            else if(w.fy<8.3&&w.v>v0) v0=w.v; }
-          update=window.__upd; return {k,fin:[w.x,w.y],reste:w.path.length,bord:+bord.toFixed(2),pose:+pose.toFixed(2),plateau:+plateau.toFixed(2),lent:+lent.toFixed(2),v0:+v0.toFixed(2)}; })())"""))
+            if(Math.round(w.fy)===9) { pose=Math.max(pose,o.sqK||0); plateau=Math.max(plateau,o.tray.position.y-o.trY); mince=Math.min(mince,o.root.scale.z/o.root.scale.x); lent=Math.min(lent,w.v>0.2?w.v:9); yPasse=Math.max(yPasse,o.root.position.y); }
+            else { yLibre=Math.max(yLibre,o.root.position.y); if(w.fy<8.3&&w.v>v0) v0=w.v; } }
+          update=window.__upd; return {k,fin:[w.x,w.y],reste:w.path.length,bord:+bord.toFixed(2),pose:+pose.toFixed(2),plateau:+plateau.toFixed(2),mince:+mince.toFixed(2),lent:+lent.toFixed(2),v0:+v0.toFixed(2),yLibre:+yLibre.toFixed(3),yPasse:+yPasse.toFixed(3)}; })())"""))
         R.ok('traversée : le serveur arrive de l’autre côté', t['reste'] == 0 and t['fin'] == [5, 11], t)
-        R.ok('traversée : il passe au bord de la case (le dernier quart)', .3 <= t['bord'] <= .4, t)
-        R.ok('traversée : de profil, plateau au-dessus de la tête, plus lentement', t['pose'] > .9 and t['plateau'] > .4 and t['lent'] < t['v0'] * .8, t)
+        R.ok('traversée : il passe au bord de la case (le dernier quart)', .4 <= t['bord'] <= .5, t)
+        R.ok('traversée : de profil, plateau au-dessus de la tête, mince, plus lentement', t['pose'] > .9 and t['plateau'] > .4 and t['mince'] < .75 and t['lent'] < t['v0'] * .8, t)
+        R.ok('traversée : les pieds restent au sol (aucun saut)', t['yPasse'] <= t['yLibre'] + .005, t)
+
+        # 8) même fermée d'un mur à l'autre par des comptoirs, la salle se traverse sans décoller du sol
+        await D("(%s)('counter')" % RANGEE)
+        t = json.loads(await D("""JSON.stringify((()=>{ window.__upd=update; update=function(){};
+          const w=crew.find(c=>c.s.role==='waiter'); w.job=null; w.x=w.fx=5; w.y=w.fy=7; w.carry=DISHM.omelette.e; w.ghostT=999; w.sqm=0;
+          w.path=bfs(5,7,(x,y)=>x===5&&y===11,false,'s'); const o=aObjs.get(w), T0=performance.now()/1000; let k=0, yMax=0;
+          for(;k<900&&w.path.length;k++){ moveCore(w,.03); animCharC(w,o,.03,T0+k*.03); yMax=Math.max(yMax,o.root.position.y); }
+          update=window.__upd; return {k,fin:[w.x,w.y],reste:w.path.length,yMax:+yMax.toFixed(3)}; })())"""))
+        R.ok('comptoirs d’un mur à l’autre : il traverse, les pieds au sol', t['reste'] == 0 and t['fin'] == [5, 11] and t['yMax'] < .06, t)
         await b.close()
     R.fin()
 

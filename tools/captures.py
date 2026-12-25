@@ -9,7 +9,7 @@ async def main():
     ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=DSF,has_touch=True,is_mobile=True)
     pg=await ctx.new_page()
     sv=open(SAVE).read() if SAVE!='none' else None
-    await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); "+os.environ.get('LS','')+" localStorage.setItem('bv_lite','%s'); %s %s sessionStorage.setItem('x','1'); }"%(LITE, ("localStorage.setItem('bv_title_test','1');" if os.environ.get('TITLE') else '')+("localStorage.setItem('bv_nobake','1');" if os.environ.get('NOBAKE') else ''), ("localStorage.setItem('bistroville_v2',%s);"%json.dumps(sv)) if sv else ''))
+    await pg.add_init_script("if(window.name!=='bv_test'){ window.name='bv_test'; localStorage.clear(); "+os.environ.get('LS','')+" localStorage.setItem('bv_lite','%s'); %s %s }"%(LITE, ("localStorage.setItem('bv_title_test','1');" if os.environ.get('TITLE') else '')+("localStorage.setItem('bv_nobake','1');" if os.environ.get('NOBAKE') else ''), ("localStorage.setItem('bistroville_v2',%s);"%json.dumps(sv)) if sv else ''))
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:300])); pg.on('console',lambda m: errs.append('C:'+m.text[:200]) if m.type=='error' and 'net::' not in m.text and 'Failed to load' not in m.text else None)
     D=lambda c: pg.evaluate("c=>window.__dbg(c)",c)
     await pg.goto('file:///tmp/dbg.html'); await pg.wait_for_timeout(int(os.environ.get('BOOT','7000')))

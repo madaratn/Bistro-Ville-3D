@@ -136,11 +136,11 @@ function animCharC(a,o,dt,T){
   const sqz=a.path&&a.path[0]&&a.path[0].length>2||Math.abs(a.fx-a.x)>.05||Math.abs(a.fy-a.y)>.05&&a.y<S; const f=1-Math.exp(-dt/(free?(sqz?.12:.3):.09)), ox=o.vx, oz=o.vz; o.vx+=(tx-o.vx)*f; o.vz+=(tz-o.vz)*f;
   const sp=dt>0?Math.hypot(o.vx-ox,o.vz-oz)/dt:0; o.spd=(o.spd||0)+(sp-(o.spd||0))*Math.min(1,dt*10); o.wph=(o.wph||0)+o.spd*dt*6.4;
   o.ry=lerpAng(o.ry,free&&sp>.15?Math.atan2(o.vx-ox,o.vz-oz):(a.rot===undefined?(a.rotT??0):a.rot),Math.min(1,dt*(free?7:9))); }
- // se faufiler (1), longer un obstacle (2), l'enjamber (3) : le personnel passe de profil, plateau levé (v0.99.30)
+ // se faufiler entre tables et chaises (1), longer un obstacle (2) : le personnel passe de profil, plateau levé, sans jamais sauter (v0.99.31)
  { const n0=a.path&&a.path[0]&&a.path[0].length>2?a.path[0]:null, inOb=a.y<S&&inRest(a.x,a.y)&&blocked(a.x,a.y);
   const m=a.moving&&!a.seq&&k<.2?Math.max(n0?(n0[4]||1):0,inOb?(a.sqm||1):0):0;
   o.sqm=m; o.sqK=(o.sqK||0)+((m>1&&a.s?1:m===1&&a.s?.5:0)-(o.sqK||0))*Math.min(1,dt*7);
-  if(m){ const ox=n0?n0[2]:a.fx-a.x, oy=n0?n0[3]:a.fy-a.y; o.sqR=Math.hypot(ox,oy)>.05?Math.atan2(ox,oy):o.ry; o.sqC=n0?[n0[0],n0[1]]:[a.x,a.y]; } }
+  if(m){ const ox=n0?n0[2]:a.fx-a.x, oy=n0?n0[3]:a.fy-a.y; o.sqR=Math.hypot(ox,oy)>.05?Math.atan2(-ox,-oy):o.ry; } }   // face à l'obstacle qu'il longe
  let px=o.vx+.5, pz=o.vz+.5;
  if(a.wspot) o.ox=a.wspot.ox;
  if(a.seatGeo){}
@@ -156,8 +156,8 @@ function animCharC(a,o,dt,T){
  if(a.hop>0){ a.hop-=dt; y+=Math.sin((1-a.hop/.5)*Math.PI)*.07; }
  if(a.scoot>.01) y+=a.scoot*.02;
  if(a.yOff) y+=a.yOff;
- if(o.sqm===3&&o.sqC&&a.s){ const dc=Math.hypot(a.fx-o.sqC[0],a.fy-o.sqC[1]); y+=.95*Math.sqrt(Math.max(0,1-(dc/.85)**2)); }   // le saut par-dessus le comptoir (environ 0,9 de haut)
  o.root.position.set(px+o.sx,y,pz+o.sz); o.root.rotation.y=(o.sqK||0)>.01?lerpAng(o.ry,o.sqR??o.ry,o.sqK*.9):o.ry;   // de profil le long de l'obstacle
+ { const e=Math.max(0,Math.min(1,((o.sqK||0)-.55)/.45)); o.root.scale.z=o.root.scale.x*(1-.3*e); }                  // … et il se fait mince
  if(o.hd&&k>.01&&!a.seatGeo){ o.root.position.x+=Math.sin(o.ry)*.05*k; o.root.position.z+=Math.cos(o.ry)*.05*k; }      // assis : le dos ne traverse pas le dossier
  // ----- pose cible -----
  const seated=k>.5&&a.sitting, talking=a.talk&&a.sitting, laughing=a.grp&&a.grp.laugh>0&&a.sitting, still=!a.moving&&k<.3;

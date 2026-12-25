@@ -7,7 +7,7 @@ async def main():
     ctx=await b.new_context(viewport={'width':360,'height':684},has_touch=True,is_mobile=True)
     pg=await ctx.new_page()
     import os; sv=open(os.environ.get('SAVE','/tmp/aud/save14.json')).read()
-    await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','1'); "+os.environ.get('LS','')+" localStorage.setItem('bistroville_v2',%s); sessionStorage.setItem('x','1'); }"%json.dumps(sv))
+    await pg.add_init_script("if(window.name!=='bv_test'){ window.name='bv_test'; localStorage.clear(); localStorage.setItem('bv_lite','1'); "+os.environ.get('LS','')+" localStorage.setItem('bistroville_v2',%s); }"%json.dumps(sv))
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:300])); pg.on('console',lambda m: errs.append('C:'+m.type+':'+m.text[:240]) if m.type in('error','warning') and 'net::' not in m.text and 'Failed to load' not in m.text and 'GPU stall' not in m.text and 'WebGL' not in m.text and 'swiftshader' not in m.text.lower() else None)
     D=lambda c: pg.evaluate("c=>window.__dbg(c)",c)
     await pg.goto('file:///tmp/dbg.html'); await pg.wait_for_timeout(8000)

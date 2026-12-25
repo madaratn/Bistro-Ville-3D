@@ -2,7 +2,7 @@
 # première scène (registre signé, choix), tour guidé passé, mode déco parcouru, mode Regarder.
 import asyncio, json, os
 from playwright.async_api import async_playwright
-from commun import JEU_PROD, SORTIE, DATE_CALME, Resultats, navigateur, charger
+from commun import JEU_PROD, SORTIE, DATE_CALME, Resultats, navigateur, charger, UNE_FOIS
 
 R = Resultats('démarrage d’une nouvelle partie (jeu publié)')
 
@@ -11,7 +11,7 @@ async def main():
     async with async_playwright() as p:
         b = await navigateur(p)
         pg = await b.new_page(viewport={'width': 412, 'height': 880})
-        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_fete','%s'); sessionStorage.setItem('x','1'); }" % DATE_CALME)
+        await pg.add_init_script(UNE_FOIS + "localStorage.clear(); localStorage.setItem('bv_fete','%s'); }" % DATE_CALME)
         R.suivre(pg, console=True)
         await charger(pg, JEU_PROD, 2000)
         R.ok('le prologue propose « Passer »', await pg.locator('#prSkip').count() == 1)

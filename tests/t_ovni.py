@@ -1,5 +1,5 @@
 # La soucoupe volante (v0.99.28) : passage, message, bulles des photos, réussite, puis échec et journée qui recommence.
-import asyncio, os
+import asyncio, json, os
 from playwright.async_api import async_playwright
 from commun import SORTIE, PRET, Resultats, navigateur, partie, init_partie, jeu_debug, charger, PASSER, D as DD
 
@@ -58,21 +58,28 @@ async def main():
         R.ok('le temps reste en vitesse normale', await D("(()=>{ const s=state.speed; state.speed=3; const g=gameSpeed(); state.speed=s; return g; })()") == 1)
         # une bulle de photo apparaît devant le bistrot : le joueur la touche
         await D("(%s)(140,'')" % SERVICE)
-        await pg.wait_for_selector('#momov .mom.photo', timeout=20000)
-        g0, v = await D("ev.got"), await D("ev.v")
-        await pg.evaluate("document.querySelector('#momov .mom.photo').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))")
+        # (la bulle ne vit que 5 secondes : on la touche dès qu'elle est à l'écran, dans le même geste)
+        h = await pg.wait_for_function("""()=>{ const e=document.querySelector('#momov .mom.photo'); if(!e) return null;
+          const r=window.__dbg('JSON.stringify([ev.got,ev.v])'); e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); return r; }""", timeout=20000)
+        g0, v = json.loads(await h.json_value())
         await D("(%s)(6,'')" % SERVICE)
         R.ok('la photo encaissée compte dans le défi', await D("ev.got") >= g0 + v, (g0, v, await D("ev.got")))
+        # pendant le défi, une autre fenêtre (l'offre de Rosa, un succès…) attend son tour : elle cacherait les bulles alors que le chrono tourne
+        await D("(()=>{ queueModal(()=>({title:'Fenêtre de test',html:'<p>attendre</p>'})); return 1; })()")
+        await pg.wait_for_timeout(1800)
+        R.ok('pendant le défi, les autres fenêtres attendent', await D("!ui.panel&&modalQ.length>=1"), await D("JSON.stringify({p:ui.panel,q:modalQ.length})"))
+        await D("(()=>{ modalQ.length=0; return 1; })()")
         R.ok('la bulle a un nom pour les lecteurs d’écran', await pg.evaluate("[...document.querySelectorAll('#momov .mom.photo')].every(b=>b.getAttribute('aria-label')==='Encaisser la photo')"))
         ban = await pg.evaluate("document.querySelector('#evb').innerText")
         R.ok('le bandeau montre le compte et le chrono', ('/ %d' % but) in ban and ':' in ban, ban.replace('\n', ' | '))
         await pg.screenshot(path=os.path.join(SORTIE, 'ovni_defi.png'))
         # réussite
-        c0 = await D("state.coins")
+        # on suit le total gagné (state.earned), pas la caisse : pendant le défi, une panne non réparée peut coûter le dépanneur
+        c0 = await D("state.earned")
         await D("(()=>{ dayAdd('tip',ev.goal); return 1; })()")
         r = await D("(%s)(40,'fin')" % SERVICE)
         rw = max(25, round(but * .5 / 5) * 5)
-        R.ok('défi réussi : récompense, succès secret', r == 'fin' and await D("(state.ovni.wins||0)===1&&!!achS().s.s_ovni") and await D("state.coins") >= c0 + rw, (await D("JSON.stringify(state.ovni)"), await D("state.coins") - c0, rw))
+        R.ok('défi réussi : récompense, succès secret', r == 'fin' and await D("(state.ovni.wins||0)===1&&!!achS().s.s_ovni") and await D("state.earned") >= c0 + rw, (await D("JSON.stringify(state.ovni)"), await D("state.earned") - c0, rw))
         R.ok('la soucoupe ne revient pas le lendemain', await D("(()=>{ const d=dayOf(); d.n++; const h=ovniPlan(); d.n--; return h; })()") == 0)
 
         # échec : le lendemain du lendemain, défi lancé, personne n'encaisse
@@ -90,11 +97,20 @@ async def main():
         R.ok('raté : l’extraterrestre remonte le temps', 'Trop tard' in txt and ('journée %d recommence' % n) in txt, txt[:160])
         R.ok('la partie enregistrée est déjà celle du matin', await pg.evaluate("localStorage.getItem('bistroville_v2')===localStorage.getItem('bv_ovni_s')"))
         await pg.screenshot(path=os.path.join(SORTIE, 'ovni_rate.png'))
-        await pg.click('[data-a=ovniback]')
-        await pg.wait_for_timeout(1500)
+        async with pg.expect_navigation(wait_until='commit', timeout=60000):   # le jeu se recharge 2,3 s après le geste
+            await pg.click('[data-a=ovniback]')
         await pg.wait_for_function(PRET, timeout=150000)
-        await pg.wait_for_function("()=>/La journée recommence/.test(document.querySelector('#modal').innerText)&&!document.querySelector('#modal').classList.contains('hide')", timeout=30000)
         D = DD(pg)
+        # le message du retour attend parfois derrière une autre fenêtre du démarrage (récapitulatif, nouveautés…) : on la ferme
+        for _ in range(100):
+            vu = await pg.evaluate(MODAL)
+            if 'La journée recommence' in vu:
+                break
+            if vu:
+                await D("(()=>{ if(ui.panel&&ui.panel!=='scene') closeModal(); return 1; })()")
+            await pg.wait_for_timeout(400)
+        else:
+            raise RuntimeError('pas de message « La journée recommence » ; à l’écran : %s' % vu[:200])
         e = await D("({n:dayOf().n, nuit:!!dayOf().night, pieces:state.coins, rate:state.ovni.fail})")
         R.ok('la journée recommence depuis le début (même jour, même caisse)', e['n'] == n and e['nuit'] and e['pieces'] == coins_matin and e['rate'] == n, e)
         await pg.screenshot(path=os.path.join(SORTIE, 'ovni_retour.png'))

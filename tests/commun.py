@@ -74,11 +74,16 @@ def dates_des_fetes():
     return res
 
 
+# Le repère du premier chargement d'une page de test : le nom de la fenêtre. Il survit aux rechargements, alors que le
+# stockage de session se perd environ une fois sur trois quand une page file:// se recharge elle-même (Chrome 159).
+UNE_FOIS = "if(window.name!=='bv_test'){ window.name='bv_test'; "
+
+
 def init_partie(sv=None, extra='', leger=True, calme=True, ovni=False):
     """Script lancé avant la page : vide le stockage une seule fois, puis installe la partie donnée.
     calme : le jeu fait comme si on était le 15 septembre (aucune fête, pas de Noël).
     ovni : la soucoupe volante peut passer (sinon elle reste au loin : un défi raté rechargerait la page en plein test)."""
-    s = "if(!sessionStorage.getItem('x')){ localStorage.clear(); "
+    s = UNE_FOIS + "localStorage.clear(); "
     if not ovni:
         s += "localStorage.setItem('bv_ovni_off','1'); "
     if leger:
@@ -87,7 +92,7 @@ def init_partie(sv=None, extra='', leger=True, calme=True, ovni=False):
         s += "localStorage.setItem('bv_fete','%s'); " % DATE_CALME
     if sv is not None:
         s += "localStorage.setItem('bistroville_v2',%s); " % json.dumps(sv)
-    return s + extra + " sessionStorage.setItem('x','1'); }"
+    return s + extra + " }"
 
 
 def D(pg):

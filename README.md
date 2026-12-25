@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.30
+# Chez Odette — prototype v0.99.31
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,13 +24,21 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.31 : le personnel ne saute plus
+- **Plus aucun saut.** En v0.99.30, un serveur sautait par-dessus un gros meuble de cuisine quand il n’y avait pas de place à côté. C’est retiré.
+- **Devant un gros meuble de cuisine** (comptoir, fourneau, évier, frigo, bar…) sans place sur les côtés, il fait le tour, même loin : s’y glisser coûte autant qu’un détour de 39 cases, ce qui n’arrive que s’il n’existe aucun autre chemin.
+- **Le long d’un obstacle**, il passe au bord de la case (décalage de 0,47 ; 0,4 contre un mur), face à l’obstacle, plateau au-dessus de la tête, et il se fait mince. Deux obstacles de suite se longent du même côté.
+- La recherche de chemin compare maintenant les côtés par lesquels on peut aborder un obstacle et garde le moins cher.
+- `tests/t_passage.py` vérifie en plus le grand détour autour d’une rangée de comptoirs et que les pieds restent au sol pendant toute la traversée.
+- **Soucoupe volante** : pendant le défi, les autres fenêtres (l’offre de Rosa, un succès…) attendent la fin. Elles cachaient les bulles des photos alors que le chrono tournait.
+- **Tests plus solides** : depuis Chrome 159, le stockage de session se perd environ une fois sur trois quand une page `file://` se recharge elle-même. Les tests repéraient leur premier chargement avec lui : la partie de test se réinstallait alors en plein test (soucoupe volante en échec sur GitHub pour les v0.99.29 et v0.99.30). Le repère est maintenant le nom de la fenêtre (`UNE_FOIS`, dans `tests/commun.py`), et la fausse sauvegarde Google du test vit dans `localStorage`. Le test de la soucoupe touche la bulle de photo dans le même geste que son attente, et suit le total gagné plutôt que la caisse.
+
 ### v0.99.30 : rien ne bloque plus le personnel
 - **Le personnel passe partout** (`src/passage_patch.py`). Avant, seuls les tables, chaises, plantes, fleurs, lampes et poubelles se longeaient ; les objets de déco (tonneaux, piano, chevalet, palmier…) et les meubles de cuisine fermaient le passage.
-- **Il contourne quand le détour est court** : longer un obstacle coûte autant que 5 cases de plus, et l’enjamber autant que 9. Sinon, il passe quand même.
+- **Il contourne quand le détour est court** : longer un obstacle coûte autant que 5 cases de plus. Sinon, il passe quand même.
 - **Un quart de case lui suffit** : il longe l’obstacle au bord de la case, du côté où il y a le plus de place. Le passage se voit : il se met de profil, lève son plateau (ou son bac) au-dessus de la tête, serre les bras et ralentit.
-- **Un gros meuble de cuisine sans aucune place à côté** (comptoir, fourneau, évier…), il l’enjambe d’un saut, plateau toujours levé.
 - Les clients gardent leurs règles (ils se faufilent seulement entre tables, chaises et plantes), et le chef reste dans sa cuisine.
-- Nouveau test `tests/t_passage.py` : longer, contourner, enjamber, se faufiler entre deux tables, chef en cuisine, table derrière la déco, et une traversée complète (bord de case, pose, plateau, allure).
+- Nouveau test `tests/t_passage.py` : longer, contourner, se faufiler entre deux tables, chef en cuisine, table derrière la déco, et une traversée complète (bord de case, pose, plateau, allure).
 
 ### v0.99.29 : la langue choisie ne se perd plus
 - **Le problème** : dans l’appli Claude, le jeu choisi en anglais repassait en français quand on le rouvrait. Le choix n’était gardé que dans le stockage du navigateur, qui peut y repartir de zéro, et sur le web la langue par défaut était toujours le français, même sur un téléphone en anglais.

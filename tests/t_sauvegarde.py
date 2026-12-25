@@ -8,12 +8,12 @@ R = Resultats('sauvegarde Google d’Android')
 SV = partie(); NIV = json.loads(SV)['level']; PIECES = json.loads(SV)['coins']
 # faux Capacitor avec un plugin Preferences dont le contenu survit aux rechargements (comme le vrai, côté natif)
 FAKE = """window.__capL={}; window.__capCalls=[];
-window.__prefs=JSON.parse(sessionStorage.getItem('__prefs')||'{}');
+window.__prefs=JSON.parse(localStorage.getItem('__prefs')||'{}');
 window.Capacitor={ getPlatform:()=>'android', addListener:(p,e,cb)=>{ window.__capL[p+'.'+e]=cb; return {remove(){}}; },
   nativePromise:(p,m,o)=>{ window.__capCalls.push(p+'.'+m); if(p==='Preferences'){ const P=window.__prefs;
      if(m==='get') return Promise.resolve({value:P[o.key]===undefined?null:P[o.key]});
-     if(m==='set'){ P[o.key]=o.value; sessionStorage.setItem('__prefs',JSON.stringify(P)); return Promise.resolve({}); }
-     if(m==='remove'){ delete P[o.key]; sessionStorage.setItem('__prefs',JSON.stringify(P)); return Promise.resolve({}); } }
+     if(m==='set'){ P[o.key]=o.value; localStorage.setItem('__prefs',JSON.stringify(P)); return Promise.resolve({}); }
+     if(m==='remove'){ delete P[o.key]; localStorage.setItem('__prefs',JSON.stringify(P)); return Promise.resolve({}); } }
    return Promise.resolve({}); } };
 // tous les messages (toasts) affichés depuis le démarrage : sur une machine lente, un conseil peut déjà avoir remplacé le premier
 window.__toasts=[]; new MutationObserver(()=>{ const t=document.getElementById('toast'), s=t&&t.textContent;
@@ -24,8 +24,8 @@ async def lancer(p, nom, init, etapes):
     b = await navigateur(p)
     ctx = await b.new_context(viewport={'width': 360, 'height': 684}, device_scale_factor=1, has_touch=True, is_mobile=True)
     pg = await ctx.new_page()
-    # sessionStorage.clear() d'abord : la sauvegarde Google simulée vit dans sessionStorage, posée ensuite par init
-    await pg.add_init_script("if(!sessionStorage.getItem('x')){ sessionStorage.clear(); }\n" + init_partie(None, "localStorage.setItem('bv_lang','fr'); " + init) + "\n" + FAKE)
+    # la sauvegarde Google simulée vit dans localStorage (clé __prefs), posée par init : elle survit aux rechargements, comme la vraie
+    await pg.add_init_script(init_partie(None, "localStorage.setItem('bv_lang','fr'); " + init) + "\n" + FAKE)
     R.suivre(pg, nom)
     await charger(pg, jeu_debug())
     await etapes(pg, DD(pg))
@@ -55,9 +55,9 @@ async def nouvelle_partie(pg, D):
 async def main():
     prefs = json.dumps({'bistroville_v2': SV})
     async with async_playwright() as p:
-        await lancer(p, 'nouveau téléphone', "sessionStorage.setItem('__prefs',%s);" % json.dumps(prefs), nouveau_telephone)
+        await lancer(p, 'nouveau téléphone', "localStorage.setItem('__prefs',%s);" % json.dumps(prefs), nouveau_telephone)
         await lancer(p, 'copie', "localStorage.setItem('bistroville_v2',%s);" % json.dumps(SV), copie_suit)
-        await lancer(p, 'nouvelle partie', "sessionStorage.setItem('__prefs',%s); sessionStorage.setItem('bv_new','1');" % json.dumps(prefs), nouvelle_partie)
+        await lancer(p, 'nouvelle partie', "localStorage.setItem('__prefs',%s); sessionStorage.setItem('bv_new','1');" % json.dumps(prefs), nouvelle_partie)
     R.fin()
 
 asyncio.run(main())

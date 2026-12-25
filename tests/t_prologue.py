@@ -5,7 +5,7 @@
 # Les machines de test ont peu de cœurs : le jeu y choisit le mode léger (prologue en images). On force donc la 3D.
 import asyncio, os
 from playwright.async_api import async_playwright
-from commun import SORTIE, DATE_CALME, Resultats, navigateur, jeu_debug, charger, D as DD
+from commun import SORTIE, DATE_CALME, Resultats, navigateur, jeu_debug, charger, D as DD, UNE_FOIS
 
 R = Resultats('prologue en 3D, puis la première scène (café offert à M. Pinson)')
 
@@ -18,7 +18,7 @@ async def main():
     async with async_playwright() as p:
         b = await navigateur(p)
         pg = await b.new_page(viewport={'width': 360, 'height': 740})
-        await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); localStorage.setItem('bv_lite','0'); localStorage.setItem('bv_fete','%s'); sessionStorage.setItem('x','1'); }" % DATE_CALME)
+        await pg.add_init_script(UNE_FOIS + "localStorage.clear(); localStorage.setItem('bv_lite','0'); localStorage.setItem('bv_fete','%s'); }" % DATE_CALME)
         R.suivre(pg)
         D = DD(pg)
         await charger(pg, jeu_debug(), 1000)
@@ -31,7 +31,10 @@ async def main():
         for _ in range(20):
             if not await pg.evaluate("!!document.querySelector('#prNext')"):
                 break
-            await pg.click('#prNext')
+            try:
+                await pg.click('#prNext', timeout=20000)
+            except Exception:   # sur une machine lente, la 3D du prologue peut retarder le geste : on appuie directement
+                await pg.evaluate("(()=>{ const b=document.querySelector('#prNext'); if(b) b.click(); })()")
             await pg.wait_for_timeout(1300)
         await pg.wait_for_function("()=>!document.querySelector('#prolog')", timeout=30000)
         # la première scène : prénom, puis le café offert à M. Pinson

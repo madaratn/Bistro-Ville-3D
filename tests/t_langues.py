@@ -3,7 +3,7 @@
 # et les écrits du décor 3D (ardoises, panneaux, enseignes), dessinés dans la langue du joueur.
 import asyncio, json
 from playwright.async_api import async_playwright
-from commun import Resultats, JEU_PROD, PASSER, jeu_debug, navigateur, partie, init_partie, url, D as DD, charger, PRET
+from commun import Resultats, JEU_PROD, PASSER, jeu_debug, navigateur, partie, init_partie, url, D as DD, charger, PRET, UNE_FOIS
 
 # sur le web, un robot de test garde le français par défaut ; bv_lang_auto lui fait suivre la langue du navigateur, comme un vrai joueur
 AUTO = "localStorage.setItem('bv_lang_auto','1');"
@@ -53,7 +53,7 @@ async def chargement(p, nom, init, attendu):
     """L'écran de chargement du jeu publié parle la bonne langue, puis disparaît."""
     b = await navigateur(p)
     pg = await b.new_page(viewport={'width': 360, 'height': 720})
-    await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); %s sessionStorage.setItem('x','1'); }" % init + RELEVE)
+    await pg.add_init_script(UNE_FOIS + "localStorage.clear(); %s }" % init + RELEVE)
     R.suivre(pg, 'chargement ' + nom)
     await pg.goto(url(JEU_PROD), wait_until='commit', timeout=120000)
     try:
@@ -72,11 +72,7 @@ async def garde(p):
     (dans l'appli Claude, on ne retrouve parfois que la partie, reprise en ligne)."""
     b = await navigateur(p)
     pg = await b.new_page(viewport={'width': 360, 'height': 720}, locale='fr-FR')
-    # la partie s'installe une seule fois ; le repère est le nom de la fenêtre, qui survit aux rechargements
-    # (le stockage de session, qu'utilisent les autres tests, se perd parfois quand la page se recharge elle-même)
-    init = init_partie(partie(), AUTO + "localStorage.setItem('bv_lang','en');")
-    assert init.startswith("if(!sessionStorage.getItem('x')){")
-    await pg.add_init_script(init.replace("if(!sessionStorage.getItem('x')){", "if(window.name!=='bv_garde'){ window.name='bv_garde';", 1))
+    await pg.add_init_script(init_partie(partie(), AUTO + "localStorage.setItem('bv_lang','en');"))
     R.suivre(pg, 'choix gardé')
     D = DD(pg)
     await charger(pg, jeu_debug(), 2000)

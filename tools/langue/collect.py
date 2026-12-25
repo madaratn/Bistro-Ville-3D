@@ -7,7 +7,7 @@ async def main():
     ctx=await b.new_context(viewport={'width':360,'height':684},device_scale_factor=1,has_touch=True,is_mobile=True)
     pg=await ctx.new_page()
     sv=open(SAVE).read() if SAVE!='none' else None
-    await pg.add_init_script("if(!sessionStorage.getItem('x')){ localStorage.clear(); "+os.environ.get('LS','')+" localStorage.setItem('bv_lite','1'); "+("localStorage.setItem('bistroville_v2',%s);"%json.dumps(sv) if sv else "")+" sessionStorage.setItem('x','1'); }")
+    await pg.add_init_script("if(window.name!=='bv_test'){ window.name='bv_test'; localStorage.clear(); "+os.environ.get('LS','')+" localStorage.setItem('bv_lite','1'); "+("localStorage.setItem('bistroville_v2',%s);"%json.dumps(sv) if sv else "")+" }")
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
     await pg.goto('file:///tmp/dbg.html'); await pg.wait_for_timeout(7000)
     r=await pg.evaluate("c=>window.__dbg(c)",JS)
