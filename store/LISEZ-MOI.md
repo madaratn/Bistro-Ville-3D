@@ -4,6 +4,7 @@ Tout ce qui se fait sur GitHub se fait aussi depuis un téléphone, dans le navi
 
 ## 1. Le compte développeur (une fois)
 - https://play.google.com/console : inscription de 25 $ (une seule fois) et vérification d'identité.
+- **Tant que le compte n'est pas vérifié, on ne peut envoyer aucune application.** La page d'accueil de la Play Console liste ce qu'il reste : identité (pièce officielle), adresse e-mail et numéro de téléphone, puis, pour un compte personnel, « Vérifier que vous avez accès à un appareil mobile Android » : tu scannes un code QR avec ton téléphone, qui ouvre l'application Play Console (n'importe quel Android 10 ou plus, non rooté ; moins d'une minute). La vérification d'identité par Google peut prendre quelques jours : fais la suite (clé, fichier, testeurs) en attendant.
 - Compte **personnel** créé après novembre 2023 : Google exige un **test fermé avec au moins 12 testeurs, inscrits 14 jours de suite**, avant d'ouvrir la production. Prévois une vingtaine de testeurs (famille, amis) pour garder de la marge.
 
 ## 2. La clé d'envoi (une fois)
@@ -20,6 +21,7 @@ Tu préfères faire ta clé toi-même (Android Studio) ? Ajoute alors les secret
 - Onglet **Actions** → « AAB Play Store » → **Run workflow** (laisse la case « Essai » décochée : cochée, elle vérifie seulement que la construction marche, sans produire de fichier).
 - À la fin, télécharge l'artefact **chez-odette-aab** : il contient `chez-odette-<version>.aab`, signé et prêt.
 - Le numéro de version suit le README ; le code de version augmente tout seul à chaque exécution.
+- **Pas besoin d'un nouveau fichier à chaque version du jeu.** Depuis la v0.99.36, l'appli installée va chercher toute seule la dernière version du jeu (voir « Bon à savoir »). Un nouvel AAB ne sert que quand la partie Android change : Capacitor, autorisations, icône, version d'Android visée (une fois par an, quand Google relève son exigence).
 
 ## 4. Dans la Play Console
 1. **Créer l'application** : nom « Chez Odette », langue par défaut français, jeu, gratuit.
@@ -31,6 +33,7 @@ Tu préfères faire ta clé toi-même (Android Studio) ? Ajoute alors les secret
    - Règles de confidentialité : https://madaratn.github.io/Bistro-Ville-3D/privacy.html
    - Publicités : non. Accès à l'application : aucun identifiant nécessaire.
    - Sécurité des données : aucune donnée collectée, aucune donnée partagée (le jeu se joue hors ligne ; la Ville ne contacte un serveur que si le joueur en saisit l'adresse). Pour la sauvegarde Google d'Android (la partie copiée dans le compte Google du joueur) : l'aide de la Play Console dit qu'une copie rangée par le joueur dans son propre stockage en ligne, que l'application ne lit jamais, n'a pas à être déclarée comme collecte, tout en précisant que « cela dépend de la mise en œuvre ». C'est notre cas (Android s'en charge, l'éditeur n'y accède pas), mais c'est toi qui réponds au formulaire.
+   - Mises à jour du jeu (depuis la v0.99.36) : au lancement, l'appli demande à la page du projet (GitHub Pages) s'il existe une version plus récente, et la télécharge. C'est un simple téléchargement de fichier : aucune donnée du joueur ni de sa partie n'est envoyée, et l'éditeur ne reçoit rien (l'hébergeur voit seulement l'adresse IP de la connexion, comme pour toute page web). Pour Google, « collecter » veut dire transmettre des données de l'utilisateur hors de l'appareil (https://support.google.com/googleplay/android-developer/answer/10787469) ; là encore, c'est toi qui réponds au formulaire.
    - Classification du contenu : remplis le questionnaire honnêtement (le jeu montre des boissons alcoolisées servies au bar, sans autre contenu sensible) ; la note est calculée automatiquement.
    - Public cible : 13 ans et plus conseillé (en dessous, les règles « Familles » s'appliquent).
 4. **Test fermé** : crée la piste, envoie l'AAB, ajoute la liste de tes testeurs (adresses Gmail), partage-leur le lien d'inscription, puis attends 14 jours avec au moins 12 inscrits.
@@ -50,6 +53,7 @@ Dans le jeu, « Ton avis » permet d'écrire sur GitHub, de laisser un avis priv
 
 ## Bon à savoir
 - Identifiant de l'application : `com.fargati.chezodette`. Il ne pourra plus jamais changer une fois publié.
+- **Les mises à jour automatiques du jeu et les règles du Play Store.** L'appli ne télécharge que le jeu lui-même (une page HTML et son JavaScript, exécutés dans la WebView), jamais de code Android. La règle de Google « Utilisation abusive des appareils et du réseau » interdit à une application de se mettre à jour hors de Google Play, mais elle écarte expressément le code exécuté dans un interpréteur, « comme JavaScript dans une WebView » (https://support.google.com/googleplay/android-developer/answer/16559646). Ce qu'il ne faut pas faire passer par cette voie sans mettre d'abord à jour la Play Console : de la publicité, des achats, une collecte de données, ou un contenu qui changerait la classification du jeu.
 - Le jeu vise Android 16 (API 36), comme l'exige Google depuis le 31 août 2026 (Capacitor 8).
 - Le jeu est en français, en anglais et en espagnol : sur Android, il s'ouvre dans la langue du téléphone (français ou espagnol si le téléphone est dans l'une de ces langues, anglais sinon), et le joueur peut changer dans Réglages → Jeu → Langue.
 - L'APK de test (onglet Releases) s'installe désormais comme une application à part : pour garder ta partie, copie ton code de sauvegarde dans l'ancienne (Réglages → Partie → Sauvegarde) et colle-le dans la nouvelle.
