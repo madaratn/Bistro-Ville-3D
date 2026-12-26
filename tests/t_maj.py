@@ -29,12 +29,12 @@ def version(v, casse=False):
 SITES = {}
 
 
-def publier(nom, v, page=None, sha=None, apk=None, attente=0, attente_page=0):
+def publier(nom, v, page=None, sha=None, apk=None, attente=0, attente_page=0, attentes=None):
     page = version(v) if page is None else page
     f = {'v': v, 'taille': len(page), 'sha256': sha or hashlib.sha256(page).hexdigest(), 'date': '2026-12-26'}
     if apk:
         f['apk'] = apk
-    SITES[nom] = {'fiche': json.dumps(f).encode(), 'page': page, 'attente': attente, 'attente_page': attente_page, 'vu': [], 'repondu': 0}
+    SITES[nom] = {'fiche': json.dumps(f).encode(), 'page': page, 'attente': attente, 'attente_page': attente_page, 'attentes': list(attentes or []), 'vu': [], 'repondu': 0}
 
 
 class Site(http.server.BaseHTTPRequestHandler):
@@ -45,7 +45,7 @@ class Site(http.server.BaseHTTPRequestHandler):
             self.send_error(404); return
         fiche = m.group(2) == 'version.json'
         s['vu'].append(m.group(2))
-        time.sleep(s['attente'] if fiche else s['attente_page'])
+        time.sleep((s['attentes'].pop(0) if s['attentes'] else s['attente']) if fiche else s['attente_page'])      # attentes : une par demande de version.json, dans l'ordre
         data = s['fiche'] if fiche else s['page']
         try:
             self.send_response(200)
@@ -398,6 +398,19 @@ async def lent(p):
     await b.close()
 
 
+async def reseau_lent_puis_bon(p):
+    # comme sur l'émulateur Android au premier lancement : la première demande n'aboutit pas à temps, la suivante oui
+    publier('reveil', '0.99.90', attentes=[9])
+    b, pg = await telephone(p, 'reveil', regl={'delaiFiche': 2500, 'reprises': [2000, 2000, 2000]})
+    await ouvrir(pg, V0)
+    e = await attendre(pg, lambda e: e['pret'] == '0.99.90' and 'prête' in e['toasts'], 60)
+    R.ok('premier essai trop lent : le jeu démarre, puis un nouvel essai trouve la version tout seul', e['v'] == V0 and e['pret'] == '0.99.90' and TEL.base == 'public' and any('réseau' in l for l in e['journal']), (e['pret'], e['journal']))
+    await ouvrir(pg, '0.99.90')
+    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/0.99.90')
+    R.ok('… et elle s’installe au lancement suivant, sans rien retélécharger', e['v'] == '0.99.90' and TEL.retenu == DOSSIERS + '/maj/0.99.90' and SITES['reveil']['vu'].count('index.html') == 1, (e['v'], TEL.retenu, SITES['reveil']['vu']))
+    await b.close()
+
+
 async def hors_ligne(p):
     b, pg = await telephone(p, MORT)
     await ouvrir(pg, V0)
@@ -418,7 +431,7 @@ async def sur_le_web(p):
 
 async def main():
     async with async_playwright() as p:
-        for f in (a_jour, nouvelle, abimee, cassee, appli_ancienne, lent, hors_ligne, sur_le_web):
+        for f in (a_jour, nouvelle, abimee, cassee, appli_ancienne, lent, reseau_lent_puis_bon, hors_ligne, sur_le_web):
             try:
                 await f(p)
             except Exception as x:

@@ -403,7 +403,7 @@ body.cine:has(#prolog.cine:not(.load)) canvas{}
 #tut{position:fixed;inset:0;z-index:55;pointer-events:none;font-family:Fredoka,system-ui,sans-serif;transition:opacity .35s}
 #tut.out{opacity:0}
 #tut .tuCatch{position:absolute;inset:0;pointer-events:auto;background:rgba(20,10,4,.001)}
-#tut.act .tuCatch{pointer-events:none}
+/* étape à faire soi-même : l'écran reste bloqué, sauf le bouton montré (un trou découpé dans la couche qui retient les touchers, voir tutTrou) */
 #tut .tuHole{position:absolute;display:none;border-radius:18px;box-shadow:0 0 0 200vmax rgba(20,10,4,.66),0 0 0 4px #ffd23f,0 0 22px 6px rgba(255,210,63,.8);transition:left .35s,top .35s,width .35s,height .35s;animation:tuP 1.1s ease-in-out infinite;pointer-events:none}
 @keyframes tuP{50%{box-shadow:0 0 0 200vmax rgba(20,10,4,.66),0 0 0 7px #ffd23f,0 0 34px 12px rgba(255,210,63,.9)}}
 #tut .tuHole[style*="none"]~.tuBub{box-shadow:0 6px 0 #3e2412,0 0 0 200vmax rgba(20,10,4,.6)}

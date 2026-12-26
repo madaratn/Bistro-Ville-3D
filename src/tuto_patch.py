@@ -29,12 +29,13 @@ function showTuto(){
  const end=()=>{ clearInterval(S2.tm); tutS=null; state.tuto=true; save(); el.classList.add('out'); setTimeout(()=>el.remove(),350); };
  const place=()=>{ const s=T[i]; if(!s) return; const h=el.querySelector('.tuHole'), b=el.querySelector('.tuBub'), tg=s.q?document.querySelector(s.q):null, r=tg&&tg.getBoundingClientRect();
   if(r&&r.width>0){ const p=8; h.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`; const low=r.top+r.height/2>innerHeight/2; b.style.top=low?'':Math.min(innerHeight-250,r.bottom+22)+'px'; b.style.bottom=low?Math.min(innerHeight-200,innerHeight-r.top+22)+'px':''; }
-  else { h.style.cssText='display:none'; b.style.top=s.pos==='low'?'':'34%'; b.style.bottom=s.pos==='low'?'130px':''; } };
+  else { h.style.cssText='display:none'; b.style.top=s.pos==='low'?'':'34%'; b.style.bottom=s.pos==='low'?'130px':''; }
+  try{ tutTrou(el,r,!!s.wait); }catch(e){} };
  const go=()=>{ i++; while(T[i]&&T[i].q&&!document.querySelector(T[i].q)) i++; const s=T[i]; if(!s) return end();
   el.classList.toggle('act',!!s.wait); el.querySelector('.tuTxt p').textContent=s.t; el.querySelector('.tuTxt em').textContent=s.wait?s.hint:''; el.querySelector('.tuBtns span').textContent=(i+1)+' / '+T.length;
   const nx=el.querySelector('.tuNext'); nx.style.display=s.wait?'none':''; nx.textContent=s.last?'C’est parti !':'Suivant'; el.querySelector('.tuSkip').style.display=s.last?'none':''; place(); const b=el.querySelector('.tuBub'); b.classList.remove('in'); void b.offsetWidth; b.classList.add('in'); };
  el.addEventListener('click',e=>{ if(e.target.closest('.tuSkip')) return end(); if(e.target.closest('.tuNext')){ audioInit(); sfx('pop'); go(); } });
- S2.tm=setInterval(()=>{ if(state.tuto&&i<T.length-1&&!S2.replay){ return end(); } const s=T[i]; if(!s) return; if(ui.panel&&!s.wait){ closeModal(); } place(); if(s.wait&&s.wait()) go(); },250);
+ S2.tm=setInterval(()=>{ if(state.tuto&&i<T.length-1&&!S2.replay){ return end(); } const s=T[i]; if(!s) return; if(ui.panel){ closeModal(); } place(); if(s.wait&&s.wait()) go(); },250);
  if(state.tuto) S2.replay=true;
  go();
 }

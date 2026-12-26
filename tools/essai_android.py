@@ -95,32 +95,44 @@ def essai(apk):
         res.append(bool(cond)); print(('ok     ' if cond else 'ÉCHEC  ') + nom + (' · ' + str(info)[:400] if info != '' else ''), flush=True)
         return cond
     print(adb('install', '-r', apk, t=300).strip()[-200:])
-    adb('logcat', '-c')
-    adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity')
-    vues = []
-    print('premier lancement (appli en 0.0.1, version publiée : %s)' % v, flush=True)
-    confirme = attendre_ligne('version ' + V + ' confirm', 420, vues)
-    L = maj()
-    ok('l’appli démarre en 0.0.1 et cherche', any(re.search(r'^\[maj\] version 0\.0\.1', l) for l in L), L[:3])
+    tout = []
+
+    def lancer(titre, motif, delai):
+        """(Re)lance l'appli et attend une ligne du noyau ; garde toutes les lignes vues."""
+        adb('shell', 'am', 'force-stop', PKG); time.sleep(2); adb('logcat', '-c')
+        adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity')
+        print(titre, flush=True)
+        vues = []
+        vu = attendre_ligne(motif, delai, vues)
+        L = maj(); tout.extend(L)
+        return vu, L
+    # Premier lancement : l'appli (en 0.0.1) trouve la version publiée. Si le réseau répond vite, elle l'installe aussitôt ;
+    # sinon le jeu démarre, la version arrive derrière, et elle s'installera au lancement suivant.
+    _, L1 = lancer('premier lancement (appli en 0.0.1, version publiée : %s)' % v, 'version ' + V + ' (confirm|pr.te)', 420)
+    ok('l’appli démarre en 0.0.1 et cherche', any(re.search(r'^\[maj\] version 0\.0\.1', l) for l in L1), L1[:3])
+    time.sleep(8); L1 = maj(); tout[:] = L1                                          # « prête » peut être suivie aussitôt de l'installation
+    if not any(re.search('version ' + V + ' confirm', l) for l in L1) and any(re.search('passage ', l) for l in L1):
+        attendre_ligne('version ' + V + ' confirm', 240, []); tout[:] = maj()          # elle était en train de s'installer
+    direct = any(re.search('version ' + V + ' confirm', l) for l in tout)
+    print('   → ' + ('installée dès le premier lancement' if direct else 'téléchargée pendant que le jeu tournait : elle doit s’installer au lancement suivant'), flush=True)
+    if not direct:
+        lancer('lancement suivant', 'version ' + V + ' confirm', 300)
+    L = tout
     ok('elle trouve la version publiée et la télécharge', any(re.search('version ' + V + ' trouv', l) for l in L))
     ok('elle l’écrit dans son dossier (taille et empreinte vérifiées)', any(re.search('version ' + V + ' pr', l) for l in L))
     ok('elle bascule dessus', any(re.search('passage .* la version ' + V, l) for l in L))
     ok('la nouvelle version démarre depuis le dossier', any(re.search(r'^\[maj\] version ' + V + r' \(', l) for l in L))
-    ok('le jeu démarre, et la version est retenue', confirme, L[-4:])
+    ok('le jeu démarre, et la version est retenue', any(re.search('version ' + V + ' confirm', l) for l in L), L[-4:])
     taille = adb('shell', 'run-as', PKG, 'stat', '-c', '%s', 'files/maj/%s/index.html' % v).strip()
     ok('le fichier est dans le dossier de l’appli, à la bonne taille', taille == str(f['taille']), (taille, f['taille']))
     somme = adb('shell', 'run-as', PKG, 'sha256sum', 'files/maj/%s/index.html' % v).split(' ')[0].strip()
     ok('… et son empreinte est celle de version.json', somme == f['sha256'], somme[:16])
+    time.sleep(3)
     prefs = adb('shell', 'run-as', PKG, 'cat', 'shared_prefs/CapWebViewSettings.xml')
     ok('Android a retenu le dossier (CapWebViewSettings)', ('files/maj/' + v) in prefs, re.sub(r'\s+', ' ', prefs)[:300])
     # relance : l'appli repart de la version téléchargée, sans rien retélécharger
-    time.sleep(4)
-    adb('shell', 'am', 'force-stop', PKG); time.sleep(2); adb('logcat', '-c')
-    adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity')
-    print('second lancement', flush=True)
-    vues = []
-    demarre = attendre_ligne('jeu d.marr', 300, vues)
-    L = maj()
+    time.sleep(3)
+    demarre, L = lancer('dernier lancement', 'jeu d.marr', 300)
     ok('au lancement suivant, l’appli repart de la version téléchargée', any(re.search(r'^\[maj\] version ' + V + r'\s*$', l) for l in L) and not any('0.0.1' in l for l in L), L[:4])
     ok('… sans rien retélécharger', not any('trouv' in l for l in L), L)
     ok('… et le jeu démarre', demarre, L[-3:])

@@ -13,6 +13,7 @@ from commun import SORTIE, PARTIES  # noqa: E402
 
 PY = sys.executable
 DEBUG = os.path.join(SORTIE, 'jeu_debug.html')
+DELAI = 15 * 60      # secondes laissées à un test (le plus long en prend 4 ici, moins de 8 sur GitHub)
 TESTS = [
     # (nom, commande, long ?)
     ('démarrage', [PY, 't_demarrage.py'], False),
@@ -31,6 +32,7 @@ TESTS = [
     ('menus plus fluides', [PY, 't_fluide.py'], False),
     ('deux chaises dos à dos', [PY, 't_duo.py'], False),
     ('mises à jour automatiques', [PY, 't_maj.py'], False),
+    ('tutoriel', [PY, 't_tuto.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),
     ('partie accélérée', [PY, 't_partie.py'], True),
     ('multijoueur', [PY, os.path.join(RACINE, 'tools', 'mp_test.py'), DEBUG, os.path.join(PARTIES, 'ancienne.json')], True),
@@ -61,12 +63,18 @@ def main():
     bilan = []
     for nom, cmd, _ in liste:
         t = time.time()
-        r = subprocess.run(cmd, cwd=ICI, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        ok = r.returncode == 0; d = time.time() - t
+        print('…       %s' % nom, flush=True)      # visible tout de suite : si un test ne rend jamais la main, on sait lequel
+        try:
+            r = subprocess.run(cmd, cwd=ICI, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=DELAI)
+            ok = r.returncode == 0; sortie = r.stdout
+        except subprocess.TimeoutExpired as e:      # un test bloqué ne doit pas retenir toute la suite
+            ok = False; sortie = e.stdout or ''
+            sortie = (sortie.decode('utf-8', 'replace') if isinstance(sortie, bytes) else sortie) + '\nÉCHEC  test arrêté : pas fini au bout de %d minutes' % (DELAI // 60)
+        d = time.time() - t
         bilan.append((nom, ok, d))
         print('%s  %-24s %4.0f s' % ('ok    ' if ok else 'ÉCHEC ', nom, d), flush=True)
         if not ok or '-v' in sys.argv:
-            lignes = [l for l in r.stdout.splitlines() if l.strip() and 'agent-proxy' not in l]
+            lignes = [l for l in sortie.splitlines() if l.strip() and 'agent-proxy' not in l]
             for l in [l for l in lignes[:-30] if 'ÉCHEC' in l] + lignes[-30:]:   # les 30 dernières lignes, et tout échec affiché plus haut
                 print('        ' + l)
     ko = [n for n, ok, _ in bilan if not ok]

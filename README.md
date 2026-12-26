@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.36
+# Chez Odette — prototype v0.99.37
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,13 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.37 : mises à jour vérifiées sur un vrai Android, tutoriel qui bloque l’écran
+- **Essai sur Android** (émulateur, tâche « Essai de mise à jour » du workflow « APK Android ») : l’appli a bien téléchargé la version publiée, l’a écrite dans son dossier, a démarré dessus et l’a retenue. Mais au tout premier lancement, le réseau de l’émulateur a mis plus de 8 secondes à répondre : la recherche abandonnait, et rien ne se passait avant le lancement suivant.
+- **Nouveaux essais tout seuls** : après un échec (réseau lent, site en cours de publication), l’appli réessaie au bout de 15 secondes, 1 minute, 3 minutes, puis toutes les 10 minutes, et dès que le téléphone retrouve le réseau. Le site a maintenant 20 secondes pour répondre (le jeu, lui, n’attend toujours que 2,5 secondes pour démarrer). La version trouvée ainsi s’installe au retour dans l’appli ou au lancement suivant.
+- Quand une mise à jour retarde le démarrage du jeu, la Ville (multijoueur) attend que la partie soit chargée, et les rappels ne lisent plus une partie pas encore là.
+- **Tutoriel** (retour d’un joueur : on pouvait toucher n’importe où pendant qu’Odette demandait d’ouvrir, et un menu ouvert cachait le bouton « Ouvrir ») : pendant une étape à faire soi-même, l’écran est bloqué, sauf le bouton montré. La couche qui retient les touchers est percée à cet endroit seulement (`tutTrou`, `src/debut.js`). Vaut pour le premier tutoriel et pour « Revoir le tutoriel ».
+- Nouveau test `tests/t_tuto.py` (8 vérifications) ; `tests/t_maj.py` rejoue le cas de l’émulateur (premier essai trop lent, puis nouvel essai réussi : 38 vérifications).
 
 ### v0.99.36 : l’appli Android se met à jour toute seule
 Demande : recevoir les mises à jour directement, sans télécharger un nouvel APK à chaque version.
@@ -123,7 +130,7 @@ Retours des premiers joueurs : trop de clics dès qu’il y a du monde, et pas d
 - Nouveau test `tests/t_prologue.py` : les machines de test ont peu de cœurs, le jeu y choisissait le mode léger (prologue en images), si bien que le prologue en 3D n’était jamais joué. Ce test force la 3D, lit le prologue jusqu’au bout, offre le café à M. Pinson et vérifie que le serveur attend les mains vides.
 
 ### v0.99.26 : tests automatiques, accessibilité
-- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 20 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, passages du personnel, moins de clics, journée de 20 minutes, menus plus fluides, deux chaises dos à dos, mises à jour automatiques de l’appli, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
+- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 21 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, passages du personnel, moins de clics, journée de 20 minutes, menus plus fluides, deux chaises dos à dos, mises à jour automatiques de l’appli, tutoriel, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
 - **Tests sur GitHub** (`.github/workflows/tests.yml`) : à chaque envoi sur `main` qui touche le code, GitHub reconstruit le jeu et lance tous les tests et les deux garde-fous, sur deux machines en parallèle (une demi-heure environ) ; en cas d’échec, les captures d’écran sont jointes à l’exécution.
 - **Accessibilité** (`src/acces.css`, `src/acces.js`, contrôlée par `tests/t_acces.py` avec axe-core) : chaque bouton se touche dans un carré d’au moins 48 × 48 px (zone invisible autour des petits boutons, carte de la Ville comprise, quel que soit le zoom) ; petits textes, pastilles et badges assez contrastés (4,5:1 au moins) ; chaque bouton à icône a un nom lu par les lecteurs d’écran (Fermer, Réglages, Pivoter, gestes en salle…), dans la langue du jeu.
 - **Couleurs pour daltoniens** (Réglages → Confort) : la patience des clients (bulles, rail des bons, terrasse) va du bleu à l’orange au lieu du vert au rouge. La longueur de l’anneau dit toujours le temps qui reste, et chaque imprévu a son pictogramme.

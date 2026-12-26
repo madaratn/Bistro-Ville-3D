@@ -22,7 +22,9 @@ var ATTENTE=R.attente||2500,   // au lancement, le jeu attend la réponse du ser
     PAUSE=R.pause||600000,     // entre deux recherches faites toutes seules, appli ouverte : 10 minutes
     GARDE=R.garde||60,         // une nouvelle version a 60 s (écran allumé) pour démarrer
     GARDE_ERR=R.gardeErr||20,  // … ou 20 s après une erreur
-    RATES=2;                   // ratés de démarrage avant de laisser une version de côté
+    RATES=2,                   // ratés de démarrage avant de laisser une version de côté
+    DELAI_FICHE=R.delaiFiche||20000,                                  // le site a 20 s pour donner version.json (le jeu, lui, n'attend que 2,5 s)
+    REPRISES=R.reprises||[15000,60000,180000,600000,600000,600000];   // après un échec (réseau lent, site en cours de publication) : nouveaux essais, appli ouverte
 var M=window.__maj={v:V,actif:false,etat:'',pct:0,res:'',pret:'',dist:'',note:null,essai:false,journal:[],sauver:null};
 var C=null, S={}, ecoutes=[], cbBoot=null, libre=false, enCours=null, vivant=false;
 try{ var c=window.Capacitor; if(c&&typeof c.getPlatform==='function'&&c.getPlatform()==='android'&&typeof c.nativePromise==='function') C=c; }catch(e){}
@@ -82,7 +84,7 @@ function revenir(){ var e=S.essai; if(!e) return; log('la version '+V+' ne déma
 function charger(u,ms){ var ctl=null, t=0; try{ ctl=new AbortController(); t=setTimeout(function(){ try{ ctl.abort(); }catch(e){} },ms); }catch(e){ ctl=null; }
  return fetch(u,ctl?{cache:'no-store',signal:ctl.signal}:{cache:'no-store'}).then(function(r){ if(!r.ok){ clearTimeout(t); throw new Error('réponse '+r.status); } return {r:r,fin:function(){ clearTimeout(t); }}; },
   function(e){ clearTimeout(t); var x=new Error('réseau : '+txt(e)); x.net=1; throw x; }); }
-async function fiche(){ var o=await charger(BASE+'version.json?t='+Date.now(),8000), m;
+async function fiche(){ var o=await charger(BASE+'version.json?t='+Date.now(),DELAI_FICHE), m;
  try{ m=await o.r.json(); }catch(e){ var x=new Error('réseau : '+txt(e)); x.net=1; throw x; }finally{ o.fin(); }
  if(!m||!bonne(m.v)||!(m.taille>0&&m.taille<40e6)||!/^[0-9a-f]{64}$/.test(String(m.sha256||''))) throw new Error('version.json illisible');
  return m; }
@@ -134,10 +136,16 @@ function verifier(force,auDebut){
  M.etat='cherche'; signal();
  enCours=chercher().then(function(r){ return r; },function(e){ log('recherche : '+txt(e)); return e&&e.net?'net':'err'; }).then(function(r){
   enCours=null; M.res=r; S.res=r; S.vu=Date.now(); ecrire(); M.etat=''; signal();
+  if(r==='net'||r==='err') reprendre(); else reprises=0;
   if(r==='pret'&&!libre&&S.pret&&refroidi(S.pret.v)) return basculer(S.pret).then(function(){ return r; });     // le jeu n'a pas encore démarré : on installe tout de suite
   return r; });
  return enCours; }
 M.verifier=function(force){ return verifier(!!force,false); };
+// Un premier essai raté ne doit pas faire attendre le prochain lancement : on réessaie tout seul, de plus en plus rarement,
+// et dès que le téléphone retrouve le réseau. La version trouvée ainsi s'installe au retour dans l'appli ou au lancement suivant.
+var reprises=0, repT=0;
+function reprendre(){ if(repT||reprises>=REPRISES.length) return; repT=setTimeout(function(){ repT=0; if((M.res==='net'||M.res==='err')&&!M.etat) verifier(true,false); },REPRISES[reprises++]); }
+try{ window.addEventListener('online',function(){ if(M.actif&&M.res==='net'&&!M.etat) verifier(true,false); }); }catch(e){}
 
 // ---------- passer à une version téléchargée ----------
 async function basculer(p){

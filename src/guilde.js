@@ -83,4 +83,5 @@ function mpButton(){ let b=$('#sVille'); if(!b){ b=document.createElement('butto
  const hide=mode!=='play'||!state.tuto||!!scOn; if(b._h!==hide){ b._h=hide; b.classList.toggle('hide',hide); } }
 // ---------- raccord avec le jeu ----------
 try{ Object.assign(ACT,MP_ACT); PANELS.ville=()=>mpPanel(); TABS.ville=[['carte','Carte'],['rang','Classement'],['guilde','Confrérie'],['moi','Moi']]; PICON.ville=['team','#c9a6ff','#8a5cf0','#5b33c4']; MORE.push(['ville','La Ville','team','#c9a6ff','#8a5cf0','#5b33c4']); }catch(e){ console.warn('ville',e); }
-setTimeout(()=>{ try{ mpStart(); }catch(e){ console.warn('ville',e); } },2500);
+// la Ville démarre une fois la partie chargée (dans l'appli, une mise à jour peut retarder le démarrage du jeu)
+{ const go=()=>{ if(!state){ setTimeout(go,500); return; } try{ mpStart(); }catch(e){ console.warn('ville',e); } }; setTimeout(go,2500); }

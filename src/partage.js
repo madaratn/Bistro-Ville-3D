@@ -6,7 +6,7 @@
    ========================================================= */
 // --- rappels
 const RAP_IDS=[7101,7102,7103,7104];
-const rapOn=()=>!!APP_CAP&&state.rap===1;
+const rapOn=()=>!!APP_CAP&&!!state&&state.rap===1;
 const rapCall=(m,o)=>APP_CAP.nativePromise('LocalNotifications',m,o||{});
 function rapHour(ts){ const d=new Date(ts), h=d.getHours()+d.getMinutes()/60; if(h<10) d.setHours(10,0,0,0); else if(h>=20){ d.setDate(d.getDate()+1); d.setHours(10,0,0,0); } return d.getTime(); }
 function rapGarden(){ let best=0; const now=Date.now(); for(const p of (state.garden||[])){ const I=p&&ING[p.k]; if(!I||!I.g) continue; const t=p.at+I.g.t*1000; if(t>now+5*60e3&&(!best||t<best)) best=t; } return best; }

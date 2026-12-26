@@ -11,7 +11,13 @@ const typoS=t=>String(t).replace(/ ([:;!?»%])/g,' $1').replace(/« /g,'« ');
 function tutBox(){ const el=document.createElement('div'); el.id='tut'; document.body.appendChild(el);
  el.innerHTML='<div class="tuCatch"></div><div class="tuHole"></div><div class="tuBub"><div class="tuWho"><img src="'+(foodThumbs['who:o']||'')+'" alt=""></div><div class="tuTxt"><b>Mamie Odette</b><p></p><em></em></div><div class="tuBtns"><button class="tuSkip">Passer le tutoriel</button><span></span><button class="b tuNext">Suivant</button></div></div>';
  return el; }
+// Étape à faire soi-même (s.wait) : la couche qui retient les touchers est percée à l'endroit du bouton montré, et seulement là.
+// Avant, toute la couche laissait passer : on pouvait ouvrir un menu, qui cachait le bouton « Ouvrir » demandé par Odette.
+function tutTrou(el,r,on){ const c=el.querySelector('.tuCatch'); if(!c) return; let v='';
+ if(on&&r&&r.width>0){ const p=8, L=Math.round(r.left-p), T=Math.round(r.top-p), R=Math.round(r.right+p), B=Math.round(r.bottom+p); v=`polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${L}px ${T}px,${L}px ${B}px,${R}px ${B}px,${R}px ${T}px,${L}px ${T}px)`; }
+ if(c._trou!==v){ c._trou=v; c.style.clipPath=v; c.style.webkitClipPath=v; } }
 function tutPlace(el,s){ const h=el.querySelector('.tuHole'), b=el.querySelector('.tuBub'), tg=s.q?document.querySelector(s.q):null, r=tg&&tg.getBoundingClientRect();
+ tutTrou(el,r,!!s.wait);
  if(r&&r.width>0){ const p=8; h.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`; const low=r.top+r.height/2>innerHeight/2; b.style.top=low?'':Math.min(innerHeight-250,r.bottom+22)+'px'; b.style.bottom=low?Math.min(innerHeight-200,innerHeight-r.top+22)+'px':''; }
  else { h.style.cssText='display:none'; b.style.top=s.pos==='low'?'':'34%'; b.style.bottom=s.pos==='low'?'130px':''; } }
 // une nouvelle partie : rien de « nouveau » à annoncer, des conseils au fil du jeu
@@ -43,7 +49,7 @@ function tutShort(){
   el.classList.toggle('act',!!s.wait); el.querySelector('.tuTxt p').textContent=typoS(s.t); el.querySelector('.tuTxt em').textContent=s.wait?s.hint:''; el.querySelector('.tuBtns span').textContent=(i+1)+' / '+T.length;
   const nx=el.querySelector('.tuNext'); nx.style.display=s.wait?'none':''; nx.textContent=s.last?'C’est parti !':'Suivant'; el.querySelector('.tuSkip').style.display=s.last?'none':''; tutPlace(el,s); const b=el.querySelector('.tuBub'); b.classList.remove('in'); void b.offsetWidth; b.classList.add('in'); };
  el.addEventListener('click',e=>{ if(e.target.closest('.tuSkip')) return end(true); if(e.target.closest('.tuNext')){ audioInit(); sfx('pop'); go(); } });
- S2.tm=setInterval(()=>{ const s=T[i]; if(!s) return; if(ui.panel&&!s.wait) closeModal(); tutPlace(el,s); if(s.wait&&s.wait()) go(); },250);
+ S2.tm=setInterval(()=>{ const s=T[i]; if(!s) return; if(ui.panel) closeModal(); tutPlace(el,s); if(s.wait&&s.wait()) go(); },250);
  go();
 }
 // les conseils d'Odette : un à la fois, quand l'écran est libre, au moins 20 secondes d'écart
