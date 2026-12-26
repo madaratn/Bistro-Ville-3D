@@ -1,0 +1,21 @@
+/* Des menus plus fluides (v0.99.34) */
+/* le flou derrière la fenêtre coûtait une passe plein écran par image au-dessus de la 3D : un simple voile le remplace */
+#modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(40,22,10,.56)}
+.sheet{will-change:transform}
+/* la sortie (copie de la fenêtre) */
+#mGhost{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;background:rgba(40,22,10,.56);animation:flOutB .22s ease-in forwards}
+#mGhost .sheet{animation:flOutS .22s cubic-bezier(.5,0,.85,.5) forwards}
+#mGhost .sheet *{animation:none!important}
+@keyframes flOutB{to{background:rgba(40,22,10,0)}}
+@keyframes flOutS{to{transform:translateY(56px);opacity:0}}
+@media(min-width:700px){#mGhost{align-items:center}}
+/* les onglets : le contenu arrive du côté où l'on va, l'onglet choisi rebondit */
+.sheet.tabR #mc{animation:flTabR .26s cubic-bezier(.2,.9,.3,1)}
+.sheet.tabL #mc{animation:flTabL .26s cubic-bezier(.2,.9,.3,1)}
+.sheet.tabR.fresh #mc>*,.sheet.tabL.fresh #mc>*,.sheet.tabR.fresh #mc .grid>*,.sheet.tabL.fresh #mc .grid>*,.sheet.tabR.fresh #mc .dGrid>*,.sheet.tabL.fresh #mc .dGrid>*{animation:none}
+.sheet.tabR #tabs button.on,.sheet.tabL #tabs button.on{animation:flTabOn .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes flTabR{from{transform:translateX(34px);opacity:.15}}
+@keyframes flTabL{from{transform:translateX(-34px);opacity:.15}}
+@keyframes flTabOn{from{transform:scale(.88)}}
+#tabs{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ .sheet,.sheet.tabR #mc,.sheet.tabL #mc,.sheet.fresh #mc>*,.sheet.fresh #mc .grid>*,.sheet.fresh #mc .dGrid>*,#modal{animation:none!important} }

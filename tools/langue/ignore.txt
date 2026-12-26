@@ -166,3 +166,5 @@ Preferences
 # objets qui bloquaient le passage ont été rangés dans ta réserve (Déco → Réserve).
 # objet qui bloquait le passage a été rangé dans ta réserve (Déco → Réserve).
 BUTTON
+// Requête de style (réglage « réduire les animations » du téléphone)
+(prefers-reduced-motion:reduce)

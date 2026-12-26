@@ -28,6 +28,7 @@ TESTS = [
     ('passages du personnel', [PY, 't_passage.py'], False),
     ('moins de clics', [PY, 't_clics.py'], False),
     ('journée de 20 minutes', [PY, 't_jour.py'], False),
+    ('menus plus fluides', [PY, 't_fluide.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),
     ('partie accélérée', [PY, 't_partie.py'], True),
     ('multijoueur', [PY, os.path.join(RACINE, 'tools', 'mp_test.py'), DEBUG, os.path.join(PARTIES, 'ancienne.json')], True),
@@ -64,7 +65,7 @@ def main():
         print('%s  %-24s %4.0f s' % ('ok    ' if ok else 'ÉCHEC ', nom, d), flush=True)
         if not ok or '-v' in sys.argv:
             lignes = [l for l in r.stdout.splitlines() if l.strip() and 'agent-proxy' not in l]
-            for l in lignes[-30:]:
+            for l in [l for l in lignes[:-30] if 'ÉCHEC' in l] + lignes[-30:]:   # les 30 dernières lignes, et tout échec affiché plus haut
                 print('        ' + l)
     ko = [n for n, ok, _ in bilan if not ok]
     print('\n%d tests, %d réussis, %d échoués%s' % (len(bilan), len(bilan) - len(ko), len(ko), (' : ' + ', '.join(ko)) if ko else ''))
