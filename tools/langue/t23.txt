@@ -1,0 +1,16 @@
+X|Une journée dure 20 minutes de jeu (7 minutes en vitesse ×3). À la fermeture : salaires, électricité, courses, et le bilan.|A day lasts 20 minutes of play (7 minutes at speed ×3). At closing: wages, electricity, groceries, and the report.
+X|L’heure du jeu. Une journée dure vingt minutes (sept en vitesse ×3) : petit-déjeuner, midi, après-midi, puis soirée. À 23 h on ferme la porte ; le bilan tombe quand le dernier client est parti.|Game time. A day lasts twenty minutes (seven at speed ×3): breakfast, lunch, afternoon, then evening. At 11 pm the door closes; the report comes once the last customer has left.
+X|Des journées plus courtes|Shorter days
+X|Une journée dure maintenant 20 minutes au lieu d’une heure, sans rien accélérer : les clients vont au même rythme. Salaires, électricité et mensualité du prêt sont divisés par trois, pour que le bistrot gagne autant qu’avant.|A day now lasts 20 minutes instead of an hour, without speeding anything up: customers move at the same pace. Wages, electricity and the loan instalment are divided by three, so the bistro earns as much as before.
+X|Au revoir, @|Goodbye, @
+X|@ est parti|@ has left
+X|Entretien avec @|Talk with @
+X|@ encaisse le refus…|@ takes the refusal on the chin…
+X|@ reste dans l’équipe. Ouf !|@ stays on the team. Phew!
+X|@ est augmenté. Son salaire passe à # par jour.|@ gets a raise. Their wage goes up to # a day.
+X|@ rejoint l’équipe : apprenti, # pièces par jour|@ joins the team: apprentice, # coins a day
+X|@ rejoint l’équipe : confirmé, # pièces par jour|@ joins the team: skilled, # coins a day
+X|@ rejoint l’équipe : expert, # pièces par jour|@ joins the team: expert, # coins a day
+X|cuisinier|cook
+X|barman|bartender
+X|agent d’entretien|cleaner

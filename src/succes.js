@@ -55,7 +55,7 @@ const ACH_SEC=[
  {k:'s_cash5',i:'💰',n:'Main d’or',d:'Encaisser 6 tables en 10 secondes',h:'La caisse chauffe…'},
  {k:'s_spill3',i:'🧽',n:'Grand ménage',d:'Éponger 3 flaques en 10 secondes',h:'Ça glisse de partout…'},
  {k:'s_chaos',i:'⚡',n:'Chaos maîtrisé',d:'Régler 6 imprévus en 30 secondes',h:'Quand tout arrive en même temps…'},
- {k:'s_zero',i:'😊',n:'Zéro fâché',d:'Finir une journée sans un seul client fâché (80 servis au moins, difficulté normale ou chef)',h:'Du premier au dernier client…'},
+ {k:'s_zero',i:'😊',n:'Zéro fâché',d:'Finir une journée sans un seul client fâché (25 servis au moins, difficulté normale ou chef)',h:'Du premier au dernier client…'},
  {k:'s_combo',i:'🎉',n:'Chef d’orchestre',d:'Atteindre une série de 60 gestes',h:'Ne t’arrête jamais…'},
  {k:'s_chef',i:'👨‍🍳',n:'Toque d’or',d:'Décrocher une médaille d’or en difficulté chef',h:'Il faut oser le plus dur.'},
  {k:'s_vip3',i:'👑',n:'Comme des rois',d:'Ravir 3 clients pressés dans le même service',h:'Des clients très importants…'},
@@ -187,7 +187,7 @@ function achCash(fast){ stAdd('cash'); if(fast) stAdd('cashF'); if(achWin('cash'
 function achIncWin(I){ if(I.k==='fire'&&I.T-I.t<1) achSecret('s_fire'); if(I.k==='dash'&&I.t<1) achSecret('s_dash'); if(I.k==='spill'&&achWin('spill',3,10)) achSecret('s_spill3'); if(achWin('inc',6,30)) achSecret('s_chaos'); }
 function achCombo(n){ stMax('comboMax',n); if(n>=60) achSecret('s_combo'); }
 function achSv(s,n){ if((s.vip||0)>=3) achSecret('s_vip3'); if(n===3&&incDiff()===2) achSecret('s_chef'); const D=dayOf().ix; if(D&&D.o>=4) achSecret('s_perfect'); }
-function achDay(d){ if(incDiff()>0&&(d.lost||0)===0&&(d.served||0)>=80) achSecret('s_zero'); }
+function achDay(d){ if(incDiff()>0&&(d.lost||0)===0&&(d.served||0)>=25) achSecret('s_zero'); }
 
 // ---------- le menu et le panneau ----------
 ICONS.trophy='<path d="M7 4h10v3.500a5 5 0 0 1-10 0z"/><path d="M7 5.500H4.500v1a3.500 3.500 0 0 0 3.200 3.500M17 5.500h2.500v1a3.500 3.500 0 0 1-3.200 3.500"/><path d="M12 12.500V16"/><path d="M8.500 20h7M9.700 20l.600-4h3.400l.600 4"/>';

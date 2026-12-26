@@ -1,0 +1,17 @@
+# lot 23 : la journée de 20 minutes (version 0.99.33)
+4167|Un día dura 20 minutos de juego (7 minutos a velocidad ×3). Al cierre: sueldos, luz, compras y el balance.
+4168|La hora del juego. Un día dura veinte minutos (siete a velocidad ×3): desayuno, mediodía, tarde y luego noche. A las 23:00 se cierra la puerta; el balance llega cuando se va el último cliente.
+4169|Días más cortos
+4170|Un día dura ahora 20 minutos en vez de una hora, sin acelerar nada: los clientes van al mismo ritmo. Sueldos, luz y cuota del préstamo se dividen entre tres, para que el bistró gane lo mismo que antes.
+4171|Adiós, @
+4172|@ se ha ido
+4173|Conversación con @
+4174|@ encaja la negativa…
+4175|@ se queda en el equipo. ¡Uf!
+4176|@ recibe un aumento. Su sueldo pasa a # al día.
+4177|@ se une al equipo: aprendiz, # monedas al día
+4178|@ se une al equipo: cualificado, # monedas al día
+4179|@ se une al equipo: experto, # monedas al día
+4180|cocinero
+4181|barman
+4182|limpieza

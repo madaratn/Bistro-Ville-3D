@@ -301,11 +301,11 @@ function incSvTick(){ if(!incSvOn()) return; const d=dayOf(), s=incSvCur(); if(!
 function incSvEnd(s){ const tot=s.n+s.lost; if(tot<4) return;
  const SV=SVC.find(x=>x.k===s.k)||SVC[0], avg=s.n?Math.round(s.ss/s.n):0, mx=Math.max(1,Math.round(tot*.06)), ni=s.ok+s.ko;
  const C=[{ok:s.lost<=mx,t:'Accueil',s:s.lost?s.lost+' client'+(s.lost>1?'s':'')+' parti'+(s.lost>1?'s':'')+' fâché'+(s.lost>1?'s':''):'personne n’est parti fâché'},
-          {ok:!ni||s.ok/ni>=.8,t:'Réflexes',s:ni?s.ok+' imprévu'+(s.ok>1?'s':'')+' réglé'+(s.ok>1?'s':'')+' sur '+ni:'aucun imprévu'},
+          {ok:!ni||s.ko<=Math.max(1,Math.round(ni*.2)),t:'Réflexes',s:ni?s.ok+' imprévu'+(s.ok>1?'s':'')+' réglé'+(s.ok>1?'s':'')+' sur '+ni:'aucun imprévu'},
           {ok:avg>=75,t:'Régal',s:'clients ravis à '+avg+' %'}];
- const n=C.filter(x=>x.ok).length, L=state.level||1, rw=Math.round([0,1,2,4][n]*(8+3*L)*(incDiff()===2?1.5:1));
+ const n=C.filter(x=>x.ok).length, L=state.level||1, rw=Math.round([0,1,2,4][n]*(8+3*L)*(incDiff()===2?1.5:1)*DAYK);
  if(rw) earn(rw); if(n) addXP([0,2,4,8][n]);
- const D=incDay(), S2=incS(); if(n>=2) state.rep=Math.max(0,(state.rep||0)-(n===3?.25:.1)); if(n===3){ D.o++; S2.gold++; S2.gs++; S2.gb=Math.max(S2.gb,S2.gs); dailyAdd('gold',1); } else { if(n===2) D.a++; else if(n===1) D.b++; S2.gs=0; }
+ const D=incDay(), S2=incS(); if(n>=2) state.rep=Math.max(0,(state.rep||0)-(n===3?.25:.1)*DAYK); if(n===3){ D.o++; S2.gold++; S2.gs++; S2.gb=Math.max(S2.gb,S2.gs); dailyAdd('gold',1); } else { if(n===2) D.a++; else if(n===1) D.b++; S2.gs=0; }
  incReport={sv:SV.n,n,C,rw,gs:S2.gs,shown:false}; try{ achSv(s,n); }catch(e){} }
 const INC_MED=['Service à revoir','Médaille de bronze','Médaille d’argent','Médaille d’or'], INC_MEDC=['#9aa0a6','#c8834a','#b9c3cc','#f2b33d'];
 function incRepShow(){ const R=incReport; if(!R) return; R.shown=true; let e=document.getElementById('svr');

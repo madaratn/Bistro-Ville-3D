@@ -109,7 +109,7 @@ const lgCap=x=>x.charAt(0).toUpperCase()+x.slice(1), lgLow=x=>x.charAt(0).toLowe
 // les noms (plats, ingrédients, voisins) deviennent @ : « @ a adoré : +# pièces, +# @. »
 let LG_NRE=null;
 function lgNames(){ if(LG_NRE!==null) return LG_NRE; const N=new Set(['le Capitaine','Capitaine Yann','M. Pinson','Mme Fourchette','Mme Pichon','Monsieur Albert','Victor Belmont','Mamie Odette']);
- try{ for(const k in DISHM) N.add(DISHM[k].n); for(const d of DRINKS) N.add(d.n); for(const k in ING) N.add(ING[k].n); for(const k in NB){ N.add(NB[k].n); if(NB[k].s) N.add(NB[k].s); } }catch(e){}
+ try{ for(const k in DISHM) N.add(DISHM[k].n); for(const d of DRINKS) N.add(d.n); for(const k in ING) N.add(ING[k].n); for(const k in NB){ N.add(NB[k].n); if(NB[k].s) N.add(NB[k].s); } for(const n of NAMES) N.add(n); }catch(e){}   // les prénoms de l'équipe aussi : « Au revoir, @ »
  const L=[...N].filter(Boolean).map(lgN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
  try{ LG_NRE=new RegExp('(?<![A-Za-zÀ-ÿ])(?:'+L.join('|')+')(?![A-Za-zÀ-ÿ])','g'); }catch(e){ LG_NRE=false; } return LG_NRE; }
 const lgName=x=>{ const r=EN.get(lgN(x)); return r===undefined?x:r; };

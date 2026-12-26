@@ -8,11 +8,12 @@ from commun import Resultats, PASSER, jeu_debug, navigateur, partie, init_partie
 
 R = Resultats('moins de clics et « Tout récupérer »')
 # le bistrot ouvert en plein service, sans fenêtre à l'écran ; puis du service en accéléré, sans que personne n'encaisse
-PRET_SVC = """(()=>{ modalQ.length=0; closeModal(); const d=dayOf(); if(d.night){ setOpen(true); } const P=dayOf().prep; if(P&&!P.opened){ for(const s of P.L) s.done=1; setOpen(true); } if(!isOpen()) setOpen(true); return isOpen(); })()"""
-SERVICE = """(n=>{ for(let i=0;i<n;i++){ update(.05); if(ui.panel){ modalQ.length=0; closeModal(); } } return 1; })"""
+PRET_SVC = """(()=>{ window.__midi=()=>{ const d0=dayOf(); if(d0.t>DAY_LEN*.6) d0.t=DAY_LEN*.3; };   // l'horloge reste en milieu de journée pendant les longues attentes du test
+  modalQ.length=0; closeModal(); const d=dayOf(); if(d.night){ setOpen(true); } const P=dayOf().prep; if(P&&!P.opened){ for(const s of P.L) s.done=1; setOpen(true); } if(!isOpen()) setOpen(true); return isOpen(); })()"""
+SERVICE = """(n=>{ for(let i=0;i<n;i++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } } return 1; })"""
 # jusqu'à ce que deux tablées au moins attendent le patron à la caisse
 DEUX_ADDITIONS = """(()=>{ const T=()=>{ const s=new Set(); for(const c of custs) if(c.st==='bill'&&!c.dead&&c.cashT!==undefined&&!c.cashOff) s.add(c.grp||c); return s.size; };
-  for(let i=0;i<24000&&T()<2;i++){ update(.05); if(ui.panel){ modalQ.length=0; closeModal(); } for(const c of custs) if(c.st==='bill'&&c.cashT!==undefined) c.cashT=Math.max(c.cashT,6); for(const I of incs) I.t=I.T; }
+  for(let i=0;i<24000&&T()<2;i++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } for(const c of custs) if(c.st==='bill'&&c.cashT!==undefined) c.cashT=Math.max(c.cashT,6); for(const I of incs) I.t=I.T; }
   return T(); })()"""
 
 
@@ -105,10 +106,10 @@ async def main():
           return {avant:L.length, reste:custs.filter(c=>c.st==='bill'&&!c.dead&&c.cashT!==undefined).length, gain:state.coins-c0, servis:state.day.served-s0}; })())"""))
         R.ok('caisse : un geste encaisse toutes les tablées qui attendent', n >= 2 and e['avant'] >= 2 and e['reste'] == 0 and e['servis'] >= e['avant'] and e['gain'] > 0, (n, e))
         # … et si le patron n'a pas le temps, l'équipe encaisse : personne ne part sans payer
-        e = json.loads(await D("""JSON.stringify((()=>{ let c=null; for(let i=0;i<24000&&!c;i++){ update(.05); if(ui.panel){ modalQ.length=0; closeModal(); } c=custs.find(k=>k.st==='bill'&&!k.dead&&k.cashT!==undefined&&!k.nb&&!k.dash); }
+        e = json.loads(await D("""JSON.stringify((()=>{ let c=null; for(let i=0;i<24000&&!c;i++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } c=custs.find(k=>k.st==='bill'&&!k.dead&&k.cashT!==undefined&&!k.nb&&!k.dash); }
           if(!c) return {c:0}; const u0=incDay().unp||0, G=(c.grp?c.grp.m:[c]).filter(m=>!m.dead&&m.st==='bill'&&m.cashT!==undefined); G.forEach(m=>m.cashT=.01);
           const F=new Set(), fm=finishMeal; finishMeal=function(x){ F.add(x); return fm.apply(this,arguments); }; let k=0;
-          try{ for(;k<1200&&G.some(m=>custs.includes(m)&&m.st==='bill');k++){ update(.05); if(ui.panel){ modalQ.length=0; closeModal(); } for(const m of custs) if(m.st==='bill'&&!G.includes(m)&&m.cashT!==undefined) m.cashT=Math.max(m.cashT,6); } }finally{ finishMeal=fm; }
+          try{ for(;k<1200&&G.some(m=>custs.includes(m)&&m.st==='bill');k++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } for(const m of custs) if(m.st==='bill'&&!G.includes(m)&&m.cashT!==undefined) m.cashT=Math.max(m.cashT,6); } }finally{ finishMeal=fm; }
           return {c:1, n:G.length, relais:G.every(m=>m.cashOff===1), s:+(k*.05).toFixed(1), servis:G.every(m=>F.has(m)), impayes:(incDay().unp||0)-u0, fache:G.some(m=>m.mood==='angry')}; })())"""))
         R.ok('caisse : le cercle vidé, l’équipe encaisse (personne ne part sans payer)', e.get('c') == 1 and e['n'] >= 1 and e['relais'] and e['servis'] and e['impayes'] == 0 and not e['fache'] and e['s'] <= 31, e)
 
@@ -118,7 +119,7 @@ async def main():
         R.ok('imprévu : un seul geste suffit (panne)', e == {'need': 1, 'regle': True}, e)
         e = json.loads(await D("""JSON.stringify((()=>{ state.opt=state.opt||{}; state.opt.diff=2; const f=state.furn.find(f=>kindOf(f)==='oven')||state.furn.find(f=>kindOf(f)==='stove'); incBroken.add(f.id); incBlock(f); const I=incAdd('broke',{f,T:32});
           const need=I.need; incTap(I.id); const apres1=!!I.won; for(let i=1;i<need;i++) incTap(I.id);
-          let c=null; for(let i=0;i<24000&&!c;i++){ update(.05); if(ui.panel){ modalQ.length=0; closeModal(); } c=custs.find(k=>k.st==='bill'&&!k.dead&&k.cashT!==undefined&&!k.nb&&!k.dash&&!k.grp); }
+          let c=null; for(let i=0;i<24000&&!c;i++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } c=custs.find(k=>k.st==='bill'&&!k.dead&&k.cashT!==undefined&&!k.nb&&!k.dash&&!k.grp); }
           const U=[], iu=incUnpaid; incUnpaid=k=>{ U.push(k); return iu(k); }; try{ if(c){ c.cashT=.01; for(let i=0;i<40&&!U.includes(c);i++) update(.05); } }finally{ incUnpaid=iu; }
           const r={need, apres1, regle:!!I.won, impaye:!!c&&U.includes(c), relais:c?!!c.cashOff:null}; state.opt.diff=1; return r; })())"""))
         R.ok('chef : la panne demande quatre coups, et un client non encaissé part sans payer', e['need'] == 4 and not e['apres1'] and e['regle'] and e['impaye'] is True and e['relais'] is False, e)

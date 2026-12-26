@@ -22,7 +22,7 @@ function mepWanted(){ return !!state.tuto&&dayOf().n>=4&&!(typeof visit!=='undef
 function mepCur(){ const d=dayOf(), P=d.prep; return P&&P.n===d.n&&!P.opened&&!d.night&&!d.closing?P:null; }
 const mepOn=()=>!!mepCur();
 // l'horloge avance pendant la mise en place, mais pas pendant qu'on décore ou qu'on lit un menu ; à 11 h, elle attend (on ne perd pas toute la journée)
-const MEP_TMAX=720;
+const MEP_TMAX=3*HOUR_S;   // 11 h
 const mepClock=()=>mepOn()&&mepLive()&&dayOf().t<MEP_TMAX;
 const mepLeft=P=>P.L.filter(s=>!s.done);
 const mepDone=P=>P.L.every(s=>s.done);
@@ -69,7 +69,7 @@ function mepNag(P){ const L=mepLeft(P), ks=[...new Set(L.map(s=>s.k))]; toast('P
  const b=document.getElementById('mepBar'); if(b){ b.classList.remove('nag'); void b.offsetWidth; b.classList.add('nag'); } mepGoNext(); }
 function mepGoNext(k){ const P=mepCur(); if(!P) return; const L=mepLeft(P).filter(s=>!k||s.k===k); if(!L.length) return; const c=[cam.tx,cam.tz]; L.sort((a,b)=>{ const A=mepAnchor(a), B=mepAnchor(b); return Math.hypot(A[0]-c[0],A[2]-c[1])-Math.hypot(B[0]-c[0],B[2]-c[1]); }); const a=mepAnchor(L[0]); incPan=[a[0],a[2]]; }
 function mepOpened(P){ P.opened=1; { const Q=mepQL(); P.qOk=Q.length; for(const c of Q) c.pat=Math.min(100,c.pat+20); } const s=Math.round(P.el), W=mepWin(), full=s<=W, half=!full&&s<=W*2, L=state.level||1, D=mepD();
- const co=full?Math.round((20+6*L)*(D===2?1.5:1)):half?Math.round((10+3*L)*(D===2?1.5:1)):0, en=full?3:half?1:0; P.om=Math.round(dayOf().t/4); P.bon=co;
+ const co=full?Math.round((20+6*L)*(D===2?1.5:1)*DAYK):half?Math.round((10+3*L)*(D===2?1.5:1)*DAYK):0, en=full?3:half?1:0; P.om=Math.round(dayOf().t/HOUR_S*60); P.bon=co;
  if(co){ earn(co); dayAdd('tip',co); dailyAdd('earned',co); } if(en){ try{ energyTick(); state.en.v=Math.min(EN_MAX,state.en.v+en); }catch(e){} }
  setTimeout(()=>{ toast(full?'Ouvert à '+mepHour(P.om)+', pile à l’heure ! +'+co+' pièces, +'+en+' d’énergie.':half?'Ouvert à '+mepHour(P.om)+', juste à temps : +'+co+' pièces.':'Ouvert à '+mepHour(P.om)+'. Les clients du matin sont allés ailleurs…'); },900);
  try{ stAdd('mep'); if(full) stAdd('mepFast'); if(s<=20) achSecret('s_dawn'); }catch(e){}
@@ -160,7 +160,7 @@ function mepFx(dt){ const P=mepCur();
  if(mepBuilt!==P) mepBuild(P);
  if(mepG) mepG.visible=mode==='play';
  const now=performance.now(), rd=Math.min(1,Math.max(0,(now-(mepFxT||now))/1000)); mepFxT=now; if(mepLive()&&!P.ready) P.el+=rd;   // vraies secondes (le jeu peut ralentir sur un vieux téléphone)
- if(mepLive()&&!P.ready){ const t=dayOf().t; if(t>=240&&!P.w9){ P.w9=1; toast('9 h et la porte est toujours fermée : les clients du matin passent leur chemin !'); sfx('pop'); } if(t>=MEP_TMAX&&!P.w11){ P.w11=1; toast('11 h ! L’horloge t’attend : finis la mise en place pour ouvrir.'); } }
+ if(mepLive()&&!P.ready){ const t=dayOf().t; if(t>=HOUR_S&&!P.w9){ P.w9=1; toast('9 h et la porte est toujours fermée : les clients du matin passent leur chemin !'); sfx('pop'); } if(t>=MEP_TMAX&&!P.w11){ P.w11=1; toast('11 h ! L’horloge t’attend : finis la mise en place pour ouvrir.'); } }
  for(const s of P.L){ const g=mepGs.get(s.id); if(!g) continue; if(s.done){ const e=(now-(s.dt||0))/380; if(e>=1){ mepG&&mepG.remove(g); mepGs.delete(s.id); } else { g.scale.setScalar(1-e); g.position.y=Math.sin(e*Math.PI)*.25; } } } }
 
 // ---------- bulles, flèches et barre du matin ----------

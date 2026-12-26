@@ -82,7 +82,10 @@ async def main():
         print('%-14s %6.1f %7d  → %.1f gestes par minute de jeu' % ('total', S / 60, T, T / max(1, S) * 60))
         print('encaissements : %d gestes pour %d clients · partis sans payer : %d · imprévus : %d' % (M['encG'], M['encC'], M['unp'], M['inc']))
         for h in M['hist']:
-            print('  jour %d : %d clients servis, recettes %d, résultat %d' % (h['n'], h['served'], h['rev'], h['net']))
+            print('  jour %d : %d clients servis, recettes %d, dépenses %d, résultat %d' % (h['n'], h['served'], h['rev'], h['cost'], h['net']))
+        if M['hist']:
+            H = M['hist']; heures = S / 3600
+            print('  par heure de jeu : %d clients, recettes %d, dépenses %d, résultat %d' % tuple(round(sum(h[k] for h in H) / max(.01, heures)) for k in ('served', 'rev', 'cost', 'net')))
         await b.close()
 
 asyncio.run(main())

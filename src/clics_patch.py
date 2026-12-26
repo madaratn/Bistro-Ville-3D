@@ -41,7 +41,7 @@ function rewardStep(tap){ const S2=rwS, el=$('#rw'); if(!S2||!el) return; const 
 
 # ---------- la nouvelle de la version (« Quoi de neuf ? »), pour les joueurs qui ont appris les anciennes règles ----------
 RX(" if(!state.lg29){ state.lg29=1;",
-   " if(!state.cl32){ state.cl32=1; if(loaded) NEWS.push(`<div class=\"row\"><div class=\"emo\">👌</div><div class=\"info\"><div class=\"t\">Moins de gestes à faire</div><div class=\"sub\">En difficulté Normale, un seul toucher règle un imprévu, et un seul encaisse toutes les tables qui attendent. Pas le temps ? Ton équipe encaisse à ta place. Dans les menus, « Tout récupérer » ramasse tout d’un coup.</div></div></div>`); }\n if(!state.lg29){ state.lg29=1;")
+   " if(!state.cl32){ state.cl32=1; if(loaded) NEWS.push(`<div class=\"row\"><div class=\"emo\">👆</div><div class=\"info\"><div class=\"t\">Moins de gestes à faire</div><div class=\"sub\">En difficulté Normale, un seul toucher règle un imprévu, et un seul encaisse toutes les tables qui attendent. Pas le temps ? Ton équipe encaisse à ta place. Dans les menus, « Tout récupérer » ramasse tout d’un coup.</div></div></div>`); }\n if(!state.lg29){ state.lg29=1;")
 
 # ---------- « Comment jouer » (Réglages → Jeu) : la caisse, nouvelle règle ----------
 RX("Ensuite, ton équipe s’occupe du service, sauf la caisse (en difficulté normale ou chef) : quand une table veut payer, touche sa bulle verte avant que le cercle se vide, sinon elle part sans payer.",
