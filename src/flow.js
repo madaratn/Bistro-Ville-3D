@@ -40,7 +40,10 @@ const pdjId=()=>{ const p=state.pdj; return p&&state.menu.includes(p.id)?p.id:nu
 const pdjIs=d=>!!d&&pdjId()===d.id;
 const pdjToday=()=>!!state.pdj&&state.pdj.n===dayOf().n&&!!pdjId();
 const pdjPrice=d=>Math.max(dishPrice(d)+1,Math.round(dishPrice(d)*PDJ_X));
-function pdjMorning(){ if(!state.tuto||state.menu.length<2||warming||pdjToday()) return false; setTimeout(()=>{ if(mode==='play'&&!pdjToday()&&!scOn) queueModal(()=>PANELS.ardoise(1)); },900); return true; }
+function pdjMorning(){ if(!state.tuto||state.menu.length<2||warming||pdjToday()) return false;
+ // le plat d'hier est encore à la carte : il reste à l'ardoise, sans fenêtre à fermer chaque matin (v0.99.32)
+ if(state.pdj&&pdjId()){ state.pdj.n=dayOf().n; const nm=DISHM[pdjId()].n; setTimeout(()=>{ try{ if(mode==='play'&&!ui.panel&&!scOn) toast('À l’ardoise aujourd’hui : '+nm+', comme hier. Pour en changer : le menu, puis l’ardoise.'); }catch(e){} },4200); return false; }
+ setTimeout(()=>{ if(mode==='play'&&!pdjToday()&&!scOn) queueModal(()=>PANELS.ardoise(1)); },900); return true; }
 function pdjHTML(){ const id=pdjId(); return `<div class="pdjB" data-a="go" data-v="ardoise"><span>L’ardoise du jour</span><b>${id?DISHM[id].n:'Aucun plat du jour'}</b><small>${id?(pdjToday()?'Commandé deux fois plus souvent · payé '+pdjPrice(DISHM[id])+' pièces au lieu de '+dishPrice(DISHM[id]):'Celui d’hier. Touche pour en changer.'):'Touche pour choisir : il sera commandé plus souvent et payé plus cher.'}</small><i>Changer</i></div>`; }
 
 // ---------- les commandes des voisins ----------

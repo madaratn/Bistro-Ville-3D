@@ -1,0 +1,45 @@
+X|Tout récolter (#)|Harvest all (#)
+X|Tout ouvrir (#)|Open all (#)
+X|# missions réussies|# missions complete
+X|Tout est récolté : # parcelles.|All harvested: # plots.
+X|# ingrédients gagnés|# ingredients earned
+X|# cases ouvertes|# doors opened
+X|autres ingrédients|more ingredients
+X|# tables encaissées !|# tables cashed out!
+X|Ça brûle ! Touche la flamme rouge avant que son cercle se vide, sinon le plat part à la poubelle.|It’s burning! Tap the red flame before its circle runs out, or the dish goes in the bin.
+X|Une machine tombe en panne. Touche la clé pour la réparer, sinon le dépanneur passera… et il est cher.|A machine breaks down. Tap the wrench to fix it, or the repairman will come… and he’s expensive.
+X|Une table veut payer : touche sa bulle verte pour gagner le pourboire du patron. Un seul toucher encaisse toutes les tables. Sinon, ton équipe s’en charge.|A table wants to pay: tap its green bubble to earn the owner’s tip. A single tap cashes out every table. Otherwise, your staff take care of it.
+X|C’est un anniversaire ! Touche la bulle rose pour apporter le gâteau à bougie : la table sera ravie, et généreuse.|It’s a birthday! Tap the pink bubble to bring the candle cake: the table will be delighted, and generous.
+X|Un coup de main à la caisse|A hand at the till
+X|« À partir d’aujourd’hui, {{N}}, donne un coup de main à la caisse. Un client encaissé par le patron laisse toujours un meilleur pourboire. »|“From today, {{N}}, lend a hand at the till. A customer cashed out by the owner always leaves a better tip.”
+X|« À partir d’aujourd’hui, {{N}}, donne un coup de main à la caisse. Et un bistrot, ce n’est jamais tranquille : une poêle qui flambe, un verre renversé, un client qui râle… Ton équipe ne peut pas tout faire. »|“From today, {{N}}, lend a hand at the till. And a bistro is never quiet: a pan catching fire, a spilled glass, a grumbling customer… Your staff can’t do everything.”
+X|Touche la bulle verte d’une table qui veut payer : tu gagnes le pourboire du patron, plus gros si tu es rapide. Un seul toucher encaisse toutes les tables qui attendent. Pas le temps ? Ton équipe encaisse, sans ce pourboire.|Tap the green bubble of a table that wants to pay: you earn the owner’s tip, bigger if you’re quick. A single tap cashes out every waiting table. No time? Your staff cash out, without that tip.
+X|Chaque client parti fâché fait baisser ta note. Elle remonte quand le service est bien tenu.|Every customer who leaves angry lowers your rating. It goes back up when service runs smoothly.
+X|Touche-les avant que leur cercle se vide. Chacun réglé te rend 1 d’énergie.|Tap them before their circle runs out. Each one handled gives you back 1 energy.
+X|Normale : tu règles les imprévus d’un seul toucher et tu donnes un coup de main à la caisse (ton équipe encaisse si tu n’as pas le temps). Heures de pointe à midi et le soir. Ça se corse à mesure que le bistrot grandit.|Normal: you handle incidents with a single tap and lend a hand at the till (your staff cash out if you have no time). Rush hours at lunch and in the evening. It gets harder as the bistro grows.
+X|Chef : c’est toi qui tiens la caisse, sinon les clients partent sans payer. Imprévus en rafale et en plusieurs coups, clients impatients, réputation fragile. Les médailles rapportent 50 % de plus.|Chef: you run the till, or customers leave without paying. Incidents galore that take several taps, impatient customers, a fragile reputation. Medals pay 50% more.
+X|Touche une bulle de chaque tâche dans la salle : toute la tâche est faite d’un coup. Tant que tout n’est pas fait, la porte reste fermée, et l’horloge tourne. Ouvre vite pour toucher le bonus de ponctualité.|Tap one bubble of each task in the dining room: the whole task is done at once. Until everything is done, the door stays closed, and the clock is ticking. Open quickly to get the punctuality bonus.
+X|À l’ardoise aujourd’hui : @, comme hier. Pour en changer : le menu, puis l’ardoise.|On the chalkboard today: @, same as yesterday. To change it: the menu, then the chalkboard.
+X|Moins de gestes à faire|Fewer taps to make
+X|En difficulté Normale, un seul toucher règle un imprévu, et un seul encaisse toutes les tables qui attendent. Pas le temps ? Ton équipe encaisse à ta place. Dans les menus, « Tout récupérer » ramasse tout d’un coup.|On Normal difficulty, a single tap handles an incident, and a single tap cashes out every waiting table. No time? Your staff cash out for you. In the menus, “Collect all” picks everything up at once.
+X|Les clients entrent, s'assoient, commandent, mangent et paient. Chaque matin, la mise en place se fait avant d'ouvrir (chaises, livraison, ménage, fourneaux…) : touche les bulles dans la salle, la porte reste fermée tant que tout n'est pas prêt, et l'horloge tourne. Ensuite, ton équipe s'occupe du service. Quand une table veut payer, touche sa bulle verte : tu gagnes le pourboire du patron, et un seul toucher encaisse toutes les tables qui attendent (en difficulté chef, la caisse est à toi seul : sans toi, la table part sans payer). Les imprévus (une poêle qui flambe, une panne, une flaque, un client qui se plaint ou qui file sans payer) et les demandes spéciales (un client allergique, une table qui change d'avis, un anniversaire) n'attendent que toi : touche leur bulle avant que son cercle se vide. Chacun réglé te rend # d'énergie, et à chaque fin de service une médaille juge ton accueil, tes réflexes et le régal des clients. Tu peux aussi donner un coup de main (# d'énergie) : touche un client qui attend à l'entrée pour le placer, un client prêt à commander ou à payer, un plat prêt sur le passe puis le client qui l'attend, ou une table sale pour la débarrasser. Les bulles (pourboires, clients impatients) et les déchets sont gratuits. Améliore tes recettes avec le jardin et la place du marché, décore la salle, et suis l'histoire : chaque chapitre rend une page du carnet et un souvenir pour le vaisselier. Fais glisser pour te déplacer, pince pour zoomer, tourne la vue avec deux doigts.|Customers come in, sit down, order, eat and pay. Every morning, the prep is done before opening (chairs, delivery, cleaning, stoves…): tap the bubbles in the dining room; the door stays closed until everything is ready, and the clock is ticking. Then your staff handle the service. When a table wants to pay, tap its green bubble: you earn the owner’s tip, and a single tap cashes out every waiting table (on chef difficulty, the till is yours alone: without you, the table leaves without paying). Incidents (a pan on fire, a breakdown, a puddle, a customer complaining or slipping out without paying) and special requests (an allergic customer, a table changing its mind, a birthday) are waiting for you: tap their bubble before its circle runs out. Each one you handle gives you back # energy, and at the end of every service a medal rates your welcome, your reflexes and how much the customers enjoyed it. You can also lend a hand (# energy): tap a customer waiting at the door to seat them, a customer ready to order or pay, a dish ready on the pass and then the customer waiting for it, or a dirty table to clear it. Bubbles (tips, impatient customers) and litter are free. Upgrade your recipes with the garden and the market square, decorate the room, and follow the story: each chapter gives back a notebook page and a keepsake for the dresser. Drag to move around, pinch to zoom, turn the view with two fingers.
+X|Tout récupérer|Collect all
+X|Tout récolter|Harvest all
+X|Tout ouvrir|Open all
+X|· # d’affilée|· # in a row
+X|meilleure série : # clients contents|best streak: # happy customers
+X|meilleure série : # client content|best streak: # happy customer
+X|aucun repas servi|no meals served
+X|Agrandissement #×#|Expansion #×#
+X|Une place de plus dans l’équipe|One more spot on the team
+X|Une place de plus au menu|One more spot on the menu
+X|# nouveaux sols|# new floors
+X|# nouveaux murs|# new walls
+X|# nouveaux tapis|# new rugs
+X|Graines|Seeds
+X|Les # « @ » sont prêts ? Vous me sauvez la mise. Voilà pour vous, et gardez la monnaie.|The # “@” are ready? You’re a lifesaver. Here you go, and keep the change.
+X|Les # « @ » sont prêts ? Tu me sauves la mise. Voilà pour toi, et garde la monnaie.|The # “@” are ready? You’re a lifesaver. Here you go, and keep the change.
+X|mets-le à l’ardoise pour aller plus vite|put it on the chalkboard to go faster
+X|+ # pièces|+ # coins
+X|+ # énergie|+ # energy
+X|@ s’en souviendra|@ will remember this

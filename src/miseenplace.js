@@ -44,7 +44,7 @@ function mepGen(){ const D=mepD(), A=mepAvail(), L=[]; let id=1;
  const pool=Object.keys(MEP_K).filter(k=>A[k]), pick2=[];
  if(pool.includes('chairs')) pick2.push('chairs');
  while(pick2.length<[3,4,5][D]&&pick2.length<pool.length){ const rest=pool.filter(k=>!pick2.includes(k)); let r=Math.random()*rest.reduce((s,k)=>s+MEP_K[k].w,0); for(const k of rest){ r-=MEP_K[k].w; if(r<=0){ pick2.push(k); break; } } if(r>0) pick2.push(rest[rest.length-1]); }
- const add=(k,o,need)=>L.push(Object.assign({k,id:id++,n:0,need:need||1,done:false},o));
+ const add=(k,o,need)=>L.push(Object.assign({k,id:id++,n:0,need:D===2?(need||1):1,done:false},o));   // plusieurs coups par bulle en chef seulement
  for(const k of pick2){
   if(k==='chairs') for(const t of mepShuffle(A.chairs.slice()).slice(0,[3,4,5][D])) add(k,{fid:t.id,x:t.x,y:t.y});
   else if(k==='crates'){ const C=mepCells((x,y)=>y<=S-2&&Math.abs(x-DX)+Math.abs(y-(S-1))>=1).sort((a,b)=>(Math.abs(a[0]-DX)+Math.abs(a[1]-S+1))-(Math.abs(b[0]-DX)+Math.abs(b[1]-S+1))).slice(0,[2,3,4][D]+1); for(const [x,y] of C.slice(0,[2,3,4][D])) add(k,{x,y}); }
@@ -97,6 +97,8 @@ function mepTap(id){ const P=mepCur(); if(!P||!mepLive()) return; const s=P.L.fi
  const a=mepAnchor(s), gx=a[0]-.5, gy=a[2]-.5; vib(8);
  if(s.n<s.need){ mepSfx(s.k,0); mepPuff(s,false); return; }
  s.done=true; s.dt=performance.now(); mepSfx(s.k,1); mepPuff(s,true); try{ dailyAdd('gest',1); }catch(e){} hud();
+ // détente et normale : un geste suffit pour toute la tâche, les autres bulles de la même tâche se règlent d'elles-mêmes (v0.99.32)
+ if(mepD()<2){ let i=0; for(const o of P.L){ if(o.k!==s.k||o.done) continue; o.done=true; o.n=o.need; o.dt=performance.now(); const o2=o; setTimeout(()=>{ try{ if(mepCur()===P||P.opened) mepPuff(o2,true); }catch(e){} },(++i)*110); } }
  floatAt(gx,gy,['C’est fait !','Et voilà !','Impeccable !','Hop !'][Math.floor(Math.random()*4)],'#2f9e63');
  if(mepDone(P)) mepReady(P); }
 function mepReady(P){ P.ready=1; toast('Tout est prêt ! Retourne la pancarte « Ouvrir » en bas à gauche.'); sfx('level'); vib([15,30,15]); hud(); }
@@ -212,7 +214,7 @@ function mepBtn(bo,o){ const P=mepCur(), d=dayOf(); bo.classList.remove('mepL','
 // ---------- la première fois, Odette explique ----------
 function mepIntro(P){ queueModal(()=>({title:'La mise en place',html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT('« Un bistrot, {{N}}, ça ne s’ouvre pas comme une boîte de sardines. Chaque matin, on prépare tout avant de tourner la pancarte. Pas de mise en place, pas de clients ! »')}</div></div>
  <div class="mepCh">${P.ks.map(k=>`<span><i>${deEmo(MEP_K[k].i)}</i>${MEP_K[k].n}</span>`).join('')}</div>
- <p class="center sub">Touche les bulles dans la salle. Tant que tout n’est pas fait, la porte reste fermée, et l’horloge tourne. Ouvre vite pour toucher le bonus de ponctualité.</p><p class="center"><button class="b green" data-a="close">Au travail !</button></p>`})); }
+ <p class="center sub">${mepD()<2?'Touche une bulle de chaque tâche dans la salle : toute la tâche est faite d’un coup. Tant que tout n’est pas fait, la porte reste fermée, et l’horloge tourne. Ouvre vite pour toucher le bonus de ponctualité.':'Touche les bulles dans la salle. Tant que tout n’est pas fait, la porte reste fermée, et l’horloge tourne. Ouvre vite pour toucher le bonus de ponctualité.'}</p><p class="center"><button class="b green" data-a="close">Au travail !</button></p>`})); }
 
 // ---------- le bilan du soir ----------
 function mepDayHTML(d){ const P=d.prep; if(!P||P.n!==d.n) return ''; const r=(l,v)=>`<div class="bl"><span>${l}</span><b>${v}</b></div>`;

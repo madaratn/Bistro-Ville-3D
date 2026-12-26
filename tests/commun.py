@@ -1,6 +1,6 @@
 # Outils partagés par les tests de Chez Odette.
 # Chaque test se lance seul (python3 tests/t_retour.py) ou par tests/lancer.py, qui construit le jeu une fois.
-import datetime, json, os, subprocess, sys, tempfile
+import datetime, http.server, json, os, subprocess, sys, tempfile, threading, urllib.parse
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTIES = os.path.join(RACINE, 'tests', 'parties')
@@ -31,8 +31,41 @@ def jeu_debug():
     return p
 
 
+# Les tests chargent le jeu par un petit serveur web local (http://127.0.0.1), comme sur le web et dans l'appli Android, et non par
+# file:// : avec Chrome 159, une page file:// qui se recharge ne retrouve pas toujours ce que la précédente venait d'écrire dans
+# localStorage (4 fois sur 30 dans nos mesures, quel que soit le délai avant de recharger ; jamais par http). Les fonctions qui
+# écrivent puis rechargent (changement de langue, partie retrouvée, nouvelle partie) échouaient donc au hasard.
+_SERVEUR = None
+
+
+def serveur():
+    """Démarre (une fois) le serveur local des tests et rend son adresse. Il ne sert que des fichiers du dépôt ou des dossiers temporaires."""
+    global _SERVEUR
+    if _SERVEUR:
+        return _SERVEUR
+    racines = [os.path.realpath(r) + os.sep for r in (RACINE, SORTIE, tempfile.gettempdir())]
+
+    class Fichiers(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            p = os.path.realpath(urllib.parse.unquote(urllib.parse.urlsplit(self.path).path))
+            if not any(p.startswith(r) for r in racines) or not os.path.isfile(p):
+                self.send_error(404); return
+            data = open(p, 'rb').read()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8' if p.endswith(('.html', '.htm')) else 'application/octet-stream')
+            self.send_header('Cache-Control', 'no-store'); self.send_header('Content-Length', str(len(data)))
+            self.end_headers(); self.wfile.write(data)
+
+        def log_message(self, *a):
+            pass
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Fichiers); s.daemon_threads = True
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    _SERVEUR = 'http://127.0.0.1:%d' % s.server_address[1]
+    return _SERVEUR
+
+
 def url(chemin):
-    return 'file://' + chemin
+    return serveur() + urllib.parse.quote(os.path.abspath(chemin))
 
 
 async def navigateur(p):

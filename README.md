@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.31
+# Chez Odette — prototype v0.99.32
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,22 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.32 : moins de clics, « Tout récupérer »
+Retours des premiers joueurs : trop de clics dès qu’il y a du monde, et pas de bouton pour tout ramasser d’un coup.
+- **La caisse, en difficulté Normale** : un seul toucher encaisse toutes les tables qui attendent. Si le patron n’a pas le temps, le cercle se vide (16 secondes) et l’équipe encaisse à sa place. Plus personne ne part sans payer : on perd seulement le pourboire du patron. En Chef, rien ne change (la caisse au patron seul).
+- **Les imprévus** : un seul toucher par imprévu (la flamme en demandait trois, la panne quatre, l’anniversaire deux). En Chef, plusieurs coups comme avant.
+- **La mise en place** : toucher une bulle règle toute la tâche, soit 4 gestes le matin au lieu de 14 environ.
+- **L’ardoise** : le plat du jour d’hier reste à l’ardoise, sans fenêtre à fermer chaque matin.
+- **Les récompenses** : le coffre s’ouvre et les lots défilent tout seuls, un toucher récupère le tout (avant : un toucher par lot, soit 15 pour trois missions et le coffre du jour).
+- **« Tout récupérer »** (`src/tout.js`) : missions du jour avec le coffre, « Tout récolter » au potager, ingrédients d’exception, « Tout ouvrir » au calendrier de l’Avent. Le bouton apparaît dès qu’il y a deux choses à prendre, et tout arrive dans une seule fenêtre de récompense.
+- **Mesure** (`tools/mesure_clics.py`, partie de niveau 10, 24 places, une journée entière) : 14,7 gestes par minute avant, presque tous obligatoires. Maintenant 2,2 par minute pour qui ne règle que les imprévus, 9 à 11 pour qui touche à tout (caisse, pourboires, clients à rassurer).
+- **Un toucher n’est plus perdu quand la fenêtre se redessine sous le doigt.** Le potager se redessine chaque seconde pour ses comptes à rebours : si cela tombait entre l’appui et le relâchement, le bouton pressé n’existait plus et le toucher ne faisait rien. Le jeu retrouve maintenant le bouton redessiné au même endroit et le déclenche, s’il fait bien la même chose.
+- « Quoi de neuf ? » l’annonce aux parties en cours ; « Comment jouer » et les descriptions des difficultés sont à jour.
+- **Une fenêtre affichée n’est plus remplacée par la suivante.** Fermer une fenêtre appelle la suivante 150 ms plus tard ; si une autre s’était affichée entre-temps, elle était remplacée sans avoir été lue. Le message de la soucoupe pouvait ainsi disparaître et le défi partir tout seul (c’est l’échec du test de la soucoupe sur GitHub depuis la v0.99.29). La suivante attend maintenant la fermeture.
+- Traductions : lot 22 en anglais, lot 19 en espagnol, plus des textes que le garde-fou n’avait jamais croisés (fenêtre de passage de niveau, commande livrée, série de médailles d’or).
+- **Les tests chargent le jeu par un serveur local** (`http://127.0.0.1`, lancé par `tests/commun.py`), comme sur le web et dans l’appli Android, et plus par `file://`. Avec Chrome 159, une page `file://` qui se recharge ne retrouve pas toujours ce que la précédente venait d’écrire dans `localStorage` : 4 fois sur 30 dans nos mesures, quel que soit le délai avant de recharger, et jamais par http. Le changement de langue et la partie retrouvée sur un nouveau téléphone échouaient donc au hasard.
+- Tests : `tests/t_clics.py` (23 vérifications). `tests/t_sauvegarde.py` attend la partie retrouvée au lieu de compter trois secondes (échec possible sur une machine chargée). `tests/t_ovni.py` : pour l’échec du défi, la somme demandée est mise hors de portée, puisque l’équipe encaisse maintenant toute seule.
 
 ### v0.99.31 : le personnel ne saute plus
 - **Plus aucun saut.** En v0.99.30, un serveur sautait par-dessus un gros meuble de cuisine quand il n’y avait pas de place à côté. C’est retiré.
@@ -64,7 +80,7 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 - Nouveau test `tests/t_prologue.py` : les machines de test ont peu de cœurs, le jeu y choisissait le mode léger (prologue en images), si bien que le prologue en 3D n’était jamais joué. Ce test force la 3D, lit le prologue jusqu’au bout, offre le café à M. Pinson et vérifie que le serveur attend les mains vides.
 
 ### v0.99.26 : tests automatiques, accessibilité
-- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 15 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, passages du personnel, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
+- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 16 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, passages du personnel, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
 - **Tests sur GitHub** (`.github/workflows/tests.yml`) : à chaque envoi sur `main` qui touche le code, GitHub reconstruit le jeu et lance tous les tests et les deux garde-fous, sur deux machines en parallèle (une demi-heure environ) ; en cas d’échec, les captures d’écran sont jointes à l’exécution.
 - **Accessibilité** (`src/acces.css`, `src/acces.js`, contrôlée par `tests/t_acces.py` avec axe-core) : chaque bouton se touche dans un carré d’au moins 48 × 48 px (zone invisible autour des petits boutons, carte de la Ville comprise, quel que soit le zoom) ; petits textes, pastilles et badges assez contrastés (4,5:1 au moins) ; chaque bouton à icône a un nom lu par les lecteurs d’écran (Fermer, Réglages, Pivoter, gestes en salle…), dans la langue du jeu.
 - **Couleurs pour daltoniens** (Réglages → Confort) : la patience des clients (bulles, rail des bons, terrasse) va du bleu à l’orange au lieu du vert au rouge. La longueur de l’anneau dit toujours le temps qui reste, et chaque imprévu a son pictogramme.

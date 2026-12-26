@@ -2,6 +2,8 @@
 #   python3 tools/mp_test.py /chemin/vers/le_jeu_debug.html [sauvegarde.json]
 import asyncio,json,sys,os,subprocess,shutil,time
 from playwright.async_api import async_playwright
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tests'))
+from commun import url   # le jeu est servi par http://127.0.0.1, pas par file:// (voir tests/commun.py)
 GAME=sys.argv[1] if len(sys.argv)>1 else '/tmp/dbg.html'; SAVE=sys.argv[2] if len(sys.argv)>2 else '/tmp/aud/save97.json'; PORT=8791; URL='http://127.0.0.1:%d'%PORT
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME=os.environ.get('CHROME') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None); OUT=os.environ.get('OUT_DIR','/tmp/aud'); os.makedirs(OUT,exist_ok=True)
@@ -20,7 +22,7 @@ async def main():
         ctx=await b.new_context(viewport={'width':360,'height':684},has_touch=True,is_mobile=True); pg=await ctx.new_page()
         await pg.add_init_script("if(window.name!=='bv_test'){ window.name='bv_test'; localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bv_server',%s); localStorage.setItem('bistroville_v2',%s); }"%(json.dumps(URL),json.dumps(sv)))
         pg.on('pageerror',lambda e,n=name:errs.append(n+': '+str(e)[:200]))
-        await pg.goto('file://'+GAME,wait_until='commit',timeout=120000); P[name]=pg
+        await pg.goto(url(GAME),wait_until='commit',timeout=120000); P[name]=pg
       for _pg in P.values(): await _pg.wait_for_function("()=>document.readyState==='complete'&&!document.getElementById('splash')",timeout=150000)   # le jeu est prêt
       await asyncio.sleep(1)
       D=lambda n,c: P[n].evaluate("c=>window.__dbg(c)",c)

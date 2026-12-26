@@ -13,7 +13,13 @@ const incPeak=()=>{ if(!incPkOK()) return false; const h=gameHour(); return (h>=
 const incFlowMul=()=>{ const mf=(typeof meteoFlow==='function'?meteoFlow():1), D=incDiff(); if(D===0) return mf; return mf*(1+.15*Math.min(1,incP())+(D===2?.1:0))*(incPeak()?(D===2?1.6:1.45):1); };
 // la caisse : en normal et en chef, c'est le joueur qui encaisse (l'équipe n'y touche plus)
 const incCash=()=>incDiff()>0&&incOn();
-const incCashTime=()=>{ const p=Math.min(1,incP()); return incDiff()===2?Math.max(8,12-4*p):Math.max(11,18-7*p); };
+// v0.99.32 (moins de clics) : en difficulté normale, le patron donne un coup de main à la caisse. Le cercle vidé, l'équipe encaisse
+// à sa place (c.cashOff), sans le pourboire du patron. Un seul geste encaisse toutes les tablées qui attendent. En chef, rien ne change.
+const incCashOf=c=>incCash()&&!(c&&c.cashOff);
+// le cercle de la caisse : en normale, 16 secondes à tout niveau, dont les 12 premières comptent comme « rapide » (avec un geste pour toutes
+// les tables, quatre ou cinq passages à la caisse par minute suffisent, quelle que soit la taille de la salle) ; en chef, de 12 à 8 secondes, moitié rapide
+const incCashTime=()=>{ const p=Math.min(1,incP()); return incDiff()===2?Math.max(8,12-4*p):16; };
+const incCashFast=m=>m.cashT===undefined||m.cashT>(m.cashT0||10)*(incDiff()===2?.5:.25);
 // la réputation : chaque client parti fâché, chaque imprévu raté la fait baisser ; elle pèse sur la note
 const incRepV=()=>incDiff()>0?Math.min(1.5,Math.max(0,state.rep||0)):0;
 function incRepAdd(v){ if(warming||cine||incDiff()===0) return; state.rep=Math.min(1.5,(state.rep||0)+v*(incDiff()===2?1.3:1)); }
@@ -26,16 +32,32 @@ const INC_ALG=['Je suis allergique aux noix !','Sans gluten, s’il vous plaît 
 const INC_BDAY=['C’est mon anniversaire aujourd’hui !','On fête mon anniversaire !','J’ai un an de plus aujourd’hui !'];
 const INC_COMP=['C’est froid !','Trop salé !','Il y a un cheveu !','J’avais dit sans oignons !','On a oublié mon pain !','Ma fourchette est sale !','C’est pas assez cuit !','J’attends mon verre !'];
 const INC_TEACH={
- fire:'Ça brûle ! Touche trois fois la flamme rouge avant que son cercle se vide, sinon le plat part à la poubelle.',
- broke:'Une machine tombe en panne. Touche quatre fois la clé pour la réparer, sinon le dépanneur passera… et il est cher.',
+ fire:'Ça brûle ! Touche la flamme rouge avant que son cercle se vide, sinon le plat part à la poubelle.',
+ broke:'Une machine tombe en panne. Touche la clé pour la réparer, sinon le dépanneur passera… et il est cher.',
  spill:'Une flaque ! Touche-la pour éponger avant que quelqu’un glisse : un serveur qui glisse peut casser l’assiette.',
  complain:'Un client se plaint. Touche la bulle violette pour t’excuser et lui offrir le café, sinon il part fâché sans payer.',
  dash:'Ce client file sans payer ! Touche la bulle orange avant qu’il passe la porte.',
- cash:'Une table veut payer : touche sa bulle verte avant que le cercle se vide. Ton équipe ne touche pas à la caisse : sans toi, ils partent sans payer. Plus tu es rapide, plus le pourboire est gros.',
+ cash:'Une table veut payer : touche sa bulle verte pour gagner le pourboire du patron. Un seul toucher encaisse toutes les tables. Sinon, ton équipe s’en charge.',
  allergy:'Un client allergique ! Touche la bulle turquoise pour prévenir la cuisine avant que son plat arrive, sinon il ne pourra pas le manger et partira fâché.',
  change:'Ce client a changé d’avis. Touche la bulle bleue avant que son plat soit prêt : la cuisine recommence avec le nouveau.',
- bday:'C’est un anniversaire ! Touche deux fois la bulle rose pour apporter le gâteau à bougie : la table sera ravie, et généreuse.',
+ bday:'C’est un anniversaire ! Touche la bulle rose pour apporter le gâteau à bougie : la table sera ravie, et généreuse.',
  vip:'Un client pressé, badge doré au-dessus de la tête. Place-le, prends sa commande et sers-le vite : s’il repart content, il paie presque double.'};
+// en chef, rien n'a changé depuis la v0.99.3 : plusieurs coups pour certains imprévus, et la caisse au patron seul
+const INC_TEACH_C={
+ fire:'Ça brûle ! Touche trois fois la flamme rouge avant que son cercle se vide, sinon le plat part à la poubelle.',
+ broke:'Une machine tombe en panne. Touche quatre fois la clé pour la réparer, sinon le dépanneur passera… et il est cher.',
+ cash:'Une table veut payer : touche sa bulle verte avant que le cercle se vide. Ton équipe ne touche pas à la caisse : sans toi, ils partent sans payer. Plus tu es rapide, plus le pourboire est gros.',
+ bday:'C’est un anniversaire ! Touche deux fois la bulle rose pour apporter le gâteau à bougie : la table sera ravie, et généreuse.'};
+const incChef=()=>incDiff()===2;
+// [difficulté normale, chef]
+const INC_TXT={
+ cashT:['Un coup de main à la caisse','La caisse, c’est toi'],
+ cashQ:['« À partir d’aujourd’hui, {{N}}, donne un coup de main à la caisse. Un client encaissé par le patron laisse toujours un meilleur pourboire. »','« À partir d’aujourd’hui, {{N}}, la caisse, c’est toi. Ton équipe sert et débarrasse, mais l’argent, c’est toi qui l’encaisses. »'],
+ bothQ:['« À partir d’aujourd’hui, {{N}}, donne un coup de main à la caisse. Et un bistrot, ce n’est jamais tranquille : une poêle qui flambe, un verre renversé, un client qui râle… Ton équipe ne peut pas tout faire. »','« À partir d’aujourd’hui, {{N}}, la caisse, c’est toi. Et un bistrot, ce n’est jamais tranquille : une poêle qui flambe, un verre renversé, un client qui râle… Ton équipe ne peut pas tout faire. »'],
+ cashP:['Touche la bulle verte d’une table qui veut payer : tu gagnes le pourboire du patron, plus gros si tu es rapide. Un seul toucher encaisse toutes les tables qui attendent. Pas le temps ? Ton équipe encaisse, sans ce pourboire.','Quand une table veut payer, touche sa bulle verte avant que le cercle se vide, sinon elle part sans payer. Plus tu es rapide, plus le pourboire est gros.'],
+ repP:['Chaque client parti fâché fait baisser ta note. Elle remonte quand le service est bien tenu.','Chaque client parti fâché ou sans payer fait baisser ta note. Elle remonte quand le service est bien tenu.'],
+ evP:['Touche-les avant que leur cercle se vide. Chacun réglé te rend 1 d’énergie.','Touche-les avant que leur cercle se vide. Certains demandent plusieurs coups. Chacun réglé te rend 1 d’énergie.']};
+const incTx=k=>INC_TXT[k][incChef()?1:0];
 const INC_SVG={
  fire:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.500c1.300 4.200 5.800 5.900 5.800 11.800A5.800 5.800 0 0 1 6.200 13.300c0-2.400 1.200-4.100 2.400-5.200.300 2.300 1.200 3.400 2.300 4 .200-3.900.700-7.400 1.100-10.600z"/><path d="M12 13c.700 1.700 2.400 2.500 2.400 4.700a2.400 2.400 0 0 1-4.800 0c0-1.200.600-1.900 1.200-2.400.100 1 .500 1.400 1 1.600 0-1.500.100-2.800.200-3.900z" fill="#ffd23f"/></svg>',
  broke:'<svg viewBox="0 0 24 24" fill="currentColor"><g transform="rotate(-45 12 12)"><rect x="10.600" y="10" width="2.800" height="12.500" rx="1.400"/><path fill-rule="evenodd" d="M12 1.200a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM10.700 .500h2.600v4.800h-2.600z"/></g></svg>',
@@ -147,8 +169,8 @@ function incFlame(I){ if(!incCone) incCone=new THREE.ConeGeometry(.5,1,10,1,true
  for(const [c,sx,sy,x,z,o] of [['#ff5a1f',.34,.62,0,0,.92],['#ff9a1f',.24,.5,.09,.05,.95],['#ffd23f',.15,.36,-.04,.03,1],['#ff6a1f',.2,.42,-.12,-.06,.9]]){
   const m=new THREE.Mesh(incCone,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide})); m.scale.set(sx,sy,sx); m.position.set(x,sy/2,z); m.userData.b=[sx,sy]; m.renderOrder=4; g.add(m); }
  const v=incTop(I.f); g.position.set(v.x,v.y-.04,v.z); fxRoot.add(g); I.fl=g; }
-function incAdd(k,o){ const first=incTeach(k); const I=Object.assign({id:uid++,k,n:0,need:INC_TAPS[k]},o); if(first&&k!=='dash') I.T*=1.7; I.t=I.T; incs.push(I); incLastK=k; incSfx('alarm'); vib(18); return I; }
-function incTeach(k){ const S2=incS(); if(S2.seen[k]) return false; S2.seen[k]=1; toast(INC_TEACH[k]); return true; }
+function incAdd(k,o){ const first=incTeach(k); const I=Object.assign({id:uid++,k,n:0,need:incDiff()===2?INC_TAPS[k]:1 /* un seul geste par imprévu, sauf en chef */},o); if(first&&k!=='dash') I.T*=1.7; I.t=I.T; incs.push(I); incLastK=k; incSfx('alarm'); vib(18); return I; }
+function incTeach(k){ const S2=incS(); if(S2.seen[k]) return false; S2.seen[k]=1; toast((incDiff()===2&&INC_TEACH_C[k])||INC_TEACH[k]); return true; }
 function incDashLeft(c){ let n=0; if(c.path) for(const q of c.path){ n++; if(q[1]>=S) break; } if(!c.path||!c.path.length) n=Math.max(0,S-c.fy)+1; return (n+(c.st==='standUp'?1.2:0))/Math.max(.4,c.speed||1)/gameSpeed(); }
 
 // ---------- le joueur touche une bulle ----------
@@ -238,18 +260,24 @@ function incPuddle(I){ if(!incPG) incPG=new THREE.CircleGeometry(.5,24);
  g.rotation.y=Math.random()*6.28; g.position.set(I.x+.5,.012,I.y+.5); fxRoot.add(g); I.g=g; }
 
 // ---------- la caisse : le joueur encaisse ----------
-function incCashTick(rt,live){ if(!incCash()) return; for(const c of custs){ if(c.st!=='bill'||c.dead||c.dash) continue;
+function incCashTick(rt,live){ if(!incCash()) return; for(const c of custs){ if(c.st!=='bill'||c.dead||c.dash||c.cashOff) continue;
   if(c.cashT===undefined){ c.cashT=c.cashT0=incCashTime()*(incS().seen.cash?1:1.8); incTeach('cash'); }
-  if(!live) continue; c.cashT-=rt; if(c.cashT<=0){ if(c.nb) incNbPays(c); else incUnpaid(c); } } }
+  if(!live) continue; c.cashT-=rt; if(c.cashT<=0){ if(c.nb) incNbPays(c); else if(incDiff()===2) incUnpaid(c); else incStaffPays(c); } } }
+// difficulté normale : le patron n'a pas eu le temps, l'équipe encaisse (un serveur passe, ou le client règle en partant) ; pas de pourboire du patron
+function incStaffPays(c){ c.cashT=undefined; c.cashOff=1; }
 // un voisin (ou l'invité d'un chapitre) ne part jamais sans payer : il laisse l'argent sur la table, simplement sans le pourboire du patron rapide
 function incNbPays(c){ c.cashT=undefined; c.billBy=null; try{ finishMeal(c); }catch(e){ console.warn(e); } }
 function incUnpaid(c){ const v=incPrice(c), D=incDay(); c.cashT=undefined; D.unp=(D.unp||0)+1; floatAt(c.fx,c.fy-.5,'Parti sans payer ! −'+v,'#e5484d'); c.say='Personne pour encaisser ?'; c.sayT=1.6; angry(c); }
-function incCashTap(c){ if(!c||!incLive()) return; const grp=(c.grp?c.grp.m:[c]).filter(m=>!m.dead&&m.st==='bill'); if(!grp.length) return;
- const fast=grp.every(m=>m.cashT===undefined||m.cashT>(m.cashT0||10)*.5);
+function incCashTap(c){ if(!c||!incLive()) return; const grp=(c.grp?c.grp.m:[c]).filter(m=>!m.dead&&m.st==='bill'&&!m.cashOff); if(!grp.length) return;
+ // un seul geste encaisse toutes les tablées qui attendent le patron : la tablée touchée d'abord, puis les autres
+ const G=[grp], seen=new Set(grp);
+ for(const k of custs){ if(seen.has(k)||k.dead||k.dash||k.st!=='bill'||k.cashT===undefined||k.cashOff) continue; const g2=(k.grp?k.grp.m:[k]).filter(m=>!m.dead&&m.st==='bill'&&!m.cashOff&&!seen.has(m)); if(!g2.length) continue; g2.forEach(m=>seen.add(m)); G.push(g2); }
  if(rush){ try{ spendHelp(); }catch(e){} }
- incCashing=fast?2:1; try{ for(const m of grp){ m.billBy=null; m.cashT=undefined; finishMeal(m); } }catch(e){ console.warn(e); } finally{ incCashing=0; }
- try{ achCash(fast); }catch(e){}
- dailyAdd('help',1); incGest(c.fx,c.fy); vib(8); hud(); try{ goalDraw(true); }catch(e){} }
+ for(const g of G){ const fast=g.every(incCashFast);
+  incCashing=fast?2:1; try{ for(const m of g){ m.billBy=null; m.cashT=undefined; finishMeal(m); } }catch(e){ console.warn(e); } finally{ incCashing=0; }
+  try{ achCash(fast); }catch(e){} dailyAdd('help',1); }
+ if(G.length>1) floatAt(c.fx,c.fy-1.25,G.length+' tables encaissées !','#2f9e63');
+ incGest(c.fx,c.fy); vib(8); hud(); try{ goalDraw(true); }catch(e){} }
 // le pourboire du patron qui encaisse lui-même : plus gros s'il est rapide (remplace la bulle de pourboire)
 function incCashTip(c,price){ const b=Math.max(1,Math.round(price*(incCashing===2?.25:.1))); earn(b); dayAdd('tip',b); dailyAdd('earned',b); floatAt(c.fx,c.fy-.6,(incCashing===2?'Rapide ! +':'+')+b,null,true); }
 
@@ -302,20 +330,20 @@ function incSfx(k){ if(!state.sound||!AC) return; try{
 }catch(e){} }
 
 // ---------- la première fois : Odette prévient ----------
-function incIntro(T){ queueModal(()=>({title:T,html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT('« À partir d’aujourd’hui, {{N}}, la caisse, c’est toi. Et un bistrot, ce n’est jamais tranquille : une poêle qui flambe, un verre renversé, un client qui râle… Ton équipe ne peut pas tout faire. »')}</div></div>
- <div class="incL"><div><span class="incI cash">${INC_SVG.cash}</span><p><b>La caisse.</b> Quand une table veut payer, touche sa bulle verte avant que le cercle se vide, sinon elle part sans payer. Plus tu es rapide, plus le pourboire est gros.</p></div>
- <div><span class="incI fire">${INC_SVG.fire}</span><p><b>Les imprévus.</b> Touche-les avant que leur cercle se vide. Certains demandent plusieurs coups. Chacun réglé te rend 1 d’énergie.</p></div>
+function incIntro(T){ queueModal(()=>({title:T,html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT(incTx('bothQ'))}</div></div>
+ <div class="incL"><div><span class="incI cash">${INC_SVG.cash}</span><p><b>La caisse.</b> ${incTx('cashP')}</p></div>
+ <div><span class="incI fire">${INC_SVG.fire}</span><p><b>Les imprévus.</b> ${incTx('evP')}</p></div>
  <div><span class="incI rep">★</span><p><b>Ta réputation.</b> Chaque client parti fâché, chaque imprévu raté fait baisser ta note. Elle remonte quand le service est bien tenu.</p></div>
  <div><span class="incI bday">${INC_SVG.bday}</span><p><b>Les demandes spéciales.</b> Un client allergique, une table qui change d’avis, un anniversaire : touche leur bulle pour prévenir la cuisine ou faire plaisir.</p></div>
  <div><span class="incI med">${INC_SVG.medal}</span><p><b>Heures de pointe</b> à midi et en début de soirée : les clients arrivent en masse. À la fin de chaque service, une médaille.</p></div></div>
  <p class="center sub">Trop dur, ou pas assez ? Réglages → Jeu → Difficulté.</p><p class="center"><button class="b green" data-a="close">C’est parti !</button></p>`})); }
 
-function incIntroCash(){ queueModal(()=>({title:'La caisse, c’est toi',html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT('« À partir d’aujourd’hui, {{N}}, la caisse, c’est toi. Ton équipe sert et débarrasse, mais l’argent, c’est toi qui l’encaisses. »')}</div></div>
- <div class="incL"><div><span class="incI cash">${INC_SVG.cash}</span><p><b>La caisse.</b> Quand une table veut payer, touche sa bulle verte avant que le cercle se vide, sinon elle part sans payer. Plus tu es rapide, plus le pourboire est gros.</p></div>
- <div><span class="incI rep">★</span><p><b>Ta réputation.</b> Chaque client parti fâché ou sans payer fait baisser ta note. Elle remonte quand le service est bien tenu.</p></div></div>
+function incIntroCash(){ queueModal(()=>({title:incTx('cashT'),html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT(incTx('cashQ'))}</div></div>
+ <div class="incL"><div><span class="incI cash">${INC_SVG.cash}</span><p><b>La caisse.</b> ${incTx('cashP')}</p></div>
+ <div><span class="incI rep">★</span><p><b>Ta réputation.</b> ${incTx('repP')}</p></div></div>
  <p class="center sub">Demain, la salle te réserve d’autres surprises…</p><p class="center"><button class="b green" data-a="close">C’est parti !</button></p>`})); }
 function incIntroEv(){ queueModal(()=>({title:'La salle a besoin de toi',html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT('« Un bistrot, {{N}}, ce n’est jamais tranquille : une poêle qui flambe, un verre renversé, un client qui râle… Ton équipe ne peut pas tout faire. »')}</div></div>
- <div class="incL"><div><span class="incI fire">${INC_SVG.fire}</span><p><b>Les imprévus.</b> Touche-les avant que leur cercle se vide. Certains demandent plusieurs coups. Chacun réglé te rend 1 d’énergie.</p></div>
+ <div class="incL"><div><span class="incI fire">${INC_SVG.fire}</span><p><b>Les imprévus.</b> ${incTx('evP')}</p></div>
  <div><span class="incI bday">${INC_SVG.bday}</span><p><b>Les demandes spéciales.</b> Un client allergique, une table qui change d’avis, un anniversaire : touche leur bulle pour prévenir la cuisine ou faire plaisir.</p></div>
  <div><span class="incI med">${INC_SVG.medal}</span><p><b>Heures de pointe</b> à midi et en début de soirée : les clients arrivent en masse. À la fin de chaque service, une médaille.</p></div></div>
  <p class="center sub">Trop dur, ou pas assez ? Réglages → Jeu → Difficulté.</p><p class="center"><button class="b green" data-a="close">C’est parti !</button></p>`})); }
@@ -396,4 +424,4 @@ function incFx(dt){ try{ incCakeFx(dt); }catch(e){}
 }
 
 // réglages → Jeu : la difficulté
-function incDiffHTML(){ const d=incDiff(); return `<h3>Difficulté</h3><div class="row col"><div class="info"><div class="t">Le rythme du service</div><div class="sub">${['Détente : pas d’imprévus, des clients patients. Ton équipe encaisse et gère tout, comme avant.','Normale : tu tiens la caisse et tu règles les imprévus, avec des heures de pointe à midi et le soir. Ça se corse à mesure que le bistrot grandit.','Chef : caisse pressée, imprévus en rafale, clients impatients, réputation fragile. Pour ceux qui trouvent ça encore trop facile. Les médailles rapportent 50 % de plus.'][d]}</div></div>${oSeg('diff',[[0,'Détente'],[1,'Normale'],[2,'Chef']],d)}</div>`; }
+function incDiffHTML(){ const d=incDiff(); return `<h3>Difficulté</h3><div class="row col"><div class="info"><div class="t">Le rythme du service</div><div class="sub">${['Détente : pas d’imprévus, des clients patients. Ton équipe encaisse et gère tout, comme avant.','Normale : tu règles les imprévus d’un seul toucher et tu donnes un coup de main à la caisse (ton équipe encaisse si tu n’as pas le temps). Heures de pointe à midi et le soir. Ça se corse à mesure que le bistrot grandit.','Chef : c’est toi qui tiens la caisse, sinon les clients partent sans payer. Imprévus en rafale et en plusieurs coups, clients impatients, réputation fragile. Les médailles rapportent 50 % de plus.'][d]}</div></div>${oSeg('diff',[[0,'Détente'],[1,'Normale'],[2,'Chef']],d)}</div>`; }

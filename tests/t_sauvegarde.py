@@ -33,8 +33,17 @@ async def lancer(p, nom, init, etapes):
 
 
 async def nouveau_telephone(pg, D):
-    await pg.wait_for_timeout(3000)
-    r = json.loads(await D("JSON.stringify({level:state.level,coins:state.coins,toast:(window.__toasts||[]).join(' | '),local:!!localStorage.getItem(SAVE_KEY)})"))
+    # la partie retrouvée arrive après un rechargement de la page, et le message 2,5 s plus tard : on les attend (jusqu'à 40 s sur une
+    # machine chargée) au lieu de compter 3 secondes, pendant lesquelles la page pouvait être encore en train de redémarrer
+    r = {}
+    for _ in range(80):
+        try:
+            r = json.loads(await D("JSON.stringify({level:state.level,coins:state.coins,toast:(window.__toasts||[]).join(' | '),local:!!localStorage.getItem(SAVE_KEY)})"))
+            if r['level'] == NIV and 'sauvegarde' in r['toast']:
+                break
+        except Exception:
+            pass
+        await pg.wait_for_timeout(500)
     R.ok('nouveau téléphone : la partie revient de la sauvegarde Google', r['level'] == NIV and r['coins'] >= PIECES * 0.9 and r['local'], r)
     R.ok('nouveau téléphone : le joueur est prévenu', 'sauvegarde' in r['toast'], r['toast'])
 

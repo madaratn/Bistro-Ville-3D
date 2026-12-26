@@ -1,0 +1,46 @@
+# lot 22 : moins de clics et boutons « Tout récupérer » (version 0.99.32)
+4122|Cosechar todo (#)
+4123|Abrir todo (#)
+4124|# misiones cumplidas
+4125|Todo cosechado: # parcelas.
+4126|# ingredientes ganados
+4127|# casillas abiertas
+4128|ingredientes más
+4129|¡# mesas cobradas!
+4130|¡Se quema! Toca la llama roja antes de que se vacíe su círculo; si no, el plato acaba en la basura.
+4131|Una máquina se estropea. Toca la llave para repararla; si no, vendrá el técnico… y es caro.
+4132|Una mesa quiere pagar: toca su burbuja verde para ganar la propina del jefe. Un solo toque cobra todas las mesas. Si no, tu equipo se encarga.
+4133|¡Es un cumpleaños! Toca la burbuja rosa para llevar la tarta con vela: la mesa quedará encantada, y será generosa.
+4134|Una mano en la caja
+4135|«A partir de hoy, {{N}}, echa una mano en la caja. Un cliente cobrado por el jefe siempre deja mejor propina.»
+4136|«A partir de hoy, {{N}}, echa una mano en la caja. Y un bistró nunca está tranquilo: una sartén en llamas, un vaso derramado, un cliente que protesta… Tu equipo no puede con todo.»
+4137|Toca la burbuja verde de una mesa que quiere pagar: ganas la propina del jefe, mayor si eres rápido. Un solo toque cobra todas las mesas que esperan. ¿Sin tiempo? Tu equipo cobra, sin esa propina.
+4138|Cada cliente que se va enfadado baja tu nota. Vuelve a subir cuando el servicio va bien.
+4139|Tócalos antes de que se vacíe su círculo. Cada uno resuelto te devuelve 1 de energía.
+4140|Normal: resuelves los imprevistos con un solo toque y echas una mano en la caja (tu equipo cobra si no tienes tiempo). Horas punta a mediodía y por la noche. Se complica a medida que el bistró crece.
+4141|Chef: tú llevas la caja; si no, los clientes se van sin pagar. Imprevistos en ráfaga y de varios toques, clientes impacientes, reputación frágil. Las medallas dan un 50 % más.
+4142|Toca una burbuja de cada tarea en el salón: toda la tarea queda hecha de una vez. Mientras no esté todo hecho, la puerta sigue cerrada, y el reloj corre. Abre rápido para cobrar el bonus de puntualidad.
+4143|Hoy en la pizarra: @, como ayer. Para cambiarlo: el menú y luego la pizarra.
+4144|Menos toques que dar
+4145|En dificultad Normal, un solo toque resuelve un imprevisto, y uno solo cobra todas las mesas que esperan. ¿Sin tiempo? Tu equipo cobra por ti. En los menús, «Recoger todo» lo recoge todo de una vez.
+4146|Los clientes entran, se sientan, piden, comen y pagan. Cada mañana, la puesta a punto se hace antes de abrir (sillas, entrega, limpieza, fogones…): toca las burbujas en el salón; la puerta sigue cerrada mientras no esté todo listo, y el reloj corre. Después, tu equipo se encarga del servicio. Cuando una mesa quiere pagar, toca su burbuja verde: ganas la propina del jefe, y un solo toque cobra todas las mesas que esperan (en dificultad chef, la caja es solo tuya: sin ti, la mesa se va sin pagar). Los imprevistos (una sartén en llamas, una avería, un charco, un cliente que se queja o que se escapa sin pagar) y las peticiones especiales (un cliente alérgico, una mesa que cambia de idea, un cumpleaños) solo te esperan a ti: toca su burbuja antes de que se vacíe su círculo. Cada uno resuelto te devuelve # de energía, y al final de cada servicio una medalla juzga tu recibimiento, tus reflejos y lo que han disfrutado los clientes. También puedes echar una mano (# de energía): toca a un cliente que espera en la entrada para sentarlo, a un cliente listo para pedir o para pagar, un plato listo en el pase y luego al cliente que lo espera, o una mesa sucia para recogerla. Las burbujas (propinas, clientes impacientes) y la basura son gratis. Mejora tus recetas con el huerto y la plaza del mercado, decora el salón y sigue la historia: cada capítulo te devuelve una página del cuaderno y un recuerdo para el aparador. Desliza para moverte, pellizca para hacer zoom y gira la vista con dos dedos.
+4147|Recoger todo
+4148|Cosechar todo
+4149|Abrir todo
+4150|· # seguidas
+4151|mejor racha: # clientes contentos
+4152|mejor racha: # cliente contento
+4153|ninguna comida servida
+4154|Ampliación #×#
+4155|Un puesto más en el equipo
+4156|Un hueco más en el menú
+4157|# suelos nuevos
+4158|# paredes nuevas
+4159|# alfombras nuevas
+4160|Semillas
+4161|¿Están listos los # «@»? Me salva usted la vida. Aquí tiene, y quédese con el cambio.
+4162|¿Están listos los # «@»? Me salvas la vida. Aquí tienes, y quédate con el cambio.
+4163|ponlo en la pizarra para ir más rápido
+4164|+ # monedas
+4165|+ # de energía
+4166|@ se acordará
