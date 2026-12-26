@@ -20,6 +20,7 @@ async def main():
         await D(PASSER)
 
         # 1) mode déco : une seconde chaise sur la case, entre les deux tables
+        await D("(()=>{ window.__msgs=[]; const f=toast; toast=function(s){ window.__msgs.push(String(s)); return f.apply(this,arguments); }; return 1; })()")
         e = json.loads(await D("""JSON.stringify((()=>{ enterEdit('Chaises'); const o={avant:%s.length, places0:seatCount()};
           placing='chair'; editTap(6,4); o.toast=document.getElementById('toast').textContent;
           o.apres=%s.map(f=>({id:f.id,r:f.r,table:(seatTable(f)||{}).x})); o.places1=seatCount(); o.axe=duoAxis(6,4); o.pb=[...layoutIssues().values()];
@@ -30,8 +31,11 @@ async def main():
         R.ok('une seconde chaise se pose sur la case, entre les deux tables', e['avant'] == 1 and len(e['apres']) == 2 and e['places1'] == e['places0'] + 1 and not e['pb'], e)
         R.ok('dos à dos : chacune regarde sa table', deux == [(1, 7), (3, 5)] and e['axe'] == [1, 0], (deux, e['axe']))
         R.ok('pas de troisième chaise, ni de table par-dessus, ni de seconde chaise contre une seule table', e['trois'] == 2 and 'Case occupée' in e['toast3'] and e['uneTable'] == 1 and e['table'] == 2, e)
-        await pg.wait_for_timeout(500)
-        t = await pg.evaluate("document.getElementById('toast').textContent")
+        for _ in range(15):      # le message part un quart de seconde après la pose : on l'attend jusqu'à 3 secondes
+            t = await pg.evaluate("(window.__msgs||[]).join(' | ')")
+            if 'chacune a sa table' in t:
+                break
+            await pg.wait_for_timeout(200)
         R.ok('le joueur est prévenu la première fois', 'chacune a sa table' in t and await D("state.duoVu===1"), t)
         e2 = json.loads(await D("JSON.stringify({vide:(seatTable({t:'chair',x:6,y:3})||{}).y, apercu:(()=>{ const f=state.furn.find(f=>f.id===%d); state.furn=state.furn.filter(g=>g!==f); rebuildOcc(); const t=seatTable({t:'chair',x:6,y:4}); state.furn.push(f); rebuildOcc(); return t&&t.x; })()})" % sorted(e['apres'], key=lambda c: c['r'])[1]['id']))
         R.ok('l’aperçu de la seconde chaise se tourne déjà vers la table d’en face', e2['apercu'] == 5, e2)

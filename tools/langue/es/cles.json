@@ -21033,5 +21033,430 @@
 "Entre deux tables, la case du milieu accepte deux chaises dos à dos, une pour chaque table. L’équipe et les clients passent entre les deux.",
 "Between two tables, the middle square takes two chairs back to back, one for each table. Staff and customers walk between them.",
 "x:t26.txt"
+],
+[
+"Bienvenue chez toi ! On va servir nos trois premiers clients ensemble. Tu fais chaque geste toi-même : c’est comme ça que le métier rentre.",
+"Welcome home! We’ll serve our first three customers together. You do every move yourself: that’s how you learn the trade.",
+"x:t27.txt"
+],
+[
+"Touche « Ouvrir »",
+"Tap “Open”",
+"x:t27.txt"
+],
+[
+"Voilà notre premier client !",
+"Here comes our first customer!",
+"x:t27.txt"
+],
+[
+"Il attend à l’entrée. Touche-le pour l’accueillir : il ira s’asseoir.",
+"They’re waiting at the door. Tap them to welcome them: they’ll go and sit down.",
+"x:t27.txt"
+],
+[
+"Touche le client",
+"Tap the customer",
+"x:t27.txt"
+],
+[
+"Il s’installe et regarde la carte.",
+"They sit down and read the menu.",
+"x:t27.txt"
+],
+[
+"Il lève la main : il a choisi. Touche-le pour prendre sa commande.",
+"A raised hand: they’ve chosen. Tap them to take the order.",
+"x:t27.txt"
+],
+[
+"La commande part en cuisine. Ton cuisinier s’y met tout de suite.",
+"The order goes to the kitchen. Your cook gets on it right away.",
+"x:t27.txt"
+],
+[
+"Ça mijote…",
+"It’s simmering…",
+"x:t27.txt"
+],
+[
+"Le plat est prêt sur le passe-plat. Touche-le pour le prendre.",
+"The dish is ready on the pass. Tap it to pick it up.",
+"x:t27.txt"
+],
+[
+"Touche le plat",
+"Tap the dish",
+"x:t27.txt"
+],
+[
+"Maintenant, touche le client qui l’attend.",
+"Now tap the customer who’s waiting for it.",
+"x:t27.txt"
+],
+[
+"Bon appétit ! Pendant qu’il mange, sa table est occupée.",
+"Enjoy! While they eat, their table is taken.",
+"x:t27.txt"
+],
+[
+"Il a fini et veut payer. Touche-le pour encaisser.",
+"They’re done and want to pay. Tap them to cash in.",
+"x:t27.txt"
+],
+[
+"Tes premières pièces ! Elles arrivent ici. Chaque soir, elles paient les salaires et les courses.",
+"Your first coins! They land here. Every evening they pay the wages and the groceries.",
+"x:t27.txt"
+],
+[
+"Un pourboire ! Touche la pièce avant qu’elle ne s’envole.",
+"A tip! Tap the coin before it flies away.",
+"x:t27.txt"
+],
+[
+"Touche la pièce",
+"Tap the coin",
+"x:t27.txt"
+],
+[
+"Il s’en va content.",
+"They leave happy.",
+"x:t27.txt"
+],
+[
+"La table est sale. Touche-la pour la débarrasser : le prochain client pourra s’y asseoir.",
+"The table is dirty. Tap it to clear it: the next customer can sit there.",
+"x:t27.txt"
+],
+[
+"Touche la table",
+"Tap the table",
+"x:t27.txt"
+],
+[
+"Un papier traîne par terre. Touche-le pour le ramasser : une salle propre fait monter ta note.",
+"There’s litter on the floor. Tap it to pick it up: a clean room raises your rating.",
+"x:t27.txt"
+],
+[
+"Touche le papier",
+"Tap the litter",
+"x:t27.txt"
+],
+[
+"Ce que tu viens de faire à la place de ton équipe, ce sont des coups de main. Chacun coûte 1 d’énergie : elle est ici, et elle revient toute seule. Pendant ce tutoriel, ils sont offerts.",
+"What you just did in place of your staff are helping hands. Each one costs 1 energy: it’s here, and it refills on its own. During this tutorial, they’re free.",
+"x:t27.txt"
+],
+[
+"À présent, laisse faire ton équipe : ton serveur accueille, prend la commande, sert et encaisse. Toi, tu donnes un coup de main quand tu veux.",
+"Now let your staff work: your waiter welcomes, takes the order, serves and cashes in. You lend a hand whenever you like.",
+"x:t27.txt"
+],
+[
+"Tu trouves ça long ? Touche ce bouton : le temps passe deux fois plus vite.",
+"Too slow? Tap this button: time goes twice as fast.",
+"x:t27.txt"
+],
+[
+"Touche la vitesse",
+"Tap the speed button",
+"x:t27.txt"
+],
+[
+"Regarde ton équipe travailler. Le même bouton passe en ×3, puis revient à la vitesse normale.",
+"Watch your staff at work. The same button goes to ×3, then back to normal speed.",
+"x:t27.txt"
+],
+[
+"Une étoile en cuisine ! Touche-la : la cuisson est parfaite et le plat sort plus vite.",
+"A star in the kitchen! Tap it: the cooking is perfect and the dish comes out faster.",
+"x:t27.txt"
+],
+[
+"Touche l’étoile",
+"Tap the star",
+"x:t27.txt"
+],
+[
+"Ce client s’impatiente. Touche le cœur pour le rassurer : il attendra plus longtemps.",
+"This customer is getting impatient. Tap the heart to reassure them: they’ll wait longer.",
+"x:t27.txt"
+],
+[
+"Touche le cœur",
+"Tap the heart",
+"x:t27.txt"
+],
+[
+"Ces bulles apparaissent toutes seules pendant le service. Touches-en plusieurs à la suite : la série rapporte des pièces.",
+"These bubbles pop up on their own during service. Tap several in a row: the streak earns coins.",
+"x:t27.txt"
+],
+[
+"Dernier client. Avec lui, je te montre deux choses qui t’attendent dans les prochains jours : les imprévus et la caisse.",
+"Last customer. With this one, I’ll show you two things coming in the next few days: incidents and the till.",
+"x:t27.txt"
+],
+[
+"Ton équipe s’en occupe.",
+"Your staff is on it.",
+"x:t27.txt"
+],
+[
+"Un imprévu ! Une flamme en cuisine. Touche-la vite pour l’éteindre : sinon, le plat est perdu.",
+"An incident! A flame in the kitchen. Tap it quickly to put it out, or the dish is lost.",
+"x:t27.txt"
+],
+[
+"Touche la flamme",
+"Tap the flame",
+"x:t27.txt"
+],
+[
+"Bien joué ! Un imprévu réglé rend 1 d’énergie. Il y en a d’autres : un verre renversé, un client qui râle… Ils arrivent à partir du jour 3.",
+"Well done! An incident solved gives 1 energy back. There are others: a spilled glass, a grumbling customer… They start on day 3.",
+"x:t27.txt"
+],
+[
+"Il mange. Dès qu’il a fini, c’est toi qui encaisses.",
+"They’re eating. As soon as they’re done, you cash in.",
+"x:t27.txt"
+],
+[
+"Un cercle vert se vide au-dessus de lui. Touche-le avant la fin : tu encaisses toi-même, avec un pourboire en plus. Sinon, ton équipe s’en charge.",
+"A green circle is emptying above them. Tap it before it runs out: you cash in yourself, with an extra tip. Otherwise your staff takes care of it.",
+"x:t27.txt"
+],
+[
+"Touche le cercle",
+"Tap the circle",
+"x:t27.txt"
+],
+[
+"Plus tu encaisses vite, plus le pourboire est gros. La caisse arrive pour de bon demain.",
+"The faster you cash in, the bigger the tip. The till starts for real tomorrow.",
+"x:t27.txt"
+],
+[
+"Parfois, un ingrédient traîne dans la rue. Touche-le pour le ramasser : il servira à améliorer tes recettes.",
+"Sometimes an ingredient is lying in the street. Tap it to pick it up: it will help improve your recipes.",
+"x:t27.txt"
+],
+[
+"Touche l’ingrédient",
+"Tap the ingredient",
+"x:t27.txt"
+],
+[
+"Voilà pour le service. Maintenant, le tour du propriétaire : tout ce qu’il y a autour de l’écran.",
+"That’s it for service. Now the grand tour: everything around the screen.",
+"x:t27.txt"
+],
+[
+"La caméra. Touche ce bouton pour tourner la vue d’un quart de tour.",
+"The camera. Tap this button to turn the view a quarter turn.",
+"x:t27.txt"
+],
+[
+"Touche la caméra",
+"Tap the camera",
+"x:t27.txt"
+],
+[
+"Avec un doigt, fais glisser la vue pour te promener.",
+"With one finger, drag the view to look around.",
+"x:t27.txt"
+],
+[
+"Fais glisser la vue",
+"Drag the view",
+"x:t27.txt"
+],
+[
+"Avec deux doigts, tu zoomes, tu pivotes et tu inclines la vue. Essaie, puis touche « Suivant ».",
+"With two fingers you zoom, rotate and tilt the view. Try it, then tap “Next”.",
+"x:t27.txt"
+],
+[
+"Ton objectif du moment est toujours affiché ici. Touche-le.",
+"Your current goal is always shown here. Tap it.",
+"x:t27.txt"
+],
+[
+"Touche l’objectif",
+"Tap the goal",
+"x:t27.txt"
+],
+[
+"Ce qu’il reste à faire aujourd’hui, et ce que ça rapporte.",
+"What’s left to do today, and what it earns you.",
+"x:t27.txt"
+],
+[
+"Pour fermer une fenêtre, touche la croix.",
+"To close a window, tap the cross.",
+"x:t27.txt"
+],
+[
+"Touche la croix",
+"Tap the cross",
+"x:t27.txt"
+],
+[
+"Passons aux menus du bas. Touche « Menu ».",
+"On to the menus at the bottom. Tap “Menu”.",
+"x:t27.txt"
+],
+[
+"Touche « Menu »",
+"Tap “Menu”",
+"x:t27.txt"
+],
+[
+"Ta carte. Tu choisis ici les plats que tu sers. À force d’être servi, un plat gagne des étoiles de maîtrise et se vend plus cher.",
+"Your menu. Here you choose the dishes you serve. The more a dish is served, the more mastery stars it earns and the more it sells for.",
+"x:t27.txt"
+],
+[
+"Touche « Équipe ».",
+"Tap “Staff”.",
+"x:t27.txt"
+],
+[
+"Touche « Équipe »",
+"Tap “Staff”",
+"x:t27.txt"
+],
+[
+"Ton équipe. Mes deux anciens ne resteront pas longtemps : c’est ici que tu recrutes. Un apprenti coûte peu, un expert travaille mieux, mais son salaire tombe chaque soir.",
+"Your staff. My two old-timers won’t stay long: this is where you hire. An apprentice is cheap; an expert works better but gets paid every evening.",
+"x:t27.txt"
+],
+[
+"Touche « Déco ».",
+"Tap “Decor”.",
+"x:t27.txt"
+],
+[
+"Touche « Déco »",
+"Tap “Decor”",
+"x:t27.txt"
+],
+[
+"La déco. Ici tu déplaces les meubles, tu en achètes, tu changes les murs et le sol. Une belle salle fait monter ta note.",
+"Decor. Here you move furniture, buy more, and change the walls and floor. A lovely room raises your rating.",
+"x:t27.txt"
+],
+[
+"À toi : touche un meuble et fais-le glisser ailleurs. Quand tu as fini, touche « Terminer ».",
+"Your turn: tap a piece of furniture and drag it somewhere else. When you’re done, tap “Done”.",
+"x:t27.txt"
+],
+[
+"Essaie, puis touche « Terminer »",
+"Try it, then tap “Done”",
+"x:t27.txt"
+],
+[
+"Touche « Plus ».",
+"Tap “More”.",
+"x:t27.txt"
+],
+[
+"Touche « Plus »",
+"Tap “More”",
+"x:t27.txt"
+],
+[
+"Tout le reste est ici : le jardin, la place du marché, tes habitués, les projets du quartier, la boutique, le quiz du jour… Va voir quand tu veux.",
+"Everything else is here: the garden, the market square, your regulars, the neighbourhood projects, the shop, the daily quiz… Have a look whenever you like.",
+"x:t27.txt"
+],
+[
+"Dernier outil : le coup de feu. Pendant deux minutes, les clients affluent, tes coups de main sont gratuits et font monter une série. Tu en as trois par jour. Le premier est offert : lance-le maintenant, ou garde-le pour midi.",
+"One last tool: the rush. For two minutes, customers pour in, and your helping hands are free and build a streak. You get three a day. The first one is on the house: start it now, or save it for lunchtime.",
+"x:t27.txt"
+],
+[
+"Touche le coup de feu",
+"Tap the rush button",
+"x:t27.txt"
+],
+[
+"Plus tard",
+"Later",
+"x:t27.txt"
+],
+[
+"C’est parti pour deux minutes ! Accueille, prends les commandes, sers et encaisse : touche tout ce que tu peux. Je t’offre 50 pièces. Et n’oublie pas : on ne laisse jamais partir quelqu’un le ventre vide.",
+"Off we go for two minutes! Welcome, take orders, serve and cash in: tap everything you can. Here are 50 coins from me. And remember: nobody leaves here hungry.",
+"x:t27.txt"
+],
+[
+"Voilà, tu connais tous les gestes. Je t’offre 50 pièces pour bien démarrer. Et n’oublie pas : on ne laisse jamais partir quelqu’un le ventre vide.",
+"There, you know all the moves. Here are 50 coins to get you started. And remember: nobody leaves here hungry.",
+"x:t27.txt"
+],
+[
+"L’heure du jeu. À 23 h on ferme, et le bilan du jour tombe. Touche ici quand tu veux voir tes comptes.",
+"Game time. At 11 pm we close, and the daily report comes in. Tap here whenever you want to see your accounts.",
+"x:t27.txt"
+],
+[
+"La météo du jour. Elle change le nombre de clients.",
+"Today’s weather. It changes how many customers come.",
+"x:t27.txt"
+],
+[
+"Les missions du jour : de petits défis, avec des pièces à la clé.",
+"Daily missions: small challenges, with coins to win.",
+"x:t27.txt"
+],
+[
+"L’histoire du bistrot, chapitre par chapitre. Chaque étape réussie rapporte gros.",
+"The bistro’s story, chapter by chapter. Each step you complete pays well.",
+"x:t27.txt"
+],
+[
+"Les mini-jeux. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.",
+"Mini-games. Every point gives back energy and a few coins: perfect when you’re running low.",
+"x:t27.txt"
+],
+[
+"Tes succès : des paliers à franchir et des récompenses à récupérer.",
+"Your achievements: milestones to reach and rewards to collect.",
+"x:t27.txt"
+],
+[
+"La Ville : installe ton bistrot près de ceux des autres joueurs, visite-les, rejoins une confrérie.",
+"The town: set up your bistro next to other players’, visit them, join a guild.",
+"x:t27.txt"
+],
+[
+"L’œil : regarde vivre ton restaurant, sans rien toucher.",
+"The eye: watch your restaurant come alive, hands off.",
+"x:t27.txt"
+],
+[
+"Les réglages : le son, l’image, la langue, la difficulté et la sauvegarde.",
+"Settings: sound, graphics, language, difficulty and saving.",
+"x:t27.txt"
+],
+[
+"Passer pour de bon ? Touche encore",
+"Skip for good? Tap again",
+"x:t27.txt"
+],
+[
+"Client #",
+"Customer #",
+"x:t27.txt"
+],
+[
+"Le tour",
+"The tour",
+"x:t27.txt"
 ]
 ]

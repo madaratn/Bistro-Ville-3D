@@ -170,3 +170,5 @@ BUTTON
 (prefers-reduced-motion:reduce)
 // Requête de style (écran tactile : téléphone, tablette), v0.99.38
 (pointer:coarse)
+// Découpe du voile du tutoriel (forme CSS), v0.99.40
+polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0

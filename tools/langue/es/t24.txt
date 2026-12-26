@@ -1,0 +1,86 @@
+# lot 27 : le tutoriel des trois premiers clients (version 0.99.40)
+4207|¡Ya estás en casa! Vamos a servir juntos a nuestros tres primeros clientes. Cada gesto lo haces tú: así es como se aprende el oficio.
+4208|Toca «Abrir»
+4209|¡Aquí llega nuestro primer cliente!
+4210|Espera en la entrada. Tócalo para recibirlo: irá a sentarse.
+4211|Toca al cliente
+4212|Se sienta y mira la carta.
+4213|Levanta la mano: ya ha elegido. Tócalo para tomar su pedido.
+4214|El pedido va a la cocina. Tu cocinero se pone con él enseguida.
+4215|Se está cocinando…
+4216|El plato está listo en el pase. Tócalo para cogerlo.
+4217|Toca el plato
+4218|Ahora toca al cliente que lo espera.
+4219|¡Buen provecho! Mientras come, su mesa está ocupada.
+4220|Ha terminado y quiere pagar. Tócalo para cobrar.
+4221|¡Tus primeras monedas! Llegan aquí. Cada noche pagan los sueldos y la compra.
+4222|¡Una propina! Toca la moneda antes de que se vaya volando.
+4223|Toca la moneda
+4224|Se va contento.
+4225|La mesa está sucia. Tócala para recogerla: el próximo cliente podrá sentarse.
+4226|Toca la mesa
+4227|Hay un papel en el suelo. Tócalo para recogerlo: un salón limpio hace subir tu nota.
+4228|Toca el papel
+4229|Lo que acabas de hacer en lugar de tu equipo es echar una mano. Cada vez cuesta 1 de energía: está aquí, y se recarga sola. Durante este tutorial, sale gratis.
+4230|Ahora deja trabajar a tu equipo: tu camarero recibe, toma el pedido, sirve y cobra. Tú echas una mano cuando quieras.
+4231|¿Se te hace largo? Toca este botón: el tiempo pasa el doble de rápido.
+4232|Toca la velocidad
+4233|Mira trabajar a tu equipo. El mismo botón pasa a ×3 y luego vuelve a la velocidad normal.
+4234|¡Una estrella en la cocina! Tócala: la cocción es perfecta y el plato sale antes.
+4235|Toca la estrella
+4236|Este cliente se impacienta. Toca el corazón para tranquilizarlo: esperará más tiempo.
+4237|Toca el corazón
+4238|Estas burbujas aparecen solas durante el servicio. Toca varias seguidas: la racha da monedas.
+4239|Último cliente. Con él te enseño dos cosas que te esperan en los próximos días: los imprevistos y la caja.
+4240|Tu equipo se encarga.
+4241|¡Un imprevisto! Una llama en la cocina. Tócala rápido para apagarla: si no, el plato se pierde.
+4242|Toca la llama
+4243|¡Bien hecho! Un imprevisto resuelto devuelve 1 de energía. Hay otros: un vaso derramado, un cliente que protesta… Llegan a partir del día 3.
+4244|Está comiendo. En cuanto termine, cobras tú.
+4245|Un círculo verde se vacía encima de él. Tócalo antes de que se acabe: cobras tú, con una propina extra. Si no, tu equipo se encarga.
+4246|Toca el círculo
+4247|Cuanto antes cobres, mayor es la propina. La caja llega de verdad mañana.
+4248|A veces hay un ingrediente en la calle. Tócalo para recogerlo: servirá para mejorar tus recetas.
+4249|Toca el ingrediente
+4250|Eso es todo para el servicio. Ahora, la visita de la casa: todo lo que hay alrededor de la pantalla.
+4251|La cámara. Toca este botón para girar la vista un cuarto de vuelta.
+4252|Toca la cámara
+4253|Con un dedo, desliza la vista para pasearte.
+4254|Desliza la vista
+4255|Con dos dedos haces zoom, giras e inclinas la vista. Prueba y luego toca «Siguiente».
+4256|Tu objetivo del momento siempre aparece aquí. Tócalo.
+4257|Toca el objetivo
+4258|Lo que queda por hacer hoy, y lo que da.
+4259|Para cerrar una ventana, toca la cruz.
+4260|Toca la cruz
+4261|Pasemos a los menús de abajo. Toca «Menú».
+4262|Toca «Menú»
+4263|Tu carta. Aquí eliges los platos que sirves. A fuerza de servirlo, un plato gana estrellas de maestría y se vende más caro.
+4264|Toca «Equipo».
+4265|Toca «Equipo»
+4266|Tu equipo. Mis dos veteranos no se quedarán mucho tiempo: aquí es donde contratas. Un aprendiz cuesta poco, un experto trabaja mejor, pero su sueldo cae cada noche.
+4267|Toca «Deco».
+4268|Toca «Deco»
+4269|La deco. Aquí mueves los muebles, compras otros y cambias las paredes y el suelo. Un salón bonito hace subir tu nota.
+4270|Te toca: toca un mueble y arrástralo a otro sitio. Cuando termines, toca «Terminar».
+4271|Prueba y luego toca «Terminar»
+4272|Toca «Más».
+4273|Toca «Más»
+4274|Todo lo demás está aquí: el huerto, la plaza del mercado, tus habituales, los proyectos del barrio, la tienda, el quiz del día… Echa un vistazo cuando quieras.
+4275|Última herramienta: la avalancha. Durante dos minutos los clientes llegan en masa, y echar una mano te sale gratis y hace subir una racha. Tienes tres al día. La primera es gratis: lánzala ahora, o guárdala para el mediodía.
+4276|Toca la avalancha
+4277|Más tarde
+4278|¡Allá vamos, dos minutos! Recibe, toma los pedidos, sirve y cobra: toca todo lo que puedas. Te regalo 50 monedas. Y no lo olvides: aquí nadie se va con el estómago vacío.
+4279|Ya está, conoces todos los gestos. Te regalo 50 monedas para empezar con buen pie. Y no lo olvides: aquí nadie se va con el estómago vacío.
+4280|La hora del juego. A las 23:00 se cierra, y llega el balance del día. Toca aquí cuando quieras ver tus cuentas.
+4281|El tiempo de hoy. Cambia el número de clientes.
+4282|Las misiones del día: pequeños retos, con monedas de premio.
+4283|La historia del bistró, capítulo a capítulo. Cada etapa superada da mucho.
+4284|Los minijuegos. Cada punto ganado devuelve energía y algunas monedas: perfecto cuando vas justo.
+4285|Tus logros: metas que alcanzar y recompensas que recoger.
+4286|La Ciudad: instala tu bistró junto a los de otros jugadores, visítalos, únete a una cofradía.
+4287|El ojo: mira cómo vive tu restaurante, sin tocar nada.
+4288|Los ajustes: el sonido, la imagen, el idioma, la dificultad y el guardado.
+4289|¿Saltar de verdad? Toca otra vez
+4290|Cliente #
+4291|La visita

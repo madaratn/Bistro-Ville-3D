@@ -33,6 +33,7 @@ TESTS = [
     ('deux chaises dos à dos', [PY, 't_duo.py'], False),
     ('mises à jour automatiques', [PY, 't_maj.py'], False),
     ('tutoriel', [PY, 't_tuto.py'], False),
+    ('tutoriel des trois clients', [PY, 't_tuto3.py'], False, 25 * 60),      # une nouvelle partie jouée d'un bout à l'autre, trois fois : 6 à 9 minutes ici
     ('visites', [PY, 't_visite.py'], False),
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
@@ -64,15 +65,16 @@ def main():
     construire()
     env = dict(os.environ, JEU_DEBUG=DEBUG, TESTS_SORTIE=SORTIE, OUT_DIR=SORTIE)
     bilan = []
-    for nom, cmd, _ in liste:
+    for nom, cmd, *reste in liste:
+        delai = reste[1] if len(reste) > 1 else DELAI
         t = time.time()
         print('…       %s' % nom, flush=True)      # visible tout de suite : si un test ne rend jamais la main, on sait lequel
         try:
-            r = subprocess.run(cmd, cwd=ICI, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=DELAI)
+            r = subprocess.run(cmd, cwd=ICI, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=delai)
             ok = r.returncode == 0; sortie = r.stdout
         except subprocess.TimeoutExpired as e:      # un test bloqué ne doit pas retenir toute la suite
             ok = False; sortie = e.stdout or ''
-            sortie = (sortie.decode('utf-8', 'replace') if isinstance(sortie, bytes) else sortie) + '\nÉCHEC  test arrêté : pas fini au bout de %d minutes' % (DELAI // 60)
+            sortie = (sortie.decode('utf-8', 'replace') if isinstance(sortie, bytes) else sortie) + '\nÉCHEC  test arrêté : pas fini au bout de %d minutes' % (delai // 60)
         d = time.time() - t
         bilan.append((nom, ok, d))
         print('%s  %-24s %4.0f s' % ('ok    ' if ok else 'ÉCHEC ', nom, d), flush=True)

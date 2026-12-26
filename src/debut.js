@@ -32,7 +32,7 @@ showTuto=function(){
  const go=()=>{ if(tutS||state.tuto) return; n++;
   const intro=st.seen!==st.ch&&!storyEnd();
   if(debutBusy()||(intro&&n<40)){ if(intro&&!debutBusy()) try{ storyCheck(); }catch(e){} setTimeout(go,400); return; }   // le chapitre 1 se joue d'abord (16 s au plus pour démarrer)
-  tutShort(); };
+  try{ tutTrois(); }catch(e){ console.warn(e); try{ TG.on=false; TG.gel=false; const x=document.getElementById('tut'); if(x) x.remove(); tutS=null; }catch(_){} tutShort(); } };      // le tutoriel des trois premiers clients (src/tuto3.js) ; le tour court en secours
  setTimeout(go,300);
 };
 function tutShort(){

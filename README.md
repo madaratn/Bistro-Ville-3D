@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.39
+# Chez Odette — prototype v0.99.40
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,24 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.40 : le tutoriel des trois premiers clients
+Demande : « beaucoup de tutoriels pour au moins les 3 premiers clients. Il faut que toutes les activités qui peuvent être faites par l’utilisateur soient faites pendant ce tutoriel », et un écran bloqué sur ce qu’Odette demande.
+- **Une nouvelle partie commence par un tutoriel joué** (`src/tuto3.js`), à la place du tour de cinq bulles. Quatre parties, une soixantaine d’étapes :
+  - **Client 1, tout à la main** : ouvrir, accueillir, prendre la commande, prendre le plat au passe-plat, servir, encaisser, toucher le pourboire, débarrasser la table, ramasser un papier. L’équipe laisse faire.
+  - **Client 2, l’équipe travaille** : la vitesse ×2 et ×3, la bulle de cuisson, le client impatient.
+  - **Client 3** : une flamme en cuisine et la caisse (elles n’arrivent pour de bon qu’aux jours 3 et 2, et seront présentées ces jours-là comme avant), puis un ingrédient trouvé dans la rue.
+  - **Le tour du propriétaire** : tourner la vue, la faire glisser, zoomer ; l’objectif du moment et la croix qui ferme une fenêtre ; chaque bouton autour de l’écran ; les quatre menus du bas, avec un essai libre de la déco ; enfin le coup de feu, offert, à lancer tout de suite ou à garder.
+- **Trois sortes d’étapes.** À lire (« Suivant »). À faire : tout l’écran est bloqué sauf ce qu’Odette entoure, et le temps du jeu s’arrête, donc rien ne se perd si le joueur hésite. À regarder : le service reprend sans voile sur la salle.
+- **Ce qu’Odette montre est toujours à l’écran** : si le client, le fourneau ou l’ingrédient est hors champ ou sous une barre, la vue glisse juste ce qu’il faut, puis revient à sa place.
+- **Rien ne coince.** Si ce qu’il fallait toucher disparaît, l’étape est sautée. « Passer le tutoriel » reste disponible (deux touchers). Les coups de main sont offerts. Les fenêtres qui voudraient s’ouvrir (niveau gagné, récompense) attendent la fin. Si le joueur quitte le jeu, il reprend au début de la partie où il en était, dans une salle vide.
+- **À la fin** : 50 pièces, et les conseils d’Odette déjà couverts ne reviennent pas.
+- Traduit en anglais et en espagnol (85 textes).
+- **Test** : `tests/t_tuto3.py` joue une nouvelle partie avec de vrais touchers, d’un bout à l’autre : écran bloqué ailleurs, temps arrêté, cadre toujours visible et jamais sous la bulle, fenêtre retenue, reprise après avoir quitté le jeu, puis tout ce que le joueur a fait de ses mains ; ensuite « Passer », sur un écran de 360×640, et les textes en anglais.
+  - Rejoué en entier sur trois autres écrans, avec une image relue par étape : téléphone pliant ouvert (690×800), tablette en largeur (1024×690), petit téléphone (360×640 pour « Passer »).
+  - Pour le relancer autrement : `python3 tests/t_tuto3.py passer` (une seule session), `TUTO_TAILLE=690x800` (un autre écran), `TUTO_CAPTURES=dossier` (une image par étape), `TUTO_FOIS=10` (dix fois de suite), `TUTO_SUIVI=1` (les bulles en direct).
+  - Une course dans le test lui-même a été corrigée : le joueur automatique relisait l’état du jeu avant d’agir, et une fois sur quatre il accueillait le client avant que le test ait vu l’étape. Il agit maintenant sur l’état que le test vient de lire (10 passages sur 10). Si une session s’arrête en route, les vérifications déjà faites restent affichées, avec ce qui a arrêté le tutoriel.
+- Pas encore fait : revoir ce tutoriel depuis une partie en cours (« Revoir le tutoriel » montre toujours le tour des boutons).
 
 ### v0.99.39 : les chaises ne disparaissent plus après la mise en place
 Retour d’un joueur : « j’ai des chaises invisibles au jour 4 ».

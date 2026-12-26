@@ -7,7 +7,7 @@ from commun import Resultats, PASSER, jeu_debug, navigateur, partie, init_partie
 
 R = Resultats('menus plus fluides')
 # un glissement du doigt, d'un point à un autre, sur l'élément qui se trouve au départ
-GLISSER = """(([sel,x0,y0,x1,y1,pas])=>{ const el=document.elementFromPoint(x0,y0); if(!el||!el.closest(sel)) return 'pas de '+sel+' en '+x0+','+y0;
+GLISSER = """(([sel,x0,y0,x1,y1,pas])=>{ const el=sel==='.mh'?document.querySelector('#modal .mh'):document.elementFromPoint(x0,y0); if(!el||!el.closest(sel)) return 'pas de '+sel+' en '+x0+','+y0;
   const T=(x,y)=>new Touch({identifier:7,target:el,clientX:x,clientY:y,pageX:x,pageY:y}), ev=(n,x,y,fin)=>el.dispatchEvent(new TouchEvent(n,{bubbles:true,cancelable:true,touches:fin?[]:[T(x,y)],targetTouches:fin?[]:[T(x,y)],changedTouches:[T(x,y)]}));
   ev('touchstart',x0,y0); for(let i=1;i<=pas;i++) ev('touchmove',x0+(x1-x0)*i/pas,y0+(y1-y0)*i/pas); ev('touchend',x1,y1,true); return 'ok'; })"""
 

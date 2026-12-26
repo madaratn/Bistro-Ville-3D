@@ -31,10 +31,12 @@ async def main():
                 await pg.mouse.click(206, 300)
             await pg.wait_for_timeout(350)
         R.ok('première scène jouée jusqu’au bout', len(seen) > 5 and 'me' in seen and 'ask' in seen, ''.join(x[0] for x in seen))
-        await pg.wait_for_selector('#tut .tuSkip', timeout=20000); await pg.click('#tut .tuSkip'); await pg.wait_for_timeout(300)
-        if await pg.locator('#tut .tuSkip').count():      # le tutoriel des trois clients demande de confirmer
-            await pg.click('#tut .tuSkip')
+        await pg.wait_for_selector('#tut .tuSkip', timeout=20000); await pg.click('#tut .tuSkip'); await pg.wait_for_timeout(450)
+        # le tutoriel des trois clients demande de confirmer (« Passer pour de bon ? Touche encore ») : second toucher seulement dans ce cas
+        if await pg.evaluate("(()=>{ const b=document.querySelector('#tut:not(.out) .tuSkip'); return !!b&&/encore/.test(b.textContent); })()"):
+            await pg.evaluate("document.querySelector('#tut:not(.out) .tuSkip').click()")
         await pg.wait_for_timeout(1500)
+        R.ok('« Passer le tutoriel » : la bulle d’Odette s’en va', await pg.evaluate("!document.querySelector('#tut:not(.out)')"))
         sv = json.loads(await pg.evaluate("localStorage.getItem('bistroville_v2')||'{}'"))
         R.ok('le registre est signé (prénom et accord gardés)', (sv.get('me') or {}).get('n') == 'Test' and (sv.get('me') or {}).get('g') == 'f', sv.get('me'))
         await pg.wait_for_timeout(15000)

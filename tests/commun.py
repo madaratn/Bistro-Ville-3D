@@ -148,7 +148,7 @@ class Resultats:
 
     def ok(self, nom, cond, info=''):
         cond = bool(cond)
-        self.lignes.append(('  ok     ' if cond else '  ÉCHEC  ') + nom + (' · ' + str(info)[:300] if info not in ('', None) else ''))
+        self.lignes.append(('  ok     ' if cond else '  ÉCHEC  ') + nom + (' · ' + str(info)[:300 if cond else 1200] if info not in ('', None) else ''))
         if not cond:
             self.ko += 1
         return cond
