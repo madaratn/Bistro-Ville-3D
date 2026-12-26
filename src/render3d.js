@@ -773,7 +773,7 @@ function syncFurn(T,n){
   if(!o){ o={g:buildFurn(f.t,f),key}; try{ furnBake(o.g,key); }catch(e){ console.warn('bake',f.t,e); } furnRoot.add(o.g); fObjs.set(f.id,o); }
   const g=o.g, ud=g.userData; g.position.set(f.x+.5,0,f.y+.5);
   if(ud.kind==='chair'){ const t=seatTable(f); if(t){ const off=.43-.25*(f.pull||0); g.position.x+=(t.x-f.x)*off; g.position.z+=(t.y-f.y)*off; } } g.visible=!((sel===f||ghostChairs.has(f))&&ghost);
-  g.rotation.y=furnRot(f)*Math.PI/2;
+  g.rotation.set(0,furnRot(f)*Math.PI/2,0);      // toute l'orientation, pas seulement le pivot : une chaise retournée sur sa table pour la mise en place revient ainsi à l'endroit (v0.99.39 : elle restait à l'envers, sous le plancher)
   { const pt=popAt.get(f.id); if(pt!==undefined){ const k=(performance.now()-pt)/380; if(k>=1){ popAt.delete(f.id); g.scale.setScalar(1); } else g.scale.setScalar(1+.18*Math.sin(k*Math.PI)*(1-k)); } }
   if(ud.anim) ud.anim(T);
   if(ud.stack) ud.stack(Math.min(12,dishStack.get(f.id)||0));

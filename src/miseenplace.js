@@ -148,7 +148,8 @@ function mepClearG(){ if(mepG){ try{ fxRoot.remove(mepG); }catch(e){} mepG=null;
 // les chaises dorment à l'envers sur les tables ; on les descend d'un toucher
 const _mq=new THREE.Quaternion(), _ma=new THREE.Vector3(), _mp=new THREE.Vector3(), _mq0=new THREE.Quaternion();
 function mepChairs(){ const P=mepCur(); if(!P||mode!=='play') return; const now=performance.now();
- for(const s of P.L){ if(s.k!=='chairs') continue; if(s.done&&(!s.dt||now-s.dt>520)) continue; const t=state.furn.find(f=>f.id===s.fid); if(!t) continue;
+ for(const s of P.L){ if(s.k!=='chairs') continue; if(s.done&&(!s.dt||now-s.dt>520||now<s.dt)) continue;      // now<s.dt : la tâche a été faite avant de quitter le jeu (l'horloge de la page est repartie de zéro)
+  const t=state.furn.find(f=>f.id===s.fid); if(!t) continue;
   const to=fObjs.get(t.id), top=(to&&to.g.userData.top)||.4; let k=0; for(const c of state.furn){ if(kindOf(c)!=='chair'||seatTable(c)!==t) continue; const o=fObjs.get(c.id); if(!o) continue; const g=o.g;
    const bx=c.x-t.x, by=c.y-t.y; _ma.set(bx,0,by).normalize(); _mq.setFromAxisAngle(_ma,Math.PI); const up=top+.245+(k++%2)*.035;
    const fx=t.x+.5+bx*.2, fz=t.y+.5+by*.2;

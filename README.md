@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.38
+# Chez Odette — prototype v0.99.39
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,13 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.39 : les chaises ne disparaissent plus après la mise en place
+Retour d’un joueur : « j’ai des chaises invisibles au jour 4 ».
+- **La cause** : le jour 4 commence la mise en place du matin, et les chaises attendent retournées sur les tables. Quand le joueur les descendait, elles revenaient à leur place mais restaient à l’envers, c’est-à-dire sous le plancher : seul leur pivot était reposé à chaque image, pas le retournement (`syncFurn`, `src/render3d.js`). Les clients s’asseyaient donc dans le vide. Sur la partie de test, 6 à 8 chaises sur 24 chaque matin. Le défaut datait de la v0.99.7 et n’avait jamais été vu par les tests, qui jouent sans regarder ce qui est dessiné.
+- **Le correctif** : l’orientation d’un meuble est entièrement reposée à chaque image ; une chaise descendue finit à l’endroit.
+- **Autre défaut trouvé en chemin** : si le joueur quittait le jeu en pleine mise en place (ou si l’appli se mettait à jour à ce moment-là), les chaises déjà descendues rejouaient leur descente avec une horloge fausse et partaient à des centaines de cases (`mepChairs`, `src/miseenplace.js`). Corrigé.
+- **Test** : `tests/t_mep.py` regarde ce qui est dessiné (chaque chaise à l’endroit, au sol, visible) pendant et après la mise en place, sous les clients assis, et après avoir rouvert le jeu en cours de route. Il échoue 6 fois sur la v0.99.37.
 
 ### v0.99.38 : fluidité (premiers gains), visites sans clients qui flottent, terrasse qui ne gêne plus
 Retour d’un joueur : le jeu est « un peu lent ». Mesure d’abord (`tools/mesure_perf.py` : coup de feu de midi, 24 places, pleine qualité, écran de téléphone, processeur ralenti 4×).
