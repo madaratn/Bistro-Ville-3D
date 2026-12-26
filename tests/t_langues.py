@@ -54,6 +54,7 @@ async def chargement(p, nom, init, attendu):
     b = await navigateur(p)
     pg = await b.new_page(viewport={'width': 360, 'height': 720})
     await pg.add_init_script(UNE_FOIS + "localStorage.clear(); %s }" % init + RELEVE)
+    await pg.route('**://madaratn.github.io/**', lambda r: r.abort())      # la fausse appli Android ne va pas chercher une vraie mise à jour
     R.suivre(pg, 'chargement ' + nom)
     await pg.goto(url(JEU_PROD), wait_until='commit', timeout=120000)
     try:

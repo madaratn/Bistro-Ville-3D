@@ -1,0 +1,21 @@
+# lot 26 : mises à jour automatiques de l'appli, et « Quoi de neuf ? » des deux chaises (version 0.99.36)
+4187|Actualizaciones
+4188|Actualizaciones automáticas
+4189|Comprobar
+4190|Instalar
+4191|Buscando una nueva versión…
+4192|Descargando la nueva versión: # %
+4193|Instalando la nueva versión…
+4194|Hay una nueva versión lista. Se instalará la próxima vez que abras el juego, o ahora mismo con este botón.
+4195|Sin conexión por ahora: el juego lo volverá a intentar solo.
+4196|La descarga no se ha completado: el juego lo volverá a intentar solo.
+4197|La nueva versión necesita la nueva aplicación: hay que instalarla una vez.
+4198|La última versión no ha arrancado en este teléfono: el juego conserva esta a la espera de la siguiente.
+4199|El juego está al día. Se actualiza solo, sin reinstalar la aplicación.
+4200|El juego se actualiza solo, sin reinstalar la aplicación.
+4201|El juego acaba de actualizarse.
+4202|La actualización no ha podido arrancar: el juego conserva la versión anterior.
+4203|Hay una nueva versión lista: se instalará la próxima vez que abras el juego.
+4204|La aplicación ahora se actualiza sola al abrirla: ya no hace falta reinstalarla. Todo se sigue en Ajustes, última pestaña.
+4205|Dos sillas en la misma casilla
+4206|Entre dos mesas, la casilla del medio admite dos sillas espalda con espalda, una para cada mesa. El equipo y los clientes pasan entre las dos.

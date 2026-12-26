@@ -3,7 +3,7 @@ name: APK Android
 on:
   push:
     branches: [main]
-    paths: ['www/**', 'capacitor.config.json', 'package.json', 'resources/**', 'tools/android_finish.py', '.github/workflows/android.yml']
+    paths: ['www/**', 'version.json', 'capacitor.config.json', 'package.json', 'resources/**', 'tools/android_finish.py', 'tools/essai_android.py', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:
@@ -61,3 +61,60 @@ jobs:
         run: |
           gh release delete android-test --yes --cleanup-tag || true
           gh release create android-test chez-odette.apk --title "Chez Odette ${{ steps.v.outputs.name }} · APK Android de test" --notes "APK de test (non signé pour le Play Store). Sur le téléphone : télécharger chez-odette.apk, l'ouvrir, autoriser l'installation depuis cette source." --target "${{ github.sha }}"
+
+  # L'appli se met à jour toute seule (src/maj_noyau.js) : on le vérifie sur un vrai Android, dans un émulateur.
+  # L'appli de l'essai est l'appli normale dont le jeu se croit en version 0.0.1 : lancée, elle doit trouver la version publiée
+  # sur GitHub Pages, la télécharger, l'installer, démarrer dessus, la retenir, et la retrouver au lancement suivant.
+  essai:
+    name: Essai de mise à jour (émulateur Android)
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Appli de l'essai (son jeu se croit en version 0.0.1)
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+          python3 tools/android_finish.py
+          F=android/app/src/main/assets/public/index.html
+          sed -i -E 's#var V="[0-9.]+"/\*MAJ_V\*/#var V="0.0.1"/*MAJ_V*/#' "$F"
+          test "$(grep -c 'var V="0.0.1"/\*MAJ_V\*/' "$F")" = "1"
+          mkdir -p ~/.android && cp android-test/debug.keystore ~/.android/debug.keystore
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../essai.apk
+      - name: Le jeu publié est en ligne, à la bonne version
+        run: python3 tools/essai_android.py attendre
+      - name: Accélération de l'émulateur (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Essai dans l'émulateur
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          cores: 3
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 tools/essai_android.py essai essai.apk || (adb logcat -d > journal-android.txt; exit 1)
+      - name: Journal d'Android
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journal-android
+          path: journal-android.txt
+          if-no-files-found: ignore

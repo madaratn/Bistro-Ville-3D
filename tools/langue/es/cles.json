@@ -20933,5 +20933,105 @@
 "Colle la chaise à une table (pas en diagonale). Entre deux tables, une case accepte deux chaises dos à dos. Les banquettes servent de salle d’attente.",
 "Put the chair against a table (not diagonally). Between two tables, one square takes two chairs back to back. Benches serve as a waiting area.",
 "x:t25.txt"
+],
+[
+"Mises à jour",
+"Updates",
+"x:t26.txt"
+],
+[
+"Mises à jour automatiques",
+"Automatic updates",
+"x:t26.txt"
+],
+[
+"Vérifier",
+"Check",
+"x:t26.txt"
+],
+[
+"Installer",
+"Install",
+"x:t26.txt"
+],
+[
+"Recherche d’une nouvelle version…",
+"Looking for a new version…",
+"x:t26.txt"
+],
+[
+"Téléchargement de la nouvelle version : # %",
+"Downloading the new version: #%",
+"x:t26.txt"
+],
+[
+"Installation de la nouvelle version…",
+"Installing the new version…",
+"x:t26.txt"
+],
+[
+"Une nouvelle version est prête. Elle s’installera au prochain lancement du jeu, ou tout de suite avec ce bouton.",
+"A new version is ready. It will install the next time you launch the game, or right now with this button.",
+"x:t26.txt"
+],
+[
+"Pas de connexion pour l’instant : le jeu réessaiera tout seul.",
+"No connection right now: the game will try again by itself.",
+"x:t26.txt"
+],
+[
+"Le téléchargement n’a pas abouti : le jeu réessaiera tout seul.",
+"The download didn’t complete: the game will try again by itself.",
+"x:t26.txt"
+],
+[
+"La nouvelle version a besoin de la nouvelle appli : il faut l’installer une fois.",
+"The new version needs the new app: it has to be installed once.",
+"x:t26.txt"
+],
+[
+"La dernière version n’a pas démarré sur ce téléphone : le jeu garde celle-ci en attendant la suivante.",
+"The latest version didn’t start on this phone: the game keeps this one until the next.",
+"x:t26.txt"
+],
+[
+"Le jeu est à jour. Il se met à jour tout seul, sans réinstaller l’appli.",
+"The game is up to date. It updates by itself, with no need to reinstall the app.",
+"x:t26.txt"
+],
+[
+"Le jeu se met à jour tout seul, sans réinstaller l’appli.",
+"The game updates by itself, with no need to reinstall the app.",
+"x:t26.txt"
+],
+[
+"Le jeu vient de se mettre à jour.",
+"The game has just updated.",
+"x:t26.txt"
+],
+[
+"La mise à jour n’a pas pu démarrer : le jeu garde la version d’avant.",
+"The update couldn’t start: the game keeps the previous version.",
+"x:t26.txt"
+],
+[
+"Une nouvelle version est prête : elle s’installera au prochain lancement du jeu.",
+"A new version is ready: it will install the next time you launch the game.",
+"x:t26.txt"
+],
+[
+"L’appli se met maintenant à jour toute seule au lancement : plus besoin de la réinstaller. Tout se suit dans Réglages, dernier onglet.",
+"The app now updates by itself at launch: no need to reinstall it. You can follow it in Settings, last tab.",
+"x:t26.txt"
+],
+[
+"Deux chaises sur la même case",
+"Two chairs on one square",
+"x:t26.txt"
+],
+[
+"Entre deux tables, la case du milieu accepte deux chaises dos à dos, une pour chaque table. L’équipe et les clients passent entre les deux.",
+"Between two tables, the middle square takes two chairs back to back, one for each table. Staff and customers walk between them.",
+"x:t26.txt"
 ]
 ]

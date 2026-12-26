@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.35
+# Chez Odette — prototype v0.99.36
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,19 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.36 : l’appli Android se met à jour toute seule
+Demande : recevoir les mises à jour directement, sans télécharger un nouvel APK à chaque version.
+- **Au lancement**, l’appli regarde si une version plus récente est publiée (`version.json`, à côté du jeu en ligne). Si oui, elle la télécharge (environ 3 Mo), l’installe et démarre dessus : l’écran de chargement affiche « Mise à jour… 43 % ». La partie n’est pas touchée.
+- **Vérifications** : la taille et l’empreinte SHA-256 du fichier doivent correspondre à `version.json`, sinon rien n’est installé. Le fichier est écrit dans le dossier privé de l’appli, puis l’appli sert le jeu depuis ce dossier (modules `WebView` et `Filesystem` de Capacitor, déjà présents : **rien ne change côté Android**).
+- **Retour en arrière automatique** : une nouvelle version n’est gardée qu’une fois démarrée pour de bon (quelques images affichées). Si elle ne démarre pas, l’appli revient d’elle-même à la précédente, prévient le joueur, et laisse cette version de côté après deux ratés. La suivante s’installera normalement.
+- **Jamais d’attente inutile** : sans réseau, ou si le site tarde (2,5 secondes), le jeu démarre comme d’habitude et la recherche continue derrière. Une version arrivée pendant qu’on joue s’installe au retour dans l’appli après une vraie pause (2 minutes), ou au lancement suivant : jamais en plein service.
+- **Réglages → Partie → Mises à jour** dit où l’on en est, avec « Vérifier » et « Installer ». Le rapport pour les développeurs (« Copier le rapport ») contient aussi cet état.
+- Un APK réinstallé repart de la version qu’il contient, puis reprend aussitôt la plus récente déjà téléchargée, avant même de démarrer le jeu : une ancienne version ne touche jamais à une partie plus récente.
+- **Publier** : `python3 src/build3d.py && python3 tools/publier.py` copie `www/index.html` à la racine et écrit `version.json` (version, taille, empreinte). Règle : un contenu différent demande un numéro de version différent ; le script refuse le contraire.
+- Sur le web, rien de tout cela : la page est à jour à chaque visite.
+- Code : `src/maj_noyau.js` (le noyau, lancé avant le jeu et indépendant de lui), `src/maj.js` (l’affichage), `tools/publier.py`. Nouveau test `tests/t_maj.py` (36 vérifications) avec un faux téléphone : nouvelle version, fichier identique octet pour octet, version qui se met à jour à son tour, téléchargement abîmé, version qui ne démarre pas, site lent ou muet, hors ligne, appli réinstallée. Sur GitHub, « Essai sur Android » installe l’APK dans un émulateur et vérifie une vraie mise à jour.
+- « Quoi de neuf ? » annonce les mises à jour automatiques (dans l’appli) et les deux chaises dos à dos (v0.99.35). Traductions : lot 26 en anglais, lot 23 en espagnol.
 
 ### v0.99.35 : deux chaises dos à dos sur la même case
 Demande : entre deux tables, la case du milieu doit pouvoir porter deux chaises, une pour la table de droite et une pour celle de gauche, et l’on doit pouvoir passer entre les deux.
@@ -110,7 +123,7 @@ Retours des premiers joueurs : trop de clics dès qu’il y a du monde, et pas d
 - Nouveau test `tests/t_prologue.py` : les machines de test ont peu de cœurs, le jeu y choisissait le mode léger (prologue en images), si bien que le prologue en 3D n’était jamais joué. Ce test force la 3D, lit le prologue jusqu’au bout, offre le café à M. Pinson et vérifie que le serveur attend les mains vides.
 
 ### v0.99.26 : tests automatiques, accessibilité
-- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 19 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, passages du personnel, moins de clics, journée de 20 minutes, menus plus fluides, deux chaises dos à dos, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
+- **Tests automatiques dans le dépôt** (`tests/`) : `python3 tests/lancer.py` construit le jeu puis lance 20 tests : démarrage d’une nouvelle partie, prologue en 3D, jeu publié (téléphone et tablette, trois langues), changement de langue, accessibilité, bouton retour d’Android, rappels et photo, sauvegarde Google, fêtes de l’année en trois langues, soucoupe volante, passages du personnel, moins de clics, journée de 20 minutes, menus plus fluides, deux chaises dos à dos, mises à jour automatiques de l’appli, saison 7 jusqu’au bout, partie accélérée, multijoueur et multijoueur sur claude.ai. `--langues` ajoute les deux garde-fous de traduction, `--vite` laisse de côté les tests longs, et un mot (`retour`, `fetes`…) ne lance que les tests qui le contiennent. Les parties de test sont dans `tests/parties/` (sans donnée personnelle). Les tests ouvrent le jeu à une date calme (15 septembre) pour ne pas dépendre de la fête du jour, et attendent que le jeu soit prêt plutôt qu’un temps fixe.
 - **Tests sur GitHub** (`.github/workflows/tests.yml`) : à chaque envoi sur `main` qui touche le code, GitHub reconstruit le jeu et lance tous les tests et les deux garde-fous, sur deux machines en parallèle (une demi-heure environ) ; en cas d’échec, les captures d’écran sont jointes à l’exécution.
 - **Accessibilité** (`src/acces.css`, `src/acces.js`, contrôlée par `tests/t_acces.py` avec axe-core) : chaque bouton se touche dans un carré d’au moins 48 × 48 px (zone invisible autour des petits boutons, carte de la Ville comprise, quel que soit le zoom) ; petits textes, pastilles et badges assez contrastés (4,5:1 au moins) ; chaque bouton à icône a un nom lu par les lecteurs d’écran (Fermer, Réglages, Pivoter, gestes en salle…), dans la langue du jeu.
 - **Couleurs pour daltoniens** (Réglages → Confort) : la patience des clients (bulles, rail des bons, terrasse) va du bleu à l’orange au lieu du vert au rouge. La longueur de l’anneau dit toujours le temps qui reste, et chaque imprévu a son pictogramme.
@@ -412,6 +425,8 @@ npm run ios              # ouvre Xcode, puis ▶ Run ou Product > Archive
 ```
 
 Après chaque modification de `www/index.html`, relance `npx cap sync`.
+
+Une fois l’appli installée, elle se met à jour toute seule depuis le jeu en ligne (voir v0.99.36) : un nouvel APK n’est utile que si l’appli elle-même change (module natif, icône, réglages Android).
 
 Pour publier sur le Play Store, suis le guide [store/LISEZ-MOI.md](store/LISEZ-MOI.md) : clé d'envoi, fichier AAB signé fabriqué par GitHub, fiche du jeu, test fermé. L'identifiant de l'application est `com.fargati.chezodette` (définitif une fois publié).
 Pour l'App Store : Apple Developer Program (99 $/an).

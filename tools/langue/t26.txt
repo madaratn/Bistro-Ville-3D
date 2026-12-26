@@ -1,0 +1,20 @@
+X|Mises à jour|Updates
+X|Mises à jour automatiques|Automatic updates
+X|Vérifier|Check
+X|Installer|Install
+X|Recherche d’une nouvelle version…|Looking for a new version…
+X|Téléchargement de la nouvelle version : # %|Downloading the new version: #%
+X|Installation de la nouvelle version…|Installing the new version…
+X|Une nouvelle version est prête. Elle s’installera au prochain lancement du jeu, ou tout de suite avec ce bouton.|A new version is ready. It will install the next time you launch the game, or right now with this button.
+X|Pas de connexion pour l’instant : le jeu réessaiera tout seul.|No connection right now: the game will try again by itself.
+X|Le téléchargement n’a pas abouti : le jeu réessaiera tout seul.|The download didn’t complete: the game will try again by itself.
+X|La nouvelle version a besoin de la nouvelle appli : il faut l’installer une fois.|The new version needs the new app: it has to be installed once.
+X|La dernière version n’a pas démarré sur ce téléphone : le jeu garde celle-ci en attendant la suivante.|The latest version didn’t start on this phone: the game keeps this one until the next.
+X|Le jeu est à jour. Il se met à jour tout seul, sans réinstaller l’appli.|The game is up to date. It updates by itself, with no need to reinstall the app.
+X|Le jeu se met à jour tout seul, sans réinstaller l’appli.|The game updates by itself, with no need to reinstall the app.
+X|Le jeu vient de se mettre à jour.|The game has just updated.
+X|La mise à jour n’a pas pu démarrer : le jeu garde la version d’avant.|The update couldn’t start: the game keeps the previous version.
+X|Une nouvelle version est prête : elle s’installera au prochain lancement du jeu.|A new version is ready: it will install the next time you launch the game.
+X|L’appli se met maintenant à jour toute seule au lancement : plus besoin de la réinstaller. Tout se suit dans Réglages, dernier onglet.|The app now updates by itself at launch: no need to reinstall it. You can follow it in Settings, last tab.
+X|Deux chaises sur la même case|Two chairs on one square
+X|Entre deux tables, la case du milieu accepte deux chaises dos à dos, une pour chaque table. L’équipe et les clients passent entre les deux.|Between two tables, the middle square takes two chairs back to back, one for each table. Staff and customers walk between them.
