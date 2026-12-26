@@ -73,9 +73,22 @@ def maj():
     return [l[l.index('[maj]'):].strip() for l in journal() if '[maj]' in l]
 
 
-def attendre_ligne(motif, delai, vues):
-    """Attend une ligne « [maj] … » qui contient le motif ; affiche les nouvelles lignes au passage."""
-    fin = time.time() + delai
+def en_vie():
+    return bool(adb('shell', 'pidof', PKG).strip())
+
+
+def pourquoi():
+    """Les lignes du journal d'Android qui disent pourquoi une appli s'est arrêtée."""
+    L = [l for l in adb('logcat', '-d', '-v', 'time', t=60).splitlines()
+         if re.search(r'FATAL|AndroidRuntime|Fatal signal|has died|lowmemorykiller|lmkd|Low on memory|OutOfMemory|onRenderProcessGone|[Rr]ender process|crashed|ANR in|am_crash|am_kill|Force stopping|WIN DEATH|tombstone', l)]
+    return L[-25:]
+
+
+def attendre_ligne(motif, delai, vues, vivante=False):
+    """Attend une ligne « [maj] … » qui contient le motif ; affiche les nouvelles lignes au passage.
+    vivante : si l'appli s'arrête avant (l'émulateur n'a pas de vraie puce graphique, le moteur de rendu y tombe parfois),
+    on dit pourquoi et on la relance, deux fois au plus."""
+    fin = time.time() + delai; relances = 0
     while time.time() < fin:
         L = maj()
         for l in L[len(vues):]:
@@ -83,8 +96,18 @@ def attendre_ligne(motif, delai, vues):
         vues[:] = L
         if any(re.search(motif, l) for l in L):
             return True
+        if vivante and relances < 2 and L and not en_vie():
+            relances += 1; ARRETS.append(relances)
+            print('   !! l’appli s’est arrêtée avant la fin de l’étape. Ce qu’en dit Android :', flush=True)
+            for l in pourquoi():
+                print('      ' + l[:260], flush=True)
+            time.sleep(5); adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity')
+            print('   relance n° %d' % relances, flush=True)
         time.sleep(3)
     return False
+
+
+ARRETS = []
 
 
 def essai(apk):
@@ -99,11 +122,11 @@ def essai(apk):
 
     def lancer(titre, motif, delai):
         """(Re)lance l'appli et attend une ligne du noyau ; garde toutes les lignes vues."""
-        adb('shell', 'am', 'force-stop', PKG); time.sleep(2); adb('logcat', '-c')
+        adb('shell', 'am', 'force-stop', PKG); time.sleep(4); adb('logcat', '-c')
         adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity')
         print(titre, flush=True)
         vues = []
-        vu = attendre_ligne(motif, delai, vues)
+        vu = attendre_ligne(motif, delai, vues, vivante=True)
         L = maj(); tout.extend(L)
         return vu, L
     # Premier lancement : l'appli (en 0.0.1) trouve la version publiée. Si le réseau répond vite, elle l'installe aussitôt ;
@@ -136,7 +159,12 @@ def essai(apk):
     ok('au lancement suivant, l’appli repart de la version téléchargée', any(re.search(r'^\[maj\] version ' + V + r'\s*$', l) for l in L) and not any('0.0.1' in l for l in L), L[:4])
     ok('… sans rien retélécharger', not any('trouv' in l for l in L), L)
     ok('… et le jeu démarre', demarre, L[-3:])
+    if ARRETS:
+        print('note : l’appli s’est arrêtée %d fois pendant l’essai et a été relancée (voir plus haut).' % len(ARRETS))
     if not all(res):
+        print('--- pourquoi une appli s’est arrêtée, d’après Android ---')
+        for l in pourquoi():
+            print(l[:300])
         print('--- journal de l’appli (fin) ---')
         for l in journal()[-60:]:
             print(l[:300])

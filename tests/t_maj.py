@@ -315,6 +315,11 @@ async def abimee(p):
     await b.close()
 
 
+def rates(e, v='0.99.92'):
+    """Combien de démarrages ratés le noyau a comptés pour cette version."""
+    return ((e.get('s') or {}).get('rate') or {}).get(v, 0)
+
+
 async def cassee(p):
     publier('casse', '0.99.92', page=version('0.99.92', casse=True)); publier('v95', '0.99.95')
     b, pg = await telephone(p, 'casse', regl={'gardeErr': 3, 'garde': 15}, erreurs=False)
@@ -323,7 +328,7 @@ async def cassee(p):
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['v'] == V0 and 'WebView.setServerAssetPath' in TEL.appels and 'démarrer' in e['toasts'], 60)
     R.ok('version qui ne démarre pas : l’appli revient d’elle-même à la précédente', e['v'] == V0 and TEL.base == 'public' and TEL.retenu == '' and '0.99.92:rien' in e['pages'], (e['v'], TEL.base, e['pages'], e['journal']))
-    R.ok('… le raté est compté, et le joueur prévenu', e['s'].get('rate', {}).get('0.99.92') == 1 and 'essai' not in e['s'] and 'démarrer' in e['toasts'], (e['s'], e['toasts']))
+    R.ok('… le raté est compté, et le joueur prévenu', rates(e) == 1 and 'essai' not in e['s'] and 'démarrer' in e['toasts'], (e['s'], e['toasts']))
     niv = await DD(pg)("state.level")
     R.ok('… la partie est intacte', niv == NIV, niv)
     # relance aussitôt : pas de nouvel essai dans la foulée
@@ -338,13 +343,20 @@ async def cassee(p):
     await pg.click('#mc [data-a="majInst"]')
     await pg.wait_for_timeout(1500)
     await pret(pg, V0)
-    e = await attendre(pg, lambda e: e['v'] == V0 and e['s'].get('rate', {}).get('0.99.92') == 2, 60)
-    R.ok('« Installer » relance l’essai ; au second raté la version est laissée de côté', e['s'].get('rate', {}).get('0.99.92') == 2 and e['pret'] == '' and '0.99.92:rien' in e['pages'], (e['s'], e['pret'], e['pages']))
+    e = await attendre(pg, lambda e: e['v'] == V0 and rates(e) == 2, 60)
+    R.ok('« Installer » relance l’essai ; au second raté la version est laissée de côté', rates(e) == 2 and e['pret'] == '' and '0.99.92:rien' in e['pages'], (e['s'], e['pret'], e['pages']))
     n = TEL.appels.count('WebView.setServerBasePath')
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['res'] == 'rate')
     r = await reglages(pg)
     R.ok('… elle n’est plus essayée, et Réglages l’explique', e['res'] == 'rate' and TEL.appels.count('WebView.setServerBasePath') == n and 'n’a pas démarré sur ce téléphone' in r['txt'] and not r['inst'], (e['res'], r['txt'][-300:]))
+    # … mais pas pour toujours : passé le délai (un jour ; ici deux secondes), elle a droit à un nouvel essai
+    await pg.evaluate("localStorage.setItem('__t_t',%s); sessionStorage.removeItem('__t_pages')" % json.dumps(json.dumps({'gardeErr': 3, 'garde': 15, 'blocage': 1500, 'pause': 1000})))
+    await pg.wait_for_timeout(2000)
+    await ouvrir(pg, V0)
+    e = await attendre(pg, lambda e: e['v'] == V0 and rates(e) == 3, 90)
+    R.ok('… passé le délai de mise à l’écart, elle a droit à un nouvel essai (un plantage du téléphone n’est pas toujours sa faute)',
+         rates(e) == 3 and TEL.appels.count('WebView.setServerBasePath') == n + 1 and '0.99.92:rien' in e['pages'], (e['s'].get('rate'), TEL.appels.count('WebView.setServerBasePath'), n, e['pages']))
     # la version suivante, saine, s'installe
     await pg.evaluate("localStorage.setItem('__t_url',%s)" % json.dumps(SITE + '/v95/'))
     await ouvrir(pg, '0.99.95')

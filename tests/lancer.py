@@ -33,6 +33,8 @@ TESTS = [
     ('deux chaises dos à dos', [PY, 't_duo.py'], False),
     ('mises à jour automatiques', [PY, 't_maj.py'], False),
     ('tutoriel', [PY, 't_tuto.py'], False),
+    ('visites', [PY, 't_visite.py'], False),
+    ('terrasse', [PY, 't_terrasse.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),
     ('partie accélérée', [PY, 't_partie.py'], True),
     ('multijoueur', [PY, os.path.join(RACINE, 'tools', 'mp_test.py'), DEBUG, os.path.join(PARTIES, 'ancienne.json')], True),

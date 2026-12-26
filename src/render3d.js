@@ -787,15 +787,27 @@ function syncFurn(T,n){
  }
  for(const [id,o] of fObjs) if(!seen.has(id)){ furnRoot.remove(o.g); disposeTree(o.g); fObjs.delete(id); }
 }
+// v0.99.38 (fluidité) : un personnage hors de l'écran n'est plus animé, et il sort de la scène : ses 70 nœuds (27 os, 28 pièces)
+// ne sont plus recalculés à chaque image, son ombre n'est plus dessinée. Dans une salle pleine, 40 personnages sur 66 étaient
+// hors champ (passants de la rue compris). Il revient dès qu'il approche du champ de la caméra (2,2 cases autour de lui, ombre comprise).
+const _agFr=new THREE.Frustum(), _agM=new THREE.Matrix4(), _agS=new THREE.Sphere(new THREE.Vector3(),2.2);
+let agTri=true, agHors=0;
 function syncAgents(dt,T){
  const seen=new Set(); try{ HD.rim.w=.32*(1-.55*nightF()); }catch(e){}      // la nuit, le liseré de lumière sur les personnages s'efface
+ const tri=agTri&&mode==='play'&&!visit.on&&!(typeof cine!=='undefined'&&cine)&&!(typeof scOn!=='undefined'&&scOn); let hors=0;
+ if(tri){ _agM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse); _agFr.setFromProjectionMatrix(_agM); }
  for(const a of crew.concat(custs,city.walkers,evA,lifeA)){
   let o=aObjs.get(a);
   if(o&&a.s&&o.role!==a.s.role){ agentRoot.remove(o.root); charFree(o); o=null; }
-  if(!o){ o=makeCharC(a); agentRoot.add(o.root); aObjs.set(a,o); }
-  animCharC(a,o,dt,T); seen.add(a);
+  if(!o){ o=makeCharC(a); agentRoot.add(o.root); o.on=true; aObjs.set(a,o); }
+  seen.add(a);
+  const vu=!tri||(_agS.center.set(a.fx+.5,.9,a.fy+.5),_agFr.intersectsSphere(_agS));
+  if(vu!==(o.on!==false)){ o.on=vu; if(vu) agentRoot.add(o.root); else agentRoot.remove(o.root); }
+  if(!vu){ hors++; continue; }
+  animCharC(a,o,dt,T);
   o.root.visible=!a.spawnWait&&!a.hide;
  }
+ agHors=hors;
  // décalages d'évitement calculés par la logique
  for(const [a,o] of aObjs){ o.sx=a.offX||0; o.sz=a.offY||0; }
  for(const [a,o] of aObjs) if(!seen.has(a)){ agentRoot.remove(o.root); charFree(o); aObjs.delete(a); }
@@ -882,9 +894,9 @@ function updHandle(){
 // en mode déco, la scène remonte pour ne pas être cachée par le catalogue
 let vOff=0;
 function viewShift(dt){
- const dock=$('#edock'), tgt=mode==='edit'&&dock?Math.min(innerHeight*.4,dock.offsetHeight*.9):0;
+ const dock=mode==='edit'?$('#edock'):null, tgt=dock?Math.min(VH*.4,dock.offsetHeight*.9):0;
  vOff+=(tgt-vOff)*Math.min(1,dt*7); if(Math.abs(tgt-vOff)<.5) vOff=tgt;
- const w=innerWidth, h=innerHeight;
+ const w=VW, h=VH;
  if(vOff<.5){ if(camera.view&&camera.view.enabled) camera.clearViewOffset(); if(camera.fov!==FOV0||Math.abs(camera.aspect-w/h)>1e-6){ camera.fov=FOV0; camera.aspect=w/h; camera.updateProjectionMatrix(); } return; }
  const H=h+vOff; camera.fov=2*Math.atan(Math.tan(FOV0*Math.PI/360)*H/h)*180/Math.PI; camera.aspect=w/H; camera.setViewOffset(w,H,0,vOff,w,h);
 }
@@ -894,7 +906,10 @@ function foodIcon(e){ const t=foodThumbs[e]; return t?`<img class="fi" src="${t}
 /* --- surcouche HTML (bulles, textes) --- */
 const ov=$('#ov'), ovEls=new Map(); let ovUsed=new Set();
 const _v=new THREE.Vector3();
-function toScreen(x,y,z){ _v.set(x,y,z).project(camera); return [(_v.x*.5+.5)*innerWidth,(-_v.y*.5+.5)*innerHeight,_v.z]; }
+// La taille de la fenêtre est lue une fois, puis à chaque changement : la demander au navigateur l'oblige à refaire sa mise en page
+// quand la page vient d'être modifiée, et les bulles posées sur la 3D la demandaient après chaque bulle (v0.99.38).
+let VW=innerWidth, VH=innerHeight; addEventListener('resize',()=>{ VW=innerWidth; VH=innerHeight; });
+function toScreen(x,y,z){ _v.set(x,y,z).project(camera); return [(_v.x*.5+.5)*VW,(-_v.y*.5+.5)*VH,_v.z]; }
 function ovPut(key,x,y,z,cls,html){
  const [sx,sy,sz]=toScreen(x,y,z); if(sz>1) return null;
  let e=ovEls.get(key); if(!e){ e=document.createElement('div'); e.className=cls; ov.appendChild(e); ovEls.set(key,e); }
@@ -1003,7 +1018,7 @@ function drawKDS(force){
 /* --- caméra --- */
 function camOK(){ return isFinite(cam.dist)&&isFinite(cam.tx)&&isFinite(cam.tz)&&cam.dist>0; }
 function updCam(){ if(!camOK()){ if(!(innerWidth>0&&innerHeight>0)) return; camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); cam.tx=S/2+.25; cam.tz=S/2+.7; cam.dist=fitDist()*.5; if(!camOK()) return; } const cp=Math.cos(cam.pitch); camera.position.set(cam.tx+cam.dist*cp*Math.sin(cam.yaw),cam.dist*Math.sin(cam.pitch),cam.tz+cam.dist*cp*Math.cos(cam.yaw)); camera.lookAt(cam.tx,0,cam.tz); }
-function resize(){ if(!(innerWidth>0&&innerHeight>0)) return; renderer.setPixelRatio(PXR()); renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();  gfxResize(); }
+function resize(){ if(!(innerWidth>0&&innerHeight>0)) return; VW=innerWidth; VH=innerHeight; renderer.setPixelRatio(PXR()); renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();  gfxResize(); }
 function fitDist(){ const vf=FOV0*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*innerWidth/innerHeight); const dw=(S*1.5)/(2*Math.tan(hf/2)), dh=(S*1.25+1.5)/(2*Math.tan(vf/2)); return Math.max(dw,dh)*1.05; }
 function centerCam(){ if(!(innerWidth>0&&innerHeight>0)){ cam.dist=NaN; return; } camera.aspect=innerWidth/innerHeight; cam.tx=S/2+.25; cam.tz=S/2+.7; cam.dist=fitDist()*.5; updCam(); }
 
@@ -1025,7 +1040,8 @@ function render(){
  for(const a of crew) if(a.job&&a.job.s==='work'&&a.job.st){ const j=a.job, o=j.o, sp=o.steps&&o.steps[o.si]; cookAt.set(j.st.id,o.dish); cookInfo.set(j.st.id,{k:j.T?Math.min(1,Math.max(0,1-j.t/j.T)):0,fin:!!(sp&&sp.f),last:!!(o.steps&&o.si>=o.steps.length-1)}); }
  for(const a of crew) if(a.job&&(a.job.s==='mix'||a.job.s==='wash')&&a.job.st) cookAt.set(a.job.st.id,true);
  syncFurn(T,n); try{ mepChairs(); }catch(e){} syncAgents(dt,T); agentRoot.visible=mode!=='edit'&&mode!=='show'; syncSmall(T); updEditVis(T);
- const vis=visit.on; staticRoot.visible=furnRoot.visible=cityRoot.visible=fxRoot.visible=!vis; agentRoot.visible=!vis&&mode!=='edit'; belRoot.visible=vis; if(vis) belUpdate(dt,T);
+ const vis=visit.on; staticRoot.visible=furnRoot.visible=cityRoot.visible=fxRoot.visible=!vis; agentRoot.visible=!vis&&mode!=='edit'&&mode!=='show'; belRoot.visible=vis;      // en visite ou dans un restaurant témoin, l'aménagement d'un autre remplace le mien : mes clients et mon équipe ne restent pas affichés, assis dans le vide (v0.99.38)
+  if(vis) belUpdate(dt,T);
  for(const t of statAnim){ t.rotation.z=Math.sin(T*.8+t.userData.seed)*.015; }
  // jour / nuit
  hemi.intensity=.95-.7*n; scene.environmentIntensity=.25-.18*n; hemi.color.lerpColors(C_HEMI_D,C_HEMI_N,n);

@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.37
+# Chez Odette — prototype v0.99.38
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,21 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.38 : fluidité (premiers gains), visites sans clients qui flottent, terrasse qui ne gêne plus
+Retour d’un joueur : le jeu est « un peu lent ». Mesure d’abord (`tools/mesure_perf.py` : coup de feu de midi, 24 places, pleine qualité, écran de téléphone, processeur ralenti 4×).
+- **Le constat** : 87 % du temps d’une image part dans la 3D (75 % pour l’envoyer à dessiner, 12 % pour animer et placer les objets), 8 % dans l’interface posée dessus, 3 % dans la logique du jeu. Une image demandait environ 1 550 appels de dessin et 1,1 million de triangles, dont la moitié pour l’ombre du soleil ; 4 700 objets étaient recalculés à chaque image, la plupart immobiles ; 40 personnages sur 66 étaient animés hors de l’écran. L’interface (du HTML par-dessus la 3D, pas des textures) pèse peu : 1,5 % du temps en mise en page, 26 couches.
+- **Personnages hors de l’écran** : ils ne sont plus animés et sortent de la scène, ombre comprise ; ils reviennent dès qu’ils approchent du champ (`syncAgents`).
+- **Ombre du soleil** : recalculée une image sur deux ; les objets de moins de 16 cm n’en projettent plus (`src/perf.js`).
+- **Effets d’image sur écran tactile** : plus d’anticrénelage 4× sur leurs tampons (couleur en 16 bits flottants) : c’était le plus lourd pour la puce graphique d’un téléphone.
+- **Écrans à 120 ou 144 Hz** : une image sur deux (60 ou 72 par seconde, à intervalles égaux) au lieu de courir après 120 sans les tenir. Rien ne change à 60 et 90 Hz.
+- **Qualité automatique** : elle allège dès que le jeu passe sous 27 images par seconde (22 avant), et le garde-fou du quartier dès 25 (20 avant) ; ce qu’ils coupent reste coupé au lancement suivant. Avec le réglage « 30 images par seconde », les anciens seuils restent.
+- La taille de la fenêtre n’est plus redemandée au navigateur à chaque bulle (cela le forçait à refaire sa mise en page plusieurs fois par image).
+- **Résultat, mêmes conditions** : 70 à 76 ms de processeur par image au lieu de 90 (−16 à −22 % selon les mesures), 1 240 appels de dessin en moyenne au lieu de 1 550 (950 quand l’ombre est gardée, 1 540 quand elle est recalculée), 0,78 million de triangles au lieu de 1,14 (−32 %), 35 personnages articulés dans la scène au lieu de 66. Rien ne change à l’image (captures comparées avant et après). Le temps de la puce graphique d’un vrai téléphone n’est pas mesuré ici : la machine de test dessine par logiciel.
+- **Ce qui reste** : environ 950 appels de dessin par image pour la salle, les meubles et la ville, faits de beaucoup de petites pièces (une table dressée : 45 pièces). Les regrouper est l’étape suivante.
+- **Visites** (retour d’un joueur : « quand je visite un autre restaurant, je vois mes clients qui flottent dans l’air ») : chez un voisin de la Ville ou dans un restaurant témoin, l’aménagement d’un autre remplace le mien, mais mes clients et mon équipe restaient affichés à leur place, assis dans le vide. Ils ne sont plus affichés le temps de la visite (ils m’attendent : le temps du jeu est arrêté) et reviennent à la sortie. Le défaut datait de la v0.88. Test : `tests/t_visite.py`.
+- **Terrasse** (retour d’un joueur : « l’emplacement des tables de la terrasse gêne, il est juste devant la porte et aussi dans le banc d’attente ») : les tables étaient posées à 2,6 cases de part et d’autre de l’entrée, c’est-à-dire pile devant la porte de sortie et sur les bancs d’attente. Elles vont maintenant au bout droit de la façade, puis sur le trottoir qui la prolonge (avant Le Belmont), puis au bout gauche s’il reste de la place : jamais devant une porte, ni sur un banc, ni sur la boîte aux lettres, et les parasols ne se touchent plus (`terrXs`, `src/meteo.js`). Une salle de 9 cases accueille 3 tables au lieu de 2 ; personne ne perd une table déjà achetée. Test : `tests/t_terrasse.py` (salles de 9 à 15 cases, puis un service en terrasse).
+- **Mises à jour de l’appli** : une version qui a raté deux démarrages est mise de côté un jour, plus pour toujours (sur l’émulateur, l’appli est tombée une fois au démarrage sans que la version y soit pour rien). L’essai sur Android dit maintenant pourquoi une appli s’arrête, et la relance.
 
 ### v0.99.37 : mises à jour vérifiées sur un vrai Android, tutoriel qui bloque l’écran
 - **Essai sur Android** (émulateur, tâche « Essai de mise à jour » du workflow « APK Android ») : l’appli a bien téléchargé la version publiée, l’a écrite dans son dossier, a démarré dessus et l’a retenue. Mais au tout premier lancement, le réseau de l’émulateur a mis plus de 8 secondes à répondre : la recherche abandonnait, et rien ne se passait avant le lancement suivant.

@@ -19,6 +19,7 @@ setInterval(()=>{ try{
 
 // --- 2) qualité automatique : si le téléphone peine, on allège petit à petit (jamais si le joueur a réglé lui-même)
 const AQ={on:false,fr:0,t0:0,low:0,hold:0};
+const AQ_MIN=27;      // images par seconde en dessous desquelles on allège (22 jusqu'à la v0.99.37 : un jeu à 25 restait « un peu lent » sans que rien ne bouge)
 const ACT_hd0=ACT.opthd;
 try{ AQ.on=!LITE&&((!navigator.webdriver&&localStorage.getItem('bv_qman')!=='1')||localStorage.getItem('bv_aq_test')==='1'); }catch(e){}
 for(const k of ['optq','optao','optgfx','optlite','opthd']){ const f=ACT[k]; if(f) ACT[k]=function(){ try{ localStorage.setItem('bv_qman','1'); }catch(e){} AQ.on=false; return f.apply(this,arguments); }; }
@@ -37,7 +38,8 @@ function aqFrame(ts){ requestAnimationFrame(aqFrame); if(!AQ.on) return;
  if(!ok||ts<AQ.hold||!AQ.t0){ AQ.t0=ok&&ts>=AQ.hold?ts:0; AQ.fr=0; return; }
  AQ.fr++; const el=ts-AQ.t0;
  if(el>=6000){ const fps=AQ.fr*1000/el; AQ.t0=ts; AQ.fr=0;
-  if(fps<22){ if(++AQ.low>=2){ AQ.low=0; try{ aqStep(); }catch(e){ console.warn(e); } AQ.hold=ts+4000; AQ.t0=0; } } else AQ.low=0; } }
+  if(fps<(optG('fps',0)===1?22:AQ_MIN)){      // en mode « 30 images par seconde », l'ancien seuil : le plafond lui-même ne doit pas passer pour une lenteur
+    if(++AQ.low>=2){ AQ.low=0; try{ aqStep(); }catch(e){ console.warn(e); } AQ.hold=ts+4000; AQ.t0=0; } } else AQ.low=0; } }
 requestAnimationFrame(aqFrame);
 
 // --- 3) le journal des erreurs (il reste sur l'appareil) et « Ton avis »

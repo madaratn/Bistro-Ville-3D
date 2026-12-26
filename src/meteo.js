@@ -27,7 +27,21 @@ function meteoQuiet(){ if(meteoK()!=='pluie') return false; const M=state.meteo;
 const TERR={root:null,key:'',seats:[],spawnT:5,sp:new Map(),today:0,day:0};
 const TERR_COST=[1500,2500,4000], TERR_LV=[4,7,10];
 const terrN=()=>(state&&state.terr&&state.terr.n)||0;
-function terrXs(){ const xs=[]; for(const d of [2.6,4.6,6.6]) for(const sg of [-1,1]){ const x=DX+sg*d; if(x>=.9&&x<=S-.9) xs.push(x); } return xs; }
+// Où poser les tables (v0.99.38, retour d'un joueur : « la terrasse gêne, elle est juste devant la porte et dans le banc d'attente »).
+// Avant : à 2,6 cases de part et d'autre de l'entrée, c'est-à-dire pile devant la porte de sortie et sur les bancs d'attente.
+// Maintenant : jamais devant une porte ni sur un banc. D'abord le bout droit de la façade, puis le trottoir qui la prolonge
+// (avant Le Belmont), puis le reste de la façade s'il y a de la place.
+const TERR_W=.75, TERR_PAS=1.65;      // demi-largeur d'une table avec ses deux chaises ; écart entre deux tables (les parasols ne se touchent pas)
+function terrXs(){
+ const pris=[[DX-.35,DX+1.35]]; if(DXO!==DX) pris.push([DXO-.35,DXO+1.35]);      // les portes, avec la place de passer
+ for(const bx of [DX-2,DX-3]) if(bx>=0&&bx<S) pris.push([bx-.1,bx+1.1]);      // les bancs d'attente
+ const xs=[], libre=x=>!pris.some(([a,b])=>x+TERR_W>a&&x-TERR_W<b)&&!xs.some(v=>Math.abs(v-x)<TERR_PAS-.01), put=x=>{ x=+x.toFixed(2); if(libre(x)) xs.push(x); };
+ const sortie=Math.max(DX,DXO)+1.35;
+ for(let x=S-.9;x-TERR_W>=sortie;x-=TERR_PAS) put(x);      // à droite de la sortie, contre la façade
+ put(S+.75);                                                // le trottoir, juste après le coin
+ for(let x=.9;x<=S-.9;x+=.05) put(x);                       // le reste de la façade, s'il y a de la place entre les portes et les bancs
+ put(S+2.4);                                                // plus loin sur le trottoir (ensuite, c'est Le Belmont ; à gauche du coin, la boîte aux lettres)
+ return xs; }
 function terrLane(){ try{ return terrN()>0&&TERR.seats.length>0; }catch(e){ return false; } }   // les passants marchent un peu plus loin du mur quand il y a des tables
 function terrBuild(){ const n=Math.min(terrN(),terrXs().length), key=S+':'+n;
  if(key===TERR.key) return; TERR.key=key;

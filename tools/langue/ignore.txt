@@ -168,3 +168,5 @@ Preferences
 BUTTON
 // Requête de style (réglage « réduire les animations » du téléphone)
 (prefers-reduced-motion:reduce)
+// Requête de style (écran tactile : téléphone, tablette), v0.99.38
+(pointer:coarse)

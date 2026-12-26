@@ -2,7 +2,10 @@
 const GFX={on:false,ok:true,comp:null,bloom:null,fin:null,ao:null,aoOn:true};
 try{ if(localStorage.getItem('bv_ao')==='0') GFX.aoOn=false; }catch(e){}
 try{ GFX.on=!LITE&&localStorage.getItem('bv_gfx')!=='0'; }catch(e){ GFX.on=!LITE; }
-function gfxInit(){ try{ const w=Math.max(2,innerWidth), h=Math.max(2,innerHeight), rt=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,samples:4}); if(GFX.aoOn){ rt.depthTexture=new THREE.DepthTexture(w,h); rt.depthTexture.type=THREE.UnsignedIntType; }
+// v0.99.38 : sur un écran tactile (téléphone, tablette), les effets se dessinent sans anticrénelage 4× : à deux points d'image par point
+// d'écran les bords restent nets, et ces tampons (couleur en 16 bits flottants, multipliés par 4) étaient le plus gros poids pour la puce graphique.
+const GFX_AA=(()=>{ try{ return matchMedia('(pointer:coarse)').matches?0:4; }catch(e){ return 4; } })();
+function gfxInit(){ try{ const w=Math.max(2,innerWidth), h=Math.max(2,innerHeight), rt=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,samples:GFX_AA}); if(GFX.aoOn){ rt.depthTexture=new THREE.DepthTexture(w,h); rt.depthTexture.type=THREE.UnsignedIntType; }
   const c=new EffectComposer(renderer,rt); c.setPixelRatio(PXR()); c.setSize(w,h); c.addPass(new RenderPass(scene,camera)); if(GFX.aoOn){ try{ GFX.ao=gfxAO(); c.addPass(GFX.ao); }catch(e){ console.warn('ao',e); GFX.ao=null; } }
   const b=new UnrealBloomPass(new THREE.Vector2(w/2,h/2),.3,.55,3); c.addPass(b);
   const f=new ShaderPass({uniforms:{tDiffuse:{value:null},res:{value:new THREE.Vector2(w,h)},tilt:{value:1},vig:{value:.26},sat:{value:1.14},con:{value:1.05},warm:{value:.03}},

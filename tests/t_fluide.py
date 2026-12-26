@@ -62,9 +62,20 @@ async def main():
 
         # 5) tirer l'en-tête vers le bas ferme la fenêtre ; un petit geste la laisse en place
         await D("(()=>{ openPanel('staff'); return 1; })()"); await pg.wait_for_timeout(450)
-        y = await pg.evaluate("(()=>{ const r=document.querySelector('#modal .mh').getBoundingClientRect(); return Math.round(r.top+r.height/2); })()")
+        async def entete():      # l'en-tête de la fenêtre, une fois posé (ouverture ou retour en place terminés) : sur une machine lente, cela prend plus d'un tiers de seconde
+            for _ in range(20):
+                y = await pg.evaluate("(()=>{ const m=document.querySelector('#modal .mh'), sh=document.querySelector('#modal .sheet'); if(!m||!sh||sh.style.transform) return -1; const r=m.getBoundingClientRect(), y=Math.round(r.top+r.height/2), e=document.elementFromPoint(150,y); return e&&e.closest('.mh')?y:-1; })()")
+                if y > 0:
+                    await pg.wait_for_timeout(120)
+                    y2 = await pg.evaluate("(()=>{ const m=document.querySelector('#modal .mh'); if(!m) return -1; const r=m.getBoundingClientRect(); return Math.round(r.top+r.height/2); })()")
+                    if y2 == y:
+                        return y
+                await pg.wait_for_timeout(200)
+            return await pg.evaluate("(()=>{ const r=document.querySelector('#modal .mh').getBoundingClientRect(); return Math.round(r.top+r.height/2); })()")
+        y = await entete()
         r = await pg.evaluate(GLISSER, ['.mh', 150, y, 152, y + 26, 4]); await pg.wait_for_timeout(350)   # 26 px : trop court pour fermer, même d'un geste vif
         a = await D("ui.panel")
+        y = await entete()
         r2 = await pg.evaluate(GLISSER, ['.mh', 150, y, 155, y + 170, 8]); await pg.wait_for_timeout(450)
         e = json.loads(await D("JSON.stringify({p:ui.panel, cache:document.querySelector('#modal').classList.contains('hide'), style:document.querySelector('#modal .sheet').style.transform})"))
         R.ok('tirer l’en-tête vers le bas ferme la fenêtre (un petit geste ne suffit pas)', r == 'ok' and a == 'staff' and e['p'] is None and e['cache'] and e['style'] == '', (r, r2, a, e))

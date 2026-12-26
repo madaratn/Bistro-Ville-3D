@@ -23,6 +23,7 @@ var ATTENTE=R.attente||2500,   // au lancement, le jeu attend la réponse du ser
     GARDE=R.garde||60,         // une nouvelle version a 60 s (écran allumé) pour démarrer
     GARDE_ERR=R.gardeErr||20,  // … ou 20 s après une erreur
     RATES=2,                   // ratés de démarrage avant de laisser une version de côté
+    BLOCAGE=R.blocage||86400000, // … pour un jour : passé ce délai, elle a droit à un nouvel essai
     DELAI_FICHE=R.delaiFiche||20000,                                  // le site a 20 s pour donner version.json (le jeu, lui, n'attend que 2,5 s)
     REPRISES=R.reprises||[15000,60000,180000,600000,600000,600000];   // après un échec (réseau lent, site en cours de publication) : nouveaux essais, appli ouverte
 var M=window.__maj={v:V,actif:false,etat:'',pct:0,res:'',pret:'',dist:'',note:null,essai:false,journal:[],sauver:null};
@@ -36,9 +37,12 @@ function ecrire(){ try{ localStorage.setItem(CLE,JSON.stringify(S)); }catch(e){}
 function cmp(a,b){ var x=String(a).replace(/^v/,'').split('.'), y=String(b).replace(/^v/,'').split('.');
  for(var i=0;i<Math.max(x.length,y.length);i++){ var p=parseInt(x[i]||'0',10)||0, q=parseInt(y[i]||'0',10)||0; if(p!==q) return p<q?-1:1; } return 0; }
 function bonne(v){ return typeof v==='string'&&/^\d{1,4}(\.\d{1,4}){1,3}$/.test(v); }      // sert aussi de nom de dossier
-function rates(v){ return (S.rate&&S.rate[v])||0; }
-function bloquee(v){ return rates(v)>=RATES; }
-function rater(v){ if(!S.rate||typeof S.rate!=='object') S.rate={}; S.rate[v]=rates(v)+1; S.rateT=Date.now(); S.rateV=v; }
+// Les ratés de démarrage, par version : combien (S.rate) et quand le dernier (S.rateQ). Après RATES ratés la version est laissée de
+// côté, mais pas pour toujours : elle est réessayée une fois par jour. Sur un téléphone à court de mémoire, l'appli peut tomber au
+// démarrage sans que la nouvelle version y soit pour rien (vu sur l'émulateur Android), et une bonne version ne doit pas rester bloquée.
+function rates(v){ return +(S.rate&&S.rate[v])||0; }
+function bloquee(v){ if(rates(v)<RATES) return false; var t=+(S.rateQ&&S.rateQ[v])||S.rateT||0; return Math.abs(Date.now()-t)<BLOCAGE; }
+function rater(v){ if(!S.rate||typeof S.rate!=='object') S.rate={}; if(!S.rateQ||typeof S.rateQ!=='object') S.rateQ={}; S.rate[v]=rates(v)+1; S.rateQ[v]=Date.now(); S.rateT=Date.now(); S.rateV=v; }
 function refroidi(v){ return !(S.rateV===v&&S.rateT&&Math.abs(Date.now()-S.rateT)<PAUSE); }   // après un raté, pas de nouvel essai de la même version dans la foulée
 function attendre(ms){ return new Promise(function(ok){ setTimeout(ok,ms); }); }
 function signal(){ M.pret=S.pret&&cmp(S.pret.v,V)>0&&!bloquee(S.pret.v)?S.pret.v:''; M.dist=S.dist||'';
@@ -63,7 +67,7 @@ M.vivant=function(){ if(vivant||!M.actif) return; vivant=true; log('jeu démarr�
  nat('WebView','getServerBasePath',{},6000).then(function(r){ var d=r&&r.path; if(typeof d==='string'&&d.slice(-(DOSSIER.length+V.length+2))==='/'+DOSSIER+'/'+V) return nat('WebView','persistServerBasePath',{},6000); }).catch(function(){});
  setTimeout(menage,30000); };
 function confirmer(){ nat('WebView','persistServerBasePath',{},8000).then(function(){
-  if(S.essai&&S.essai.v===V) delete S.essai; if(S.rate) delete S.rate[V]; S.note={t:'ok',v:V}; ecrire(); M.essai=false; M.note=S.note;
+  if(S.essai&&S.essai.v===V) delete S.essai; if(S.rate) delete S.rate[V]; if(S.rateQ) delete S.rateQ[V]; S.note={t:'ok',v:V}; ecrire(); M.essai=false; M.note=S.note;
   log('version '+V+' confirmée'); signal(); menage();
  },function(e){ log('confirmation impossible : '+txt(e)); }); }
 // les dossiers des versions dépassées sont effacés (on garde celle qui tourne et la plus récente téléchargée)
@@ -171,7 +175,7 @@ function lancement(){
   else { rater(S.essai.v); S.note={t:'retour',v:S.essai.v}; log('la version '+S.essai.v+' n’a pas démarré ('+rates(S.essai.v)+')'); delete S.essai; }
  }
  if(S.pret&&(!bonne(S.pret.v)||typeof S.pret.d!=='string'||cmp(S.pret.v,V)<0||bloquee(S.pret.v))) delete S.pret;
- if(S.rate){ for(var k in S.rate) if(!bonne(k)||cmp(k,V)<0) delete S.rate[k]; }                 // les ratés des versions dépassées ne servent plus (celle qui tourne garde les siens tant qu'elle est à l'essai)
+ if(S.rate){ for(var k in S.rate) if(!bonne(k)||cmp(k,V)<0){ delete S.rate[k]; if(S.rateQ) delete S.rateQ[k]; } }                 // les ratés des versions dépassées ne servent plus (celle qui tourne garde les siens tant qu'elle est à l'essai)
  ecrire(); M.res=S.res||''; if(S.note) M.note=S.note; signal();
  log('version '+V+(M.essai?' (à l’essai)':''));
  if(M.essai){ liberer(); return; }                                                               // elle doit d'abord démarrer : rien d'autre pour l'instant

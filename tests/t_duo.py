@@ -38,7 +38,11 @@ async def main():
         A, B = [c['id'] for c in sorted(e['apres'], key=lambda c: c['r'])]      # A regarde la table de droite (7,4), B celle de gauche (5,4)
 
         # 2) à l'écran, chaque chaise est contre sa table : 0,86 case d'écart, le milieu reste libre
-        e = json.loads(await D("""JSON.stringify((()=>{ render(); const a=fObjs.get(%d).g.position, b=fObjs.get(%d).g.position; return {ax:+a.x.toFixed(2), bx:+b.x.toFixed(2), az:+a.z.toFixed(2), bz:+b.z.toFixed(2)}; })())""" % (A, B)))
+        for _ in range(25):      # la chaise glisse jusqu'à sa place en quelques images : sur une machine chargée, on lui laisse jusqu'à 5 secondes
+            e = json.loads(await D("""JSON.stringify((()=>{ render(); const a=fObjs.get(%d).g.position, b=fObjs.get(%d).g.position; return {ax:+a.x.toFixed(2), bx:+b.x.toFixed(2), az:+a.z.toFixed(2), bz:+b.z.toFixed(2)}; })())""" % (A, B)))
+            if abs((e['ax'] - e['bx']) - .86) < .02:
+                break
+            await pg.wait_for_timeout(200)
         R.ok('à l’écran, les deux chaises sont contre leur table (0,86 case d’écart)', abs((e['ax'] - e['bx']) - .86) < .02 and e['az'] == e['bz'], e)
 
         # 3) pivoter une des deux chaises ne la tourne pas vers la table de l'autre ; toucher une chaise choisit bien celle-là
