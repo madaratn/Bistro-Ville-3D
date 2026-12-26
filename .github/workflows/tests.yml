@@ -1,10 +1,12 @@
 name: Tests
 
 # À chaque envoi sur main (et à la demande) : le jeu est reconstruit depuis les sources, puis
-#  - « Jeu » : les tests de tests/lancer.py (démarrage, jeu publié, langues, accessibilité, bouton retour,
-#    rappels et photo, sauvegarde, fêtes, histoire, partie accélérée, multijoueur) ;
+#  - « Jeu 1 » et « Jeu 2 » : les tests de tests/lancer.py, partagés en deux moitiés (--lot=1/2 et --lot=2/2) : démarrage, jeu
+#    publié, langues, accessibilité, bouton retour, rappels et photo, sauvegarde, fêtes… puis menus, mises à jour, tutoriels,
+#    visites, histoire, partie accélérée, multijoueur. Une seule machine y passait 40 à 65 minutes selon les jours, trop près
+#    de la limite de 75 ;
 #  - « Traductions » : le garde-fou de traduction, en anglais et en espagnol.
-# Les deux tournent en même temps, sur deux machines. En cas d'échec, les captures d'écran sont jointes à l'exécution.
+# Les trois tournent en même temps, sur trois machines. En cas d'échec, les captures d'écran sont jointes à l'exécution.
 
 on:
   push:
@@ -28,8 +30,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nom: Jeu
-            args: ''
+          - nom: Jeu 1
+            args: '--lot=1/2'
+          - nom: Jeu 2
+            args: '--lot=2/2'
           - nom: Traductions
             args: '--langues traduction'
     steps:

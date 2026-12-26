@@ -7,7 +7,7 @@ R = Resultats('bouton retour et arrière-plan (Android)')
 FAKE="""window.__capL={}; window.__capCalls=[];
 window.Capacitor={ getPlatform:()=>'android', addListener:(p,e,cb)=>{ window.__capL[p+'.'+e]=cb; return {remove(){}}; },
   nativePromise:(p,m,o)=>{ window.__capCalls.push(p+'.'+m); return Promise.resolve({}); } };"""
-SK="state.rap=0; state.n96=1; state.n97=1; state.n99=1; state.saga5=1; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){}; { let g=0; while(scOn&&g++<300){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } modalQ.length=0; closeModal(); } 1"
+SK="storyRecap.done=1; state.rap=0; state.n96=1; state.n97=1; state.n99=1; state.saga5=1; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){}; { let g=0; while(scOn&&g++<300){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } modalQ.length=0; closeModal(); } 1"
 async def main():
   async with async_playwright() as p:
     b=await navigateur(p)
@@ -17,7 +17,7 @@ async def main():
     R.suivre(pg)
     D=DD(pg)
     await charger(pg, jeu_debug())
-    await D("state.rap=0; state.n96=1; state.n97=1; state.n99=1; state.saga5=1; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){}; { let g=0; while(scOn&&g++<300){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } modalQ.length=0; closeModal(); } 1")
+    await D("storyRecap.done=1; state.rap=0; state.n96=1; state.n97=1; state.n99=1; state.saga5=1; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){}; { let g=0; while(scOn&&g++<300){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } modalQ.length=0; closeModal(); } 1")
     await pg.wait_for_timeout(800)
     ok=R.ok
     back=lambda: pg.evaluate("()=>window.__capL['App.backButton']({canGoBack:false})")

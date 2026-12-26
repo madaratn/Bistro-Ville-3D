@@ -3,6 +3,8 @@
 #   python3 tests/lancer.py --langues       + le garde-fou de traduction, en anglais et en espagnol
 #   python3 tests/lancer.py --vite          sans la partie accélérée ni le multijoueur
 #   python3 tests/lancer.py retour fetes    seulement les tests dont le nom contient ces mots
+#   python3 tests/lancer.py --lot=1/2       la première moitié de la liste (sur GitHub, deux machines se partagent les tests)
+#   python3 tests/lancer.py --liste         affiche les tests choisis, sans les lancer
 # Sort en erreur (code 1) si un test échoue. Les captures d'écran vont dans TESTS_SORTIE (par défaut /tmp/chez-odette-tests).
 import os, subprocess, sys, time
 
@@ -62,6 +64,15 @@ def main():
         liste = [t for t in liste if not t[2]]
     if args:
         liste = [t for t in liste if any(a.lower() in t[0].lower() or a.lower() in ' '.join(t[1]).lower() for a in args)]
+    lot = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--lot=')), None)
+    if lot:      # des morceaux qui se suivent, de même longueur : la coupe au milieu de la liste donne deux moitiés de durée voisine
+        k, n = (int(x) for x in lot.split('/'))
+        taille = -(-len(liste) // n)
+        liste = liste[(k - 1) * taille:k * taille]
+    if '--liste' in sys.argv:
+        for t in liste:
+            print(t[0])
+        return
     construire()
     env = dict(os.environ, JEU_DEBUG=DEBUG, TESTS_SORTIE=SORTIE, OUT_DIR=SORTIE)
     bilan = []

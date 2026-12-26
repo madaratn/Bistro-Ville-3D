@@ -10,10 +10,14 @@ from commun import SORTIE, PRET, DATE_CALME, UNE_FOIS, BRUIT, Resultats, jeu_deb
 
 R = Resultats('tutoriel des trois premiers clients')
 ETAT = """JSON.stringify((()=>{ const el=document.getElementById('tut'); if(!el||!TG.on) return {tut:false,tuto:!!state.tuto};
+ const dessus=(()=>{ try{ const s=TG.S, h=el.querySelector('.tuHole'); if(!s||!h||h.style.display==='none') return null; const x=parseFloat(h.style.left)+parseFloat(h.style.width)/2, y=parseFloat(h.style.top)+parseFloat(h.style.height)/2;
+   const t=document.elementFromPoint(x,y); if(!t) return 'rien'; const q=s.q?tgEl(typeof s.q==='function'?s.q():s.q):null;
+   if(q) return q===t||q.contains(t)||t.contains(q)?'':(t.id||t.className||t.tagName);      // un bouton, une bulle : c'est bien lui qui est sous le doigt
+   return t.tagName==='CANVAS'?'':(t.id||t.className||t.tagName); }catch(e){ return 'erreur '+e.message; } })();      // dans la salle : rien de l'interface par-dessus
  const h=el.querySelector('.tuHole'), r=h&&h.style.display!=='none'?{l:parseFloat(h.style.left),t:parseFloat(h.style.top),w:parseFloat(h.style.width),h:parseFloat(h.style.height)}:null, nx=el.querySelector('.tuNext'), s=TG.S||{}, b=el.querySelector('.tuBub').getBoundingClientRect();
  return {tut:true,i:TG.i,p:s.p,k:s.k,texte:el.querySelector('.tuTxt p').textContent,em:el.querySelector('.tuTxt em').textContent,part:el.querySelector('.tuBtns span').textContent,suivant:!!nx&&nx.style.display!=='none',
   act:el.classList.contains('act'),vu:el.classList.contains('vu'),libre:el.classList.contains('libre'),ou:!!s.ou,fin:!!s.fin,trou:r,bulle:{l:b.left,t:b.top,r:b.right,b:b.bottom},gel:TG.gel,cache:el.style.visibility==='hidden',
-  sim:+simT.toFixed(2),panneau:ui.panel||'',mode:mode,ouvert:isOpen(),camx:+cam.tx.toFixed(3),camz:+cam.tz.toFixed(3),vw:innerWidth,vh:innerHeight,file:modalQ.length,v:gameSpeed()}; })())"""
+  dessus:dessus,sim:+simT.toFixed(2),panneau:ui.panel||'',mode:mode,ouvert:isOpen(),camx:+cam.tx.toFixed(3),camz:+cam.tz.toFixed(3),vw:innerWidth,vh:innerHeight,file:modalQ.length,v:gameSpeed()}; })())"""
 BILAN = """JSON.stringify((()=>{ const D=dailyCheck(), I=incS(); return {tuto:!!state.tuto,tg3:state.tg3||0,tg3p:state.tg3p,servis:state.served,coins:state.coins,en:state.en.v,rush:!!rush,rushJour:dayOf().rush||0,
   aide:D.c.help||0,gestes:D.c.gest||0,imprevus:I.ok,vuFeu:I.seen.fire||0,vuCaisse:I.seen.cash||0,intro2:I.intro2||0,inv:Object.values(state.inv||{}).reduce((a,b)=>a+b,0),conseils:Object.keys(state.tips||{}).sort().join(','),
   jour:dayOf().n,h:+gameHour().toFixed(2),gel:TG.gel,solo:TG.solo,inc:TG.inc,on:TG.on,panneau:ui.panel||'',file:modalQ.length,incs:incs.length,niveau:state.level,vitesse:gameSpeed()}; })())"""
@@ -28,6 +32,9 @@ JOURNAL = []
 # image de chaque étape, pour relire la mise en page d'un coup d'œil
 TAILLE = tuple(int(x) for x in os.environ.get('TUTO_TAILLE', '412x880').split('x'))
 CAPTURES = os.environ.get('TUTO_CAPTURES')
+# TUTO_IPS=3 : le jeu ne dessine plus que trois images par seconde, comme sur la machine de GitHub (pas de carte graphique).
+# Sous dix images par seconde, le temps du jeu avance moins vite que l'horloge : c'est ce qui faisait sauter des étapes au tutoriel.
+IPS = float(os.environ.get('TUTO_IPS', '0'))
 
 
 async def nouvelle_partie(p, langue='fr', taille=None):
@@ -37,6 +44,8 @@ async def nouvelle_partie(p, langue='fr', taille=None):
     pg = await b.new_page(viewport={'width': taille[0], 'height': taille[1]})
     await pg.add_init_script(UNE_FOIS + "localStorage.clear(); localStorage.setItem('bv_fete','%s'); localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_lang','%s'); }" % (DATE_CALME, langue))
     R.suivre(pg, langue)
+    if IPS > 0:
+        await pg.add_init_script("(()=>{ const raf=window.requestAnimationFrame.bind(window), pas=%d; window.requestAnimationFrame=cb=>setTimeout(()=>raf(cb),pas); window.cancelAnimationFrame=id=>clearTimeout(id); })();" % max(0, round(1000 / IPS - 16)))
     JOURNAL.clear()
     pg.on('console', lambda m: JOURNAL.append(m.text[:260]) if m.type in ('warning', 'error') and not any(x in m.text for x in BRUIT) else None)
     await charger(pg, jeu_debug(), 2000)
@@ -75,7 +84,7 @@ class Joueur:
 
     def __init__(self, pg, D, rush='lance'):
         self.pg, self.D, self.rush = pg, D, rush
-        self.etapes = []; self.cadres = []; self.temps = []; self.vides = []; self.parts = []
+        self.etapes = []; self.cadres = []; self.temps = []; self.vides = []; self.parts = []; self.couverts = []
 
     async def etat(self):
         return json.loads(await self.D(ETAT))
@@ -122,6 +131,9 @@ class Joueur:
                 await pg.wait_for_timeout(350); e3 = await self.etat()
                 if e3['tut'] and (e3['i'], e3['texte']) == cle:
                     self.temps.append((cle[1][:36], round(e3['sim'] - e2['sim'], 2)))
+                    if e3['trou']:      # le cadre suit ce qu'il entoure (la vue glisse encore, sur une machine lente) : on touche là où il est maintenant
+                        t = e3['trou']; cx, cy = t['l'] + t['w'] / 2, t['t'] + t['h'] / 2
+                        if e3.get('dessus'): self.couverts.append((cle[1][:36], e3['dessus'], round(cx), round(cy)))
             await pg.mouse.click(cx, cy); await pg.wait_for_timeout(420); return e2
         await pg.wait_for_timeout(300)
         return e
@@ -223,6 +235,8 @@ async def partie_complete(p):
     bouge = [t for t in J.temps if abs(t[1]) > .02]
     R.ok('le temps du jeu s’arrête pendant une étape à faire (%d relevés)' % len(J.temps), len(J.temps) >= 12 and not bouge, bouge[:4])
     R.ok('aucune étape à faire sans rien à toucher', len(J.vides) <= 2, J.vides[:5])
+    seuls = sorted(set(J.couverts))      # un même cadre touché plusieurs fois ne compte qu'une fois
+    R.ok('ce qu’il faut toucher n’est jamais sous un bouton ou une zone vide de l’interface', not seuls, seuls[:4])
     # le coup de feu fini, la fenêtre retenue s'ouvre
     await D("(()=>{ if(rush){ rush.t=.2; } return 1; })()"); await pg.wait_for_timeout(4200)
     titres = []

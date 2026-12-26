@@ -12,7 +12,12 @@ body{color:var(--ink)}
 .pill.round{width:40px;height:40px;padding:0;background:linear-gradient(180deg,#fffdf4,#f3dfb8);border-color:var(--wood2);box-shadow:inset 0 2px 0 #fff,0 4px 0 rgba(62,34,16,.3)}
 .pill.round svg{stroke:var(--wood2);stroke-width:2.3}
 /* --- colonne de droite : pastilles rondes --- */
-#side{right:8px;gap:8px;top:calc(env(safe-area-inset-top) + 58px)}
+#side{right:8px;gap:8px;top:calc(env(safe-area-inset-top) + 58px);pointer-events:none}
+/* La colonne de droite est aussi large que son bouton le plus large (l'énergie) : à côté des boutons plus étroits, il restait une
+   bande vide et invisible qui retenait les touchers. Une bulle de cuisson ou un client placé dessous ne répondait pas. Seuls les
+   boutons retiennent maintenant le toucher (sauf dans les modes où la colonne est cachée). */
+#side>*{pointer-events:auto}
+body.watch #side>*,body.visit #side>*,body.showroom #side>*,body.cine #side>*,body.scn #side>*{pointer-events:none!important}
 #side button{position:relative;height:44px;min-width:44px;padding:0 9px;border:2.5px solid var(--wood2);background:linear-gradient(180deg,#fffdf4,#f3dfb8);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 2px 0 #fff,0 4px 0 rgba(62,34,16,.3);font-weight:700;font-size:16px;color:var(--ink);gap:3px;justify-content:center}
 #side button:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 rgba(62,34,16,.3)}
 #side button svg{width:24px;height:24px;display:block;flex:none}

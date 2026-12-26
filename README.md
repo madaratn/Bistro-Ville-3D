@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.40
+# Chez Odette — prototype v0.99.41
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.41 : le tutoriel ne saute plus d’étapes sur un appareil très lent, et une bulle sous la colonne de droite répond
+Trouvé par les tests sur GitHub, dont la machine dessine le jeu à trois ou quatre images par seconde (pas de carte graphique). Trois défauts, dont un qui touchait tous les joueurs.
+- **Une bande invisible retenait les touchers à droite de l’écran** (tous les joueurs). La colonne de boutons de droite est aussi large que son bouton le plus large (l’énergie). À côté des boutons plus étroits, il restait une bande vide d’une vingtaine de points de large qui prenait le toucher : une bulle de cuisson, un pourboire ou un client placé dessous ne répondait pas, ou seulement sur sa moitié gauche. Dans le tutoriel, l’étoile de cuisson pouvait tomber pile dessous, écran bloqué. Maintenant, seuls les boutons retiennent le toucher (`#side`, `src/ui2.css`).
+- **Le délai des étapes « à regarder » était compté à l’horloge.** Pendant « Regarde ton équipe travailler », Odette attend que le client soit servi, avec un délai de sécurité. Sous dix images par seconde, le temps du jeu avance moins vite que l’horloge : le délai tombait avant que le cuisinier s’y mette, et les étapes qui en dépendent étaient sautées (l’étoile de cuisson, le client impatient, la flamme, la caisse). Pareil si l’appli passait en arrière-plan à ce moment-là. Le délai se compte maintenant en temps du jeu, avec un garde-fou d’horloge très large pour ne jamais rester bloqué (`tgTick`, `src/tuto3.js`).
+- **Le coup de feu de la fin pouvait être sauté.** Après l’essai de la déco, la colonne de gauche (qui porte le bouton du coup de feu) ne revient qu’au rafraîchissement suivant de l’interface : une demi-seconde, mais deux secondes sur un appareil très lent. Si le joueur enchaînait vite, Odette croyait le bouton absent. L’interface est maintenant remise à jour avant de choisir l’étape suivante (`tgSuivant`).
+- Sur un téléphone normal, rien d’autre ne change.
+- **Tests** : `TUTO_IPS=3 python3 tests/t_tuto3.py` rejoue le tutoriel à trois images par seconde, comme sur GitHub (27 vérifications sur 27 après correction ; avant, les étapes des clients 2 et 3 étaient sautées). Nouvelle vérification : ce qu’il faut toucher n’est jamais sous un bouton ou une zone vide de l’interface. Le joueur automatique touche là où le cadre se trouve au dernier moment. Le test du bouton retour (`tests/t_retour.py`) n’est plus dérangé par le rappel de l’histoire (« Précédemment… »), qui arrivait parfois au mauvais moment sur une machine lente.
+- **GitHub** : les tests du jeu sont partagés entre deux machines (`tests/lancer.py --lot=1/2` et `--lot=2/2`). Une seule y passait 40 à 65 minutes selon les jours, pour une limite de 75.
 
 ### v0.99.40 : le tutoriel des trois premiers clients
 Demande : « beaucoup de tutoriels pour au moins les 3 premiers clients. Il faut que toutes les activités qui peuvent être faites par l’utilisateur soient faites pendant ce tutoriel », et un écran bloqué sur ce qu’Odette demande.

@@ -16,7 +16,7 @@
    attendent la fin. « Passer le tutoriel » reste toujours disponible. Si ce qu'Odette montre disparaît, l'étape est sautée :
    on ne reste jamais coincé. Si le joueur quitte en route, il reprend au début de la partie où il en était (state.tg3p).
    ========================================================= */
-const TG={on:false,gel:false,solo:false,inc:false,i:-1,S:null,L:[],c:[],el:null,t:0,vide:0,essais:0,home:null,x:{},skip:0,tm:0};
+const TG={on:false,gel:false,solo:false,inc:false,i:-1,S:null,L:[],c:[],el:null,t:0,tr:0,sim:0,vide:0,essais:0,home:null,x:{},skip:0,tm:0};
 const TG_P=['Client 1','Client 2','Client 3','Le tour'];
 // ---- ce que le tutoriel change au jeu tant qu'il dure ----
 // le temps s'arrête pendant une étape à faire. Si la bulle a été retirée de force ou le tutoriel marqué fait par ailleurs (outils de test,
@@ -183,17 +183,22 @@ function tgMontre(){ const s=TG.S, el=TG.el; if(!s||!el) return; const agir=tgAg
  const sk=el.querySelector('.tuSkip'); sk.style.display=s.fin?'none':''; sk.textContent='Passer le tutoriel'; TG.skip=0;
  tgPlace(); const b=el.querySelector('.tuBub'); b.classList.remove('in'); void b.offsetWidth; b.classList.add('in'); }
 function tgSuivant(){ const s0=TG.S; if(s0&&s0.apres){ try{ s0.apres(); }catch(e){ console.warn(e); } }
+ // L'interface est remise à jour avant de choisir l'étape suivante : après le mode déco, la colonne de gauche (le coup de feu) ne
+ // revient qu'au prochain rafraîchissement, une demi-seconde plus tard (deux secondes sur un appareil très lent). Une étape qui
+ // montre un de ses boutons le croyait absent et était sautée.
+ try{ hud(); }catch(e){}
  for(;;){ TG.i++; const s=TG.L[TG.i]; if(!s) return tgFin(false);
   let ok=true; try{ ok=!s.si||!!s.si(); }catch(e){ ok=false; } if(!ok) continue;
   if(s.debut){ try{ s.debut(); }catch(e){ console.warn(e); } }
   let saute=false; try{ saute=!!(s.saute&&s.saute()); }catch(e){ saute=true; } if(saute){ if(s.apres){ try{ s.apres(); }catch(e){} } continue; }
-  TG.S=s; TG.t=0; TG.vide=0; TG.essais=0; TG.gel=!!s.gel; if(TG.gel) tgFige(); if(tutS) tutS.i=TG.i;
+  TG.S=s; TG.t=0; TG.tr=0; TG.sim=simT; TG.vide=0; TG.essais=0; TG.gel=!!s.gel; if(TG.gel) tgFige(); if(tutS) tutS.i=TG.i;
   if(s.p!==state.tg3p){ state.tg3p=s.p; try{ save(); }catch(e){} }      // on reprendra au début de cette partie
   if(!s.panel&&!s.ouvre&&ui.panel) closeModal(); if(!s.edit&&!s.ouvre&&mode==='edit'){ try{ exitEdit(); }catch(e){} }
   if(!s.w&&s.libre!=='*'&&TG.home&&Math.hypot(cam.tx-TG.home[0],cam.tz-TG.home[1])>.3) incPan=TG.home.slice();      // rien à montrer dans la salle : la vue revient à sa place
   tgMontre(); return; } }
 function tgTick(){ const s=TG.S, el=TG.el; if(!TG.on||!s||!el) return;
  if(!el.isConnected||state.tuto){ tgFin(true); return; }      // la bulle a été retirée, ou le tutoriel marqué fait par ailleurs : on rend la main proprement
+ const dS=Math.max(0,simT-TG.sim); TG.sim=simT;      // le temps du jeu écoulé depuis le dernier passage (rien pendant une scène, une étape à faire ou une pause)
  spawnT=Math.max(spawnT,25);      // pas d'autre client que ceux du tutoriel
  const cache=scBusy()||(typeof cine!=='undefined'&&!!cine)||(typeof titleOn!=='undefined'&&titleOn)||(!!document.getElementById('rw')&&document.getElementById('rw').classList.contains('on'));
  el.style.visibility=cache?'hidden':''; if(cache){ TG.gel=false; return; }
@@ -204,7 +209,12 @@ function tgTick(){ const s=TG.S, el=TG.el; if(!TG.on||!s||!el) return;
  if(s.garde){ try{ s.garde(); }catch(e){} }
  if(s.ok){ let fini=false; try{ fini=!!s.ok(); }catch(e){ fini=true; }
   if(!fini&&tgAgir(s)&&!s.ouvre&&!s.btn){ let la=true; try{ la=!s.si||!!s.si(); }catch(e){ la=false; } if(!la) fini=true; }      // ce qu'il fallait toucher a disparu : on n'attend pas pour rien
-  if(!fini&&s.max&&!TG.gel){ TG.t+=.1*gameSpeed(); if(TG.t>=s.max){ if(s.force){ try{ s.force(); }catch(e){} } let f2=false; try{ f2=!!s.ok(); }catch(e){ f2=true; } if(f2||TG.t>=s.max+6) fini=true; } }
+  // Le délai d'une étape « à regarder » se compte en temps du jeu, pas en secondes d'horloge : sur un appareil qui dessine moins de
+  // dix images par seconde, ou pendant que l'appli est en arrière-plan, le jeu avance moins vite que l'horloge, et l'étape finissait
+  // avant que le client soit servi (les étapes suivantes, qui en dépendent, étaient alors sautées). Un garde-fou d'horloge, très
+  // large, reste pour ne jamais rester bloqué si le jeu n'avance plus du tout.
+  if(!fini&&s.max&&!TG.gel){ TG.t+=dS; if(!document.hidden) TG.tr+=.1; const tard=TG.tr>=s.max*8+30;
+   if(TG.t>=s.max||tard){ if(s.force){ try{ s.force(); }catch(e){} } let f2=false; try{ f2=!!s.ok(); }catch(e){ f2=true; } if(f2||TG.t>=s.max+6||TG.tr>=s.max*8+36) fini=true; } }
   if(fini){ tgSuivant(); return; } }
  const r=tgPlace();
  if(tgAgir(s)&&!s.btn){ TG.vide=r?0:TG.vide+.1; if(TG.vide>9){ tgSuivant(); return; } }      // rien à montrer depuis 9 secondes : on passe
