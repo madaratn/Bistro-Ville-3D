@@ -140,7 +140,7 @@ function animCharC(a,o,dt,T){
  { const n0=a.path&&a.path[0]&&a.path[0].length>2?a.path[0]:null, inOb=a.y<S&&inRest(a.x,a.y)&&blocked(a.x,a.y);
   const m=a.moving&&!a.seq&&k<.2?Math.max(n0?(n0[4]||1):0,inOb?(a.sqm||1):0):0;
   o.sqm=m; o.sqK=(o.sqK||0)+((m>1&&a.s?1:m===1&&a.s?.5:0)-(o.sqK||0))*Math.min(1,dt*7);
-  if(m){ const ox=n0?n0[2]:a.fx-a.x, oy=n0?n0[3]:a.fy-a.y; o.sqR=Math.hypot(ox,oy)>.05?Math.atan2(-ox,-oy):o.ry; } }   // face à l'obstacle qu'il longe
+  if(m){ const ox=n0?n0[2]:a.fx-a.x, oy=n0?n0[3]:a.fy-a.y; o.sqR=Math.hypot(ox,oy)>.05?Math.atan2(-ox,-oy):(m>1?o.ry+Math.PI/2:o.ry); } }   // face à l'obstacle qu'il longe ; entre deux chaises dos à dos (au milieu de la case), de profil
  let px=o.vx+.5, pz=o.vz+.5;
  if(a.wspot) o.ox=a.wspot.ox;
  if(a.seatGeo){}

@@ -1103,7 +1103,7 @@ function tap(sx,sy){
  if(visit.on){ $('#vcard').classList.add('hide'); visit.sel=null; return; }
  if(mode==='play'&&!picked&&city.ready&&near(sx,sy,S+7.2,1.5,S,Math.max(46,innerHeight*.07))){ enterVisit(); return; }
  const [gx,gy]=screenToGrid(sx,sy);
- if(mode==='edit'){ if(!placing&&!(etab==='sols'&&(tileMode||rugMode))){ const pf=pickFurn(sx,sy); if(pf&&!(sel&&pf!==sel&&!fAt(gx,gy)&&inRest(gx,gy)&&canPlace(gx,gy,sel,sel.t))) return editTap(pf.x,pf.y); } if(!placing&&!(etab==='sols'&&(tileMode||rugMode))&&!(inRest(gx,gy)&&fAt(gx,gy))){ const h=wallHit(sx,sy); if(h) return wallPick(h.sd,h.i); } return editTap(gx,gy); }
+ if(mode==='edit'){ if(!placing&&!(etab==='sols'&&(tileMode||rugMode))){ const pf=pickFurn(sx,sy); if(pf&&!(sel&&pf!==sel&&!fAt(gx,gy)&&inRest(gx,gy)&&canPlace(gx,gy,sel,sel.t))) return editTap(pf.x,pf.y,pf); } if(!placing&&!(etab==='sols'&&(tileMode||rugMode))&&!(inRest(gx,gy)&&fAt(gx,gy))){ const h=wallHit(sx,sy); if(h) return wallPick(h.sd,h.i); } return editTap(gx,gy); }
  if(picked&&(simT-picked.t>12||picked.o.cancel||picked.o.st!=='ready')) picked=null;
  if(picked){ const c=picked.o.c, hit=custs.find(k=>k.sitting&&k.table&&near(sx,sy,k.fx+.5,.6,k.fy+.5,42));
   if(hit===c){ if(!spendHelp()){ picked=null; return; } const it=picked.o; picked=null; if(it.k) serveDrink(it); else serve(it); it.w=null; sparkle(c.fx,c.fy,8); floatAt(c.fx,c.fy,'👍 +1 XP','#2f9e63'); addXP(1); return; }

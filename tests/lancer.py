@@ -29,6 +29,7 @@ TESTS = [
     ('moins de clics', [PY, 't_clics.py'], False),
     ('journée de 20 minutes', [PY, 't_jour.py'], False),
     ('menus plus fluides', [PY, 't_fluide.py'], False),
+    ('deux chaises dos à dos', [PY, 't_duo.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),
     ('partie accélérée', [PY, 't_partie.py'], True),
     ('multijoueur', [PY, os.path.join(RACINE, 'tools', 'mp_test.py'), DEBUG, os.path.join(PARTIES, 'ancienne.json')], True),

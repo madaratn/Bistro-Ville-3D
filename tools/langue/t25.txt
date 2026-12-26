@@ -1,0 +1,3 @@
+X|Deux chaises dos à dos : chacune a sa table, et on passe entre les deux.|Two chairs back to back: each has its own table, and people walk between them.
+X|Deux chaises dos à dos : chacune garde sa table.|Two chairs back to back: each keeps its own table.
+X|Colle la chaise à une table (pas en diagonale). Entre deux tables, une case accepte deux chaises dos à dos. Les banquettes servent de salle d’attente.|Put the chair against a table (not diagonally). Between two tables, one square takes two chairs back to back. Benches serve as a waiting area.

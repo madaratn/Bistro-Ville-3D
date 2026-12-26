@@ -1,0 +1,4 @@
+# lot 25 : deux chaises dos à dos (version 0.99.35)
+4184|Dos sillas espalda con espalda: cada una tiene su mesa, y se pasa entre las dos.
+4185|Dos sillas espalda con espalda: cada una conserva su mesa.
+4186|Pega la silla a una mesa (no en diagonal). Entre dos mesas, una casilla admite dos sillas espalda con espalda. Los bancos sirven de sala de espera.
