@@ -1,0 +1,4 @@
+X|En route vers|On the way to
+X|Retour à|Back to
+X|Semaine : encore # h|Week: # h left
+X|Semaine : encore moins d’une heure|Week: less than an hour left

@@ -29,6 +29,9 @@ function appBack(){
   if(ui.panel&&appVis(document.getElementById('modal'))){ closeModal(); return; }
   if(scOn) return quit();   // une scène de l'histoire : rien à fermer
   if(mode==='edit'){ exitEdit(); return; }
+  // v0.99.42 : en visite (un bistrot voisin, un restaurant témoin), retour ramène chez soi ; pendant le trajet, il ne fait rien
+  if(typeof VZ!=='undefined'&&VZ.carte) return;
+  if(typeof showBak!=='undefined'&&showBak&&mode==='show'){ showExit(); return; }
   if(typeof watch!=='undefined'&&watch.on){ watchStop(); return; }
   if(typeof visit!=='undefined'&&visit.on){ exitVisit(); return; }
  }catch(e){ console.warn(e); }

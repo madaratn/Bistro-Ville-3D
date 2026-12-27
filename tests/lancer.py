@@ -37,6 +37,7 @@ TESTS = [
     ('tutoriel', [PY, 't_tuto.py'], False),
     ('tutoriel des trois clients', [PY, 't_tuto3.py'], False, 25 * 60),      # une nouvelle partie jouée d'un bout à l'autre, trois fois : 6 à 9 minutes ici
     ('visites', [PY, 't_visite.py'], False),
+    ('voisins vivants', [PY, 't_voisins.py'], False, 25 * 60),      # trois visites chez des voisins animés, la partie du joueur comparée avant et après, puis la visite dans le jeu publié : une minute et demie ici, bien plus sur GitHub
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

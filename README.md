@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.41
+# Chez Odette — prototype v0.99.42
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,32 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.42 : des bistrots voisins vivants, qui arrivent déjà construits ; un prologue sans saccades, avec une cuisine à la taille de sa brigade
+Retours d’un joueur : « les bistrots voisins sont vides, ils n’ont pas de personnel, c’est pas vivant », « quand on rentre dans un nouveau resto, on voit qu’il est en train de charger », « la vidéo du début lague un peu », « on a beaucoup de chefs, mais la cuisine est trop petite : ils sont presque là à rien faire ».
+
+**Les bistrots voisins vivent** (`src/voisins.js`)
+- En visite (« Ville », puis « Visiter »), le bistrot a maintenant **une équipe et des clients**. Ce n’est pas un décor : c’est le vrai service du jeu qui tourne. On accueille, on commande, la cuisine travaille, on sert, on encaisse, de nouveaux clients arrivent de la rue. Personne ne touchant l’écran chez le voisin, des « mains invisibles » font les gestes du joueur quand l’équipe tarde.
+- **L’équipe suit la salle** : un cuisinier pour dix places (jamais plus que de feux, ni que deux par plan de travail, trois au plus), un serveur pour sept places (cinq au plus). Son savoir-faire et sa carte suivent le niveau du voisin. Une salle sans places ou sans cuisine se visite vide, comme avant.
+- **On arrive en plein service** : près de deux minutes de service sont jouées d’avance. À l’arrivée, sur une salle de 26 places : 15 à 22 clients assis, 4 à 7 qui mangent, la cuisine lancée (mesuré chez six voisins).
+- **Même ville, même ciel** : il est chez le voisin l’heure qu’il est chez moi (ramenée dans les heures de service), avec la même météo.
+- **Ma partie ne bouge pas d’un cheveu.** Le temps de la visite, l’état sauvegardé est remplacé par un état provisoire, et tout le monde en cours est mis de côté tel quel : clients, commandes, boissons, tables sales, déchets, pourboires, note, horloges, mais aussi les passants de ma rue, ma terrasse et ses clients attablés, et l’événement en cours (panne de courant, car de touristes…). Rien n’avance chez moi pendant ce temps, rien n’est écrit dans la sauvegarde, aucun message, fenêtre, récompense, son ni succès ne vient de chez le voisin. Un coup de cœur donné en visite reste, bien sûr.
+- Au passage : **ma terrasse ne me suit plus chez le voisin** (elle restait plantée devant sa façade, et au milieu de sa salle quand elle était plus grande que la mienne), ni ma panne de courant, ni mon car de touristes. Une **fenêtre ou une scène en attente** (niveau gagné, « Du nouveau au bistrot »…) ne s’ouvre plus en pleine visite : elle attend le retour. Le **bouton retour d’Android** ramène chez soi pendant une visite (il proposait de quitter le jeu).
+- La carte du voisin ne propose que des plats que sa cuisine sait faire (un plat au four sans four ni feu resterait commandé pour toujours).
+
+**Ils arrivent déjà construits**
+- Une **carte de voyage** (« En route vers… », le nom du bistrot, son niveau) couvre l’écran dès qu’on touche « Visiter », et ne se lève que lorsque la salle est construite et que les images sont redevenues régulières (jamais avant 0,6 s, pour ne pas clignoter ; 4 s au plus). Même carte au retour (« Retour à… »). Avant, on voyait la salle se construire sous ses yeux.
+- Pour le bistrot d’un vrai joueur, son aménagement est **demandé au réseau dès que sa fiche s’ouvre**, sans attendre « Visiter » (gardé une minute, une seule demande).
+- La mise en route du service coûte 0,1 à 0,3 s de calcul ici, 0,6 à 0,7 s avec un processeur ralenti quatre fois : elle tient sous la carte.
+
+**Le prologue (« Il y a vingt ans… »)** (`src/cine.js`)
+- **Une cuisine à la taille de la brigade.** Elle faisait 6 cases sur 3 avec un seul plan de travail. Or chaque plat commence et finit sur un plan de travail : trois des quatre cuisiniers attendaient leur tour, plantés au milieu (20 à 49 % du temps à attendre, 19 à 31 % à travailler). Elle fait maintenant 8 cases sur 4, avec un îlot de trois plans de travail, des feux tout le long du mur du fond et un troisième passe-plat. Les cuisiniers sont occupés plus de 90 % du temps (92 à 100 % sur neuf mesures). Pour que la salle suive, des « mains invisibles » accueillent, prennent les commandes et encaissent à la place du joueur absent.
+- **Plus de saccades au début.** La préparation de la scène coûtait 6,6 s de calcul sur un processeur ralenti quatre fois ; elle en coûte 1,9 (deux fois moins de pas de simulation, la rue mise de côté pendant la mise en route). Surtout, la carte « Il y a vingt ans… » reste maintenant affichée jusqu’à ce que la scène soit construite et les images régulières : la première image longue (la construction du grand bistrot) ne se voit plus, et le premier plan repart de zéro.
+
+**Tests**
+- Nouveau : `tests/t_voisins.py` (43 vérifications, une minute et demie ici). Il photographie la partie avant la visite et la compare après : l’état sauvegardé, le monde en cours, chaque client et chaque équipier champ par champ, la terrasse, les passants, l’événement en cours, et toutes les autres variables globales du jeu (plus de 600). Il vérifie aussi la carte de voyage, la vie de la salle et de la rue, qu’un service va au bout chez le voisin, que rien n’est écrit dans la sauvegarde, qu’une fenêtre en attente ne s’ouvre qu’au retour, la visite d’un vrai joueur dans une salle plus grande (une seule demande au réseau), que le service reprend chez soi, puis refait la visite **dans le jeu publié** (code compressé, en anglais), en passant par l’écran comme un joueur.
+- `tests/t_prologue.py` suit la brigade du prologue pendant trente secondes de service : quatre cuisiniers, au moins trois plans de travail, occupés plus de 80 % du temps (mesuré : 92 à 99 %).
+- `tests/t_visite.py`, `tests/t_retour.py` et `tools/mp_test.py` suivent la carte de voyage ; le test multijoueur vérifie que le bistrot d’un autre joueur vit pendant la visite, et celui du bouton retour qu’il ramène chez soi.
 
 ### v0.99.41 : le tutoriel ne saute plus d’étapes sur un appareil très lent, et une bulle sous la colonne de droite répond
 Trouvé par les tests sur GitHub, dont la machine dessine le jeu à trois ou quatre images par seconde (pas de carte graphique). Trois défauts, dont un qui touchait tous les joueurs.

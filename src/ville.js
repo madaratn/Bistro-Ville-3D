@@ -80,14 +80,28 @@ function mpJoin(d){ const m=mpS(); if(!NET.can){ toast('Tu es en simple visite i
  if(!first){ if(state.coins<300){ toast('Déménager coûte 300 pièces.'); return; } state.coins-=300; } let sl=Math.floor(Math.random()*MP_SLOTS); for(let k=0;k<MP_SLOTS;k++){ if(!used.has((sl+k)%MP_SLOTS)){ sl=(sl+k)%MP_SLOTS; break; } }
  m.in=1; m.d=d; m.sl=sl; if(!m.wk){ m.wk=mpWk(); m.p=0; m.s0=state.served||0; } save(); mpBuild(); mpSync(true); MP.sel=mpMe(); MP.view=null; toast(first?'Bienvenue en ville ! Ton bistrot s’installe : '+MP_D[d][0]+'.':'Déménagement réussi : '+MP_D[d][0]+'.'); sfx('level'); }
 // ---------- visiter un bistrot : son aménagement remplace le mien le temps de la visite ----------
-function mpVisit(id){ const p=MP.byId.get(id); if(!p||mode!=='play'||visit.on||MP.vis) return; closeModal();
- const go=sn=>{ if(mode!=='play'||MP.vis) return; save(); const B={furn:state.furn,floor:state.floor,wall:state.wall,tiles:state.tiles,wallObj:state.wallObj,rugs:state.rugs||[],size:state.size,kz:state.kz,name:state.name,crew,custs};
+function mpVisit(id){ const p=MP.byId.get(id); if(!p||mode!=='play'||visit.on||MP.vis||VZ.carte) return; closeModal();
+ // (si une scène ou une fenêtre s'est ouverte pendant le trajet, on reste chez soi)
+ const go=sn=>{ if(mode!=='play'||MP.vis||scOn||titleOn||ui.panel){ vzCarteFin(); return; } save(); const B={furn:state.furn,floor:state.floor,wall:state.wall,tiles:state.tiles,wallObj:state.wallObj,rugs:state.rugs||[],size:state.size,kz:state.kz,name:state.name,crew,custs};
   showBak=B; MP.vis={id,p}; mode='show'; document.body.classList.add('showroom','mpvis');
   if(sn){ Object.assign(state,{furn:sn.furn,floor:sn.floor,wall:sn.wall,tiles:sn.tiles,wallObj:sn.wallObj,rugs:sn.rugs||[],size:sn.size,kz:sn.kz||{c:'nw',w:kitDefW(sn.size),d:3,auto:1},name:sn.n}); crew=[]; custs=[]; setSize(); }
   else { showSt=SHOW_KEYS[(+String(id).replace(/\D/g,'')||0)%SHOW_KEYS.length]; state.floor=p.ft[0]; state.wall=p.ft[1]; showBuild(showSt); state.name=p.n; }
-  state.tv=(state.tv||0)+1; try{ centerCam(); }catch(e){} mpVisBar(); sfx('pop'); };
- if(p.npc||p.me) return go(null); toast('En route vers « '+p.n+' »…'); NET.drv.get('bistros/'+id).then(x=>go(mpSnapRead(x))).catch(()=>go(null)); }
-function mpVisExit(){ const B=showBak; if(!B||!MP.vis) return; Object.assign(state,{furn:B.furn,floor:B.floor,wall:B.wall,tiles:B.tiles,wallObj:B.wallObj,rugs:B.rugs||[],size:B.size,kz:B.kz,name:B.name}); crew=B.crew; custs=B.custs; showBak=null; MP.vis=null; setSize(); state.tv=(state.tv||0)+1; mode='play'; document.body.classList.remove('showroom','mpvis'); const b=$('#vbar'); if(b) b.classList.add('hide'); try{ centerCam(); }catch(e){} hud(); try{ mpSync(); }catch(e){} openPanel('ville','carte'); }
+  // v0.99.42 : le bistrot visité vit (une équipe à sa mesure et des clients, simulés pour de bon, sans toucher à la partie du joueur)
+  vzTerrasse(true); try{ if(!vzEntre(p)){ crew=[]; custs=[]; } }catch(e){ console.warn(e); }
+  state.tv=(state.tv||0)+1; try{ centerCam(); }catch(e){} mpVisBar(); sfx('pop');
+  vzPret(vzCarteFin); };      // la carte de voyage ne se lève qu'une fois la salle construite et les images régulières
+ // v0.99.42 : une carte de voyage couvre l'écran pendant le trajet (avant, on voyait le bistrot se construire sous ses yeux)
+ vzCarte('En route vers',p.n,'Niveau '+p.lv);
+ if(p.npc||p.me) return vzApres(()=>go(null));
+ vzDonnees(id).then(x=>vzApres(()=>go(mpSnapRead(x)))).catch(()=>vzApres(()=>go(null))); }
+function mpVisExit(){ const B=showBak; if(!B||!MP.vis||VZ.carte) return;
+ // v0.99.42 : même carte au retour, le temps de reconstruire sa propre salle et de retrouver son service là où on l'avait laissé
+ vzCarte('Retour à',B.name,'');
+ vzApres(()=>{ if(showBak!==B||!MP.vis){ vzCarteFin(); return; }
+  try{ vzSort(); }catch(e){ console.warn(e); } vzTerrasse(false);      // l'état et le monde du joueur reviennent avant tout le reste
+  Object.assign(state,{furn:B.furn,floor:B.floor,wall:B.wall,tiles:B.tiles,wallObj:B.wallObj,rugs:B.rugs||[],size:B.size,kz:B.kz,name:B.name}); crew=B.crew; custs=B.custs; showBak=null; MP.vis=null; setSize(); state.tv=(state.tv||0)+1; mode='play'; document.body.classList.remove('showroom','mpvis'); const b=$('#vbar'); if(b) b.classList.add('hide'); try{ centerCam(); }catch(e){} hud(); try{ mpSync(); }catch(e){}
+  openPanel('ville','carte');      // comme avant : on revient sur la carte de la Ville (ouverte sous la carte de voyage, qui se lève dessus)
+  vzPret(vzCarteFin); }); }
 function mpVisBar(){ let b=$('#vbar'); if(!b){ b=document.createElement('div'); b.id='vbar'; document.body.appendChild(b); b.addEventListener('click',e=>{ const t=e.target.closest('[data-vb]'); if(!t) return; audioInit(); if(t.dataset.vb==='quit') mpVisExit(); else if(t.dataset.vb==='like'){ mpLike(MP.vis.id); mpVisBar(); } }); }
  const p=MP.vis.p, g=p.g&&MP.gById.get(p.g), liked=mpLiked(p.id); b.classList.remove('hide');
  b.innerHTML=`<div class="vbT"><small>${p.npc?'Un voisin du jeu':'En visite chez'}</small><b>${mpEsc(p.n)}</b><span>Niveau ${p.lv}${p.rk?' · '+ACH_RK[p.rk][0]:''}${g?' · '+mpEsc(g.n):''}</span></div><div class="vbB">${p.me?'':`<button data-vb="like" class="${liked?'on':''}" ${liked?'disabled':''}>♥ ${liked?'Coup de cœur donné':'Coup de cœur'}</button>`}<button data-vb="quit" class="q">Rentrer chez moi</button></div>`; }

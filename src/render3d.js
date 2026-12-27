@@ -1024,12 +1024,15 @@ function centerCam(){ if(!(innerWidth>0&&innerHeight>0)){ cam.dist=NaN; return; 
 
 /* --- rendu --- */
 let lastR=performance.now();
+// La rue est bâtie pour une taille de salle : on la rebâtit quand la taille change (agrandissement, visite d'un bistrot plus grand
+// ou plus petit). v0.99.42 : sortie de la boucle d'affichage, pour que la visite d'un voisin puisse la préparer avant d'y faire vivre du monde.
+function citySync(){ if(cityKey===S) return; cityKey=S; cityRoot.traverse(o=>{ if(o.userData&&o.userData.own){ o.geometry&&o.geometry.dispose(); if(o.material&&o.material!==cityWin){ o.material.map&&o.material.map.dispose(); o.material.dispose(); } } }); cityRoot.clear(); buildCity(cityRoot); }
 function render(){
  const now=performance.now(), dt=Math.min(.1,(now-lastR)/1000); lastR=now;
  const T=now/1000, n=nightF();
  const key=[state.tv||0,S,state.floor,state.wall,state.name,state.menu.join(),KR.x0,KR.y0,KR.w,KR.d,state.furn.filter(f=>['counter','dish','fridge'].includes(kindOf(f))).map(f=>f.x+','+f.y).join(';')].join('|');
  if(key!==statKey){ statKey=key; rebuildStatic(); viewStale=true; }
- if(cityKey!==S){ cityKey=S; cityRoot.traverse(o=>{ if(o.userData&&o.userData.own){ o.geometry&&o.geometry.dispose(); if(o.material&&o.material!==cityWin){ o.material.map&&o.material.map.dispose(); o.material.dispose(); } } }); cityRoot.clear(); buildCity(cityRoot); }
+ citySync();
  cityWin.emissiveIntensity=.12+n*.85; bulbMat.emissiveIntensity=.5+n*2.2; cityGlass.emissiveIntensity=.04+n*.7;
  syncTerrace();
  tableItems=new Map(); readyAt=new Map(); cookAt=new Map(); cookInfo=new Map();
@@ -1040,7 +1043,7 @@ function render(){
  for(const a of crew) if(a.job&&a.job.s==='work'&&a.job.st){ const j=a.job, o=j.o, sp=o.steps&&o.steps[o.si]; cookAt.set(j.st.id,o.dish); cookInfo.set(j.st.id,{k:j.T?Math.min(1,Math.max(0,1-j.t/j.T)):0,fin:!!(sp&&sp.f),last:!!(o.steps&&o.si>=o.steps.length-1)}); }
  for(const a of crew) if(a.job&&(a.job.s==='mix'||a.job.s==='wash')&&a.job.st) cookAt.set(a.job.st.id,true);
  syncFurn(T,n); try{ mepChairs(); }catch(e){} syncAgents(dt,T); agentRoot.visible=mode!=='edit'&&mode!=='show'; syncSmall(T); updEditVis(T);
- const vis=visit.on; staticRoot.visible=furnRoot.visible=cityRoot.visible=fxRoot.visible=!vis; agentRoot.visible=!vis&&mode!=='edit'&&mode!=='show'; belRoot.visible=vis;      // en visite ou dans un restaurant témoin, l'aménagement d'un autre remplace le mien : mes clients et mon équipe ne restent pas affichés, assis dans le vide (v0.99.38)
+ const vis=visit.on; staticRoot.visible=furnRoot.visible=cityRoot.visible=fxRoot.visible=!vis; agentRoot.visible=!vis&&mode!=='edit'&&(mode!=='show'||(typeof VZ!=='undefined'&&VZ.on)); belRoot.visible=vis;      // en visite ou dans un restaurant témoin, l'aménagement d'un autre remplace le mien : mes clients et mon équipe ne restent pas affichés, assis dans le vide (v0.99.38)
   if(vis) belUpdate(dt,T);
  for(const t of statAnim){ t.rotation.z=Math.sin(T*.8+t.userData.seed)*.015; }
  // jour / nuit

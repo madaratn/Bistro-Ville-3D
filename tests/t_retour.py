@@ -41,6 +41,23 @@ async def main():
     await D(SK); await pg.wait_for_timeout(200)
     await D("mgOpen(); 1"); await pg.wait_for_timeout(300); await back(); await pg.wait_for_timeout(300)
     ok('retour ferme le menu des mini-jeux', await D("mgOn===null&&$('#mg').className==='hide'"))
+    # 4 bis) en visite chez un voisin (v0.99.42) : retour ne fait rien pendant le trajet, puis ramène chez soi
+    nid=await D("(()=>{ const v=MP.all.find(p=>p.npc); return v?v.id:''; })()")
+    await D("mpVisit(%s)"%json.dumps(nid)); await back(); await pg.wait_for_timeout(200)
+    c0=await pg.evaluate("()=>window.__capCalls.filter(x=>x==='App.exitApp').length")
+    hint=await D("!!document.getElementById('appQ')&&document.getElementById('appQ').classList.contains('on')")
+    ok('retour pendant le trajet vers un voisin : rien ne se passe (ni message, ni sortie)', c0==0 and not hint and await D("!!VZ.carte"), (c0,hint))
+    for _ in range(140):
+      if await D("!!MP.vis&&!VZ.carte"): break
+      await pg.wait_for_timeout(150)
+    en_visite=await D("!!MP.vis&&mode==='show'")
+    await back()
+    for _ in range(140):
+      if await D("!MP.vis&&!VZ.carte&&mode==='play'"): break
+      await pg.wait_for_timeout(150)
+    await pg.wait_for_timeout(300)
+    ok('retour chez un voisin : on rentre chez soi', en_visite and await D("!MP.vis&&!showBak&&mode==='play'&&crew.length>0"), en_visite)
+    await D("(()=>{ modalQ.length=0; closeModal(); return 1; })()"); await pg.wait_for_timeout(300)
     # 5) coffre
     await D("window.__rn=0; rewardNext=function(){ window.__rn++; $('#rw').className=''; }; { let e=$('#rw'); if(!e){ e=document.createElement('div'); e.id='rw'; document.body.appendChild(e); } e.className='on'; } 1")
     await back(); await pg.wait_for_timeout(200)

@@ -6,13 +6,42 @@ function cineWorldReset(){ custs=[]; orders=[]; trash=[]; items=[]; floaters=[];
  // et juste après la première scène le serveur les portait une à une à des tables vides, en allers-retours sans fin.
  drinkOrders=[]; barBusy.clear(); fridgeOpen.clear(); dishStack.clear(); freeSince.clear();
  try{ incClear(); }catch(e){} try{ city.walkers=city.walkers.filter(w=>w.end!=='resto'); }catch(e){} }
+// v0.99.42 : l'âge d'or doit montrer une salle qui tourne et une brigade au travail. Or personne ne touche l'écran pendant le prologue :
+// sans les gestes du joueur, les clients attendaient longtemps à l'entrée, pour commander, pour payer, les tables sales restaient
+// sales, et la cuisine recevait trop peu de commandes pour occuper quatre cuisiniers. Des « mains invisibles » font donc ces gestes
+// (accueil, commande, addition, table débarrassée), des clients arrivent à la porte tant qu'il reste de la place, les repas durent
+// un peu plus, et chaque plat demande deux fois plus de travail aux fourneaux : tout le monde est occupé, comme le raconte Odette.
+let cineOr=false, cinePaceT=0; const cineDirt=new Map();
+function cinePace(dt){
+ for(const c of custs){ if(c.dead) continue; if(c.cqS!==c.st){ c.cqS=c.st; c.cqT=0; } c.cqT+=dt; if(!c.cqV){ c.cqV=1; c.speed*=1.4; }      // un pas vif : la salle est grande, et une table reste réservée tant que ses clients marchent vers elle
+  try{
+   if(c.st==='host'){ if(!c.hostBy&&c.cqT>1.2) goSeat(c); }
+   else if(c.st==='order'){ if(c.sitting&&!c.orderBy&&c.cqT>2){ const g=c.grp?c.grp.m.filter(m=>!m.dead):[c]; if(!g.some(m=>m.sitting&&m.st==='menu')) placeOrder(c); } }
+   else if(c.st==='bill'){ if(!c.billBy&&c.cqT>3) finishMeal(c); }
+   else if(c.st==='eat'&&!c.cqE){ c.cqE=1; c.t+=8; c.eatT+=8; }
+  }catch(e){} }
+ for(const id of [...dirty.keys()]){ const t=state.furn.find(f=>f.id===id); if(!t||tableOccupied(t)){ cineDirt.delete(id); continue; }
+  const v=(cineDirt.get(id)||0)+dt; if(v>4){ dirty.delete(id); freeSince.delete(id); cleaning.delete(id); cineDirt.delete(id); } else cineDirt.set(id,v); }
+ cinePaceT-=dt; if(cinePaceT<=0){ cinePaceT=1; if(custs.filter(c=>c.st!=='pass'&&c.st!=='leave').length<seatCount()+2){ const L=[randLook()]; if(Math.random()<.9) L.push(randLook());      // on y venait à deux : une table de deux n'accueille qu'un groupe à la fois
+   try{ spawnCust(false,{sx:clamp(DX+(Math.random()<.5?-2:2),0,S-1),looks:L}); }catch(e){} } }
+}
+{ const f=dishSteps; dishSteps=function(id){ const L=f(id); if(cineOr) for(const s of L) s.t*=2; return L; }; }
 function cineGolden(){
+ cineOr=true; cinePaceT=0; cineDirt.clear();
  const g=newState(); state=g; g.name='Chez Odette'; g.size=14; g.level=12; g.coins=50000; g.tuto=true; g.prolog=1; g.open=true; g.sound=false; g.sat=96; g.music=false; g.floor=9; g.wall=9; g.ownF=[0,9]; g.ownW=[0,9];
  g.story={v:2,ch:0,step:0,seen:0,base:{},pages:0,started:1}; g.menu=['salade','pizza','burger','steak','crepe','tarte','omelette','pates'];
+ // v0.99.42 : une cuisine à la taille de la brigade. Elle faisait 6 cases sur 3 avec un seul plan de travail : chaque plat
+ // commence et finit sur un plan de travail, si bien que trois des quatre cuisiniers attendaient leur tour, plantés au milieu.
+ g.kz={c:'nw',w:8,d:4};
  defaultLayout();
  g.furn=g.furn.filter(f=>!['table','chair'].includes(FURN[f.t].kind)&&FURN[f.t].cat!=='Déco'); rebuildOcc();
- // une grande cuisine : fourneaux et fours sur tout le mur du fond
+ // le frigo à boissons et la desserte des serveurs sortent de la cuisine (ils encombraient le passage des cuisiniers)
+ for(const f of g.furn.filter(f=>inKitchen(f.x,f.y)&&!KITCHEN_KINDS.includes(kindOf(f)))){ let ok=false;
+  for(let x=KR.x0+KR.w;x<S-1&&!ok;x++) if(!fAt(x,0)&&!isDoorC(x,0)){ f.x=x; f.y=0; ok=true; }
+  if(!ok) g.furn=g.furn.filter(x=>x!==f); rebuildOcc(); }
+ // une grande cuisine : fourneaux et fours sur tout le mur du fond, un îlot de trois plans de travail au milieu, un troisième passe-plat
  for(let x=KR.x0;x<KR.x0+KR.w;x++) if(!fAt(x,0)){ g.furn.push({id:g.nid++,t:x%2?'stove':'oven',x,y:0}); rebuildOcc(); }
+ for(const [t,x,y] of [['prep',2,2],['prep',3,2],['prep',4,2],['counter',KR.w-3,KR.d-1]]) if(inKitchen(x,y)&&!fAt(x,y)){ g.furn.push({id:g.nid++,t,x,y}); rebuildOcc(); }
  // la salle : tables de ferme et nappes vichy, chaises paillées
  const tb=['tableR1','tableR2','tableR1','table2'], ch=['chairR1','chairR1','chair','chairR1']; let n=0;
  for(let y=1;y<S-1;y+=2) for(let x=1;x<S-2;x+=3){ let ok=true; for(const dx of [-1,0,1]) if(!inRest(x+dx,y)||inKitchen(x+dx,y)||fAt(x+dx,y)||isDoorC(x+dx,y)) ok=false; if(!ok||inKitchen(x,y-1)) continue;
@@ -28,7 +57,11 @@ function cineGolden(){
  for(const r of ['chef','chef','chef','waiter','waiter','waiter','waiter','waiter','waiter']){ const s=mkStaffData(r); s.q=2; s.xp=400; g.staff.push(s); } g.staff.forEach(s=>s.q=2);
  setSize(); rebuildOcc(); cineWorldReset(); buildCrew(); calcRating(); rating=5;
  const dd=dayOf(); dd.t=DAY_LEN*(12.3-8)/15; state.tv=(state.tv||0)+1;
- warming=true; try{ const m0=mode; mode='play'; for(let i=0;i<3200;i++){ if(i%16===0&&i<2900) spawnT=0; update(.05); rating=5; } mode=m0; }catch(e){ console.warn(e); } warming=false; floaters=[]; items=[]; trash=[]; modalQ.length=0;
+ // v0.99.42 : la mise en route coûtait deux fois trop cher (carte « Il y a vingt ans… » figée plusieurs secondes sur un téléphone).
+ // Même durée simulée (160 secondes de service), mais par pas d'un dixième de seconde au lieu d'un vingtième, et sans les passants
+ // de la rue, qui ne servent à rien tant qu'on ne les voit pas : ils ne reviennent que pour les dix dernières secondes.
+ const rue=city.ready;
+ warming=true; try{ const m0=mode; mode='play'; city.ready=false; for(let i=0;i<1600;i++){ if(i===1500) city.ready=rue; update(.1); cinePace(.1); rating=5; } mode=m0; }catch(e){ console.warn(e); } city.ready=rue; warming=false; floaters=[]; items=[]; trash=[]; modalQ.length=0;
 }
 // le déclin, petit à petit : la déco disparaît, les murs se vident, les déchets s'accumulent, la brigade s'en va
 function cineDecay(C,k){
@@ -60,22 +93,32 @@ function cinePrologue(done){
   {y:'Aujourd’hui',mus:{mn:0,en:.62,bpm:96},d:10,restore:1,cam:()=>{ const f=fitDist(); return [[S/2+.25,S/2+.7,f*.8,Math.PI/4+.5,.7],[S/2+.25,S/2+.7,f*.5,Math.PI/4,.57]]; },t:`Voilà ce qu’il reste. De toute la brigade, seuls ${a} et ${b} sont encore là. Ils ne vont plus très vite, et ils ont promis à Odette de tenir un mois, pas plus. Après, il faudra recruter.`},
   {y:'À toi de jouer',mus:{mn:0,en:1,bpm:128,snap:1},d:9,last:1,big:1,card:()=>who('o'),t:'« Une dernière chose. Mon carnet de recettes, j’en ai donné les pages aux gens du quartier. Retrouve-les. Et ne laisse jamais partir quelqu’un le ventre vide. »'}];
  let i=-1, restored=false; const musOn=real.music!==false;
- const restore=()=>{ if(restored) return; restored=true; if(state===real){ el.classList.remove('grey'); return; } state=real; setSize(); rebuildOcc(); cineWorldReset(); buildCrew(); calcRating(); state.tv=(state.tv||0)+1; modalQ.length=0; closeModal(); el.classList.remove('grey'); };
- let ended=false; const end=()=>{ if(ended) return; ended=true; cineMusicStop(); restore(); setTimeout(()=>{ try{ musicStart(); }catch(e){} },1500); cine=null; wiping=false; document.body.classList.remove('cine'); cam.yaw=cam.yawT=Math.PI/4; cam.pitch=cam.pitchT=.57; centerCam(); real.prolog=1; save(); hud(); el.classList.add('out'); setTimeout(()=>el.remove(),600); done&&done(); };
+ const restore=()=>{ cineOr=false; if(restored) return; restored=true; if(state===real){ el.classList.remove('grey'); return; } state=real; setSize(); rebuildOcc(); cineWorldReset(); buildCrew(); calcRating(); state.tv=(state.tv||0)+1; modalQ.length=0; closeModal(); el.classList.remove('grey'); };
+ let ended=false; const end=()=>{ if(ended) return; ended=true; cineOr=false; cineMusicStop(); restore(); setTimeout(()=>{ try{ musicStart(); }catch(e){} },1500); cine=null; wiping=false; document.body.classList.remove('cine'); cam.yaw=cam.yawT=Math.PI/4; cam.pitch=cam.pitchT=.57; centerCam(); real.prolog=1; save(); hud(); el.classList.add('out'); setTimeout(()=>el.remove(),600); done&&done(); };
  const go=()=>{ i++; if(i>=SC.length) return end(); const s=SC[i]; if(s.restore) restore(); if(musOn){ cineMusicMood(s.mus); cineMusicStart(); }
   cine={s,t:0,keys:s.cam?s.cam():null,speed:s.speed||1,go,nums:null,t0:performance.now()};
-  if(s.decline){ state.open=false; }
+  if(s.decline){ state.open=false; cineOr=false; }
   el.classList.toggle('dim',!!s.dim); el.classList.toggle('grey',!!s.grey&&!restored); el.classList.toggle('dying',!!s.decline); el.classList.toggle('stamp',!!s.stamp); el.classList.toggle('ciStar',!!s.star);
   const c=el.querySelector('.ciCard'); c.className='ciCard'+(s.card?' on':'')+(s.big?' big':'')+(s.stamp?' side':''); c.innerHTML=s.card?s.card():''; cine.nums=[...c.querySelectorAll('[data-cnt]')];
   el.querySelector('.inBars').innerHTML=SC.map((_,k)=>`<i class="${k<i?'done':k===i?'on':''}" style="--t:${s.d}s"></i>`).join('');
   el.querySelector('.inCap small').textContent=s.y; const p=el.querySelector('.inCap p'); p.textContent=s.t; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
   el.querySelector('#prNext').textContent=s.last?'J’accepte le défi':'Suite ›'; el.querySelector('#prSkip').style.display=s.last?'none':''; };
  el.addEventListener('click',e=>{ if(e.target.closest('#prSkip')) return end(); if(e.target.closest('#prNext')){ audioInit(); sfx('pop'); go(); } });
- setTimeout(()=>{ if(ended) return; try{ cineGolden(); }catch(err){ console.warn(err); state=real; restored=true; setSize(); rebuildOcc(); cineWorldReset(); buildCrew(); } el.classList.remove('load'); go(); },60);
+ setTimeout(()=>{ if(ended) return; try{ cineGolden(); }catch(err){ console.warn(err); state=real; restored=true; setSize(); rebuildOcc(); cineWorldReset(); buildCrew(); } go();
+  // v0.99.42 : la scène se construit derrière la carte « Il y a vingt ans… ». Avant, la carte se levait tout de suite : on voyait
+  // les premières images se bâtir (87 meubles, 47 personnages, une soixantaine de programmes pour la puce graphique), d'où les
+  // saccades du tout début. La carte ne se lève qu'une fois les images redevenues régulières, et le premier plan repart de zéro.
+  let n=0, bons=0, der=0, t=performance.now(); const t1=t;
+  const montre=()=>{ if(ended) return; el.classList.remove('load'); if(cine){ cine.t=0; cine.last=0; } const br=el.querySelector('.inBars'); if(br) br.innerHTML=br.innerHTML; };
+  const att=()=>{ if(ended) return; const now=performance.now(), d=now-t; t=now; n++;
+   bons=d<90?bons+1:0; const calme=n>=7&&d<der*1.4; der=d;      // sur un appareil lent, les images ne passent jamais sous 90 ms : on attend qu'elles soient régulières
+   if((n>=4&&bons>=3)||calme||now-t1>5000) montre(); else requestAnimationFrame(att); };
+  requestAnimationFrame(att); },60);
 }
 function cineTick(){
  const C=cine; if(!C) return; const now=performance.now(), dt=Math.min(.1,(now-(C.last||now))/1000); C.last=now; C.t+=dt; const s=C.s, k=Math.min(1,C.t/s.d), e=cineEase(k);
  if(modalQ.length||ui.panel){ modalQ.length=0; closeModal(); }
+ if(cineOr&&!s.decline&&!s.grey){ try{ cinePace(dt*(C.speed||1)); }catch(e){} }
  if(C.keys){ const [A,B]=C.keys, L=j=>A[j]+(B[j]-A[j])*e; cam.tx=L(0); cam.tz=L(1); cam.dist=L(2); cam.yaw=cam.yawT=L(3); cam.pitch=cam.pitchT=L(4); updCam(); }
  if(s.decline){ CM.tg.en=.6-.4*k; CM.tg.bpm=92-26*k; try{ cineDecay(C,k); }catch(e){} const d=dayOf(); d.t=Math.min(DAY_LEN*.985,DAY_LEN*((12.3+(22.6-12.3)*e)-8)/15); C.lv=(C.lv||0)+dt; if(k>.12&&C.lv>.35){ C.lv=0; const stay=custs.filter(c=>c.st!=='leave'&&c.st!=='gone'), n=Math.max(1,Math.ceil(stay.length*.12)); for(let j=0;j<n&&stay.length;j++){ const c=stay.splice(Math.floor(Math.random()*stay.length),1)[0]; try{ c.mood='sad'; leave(c); }catch(e){} } } }
  const el=document.getElementById('prolog'); if(!el) return;

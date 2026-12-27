@@ -3,7 +3,7 @@
 # Rien du bistrot d'autrefois ne doit rester dans la vraie partie : avant la v0.99.27, ses commandes de boissons restaient,
 # et le serveur les portait une à une à des tables vides, en allers-retours sans fin.
 # Les machines de test ont peu de cœurs : le jeu y choisit le mode léger (prologue en images). On force donc la 3D.
-import asyncio, os
+import asyncio, json, os
 from playwright.async_api import async_playwright
 from commun import SORTIE, DATE_CALME, Resultats, navigateur, jeu_debug, charger, D as DD, UNE_FOIS
 
@@ -27,6 +27,13 @@ async def main():
         R.ok('le prologue en 3D est lancé', await D("typeof cine!=='undefined'&&!!cine"))
         await pg.wait_for_timeout(1500)
         R.ok('le grand bistrot d’autrefois sert ses clients (et leurs boissons)', (await D("custs.length")) > 10, await D("custs.length+' clients, '+drinkOrders.length+' boissons'"))
+        # v0.99.42 : une cuisine à la taille de la brigade. Avec un seul plan de travail, trois cuisiniers sur quatre attendaient leur tour,
+        # plantés au milieu. On suit la brigade pendant trente secondes de service (en accéléré) : chacun doit avoir de quoi faire.
+        k = json.loads(await D("""JSON.stringify((()=>{ const ch=crew.filter(a=>a.s.role==='chef'), J={}; let n=0, occ=0, assis=0;
+          for(let i=0;i<300;i++){ update(.1); cinePace(.1); rating=5; if(i%5===0){ n++; assis+=custs.filter(c=>c.sitting).length; for(const a of ch){ const e=a.job?a.job.s:'libre'; J[e]=(J[e]||0)+1; if(a.job&&a.job.s!=='next') occ++; } } }
+          for(const e in J) J[e]=Math.round(100*J[e]/(n*ch.length));
+          return {cuisiniers:ch.length,plans:state.furn.filter(f=>kindOf(f)==='prep').length,feux:state.furn.filter(f=>['stove','oven'].includes(kindOf(f))).length,occupes:Math.round(100*occ/(n*ch.length)),attendentUnPoste:J.next||0,assis:Math.round(assis/n),etats:J}; })())"""))
+        R.ok('la brigade du prologue a une cuisine à sa taille : quatre cuisiniers, au moins trois plans de travail, occupés plus de 80 % du temps', k['cuisiniers'] == 4 and k['plans'] >= 3 and k['feux'] >= 6 and k['occupes'] >= 80 and k['attendentUnPoste'] <= 15 and k['assis'] >= 5, k)      # (mesuré : occupés 92 à 99 %, 1 à 2 % à attendre un poste, 8 à 15 clients assis)
         # le prologue, page après page
         for _ in range(20):
             if not await pg.evaluate("!!document.querySelector('#prNext')"):

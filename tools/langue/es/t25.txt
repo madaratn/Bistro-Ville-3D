@@ -1,0 +1,4 @@
+4292|De camino a
+4293|De vuelta a
+4294|Semana: quedan # h
+4295|Semana: queda menos de una hora
