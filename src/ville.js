@@ -93,7 +93,11 @@ function mpVisit(id){ const p=MP.byId.get(id); if(!p||mode!=='play'||visit.on||M
  // v0.99.42 : une carte de voyage couvre l'écran pendant le trajet (avant, on voyait le bistrot se construire sous ses yeux)
  vzCarte('En route vers',p.n,'Niveau '+p.lv);
  if(p.npc||p.me) return vzApres(()=>go(null));
- vzDonnees(id).then(x=>vzApres(()=>go(mpSnapRead(x)))).catch(()=>vzApres(()=>go(null))); }
+ // Un vrai joueur : son aménagement vient du réseau. v0.99.43 : s'il ne répond pas en sept secondes, on n'attend plus (la carte de
+ // voyage couvre tout l'écran : elle ne doit jamais rester là pour de bon) et on part avec un aménagement type, comme en cas d'erreur.
+ let parti=false; const part=sn=>{ if(parti) return; parti=true; vzApres(()=>go(sn)); };
+ setTimeout(()=>{ if(!parti){ VZ.cache.delete(id); part(null); } },7000);
+ vzDonnees(id).then(x=>part(mpSnapRead(x))).catch(()=>part(null)); }
 function mpVisExit(){ const B=showBak; if(!B||!MP.vis||VZ.carte) return;
  // v0.99.42 : même carte au retour, le temps de reconstruire sa propre salle et de retrouver son service là où on l'avait laissé
  vzCarte('Retour à',B.name,'');

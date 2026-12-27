@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.42
+# Chez Odette — prototype v0.99.43
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,6 +24,10 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.43 : la carte de voyage n’attend jamais le réseau plus de sept secondes
+Trouvé en relisant la v0.99.42, une heure après sa mise en ligne. La carte de voyage couvre tout l’écran pendant qu’on attend l’aménagement d’un vrai joueur. Si le réseau ne répondait jamais (ni réponse, ni erreur), elle serait restée là, écran bloqué. Elle n’attend plus que sept secondes : passé ce délai, on part avec un aménagement type, comme en cas d’erreur du réseau. Les voisins du jeu et le serveur à héberger (qui a déjà son propre délai de neuf secondes) n’étaient pas concernés.
+- **Tests** : `tests/t_voisins.py` visite un joueur dont l’aménagement n’arrive jamais (la carte se lève quand même, la visite a lieu, on rentre chez soi). Sur GitHub, deux de ses comparaisons « avant / après » échouaient à tort sur une machine lente (un personnage qui finissait de se tourner à l’écran) : corrigé dans le test.
+
 ### v0.99.42 : des bistrots voisins vivants, qui arrivent déjà construits ; un prologue sans saccades, avec une cuisine à la taille de sa brigade
 Retours d’un joueur : « les bistrots voisins sont vides, ils n’ont pas de personnel, c’est pas vivant », « quand on rentre dans un nouveau resto, on voit qu’il est en train de charger », « la vidéo du début lague un peu », « on a beaucoup de chefs, mais la cuisine est trop petite : ils sont presque là à rien faire ».
 
@@ -46,7 +50,7 @@ Retours d’un joueur : « les bistrots voisins sont vides, ils n’ont pas de p
 - **Plus de saccades au début.** La préparation de la scène coûtait 6,6 s de calcul sur un processeur ralenti quatre fois ; elle en coûte 1,9 (deux fois moins de pas de simulation, la rue mise de côté pendant la mise en route). Surtout, la carte « Il y a vingt ans… » reste maintenant affichée jusqu’à ce que la scène soit construite et les images régulières : la première image longue (la construction du grand bistrot) ne se voit plus, et le premier plan repart de zéro.
 
 **Tests**
-- Nouveau : `tests/t_voisins.py` (43 vérifications, une minute et demie ici). Il photographie la partie avant la visite et la compare après : l’état sauvegardé, le monde en cours, chaque client et chaque équipier champ par champ, la terrasse, les passants, l’événement en cours, et toutes les autres variables globales du jeu (plus de 600). Il vérifie aussi la carte de voyage, la vie de la salle et de la rue, qu’un service va au bout chez le voisin, que rien n’est écrit dans la sauvegarde, qu’une fenêtre en attente ne s’ouvre qu’au retour, la visite d’un vrai joueur dans une salle plus grande (une seule demande au réseau), que le service reprend chez soi, puis refait la visite **dans le jeu publié** (code compressé, en anglais), en passant par l’écran comme un joueur.
+- Nouveau : `tests/t_voisins.py` (45 vérifications depuis la v0.99.43, une minute et demie ici). Il photographie la partie avant la visite et la compare après : l’état sauvegardé, le monde en cours, chaque client et chaque équipier champ par champ, la terrasse, les passants, l’événement en cours, et toutes les autres variables globales du jeu (plus de 600). Il vérifie aussi la carte de voyage, la vie de la salle et de la rue, qu’un service va au bout chez le voisin, que rien n’est écrit dans la sauvegarde, qu’une fenêtre en attente ne s’ouvre qu’au retour, la visite d’un vrai joueur dans une salle plus grande (une seule demande au réseau), que le service reprend chez soi, puis refait la visite **dans le jeu publié** (code compressé, en anglais), en passant par l’écran comme un joueur.
 - `tests/t_prologue.py` suit la brigade du prologue pendant trente secondes de service : quatre cuisiniers, au moins trois plans de travail, occupés plus de 80 % du temps (mesuré : 92 à 99 %).
 - `tests/t_visite.py`, `tests/t_retour.py` et `tools/mp_test.py` suivent la carte de voyage ; le test multijoueur vérifie que le bistrot d’un autre joueur vit pendant la visite, et celui du bouton retour qu’il ramène chez soi.
 

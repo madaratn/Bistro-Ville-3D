@@ -325,6 +325,21 @@ async def visite():
         m4 = json.loads(await D(MONDE)); e4 = await D(ETAT); d4 = json.loads(await D(DEHORS)); d4b = dict(d4); d4b.pop('fx')
         R.ok('troisième retour (d’une salle d’une autre taille) : service, état, terrasse et rue intacts, ma salle a retrouvé sa taille', t is not None and m2 == m4 and e2 == e4 and d2b == d4b and await D("S") == t0 and await D("cityKey===S"),
              [k for k in m2 if m2[k] != m4[k]][:4] + [(k, str(d2b[k])[:100], str(d4b[k])[:100]) for k in d2b if d2b[k] != d4b[k]][:2])
+
+        # ---- un joueur dont l'aménagement n'arrive jamais (le réseau ne répond ni oui ni non) : la carte de voyage ne reste pas pour de bon ----
+        await D("""(()=>{ const p={id:'u_muet',n:'Chez Muet',b:'Sam',lv:6,d:1,sl:9,p:10,st:40,ft:[0,0],t:Date.now()}; MP.all.push(p); MP.byId.set(p.id,p);
+          const g0=NET.drv.get.bind(NET.drv); NET.drv.get=function(cle){ if(cle==='bistros/u_muet') return new Promise(()=>{}); return g0(cle); }; return 1; })()""")
+        await D("mpVisit('u_muet')")
+        await pg.wait_for_timeout(3000)
+        attend = await D("!!VZ.carte&&!MP.vis&&mode==='play'")
+        t = await attendre(pg, D, "!!MP.vis&&!VZ.carte", 30000)
+        v = json.loads(await D(VISITE))
+        R.ok('un joueur dont l’aménagement n’arrive jamais : la carte attend sept secondes, pas plus, puis la visite a lieu (aménagement type)', attend and t is not None and v['mode'] == 'show' and v['nom'] == 'Chez Muet' and v['barre'], (attend, t, v['mode'], v['nom']))
+        await D("mpVisExit()")
+        t = await attendre(pg, D, "!VZ.on&&!VZ.carte&&mode==='play'&&!MP.vis", 20000)
+        await D("(()=>{ modalQ.length=0; closeModal(); return 1; })()"); await pg.wait_for_timeout(400)
+        m5 = json.loads(await D(MONDE)); e5 = await D(ETAT)
+        R.ok('… et on rentre chez soi comme d’habitude : service et état intacts', t is not None and m2 == m5 and e2 == e5, [k for k in m2 if m2[k] != m5[k]][:4])
         await b.close()
 
 asyncio.run(main())
