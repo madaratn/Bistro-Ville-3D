@@ -126,6 +126,10 @@ function staffTarget(a){
  if(j.o){ if(j.s==='pick') return F(j.o.at); if(j.s==='serve') return C(j.o.c); if(j.s==='bring') return F(j.ctr); return F(j.st); }
  return null;
 }
+// Où se trouve le dessus de l'assise (v0.99.48, retour d'un joueur : « les personnages sont dans la chaise, pas sur la chaise, pareil pour
+// le banc »). Avant, tout le monde s'asseyait à la même hauteur, cuisses noyées dans le siège et pieds dessous.
+const SEAT_TOP={bistro:.234,thonet:.225,deck:.226,wicker:.245,diner:.24,stool:.232,zen:.23,ladder:.225,log:.224,tolix:.223,royal:.235,fold:.226};
+function seatTop(a){ if(a.wspot) return .258; const F=a.seat&&typeof a.seat==='object'&&FURN[a.seat.t]; if(F) return F.cs?SEAT_TOP[F.cs]||.23:F.big?.235:.24; return a.party?.34:a.venue?.3:.235; }
 function animCharC(a,o,dt,T){
  const id=a.id||(a.s?a.s.id:3), job=a.job;
  if(a.seq||a.seatGeo) o.sitK=a.sitK||0; else o.sitK+=((a.sitting?1:0)-o.sitK)*Math.min(1,dt*4.5); const k=o.sitK;
@@ -152,13 +156,14 @@ function animCharC(a,o,dt,T){
  if(!a.moving&&a.rotT!==undefined) a.rot=lerpAng(a.rot,a.rotT,dt*5);
  o.mv+=(((o.spd||0)>.1&&k<.3?1:0)-o.mv)*Math.min(1,dt*8);
  const sw=Math.sin(o.wph||0), mv=o.mv, sp=clamp((o.spd||0)/1.1,.45,1.2);
- let y=(.235-.15*o.sc)*k+Math.abs(Math.cos(o.wph||0))*.022*mv;
+ const kd=o.S&&o.S.kid;
+ let y=(o.hd?seatTop(a)-(kd?.092:.094)*o.sc-(a.belPiano?.054:0):.235-.15*o.sc)*k+Math.abs(Math.cos(o.wph||0))*.022*mv;
  if(a.hop>0){ a.hop-=dt; y+=Math.sin((1-a.hop/.5)*Math.PI)*.07; }
  if(a.scoot>.01) y+=a.scoot*.02;
  if(a.yOff) y+=a.yOff;
  o.root.position.set(px+o.sx,y,pz+o.sz); o.root.rotation.y=(o.sqK||0)>.01?lerpAng(o.ry,o.sqR??o.ry,o.sqK*.9):o.ry;   // de profil le long de l'obstacle
  { const e=Math.max(0,Math.min(1,((o.sqK||0)-.55)/.45)); o.root.scale.z=o.root.scale.x*(1-.3*e); }                  // … et il se fait mince
- if(o.hd&&k>.01&&!a.seatGeo){ o.root.position.x+=Math.sin(o.ry)*.05*k; o.root.position.z+=Math.cos(o.ry)*.05*k; }      // assis : le dos ne traverse pas le dossier
+ if(o.hd&&k>.01){ const av=(kd?.095:.048)+(a.wspot?.035:0); o.root.position.x+=Math.sin(o.ry)*av*k; o.root.position.z+=Math.cos(o.ry)*av*k; }      // assis : le dos ne traverse pas le dossier, et les genoux dépassent du siège
  // ----- pose cible -----
  const seated=k>.5&&a.sitting, talking=a.talk&&a.sitting, laughing=a.grp&&a.grp.laugh>0&&a.sitting, still=!a.moving&&k<.3;
  let aL=.05,aR=.05,zL=.12,zR=.12,lean=(a.lean||0),pit=0,gz, eating=false;

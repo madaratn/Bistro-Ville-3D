@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.47
+# Chez Odette — prototype v0.99.48
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.48 : assis sur la chaise, et les cheveux sous le chapeau
+Retour d’un joueur, capture à l’appui : « les cheveux dépassent dans les chapeaux ; les personnages sont dans la chaise, pas sur la chaise, pareil pour le banc ».
+- **Assis pour de bon** : chaque siège a sa hauteur (`seatTop` dans `src/chars_cozy.js` : toutes les chaises, le banc, la terrasse, le Belmont). Les cuisses reposent dessus, s’allongent jusqu’au bord, et les mollets pendent devant. Avant, une seule hauteur pour tous : cuisses noyées dans l’assise, pieds dessous.
+- **Chapeaux** : le bonnet de Noël fait maintenant partie du personnage. Sous un chapeau, les cheveux s’aplatissent, les boucles ne garnissent que le tour de tête, chignon et queue de cheval descendent sur la nuque. Toque, casquette, béret et casquette de capitaine compris.
+
+- L’étiquette « À récupérer » de l’objectif, en blanc sur vert clair, passe sur un vert plus foncé (contraste 5,8 au lieu de 3,3).
+
+**Tests** : `tests/t_assise.py` (chaque chaise du catalogue et le banc, chaque coiffure sous chaque chapeau).
 
 ### v0.99.47 : l’équipe évolue (niveaux, compétences) et l’histoire sert enfin à quelque chose
 Retour d’un joueur : « l’histoire ne donne pas beaucoup d’avantages… une grille d’expérience pour les chefs, les serveurs, tout le staff ; quand ils gagnent un niveau, une compétence qui aide dans le service ».

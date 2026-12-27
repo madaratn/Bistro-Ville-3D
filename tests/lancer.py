@@ -40,6 +40,7 @@ TESTS = [
     ('voisins vivants', [PY, 't_voisins.py'], False, 25 * 60),      # trois visites chez des voisins animés, la partie du joueur comparée avant et après, puis la visite dans le jeu publié : une minute et demie ici, bien plus sur GitHub
     ('boutons en haut des fenêtres', [PY, 't_ergo.py'], False),      # l'action d'abord : histoire, missions, bilan, jardin trié (deux tailles d'écran)
     ('évolution de l’équipe', [PY, 't_evolution.py'], False),      # niveaux, grille de compétences, leçons d'Odette, effets en service
+    ('assis et chapeaux', [PY, 't_assise.py'], False),      # assis sur le siège (pas dedans), cheveux sous le chapeau
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

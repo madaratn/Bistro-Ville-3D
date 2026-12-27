@@ -164,9 +164,9 @@ const HDP={
    const br=hgTube([[-.03,.156,.192],[0,.162,.198],[.03,.156,.192]],tb*.9,5), tp=s=>hgTube([[s*.118,.156,.176],[s*.165,.152,.11],[s*.196,.146,.03]],tb*.8,5,{up:[0,1,0]}); return hgJoin(mk(-1),mk(1),br,tp(-1),tp(1)); }),
  // ---------- cheveux ----------
  hairCap:k=>hdT('hc'+k,()=>{ const D={short:[.5,.3,.02,-.4,1.055],buzz:[.56,.36,.1,-.34,1.03],slick:[.6,.42,.06,-.42,1.045],fem:[.44,.2,-.12,-.52,1.065],bob:[.34,.08,-.62,-.66,1.085],long:[.36,.1,-.56,-.7,1.08],curly:[.46,.24,-.02,-.44,1.06],under:[.3,.1,-.1,-.46,1.03]}[k], hl=hdHL(D[0],D[1],D[2],D[3]);
-   const g=hgCap(28,9,hl,(a,t)=>D[4]+(k==='bob'||k==='long'?.035*t*t+.03*Math.max(0,Math.cos(a))*t*t*t:0)+.012*Math.sin(t*Math.PI)*(1+.15*Math.cos(a*5+1)),{rim:.9}); g.xf=(x,y,z,nx,ny)=>sst(.18,.34,y)*.55+(ny>.5?.25:0); return g; }),
+   const g=hgCap(28,9,hl,(a,t)=>(k==='under'?.965+.09*(1-sst(.64,.84,Math.cos(Math.acos(clamp(hl(a),-1,1))*t))):D[4])+(k==='bob'||k==='long'?.035*t*t+.03*Math.max(0,Math.cos(a))*t*t*t:0)+.012*Math.sin(t*Math.PI)*(1+.15*Math.cos(a*5+1)),{rim:.9}); g.xf=(x,y,z,nx,ny)=>sst(.18,.34,y)*.55+(ny>.5?.25:0); return g; }),
  hairBand:()=>hdT('hband',()=>{ const P=[],I=[], seg=hgSeg(24), rows=4, n=seg+1;      // couronne de cheveux (crâne dégarni)
-   for(let k=0;k<=rows+2;k++) for(let i=0;i<=seg;i++){ const a=1.05+(Math.PI*2-2.1)*i/seg, kk=clamp(k-1,0,rows), y=.3-.66*kk/rows, ed=Math.min(1,Math.min(i,seg-i)/2.5), m=(k===0||k===rows+2)?.985:1.026+.04*Math.sin((.15+.85*kk/rows)*Math.PI*.9)*ed, p=hdSk(a,y,m); P.push(p[0],p[1],p[2]); }
+   for(let k=0;k<=rows+2;k++) for(let i=0;i<=seg;i++){ const a=1.05+(Math.PI*2-2.1)*i/seg, kk=clamp(k-1,0,rows), y=.3-.66*kk/rows, ed=Math.min(1,Math.min(i,seg-i)/2.5), m=(k===0||k===rows+2)?.985:1.05+.03*Math.sin((.15+.85*kk/rows)*Math.PI*.9)*ed, p=hdSk(a,y,m); P.push(p[0],p[1],p[2]); }
    for(let k=0;k<rows+2;k++) for(let i=0;i<seg;i++){ const a=k*n+i,b=a+1,c=a+n,d=c+1; I.push(a,c,b,b,c,d); } return {P,I,xf:(x,y,z)=>sst(.12,.24,y)*.4}; }),
  fringe:k=>hdT('fr'+k,()=>{ const L=[], A=k==='side'?[[-.5,.56,.07,.05,-.5],[-.16,.6,.085,.05,-.42],[.2,.66,.07,.042,-.3]]:k==='bangs'?[[-.56,.5,.07,.058,.1],[-.28,.5,.075,.064,.05],[0,.5,.078,.066,0],[.28,.5,.075,.064,-.05],[.56,.5,.07,.058,-.1]]:[[-.36,.62,.06,.04,.25],[0,.66,.07,.042,0],[.36,.62,.06,.04,-.25]];
    for(const [a,y,rx,ry,rz] of A){ const p=hdSk(a,y,1.035); L.push(hgMove(hgRot(hgEll(10,7,0,0,0,rx,ry,.024),-.42,a,rz),p[0],p[1],p[2])); } const g=hgJoin(...L); g.xf=(x,y,z)=>sst(.2,.3,y)*.4; return g; }),
@@ -176,17 +176,19 @@ const HDP={
  tuft:()=>hdT('tuft',()=>hgTube([[0,.31,.03],[.012,.35,.05],[.03,.365,.085]],t=>[.03*(1-t*.7),.022*(1-t*.6)],7,{up:[1,0,0]})),
  pony:()=>hdT('pony',()=>{ const g=hgTube(hgArc(8,t=>[0,.3-t*.02-t*t*.2,-.16-Math.sin(t*Math.PI*.8)*.085]),t=>[.03+.022*Math.sin(Math.min(1,t*1.7)*Math.PI)*(1-t*.3),.028+.016*Math.sin(Math.min(1,t*1.7)*Math.PI)],9,{up:[1,0,0]}); g.wf=(x,y,z)=>[0,1,sst(.2,.3,y)]; return g; }),
  pigtail:()=>hdT('pigt',()=>{ const g=hgTube(hgArc(6,t=>[.205+Math.sin(t*2)*.035,.21-t*.14,-.03-t*.01]),t=>{ const r=Math.sin((.35+t*(1-t)*2.6)*Math.PI*.5); return [.034*r,.03*r]; },8,{up:[0,0,1]}); g.wf=(x,y,z)=>[0,1,sst(.1,.2,y)]; return g; }),
- curls:k=>hdT('curls'+k,()=>{ const L=[], r=seeded(7), N=k?44:38, hl=hdHL(k?.3:.4,.1,-.2,-.5); for(let i=0;i<N;i++){ const y=1-(i+.5)/N*1.4, a=i*2.39996; if(y<hl(a)+.03) continue; const p=hdSk(a,Math.max(-.6,y),k?1.11:1.065), s=(k?.062:.046)*(.85+r()*.35); L.push(hgEll(9,7,p[0],p[1],p[2],s,s*.92,s)); } return hgJoin(...L); }),
+ curls:k=>hdT('curls'+k,()=>{ const L=[], r=seeded(7), hat=k>1; k&=1; const N=hat?(k?62:70):k?44:38, hl=hdHL(k?.3:.4,.1,-.2,-.5); for(let i=0;i<N;i++){ const y=1-(i+.5)/N*1.4, a=i*2.39996; if(y<hl(a)+.03||hat&&y>.12) continue; const p=hdSk(a,Math.max(-.6,y),k?1.09:1.05), s=(k?(hat?.05:.062):hat?.04:.046)*(.85+r()*.35); L.push(hgEll(9,7,p[0],p[1],p[2],s,s*.92,s)); } return hgJoin(...L); }),
  // ---------- chapeaux ----------
- toque:k=>hdT('toque'+k,()=>{ const H=k?.3:.2, band=hgLoft(hgY([[.262,.15,.146],[.35,.156,.152]]),24,{flip:1}), top=hgLoft(hgY(hgArc(8,t=>{ const y=.345+t*H; return [y,.158+.05*Math.sin(Math.min(1,t*1.15)*Math.PI*.78)-t*t*.03]; })),24,{flip:1,capB:.012,mod:(a,i)=>1+.035*Math.cos(a*9)*Math.sin(i/8*Math.PI)}); return hgJoin(band,top); }),
- bcap:()=>hdT('bcap',()=>hgJoin(hgLoft(hgY([[.258,.15,.146],[.305,.155,.151]]),22,{flip:1}),hgLoft(hgY([[.3,.158],[.335,.178],[.37,.16],[.385,.095]]),22,{flip:1,capB:.006}))),
- cap:()=>hdT('cap',()=>hgJoin(hgCap(24,7,hdHL(.38,.3,.24,.2),()=>1.075,{rim:.94}),hgSph(14,6,(x,y,z)=>[x*.125,.222+y*.01-Math.max(0,z)*.03,.2+z*.1]),hgEll(7,5,0,.342,0,.018,.01,.018))),
+ toque:k=>hdT('toque'+k,()=>{ const H=k?.3:.2, band=hgLoft(hgY([[.262,.16,.156],[.35,.16,.156]]),24,{flip:1}), top=hgLoft(hgY(hgArc(8,t=>{ const y=.345+t*H; return [y,.158+.05*Math.sin(Math.min(1,t*1.15)*Math.PI*.78)-t*t*.03]; })),24,{flip:1,capB:.012,mod:(a,i)=>1+.035*Math.cos(a*9)*Math.sin(i/8*Math.PI)}); return hgJoin(band,top); }),
+ bcap:()=>hdT('bcap',()=>hgJoin(hgLoft(hgY([[.258,.161,.157],[.305,.16,.156]]),22,{flip:1}),hgLoft(hgY([[.3,.158],[.335,.178],[.37,.16],[.385,.095]]),22,{flip:1,capB:.006}))),
+ santa:()=>hdT('santa',()=>{ const L=hgLoft(hgArc(9,t=>{ const r=.176*(1-t*.9)+.012*Math.sin(t*Math.PI); return [0,.25+t*.29-t*t*.02,-.012-.135*t*t,r,r*.98]; }),20,{flip:1,capB:.01}); return L; }),      // bonnet de Noël : il épouse le crâne, la pointe part en arrière
+ santaW:()=>hdT('santaW',()=>hgJoin(hgMove(hgRot(hgTorus(.166,.163,.036,24,8,{ry:.04}),-.1,0,0),0,.245,-.002),hgSph(12,9,(x,y,z)=>[x*.05,.53+y*.05,-.15+z*.05]))),
+ cap:()=>hdT('cap',()=>hgJoin(hgCap(24,7,hdHL(.38,.3,.24,.2),()=>1.125,{rim:.93}),hgSph(14,6,(x,y,z)=>[x*.125,.222+y*.01-Math.max(0,z)*.03,.2+z*.1]),hgEll(7,5,0,.351,0,.018,.01,.018))),
  beret:()=>hdT('beret',()=>hgMove(hgJoin(hgRot(hgSph(18,9,(x,y,z)=>[x*.2,y*.06,z*.19]),0,0,-.16),hgEll(6,5,0,.07,0,.01,.02,.01)),.02,.312,-.01)),
  straw:()=>hdT('straw',()=>hgJoin(hgLoft(hgY([[.262,.33],[.27,.33],[.285,.17],[.38,.15],[.395,.12]]),26,{flip:1,capB:.008}),hgLoft(hgY([[.262,.33],[.255,.3],[.262,.15]]),26,{}))),
  strawBand:()=>hdT('strawB',()=>hgLoft(hgY([[.288,.172],[.318,.164]]),24,{flip:1})),
- captain:()=>hdT('capt',()=>hgLoft(hgY([[.262,.152,.148],[.30,.156,.152],[.318,.18,.175],[.35,.186,.18],[.366,.13,.126]]),24,{flip:1,capB:.008})),
+ captain:()=>hdT('capt',()=>hgLoft(hgY([[.262,.161,.157],[.30,.16,.156],[.318,.18,.175],[.35,.186,.18],[.366,.13,.126]]),24,{flip:1,capB:.008})),
  captVisor:()=>hdT('captV',()=>hgSph(14,6,(x,y,z)=>[x*.12,.266+y*.01-Math.max(0,z)*.035,.2+z*.09])),
- captBand:()=>hdT('captB',()=>hgLoft(hgY([[.264,.154,.15],[.298,.158,.154]]),24,{flip:1})),
+ captBand:()=>hdT('captB',()=>hgLoft(hgY([[.264,.1635,.1595],[.298,.1625,.1585]]),24,{flip:1})),
  badge:()=>hdT('badge',()=>hgEll(8,6,0,.3,.157,.022,.024,.008)),
  bow:()=>hdT('bowH',()=>{ const mk=s=>hgMove(hgRot(hgEll(9,7,0,0,0,.05,.036,.022),0,0,s*.35),.09+s*.046,.335,.03); return hgJoin(mk(-1),mk(1),hgEll(7,6,.09,.33,.035,.02,.022,.02)); }),
 };
@@ -311,21 +313,23 @@ function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.b
  if(S.wr) hd(T.wrinkles(),skD,K.skin); if(S.frk) hd(T.freckles(),shade(skin,-.3),K.skin);
  if(S.ear) for(const s of [-1,1]) hd(T.earring(S.ear==='#e8c46a'?1:0),S.ear,S.ear==='#fffaf0'?K.gloss:K.metal,null,{mir:s<0});
  // cheveux
- const hc=S.hairC, hl=shade(hc,.2), hat=S.hatK, brim=hat&&hat!=='bow'&&hat!=='beret', hair=(t,bm,o)=>hd(t,hc,K.hair,bm,Object.assign({c2:hl},o||{})), hr=S.hr;
+ const hc=S.hairC, hl=shade(hc,.2), hat=S.hatK, brim=hat&&hat!=='bow'&&hat!=='beret', cov=brim||hat==='beret', hair=(t,bm,o)=>hd(t,hc,K.hair,bm,Object.assign({c2:hl},o||{})), hr=S.hr;
  if(S.mous) hd(T.mous(S.mous),hc,K.hair); if(S.beard){ hd(T.beard(S.who==='y'?1:0),hc,K.hair,null,{c2:hl}); if(!S.mous) hd(T.mous('bushy'),hc,K.hair); }
  if(hr==='baldside') hair(T.hairBand()); else if(hr!=='bald'){
   const cap=brim?'under':({short:'short',tuft:'short',side:'short',buzz:'buzz',slick:'slick',bob:'bob',long:'long',bun:'fem',pony:'fem',pigtails:'fem',curly:'curly',afro:'curly'}[hr]||'short'); hair(T.hairCap(cap));
   if(hr==='tuft'&&!hat) hair(T.tuft()); if((hr==='short'||hr==='tuft')&&!brim) hair(T.fringe('up')); if((hr==='side'||hr==='bun'||hr==='pony'||hr==='slick'&&S.fem)&&!brim) hair(T.fringe('side')); if(hr==='pigtails'&&!brim) hair(T.fringe('side'));
   if(hr==='bob'&&brim){ hair(T.hairBack('bob')); hair(T.hairSide('bob')); } if(hr==='long'){ hair(T.hairBack('long'),M.H1); hair(T.hairSide('long')); }
-  if(hr==='bun') hair(T.bun()); if(hr==='pony') hair(T.pony(),M.H1); if(hr==='pigtails'){ hair(T.pigtail(),M.H1); hair(T.pigtail(),M.H2,{mir:true}); }
-  if(hr==='curly'&&!brim) hair(T.curls(0)); if(hr==='afro'&&!brim) hair(T.curls(1)); }
+  // sous un chapeau, le chignon et la queue de cheval descendent sur la nuque, et les boucles ne garnissent que le tour de tête
+  const low=(y,z)=>cov?{at:[wp.head[0],wp.head[1]+y,wp.head[2]+z]}:{};
+  if(hr==='bun') hair(T.bun(),null,low(-.2,-.115)); if(hr==='pony') hair(T.pony(),M.H1,low(-.135,.0)); if(hr==='pigtails'){ hair(T.pigtail(),M.H1); hair(T.pigtail(),M.H2,{mir:true}); }
+  if(hr==='curly'||hr==='afro') hair(T.curls((hr==='afro'?1:0)+(cov?2:0))); }
  // lunettes
  if(S.glasses) hd(T.glasses(S.glasses),S.gcol,S.gcol==='#c9a13a'?K.metal:K.hair);
  // couvre-chef
  const ac=S.hatC||S.accent;
  if(hat==='toque') hd(T.toque(S.who==='b'||S.accent==='#d4a53a'?1:0),'#ffffff'); else if(hat==='bcap') hd(T.bcap(),'#fbf8f2'); else if(hat==='cap') hd(T.cap(),ac); else if(hat==='beret') hd(T.beret(),ac);
  else if(hat==='straw'){ hd(T.straw(),'#e8c98a'); hd(T.strawBand(),S.accent==='#e8d49a'?'#c8553d':S.accent); } else if(hat==='captain'){ hd(T.captain(),'#f6f4ee'); hd(T.captVisor(),'#1b2230',K.hair); hd(T.captBand(),'#27496b'); hd(T.badge(),'#d9b24a',K.metal); }
- else if(hat==='bow') hd(T.bow(),ac);
+ else if(hat==='bow') hd(T.bow(),ac); else if(hat==='santa'){ hd(T.santa(),'#d42a2a'); hd(T.santaW(),'#ffffff'); }
  return it; }
 
 // ---------- création ----------
@@ -349,6 +353,8 @@ function hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe){ const B=o.B, P=o.P, cw=Math.cos(o
  const lg=-1.45*k, tap=a.sitting&&a.st==='wait'&&a.pat<35?Math.max(0,Math.sin(T*11))*.3:0;
  const hR=lg+sw*.72*mv*sp, hL=lg-sw*.72*mv*sp, kR=1.45*k+mv*(.1+Math.max(0,-cw)*sp)-tap, kL=1.45*k+mv*(.1+Math.max(0,cw)*sp);
  B.legR.rotation.x=hR; B.shinR.rotation.x=kR; B.footR.rotation.x=-(hR+kR)+.22*k; B.legL.rotation.x=hL; B.shinL.rotation.x=kL; B.footL.rotation.x=-(hL+kL)+.22*k;
+ // assis : la cuisse s'allonge jusqu'au bord du siège et le mollet pend devant (debout, k=0 : rien ne change)
+ { const th=-.068*(1+.95*k), sh=1+.75*k; B.shinR.position.y=B.shinL.position.y=th; B.shinR.scale.y=B.shinL.scale.y=sh; B.footR.scale.y=B.footL.scale.y=1/sh; }
  // buste : le bassin et les épaules tournent en sens contraire quand on marche
  B.body.rotation.set(P.lean*.55,-sw*.07*mv,sw*.05*mv); B.chest.rotation.set(P.lean*.45,sw*.17*mv,-sw*.03*mv); const br=breathe-1; B.chest.scale.set(1+br*1.3,1+br*.7,1+br*1.8); }
 function hdFace(a,o,dt,T,F){ const B=o.B, id=a.id||(a.s?a.s.id:3), hid=.001, blink=o.blinkT<.13, sq=F.happy&&!F.eating;

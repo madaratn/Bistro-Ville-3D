@@ -150,7 +150,11 @@ function noelHatGeo(){ if(nlHatGeo) return nlHatGeo; const col=(g,c)=>{ g=g.toNo
  const brim=new THREE.TorusGeometry(.17,.045,7,18); brim.rotateX(Math.PI/2-.12); brim.translate(0,.27,0);
  const pom=new THREE.SphereGeometry(.05,9,7); pom.translate(0,.53,-.1);
  nlHatGeo=mergeGeometries([col(cone,'#d42a2a'),col(brim,'#ffffff'),col(pom,'#ffffff')],false); nlHatMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide}); return nlHatGeo; }
-function noelHat(a,o){ if(!NOEL_ON||!o||!a||(a.s&&a.s.role==='story')) return; const h=(o.B&&o.B.head)||o.head; if(!h) return; let S=o.S; if(!S){ try{ S=charSpec(a); }catch(e){ S={}; } }
+function noelWears(a,S){ if(!NOEL_ON||!a||(a.s&&a.s.role==='story')||S.hatK||S.hat||S.who) return false; const id=a.id||(a.s?a.s.id*7:0); return !!a.s||((id*7919)%100)<(a.kidF?55:35); }
+// v0.99.48 : le bonnet fait partie du personnage (comme les autres chapeaux), et la coiffure s'arrange dessous. Posé après coup, il
+// laissait passer les boucles, les chignons et les mèches.
+if(typeof hdSpec==='function'){ const f=hdSpec; hdSpec=function(a){ const S=f(a); if(noelWears(a,S)) S.hatK='santa'; return S; }; }
+function noelHat(a,o){ if(o&&o.hd) return; if(!NOEL_ON||!o||!a||(a.s&&a.s.role==='story')) return; const h=(o.B&&o.B.head)||o.head; if(!h) return; let S=o.S; if(!S){ try{ S=charSpec(a); }catch(e){ S={}; } }
  if(S.hatK||S.hat||S.who) return; try{ if(typeof hdWho==='function'&&hdWho(a)) return; }catch(e){}
  const id=a.id||(a.s?a.s.id*7:0); if(!a.s&&((id*7919)%100)>=(a.kidF?55:35)) return;
  const m=new THREE.Mesh(noelHatGeo(),nlHatMat); m.castShadow=false; m.userData.nlHat=1; h.add(m); }
