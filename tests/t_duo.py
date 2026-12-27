@@ -42,7 +42,9 @@ async def main():
         A, B = [c['id'] for c in sorted(e['apres'], key=lambda c: c['r'])]      # A regarde la table de droite (7,4), B celle de gauche (5,4)
 
         # 2) à l'écran, chaque chaise est contre sa table : 0,86 case d'écart, le milieu reste libre
-        for _ in range(25):      # la chaise glisse jusqu'à sa place en quelques images : sur une machine chargée, on lui laisse jusqu'à 5 secondes
+        # Si un client est en train de s'asseoir ou de se lever, sa chaise est reculée le temps du geste (1,4 s de jeu, soit près de
+        # 5 s sur une machine qui n'affiche que trois images par seconde : c'est arrivé sur GitHub). On attend donc jusqu'à 20 secondes.
+        for _ in range(100):
             e = json.loads(await D("""JSON.stringify((()=>{ render(); const a=fObjs.get(%d).g.position, b=fObjs.get(%d).g.position; return {ax:+a.x.toFixed(2), bx:+b.x.toFixed(2), az:+a.z.toFixed(2), bz:+b.z.toFixed(2)}; })())""" % (A, B)))
             if abs((e['ax'] - e['bx']) - .86) < .02:
                 break
