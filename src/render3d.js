@@ -1095,7 +1095,7 @@ cv.addEventListener('pointermove',e=>{
  else if(drag&&drag.orbit){ cam.yaw=cam.yawT=cam.yawT-(e.clientX-drag.lx)*.007; cam.pitch=cam.pitchT=clamp(cam.pitchT+(e.clientY-drag.ly)*.005,CAM_PMIN,CAM_PMAX); drag.lx=e.clientX; drag.ly=e.clientY; moved=true; }
  else if(drag){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){ moved=true; holdStop(); }
   if(moved&&drag.f){ if(!odrag){ odrag=drag.f; drag.f0=[drag.f.x,drag.f.y]; odrag0=drag.f0; sel=drag.f; const c=FURN[sel.t].cat; if(['Tables','Chaises','Cuisine','Déco','Bar'].includes(c)) etab=c; editUI(); } dragPt={x:e.clientX,y:e.clientY,t:e.pointerType}; dragGhost(); }
-  else if(moved){ const a=groundAt(drag.lx,drag.ly), b=groundAt(e.clientX,e.clientY); if(a&&b){ cam.tx+=a.x-b.x; cam.tz+=a.z-b.z; clampCam(); updCam(); } drag.lx=e.clientX; drag.ly=e.clientY; } }
+  else if(moved){ const a=groundAt(drag.lx,drag.ly), b=groundAt(e.clientX,e.clientY); if(a&&b){ cam.tx+=a.x-b.x; cam.tz+=a.z-b.z; clampCam(); updCam(); try{ incPan=null; }catch(_){} } drag.lx=e.clientX; drag.ly=e.clientY; } }      // v0.99.44 : le doigt passe avant un recadrage automatique en cours (sinon la vue revenait toute seule pendant qu'on la faisait glisser)
 });
 let odrag0=null;
 function endPtr(e){

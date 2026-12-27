@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.43
+# Chez Odette — prototype v0.99.44
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,16 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.44 : pendant le tutoriel, la salle reste touchable ; seuls les menus sont retenus
+Retour d’un joueur, capture à l’appui (téléphone de 360 points de large) : « tu me demandes de toucher la flamme mais tu ne me laisses pas le faire ; bloque juste les autres menus, mais laisse l’interaction avec le resto toujours ouverte ».
+- **Ce qui se passait.** Sur un écran étroit, la cuisine se dessine près de la colonne de boutons de droite. Quand la flamme du troisième client tombait à moins de 20 points d’un bouton, le jeu remplaçait sa bulle par une flèche « aller voir », comme il le fait pour tout imprévu caché sous l’interface. Odette n’avait alors plus rien à entourer, le tutoriel retenait tous les touchers (la flèche comprise), et au bout de neuf secondes il passait à la suite en laissant la flamme allumée. La pièce d’un pourboire, sur la même capture, ne pouvait pas être ramassée non plus.
+- **La salle reste toujours touchable** (`src/tuto3.js`). Les clients, les bulles, les pièces, les flèches, la vue qu’on fait glisser : plus rien de cela n’est retenu, à aucune étape. Seuls les boutons de l’interface le sont (barres du haut et du bas, colonnes de côté, objectif, heure, vitesse, mini-jeux…), sauf celui qu’Odette montre. Dans un menu ouvert par le tutoriel (la carte, l’équipe, la déco…), l’écran reste guidé bouton par bouton, comme avant. Il n’y a plus de voile sombre sur la salle : seulement le cadre doré autour de ce qu’Odette montre.
+- **La flamme est sous le doigt.** Avant d’entourer quelque chose dans la salle, la vue se recadre maintenant loin des colonnes de boutons (elle ne tenait compte que des bords de l’écran) : c’est la bulle elle-même qui s’affiche. Si une flèche la remplace quand même, Odette entoure la flèche.
+- **Faire les choses avant qu’Odette les demande ne casse rien.** La pièce ramassée pendant qu’elle parle n’est pas redemandée ; la table du premier client et la place de son pourboire sont notées pendant qu’il est assis, même si on encaisse avant l’étape.
+- **Ce qu’un toucher dans la salle ne déclenche pas pendant le tutoriel** : aucune fenêtre en dehors des étapes prévues (le vaisselier d’Odette), pas de visite du Belmont, pas de mode déco, et on ne ferme pas le bistrot (appui long sur le panneau de la porte : « On ne ferme pas pendant le tutoriel. »).
+- Au passage, pour tous : **le doigt passe avant un recadrage automatique**. Faire glisser la vue pendant que le jeu la ramenait quelque part ne donnait rien (la vue revenait toute seule).
+- **Tests** : la partie complète de `tests/t_tuto3.py` se joue maintenant sur un écran de 360×840 (celui de la capture ; avant la correction, deux vérifications y échouaient : « la flamme est éteinte » et « aucune étape à faire sans rien à toucher »). Nouvelles vérifications : les autres boutons ne répondent pas, la salle si (la vue glisse, la pièce se ramasse pendant qu’Odette montre autre chose), la flamme est entourée par sa bulle et non par une flèche, on ne ferme pas le bistrot. Rejouée aussi en 412×880, 690×800, à trois images par seconde et à la date du jour (Noël) : `TUTO_FETES=1`.
 
 ### v0.99.43 : la carte de voyage n’attend jamais le réseau plus de sept secondes
 Trouvé en relisant la v0.99.42, une heure après sa mise en ligne. La carte de voyage couvre tout l’écran pendant qu’on attend l’aménagement d’un vrai joueur. Si le réseau ne répondait jamais (ni réponse, ni erreur), elle serait restée là, écran bloqué. Elle n’attend plus que sept secondes : passé ce délai, on part avec un aménagement type, comme en cas d’erreur du réseau. Les voisins du jeu et le serveur à héberger (qui a déjà son propre délai de neuf secondes) n’étaient pas concernés.

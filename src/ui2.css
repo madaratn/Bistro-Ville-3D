@@ -422,6 +422,10 @@ body.cine:has(#prolog.cine:not(.load)) canvas{}
 @keyframes tuPl{50%{box-shadow:0 0 0 0 rgba(20,10,4,0),0 0 0 7px #ffd23f,0 0 34px 12px rgba(255,210,63,.9)}}
 #tut.libre .tuHole[style*="none"]~.tuBub{box-shadow:0 6px 0 #3e2412}
 #tut.tg .tuBtns span{white-space:nowrap;margin:0 6px}
+/* v0.99.44 : tutoriel des trois clients, hors d'un menu. La salle reste touchable : pas de voile sombre dessus (un voile dit « ne touche
+   pas »), seulement le cadre doré autour de ce qu'Odette montre. Les boutons retenus sont ceux de l'interface (voir tgMenus). */
+#tut.tg.salle .tuHole{box-shadow:0 0 0 0 rgba(20,10,4,0),0 0 0 4px #ffd23f,0 0 22px 6px rgba(255,210,63,.8);animation:tuPl 1.1s ease-in-out infinite}
+#tut.tg.salle .tuHole[style*="none"]~.tuBub{box-shadow:0 6px 0 #3e2412}
 @keyframes tuIn{from{transform:scale(.85);opacity:0}}
 #tut .tuWho{width:58px;height:58px;border-radius:50%;border:3.5px solid #c8553d;background:#fff6e0;overflow:hidden}
 #tut .tuWho img{width:100%;height:100%}

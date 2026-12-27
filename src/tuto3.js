@@ -9,14 +9,19 @@
    - ensuite, le tour du propriétaire : la caméra, l'objectif, chaque bouton autour de l'écran, les quatre menus, le coup de feu.
    Trois sortes d'étapes :
    - à lire (bouton « Suivant ») ;
-   - à faire : l'écran est bloqué, sauf ce qu'Odette montre, et le temps du jeu s'arrête (personne ne s'impatiente, rien ne
-     disparaît) ;
+   - à faire : Odette entoure ce qu'il faut toucher, et le temps du jeu s'arrête (personne ne s'impatiente, rien ne disparaît) ;
    - à regarder : le service reprend, sans voile sur la salle, et Odette commente.
+   v0.99.44 (retour d'un joueur : « tu me demandes de toucher la flamme mais tu ne me laisses pas le faire ; bloque juste les
+   autres menus, mais laisse l'interaction avec le resto toujours ouverte ») : LA SALLE RESTE TOUJOURS TOUCHABLE. Les clients, les
+   bulles, les pièces, les flèches qui mènent à un imprévu, la vue qu'on fait glisser : rien de tout cela n'est retenu. Seuls les
+   boutons de l'interface le sont (barres du haut et du bas, colonnes de côté, objectif…), sauf celui qu'Odette montre. Dans un
+   menu ouvert par le tutoriel (la carte, l'équipe, la déco…), l'écran reste guidé comme avant. Aucune fenêtre ne s'ouvre en
+   dehors des étapes prévues, on ne ferme pas le bistrot et on ne part pas en visite pendant le tutoriel.
    Les coups de main sont offerts pendant tout le tutoriel. Les fenêtres qui voudraient s'ouvrir (niveau gagné, récompense)
    attendent la fin. « Passer le tutoriel » reste toujours disponible. Si ce qu'Odette montre disparaît, l'étape est sautée :
    on ne reste jamais coincé. Si le joueur quitte en route, il reprend au début de la partie où il en était (state.tg3p).
    ========================================================= */
-const TG={on:false,gel:false,solo:false,inc:false,i:-1,S:null,L:[],c:[],el:null,t:0,tr:0,sim:0,vide:0,essais:0,home:null,x:{},skip:0,tm:0};
+const TG={on:false,gel:false,solo:false,inc:false,i:-1,S:null,L:[],c:[],el:null,t:0,tr:0,sim:0,vide:0,essais:0,home:null,x:{},skip:0,tm:0,hud:null,hudT:0};
 const TG_P=['Client 1','Client 2','Client 3','Le tour'];
 // ---- ce que le tutoriel change au jeu tant qu'il dure ----
 // le temps s'arrête pendant une étape à faire. Si la bulle a été retirée de force ou le tutoriel marqué fait par ailleurs (outils de test,
@@ -34,6 +39,13 @@ const TG_P=['Client 1','Client 2','Client 3','Le tour'];
 { const f=nextModal; nextModal=function(){ if(TG.on) return; return f.apply(this,arguments); }; }
 { const f=rewardShow; rewardShow=function(o){ if(TG.on&&o&&!o._now){ rwQ.push(o); return; } return f.apply(this,arguments); }; }
 { const f=rwFlush; rwFlush=function(){ if(TG.on) return; return f.apply(this,arguments); }; }
+// v0.99.44 : la salle étant toujours touchable, rien ne doit ouvrir une fenêtre en dehors des étapes prévues (le vaisselier d'Odette,
+// un bouton resté libre), ni changer de lieu ou fermer la porte
+const tgPermis=()=>{ const s=TG.S; return s?(s.panel||(typeof s.ouvre==='string'?s.ouvre:null)):null; };
+{ const f=openPanel; openPanel=function(p){ if(TG.on&&TG.S&&p!==tgPermis()) return; return f.apply(this,arguments); }; }
+{ const f=enterEdit; enterEdit=function(){ if(TG.on&&TG.S&&!TG.S.edit&&TG.S.ouvre!=='edit') return; return f.apply(this,arguments); }; }
+{ const f=enterVisit; enterVisit=function(){ if(TG.on) return; return f.apply(this,arguments); }; }
+{ const f=toggleOpen; toggleOpen=function(){ if(TG.on&&isOpen()){ toast('On ne ferme pas pendant le tutoriel.'); return; } return f.apply(this,arguments); }; }
 // une partie dont le tutoriel n'est pas fini repart salle vide : pas de service simulé au chargement, les clients sont ceux du tutoriel
 { const f=warmStart; warmStart=function(n){ try{ if(state&&!state.tuto) return; }catch(e){} return f.apply(this,arguments); }; }
 
@@ -53,6 +65,10 @@ function tgPlatChaud(){ try{ let m=menuNow(); if(!m.length) m=state.menu; const 
 const tgSurClient=c=>tgVu(c)?[c.fx+.5,.72,c.fy+.5,46,58]:null;
 const tgSurMeuble=(f,h)=>f&&state.furn.includes(f)?[f.x+.5,h||.6,f.y+.5,46,46]:null;
 
+// la bulle d'un imprévu ou de la caisse ; si elle tombe sous un bouton, le jeu affiche à sa place une flèche qui y mène : on montre la flèche
+const tgBulle=(bulle,fleche)=>tgEl(bulle)?bulle:(tgEl(fleche)?fleche:bulle);
+// le pourboire du premier client : celui qu'il a laissé, sinon une pièce posée à sa place (une seule fois)
+function tgPourboire(){ const X=TG.x; if(X.tipFait) return; X.tipFait=1; try{ const g=X.g0; X.tip=moms.find(m=>m.k==='tip')||(g?momAdd('tip',g[0]+.5,.95,g[1]+.5,24,{v:3,gx:g[0],gy:g[1]}):null); }catch(e){ X.tip=null; } }
 function tgScript(){
  const C=n=>TG.c[n], X=TG.x, D0=incDiff()>0, vis=q=>()=>!!tgEl(q);
  const lire=(q,t)=>({q,t,btn:1,gel:1,si:vis(q)});      // un bouton de l'écran, montré et expliqué
@@ -72,10 +88,11 @@ function tgScript(){
   garde:()=>{ if(!picked&&C(0).order&&C(0).order.st==='ready') picked={o:C(0).order,t:simT}; else if(picked) picked.t=simT; }},
  {t:'Bon appétit ! Pendant qu’il mange, sa table est occupée.',ok:()=>!tgVu(C(0))||C(0).st!=='eat',max:22,si:()=>tgVu(C(0))&&C(0).st==='eat'},
  {w:()=>tgSurClient(C(0)),t:'Il a fini et veut payer. Touche-le pour encaisser.',em:'Touche le client',ok:()=>C(0).st!=='bill',si:()=>tgVu(C(0))&&C(0).st==='bill',gel:1,
-  debut:()=>{ const c=C(0); tgLibere(c); X.t0=c.table||null; X.g0=[c.fx,c.fy]; },
-  apres:()=>{ try{ const g=X.g0; X.tip=moms.find(m=>m.k==='tip')||(g?momAdd('tip',g[0]+.5,.95,g[1]+.5,24,{v:3,gx:g[0],gy:g[1]}):null); }catch(e){} }},
+  debut:()=>{ const c=C(0); tgLibere(c); if(c.table){ X.t0=c.table; X.g0=[c.fx,c.fy]; } },
+  apres:()=>{ tgPourboire(); }},
  {q:'#pCoins',t:'Tes premières pièces ! Elles arrivent ici. Chaque soir, elles paient les salaires et les courses.',btn:1,gel:1},
- {q:()=>X.tip?'#momov .mom[data-id="'+X.tip.id+'"]':null,w:()=>X.tip?[X.tip.x,X.tip.y,X.tip.z]:null,t:'Un pourboire ! Touche la pièce avant qu’elle ne s’envole.',em:'Touche la pièce',ok:()=>!X.tip||!moms.includes(X.tip),si:()=>!!X.tip&&moms.includes(X.tip),gel:1},
+ {q:()=>X.tip?'#momov .mom[data-id="'+X.tip.id+'"]':null,w:()=>X.tip?[X.tip.x,X.tip.y,X.tip.z]:null,t:'Un pourboire ! Touche la pièce avant qu’elle ne s’envole.',em:'Touche la pièce',ok:()=>!X.tip||!moms.includes(X.tip),gel:1,
+  debut:()=>{ tgPourboire(); },saute:()=>!X.tip||!moms.includes(X.tip)},
  {t:'Il s’en va content.',ok:()=>!X.t0||!tableOccupied(X.t0),max:12,si:()=>!!X.t0&&state.furn.includes(X.t0)},
  {w:()=>tgSurMeuble(X.t0,.5),t:'La table est sale. Touche-la pour la débarrasser : le prochain client pourra s’y asseoir.',em:'Touche la table',ok:()=>!(dirty.get(X.t0.id)>0),si:()=>!!X.t0&&state.furn.includes(X.t0)&&!tableOccupied(X.t0),gel:1,
   debut:()=>{ if(!(dirty.get(X.t0.id)>0)) dirty.set(X.t0.id,1); cleaning.delete(X.t0.id); }},
@@ -97,13 +114,13 @@ function tgScript(){
  const P2=[
  {t:'Dernier client. Avec lui, je te montre deux choses qui t’attendent dans les prochains jours : les imprévus et la caisse.',btn:1,gel:1,debut:()=>{ TG.solo=false; },apres:()=>{ tgClient(2); }},
  {t:'Ton équipe s’en occupe.',ok:()=>!tgVu(C(2))||(C(2).st==='wait'&&!!tgChef(C(2),true))||C(2).st==='eat'||C(2).st==='bill',max:70,si:()=>tgVu(C(2)),libre:'#sSpd'},
- {q:()=>X.feu?'#incov .inc[data-id="'+X.feu.id+'"]':null,w:()=>X.feu?incAnchor(X.feu):null,t:'Un imprévu ! Une flamme en cuisine. Touche-la vite pour l’éteindre : sinon, le plat est perdu.',em:'Touche la flamme',ok:()=>!X.feu||!!X.feu.done||!incs.includes(X.feu),gel:1,
+ {q:()=>X.feu?tgBulle('#incov .inc[data-id="'+X.feu.id+'"]','#incov .incA[data-go="'+X.feu.id+'"]'):null,w:()=>X.feu?incAnchor(X.feu):null,t:'Un imprévu ! Une flamme en cuisine. Touche-la vite pour l’éteindre : sinon, le plat est perdu.',em:'Touche la flamme',ok:()=>!X.feu||!!X.feu.done||!incs.includes(X.feu),gel:1,
   debut:()=>{ const a=tgChef(C(2),true); if(!a) return; const j=a.job, S2=incS(), vu=S2.seen.fire; j.t=Math.max(j.t,2.4); j.T=Math.max(j.T,j.t); TG.inc=true;
    try{ S2.seen.fire=1; X.feu=incAdd('fire',{a,j,f:j.st,T:9}); incFlame(X.feu); }catch(e){ X.feu=null; } if(!vu) delete S2.seen.fire; },      // le jour 3, le premier vrai imprévu sera présenté comme d'habitude
   apres:()=>{ TG.inc=false; },si:()=>D0&&tgVu(C(2))&&!!tgChef(C(2),true),saute:()=>{ if(!X.feu) TG.inc=false; return !X.feu; }},
  {t:'Bien joué ! Un imprévu réglé rend 1 d’énergie. Il y en a d’autres : un verre renversé, un client qui râle… Ils arrivent à partir du jour 3.',btn:1,gel:1,si:()=>!!X.feu&&!!X.feu.won},
  {t:'Il mange. Dès qu’il a fini, c’est toi qui encaisses.',ok:()=>!tgVu(C(2))||C(2).st==='bill',max:70,si:()=>D0&&tgVu(C(2))&&['wait','eat'].includes(C(2).st),libre:'#sSpd'},
- {q:()=>tgVu(C(2))?'#incov .inc.cash[data-cash="'+C(2).id+'"]':null,w:()=>tgVu(C(2))?[C(2).fx+.5,1.42,C(2).fy+.5]:null,t:'Un cercle vert se vide au-dessus de lui. Touche-le avant la fin : tu encaisses toi-même, avec un pourboire en plus. Sinon, ton équipe s’en charge.',em:'Touche le cercle',ok:()=>C(2).st!=='bill',gel:1,
+ {q:()=>tgVu(C(2))?tgBulle('#incov .inc.cash[data-cash="'+C(2).id+'"]','#incov .incA.cash[data-goc="'+C(2).id+'"]'):null,w:()=>tgVu(C(2))?[C(2).fx+.5,1.42,C(2).fy+.5]:null,t:'Un cercle vert se vide au-dessus de lui. Touche-le avant la fin : tu encaisses toi-même, avec un pourboire en plus. Sinon, ton équipe s’en charge.',em:'Touche le cercle',ok:()=>C(2).st!=='bill',gel:1,
   debut:()=>{ const c=C(2); tgLibere(c); TG.inc=true; c.cashOff=0; c.cashT=c.cashT0=incCashTime(); X.caisse=1; },apres:()=>{ TG.inc=false; },si:()=>D0&&tgVu(C(2))&&C(2).st==='bill'},
  {t:'Plus tu encaisses vite, plus le pourboire est gros. La caisse arrive pour de bon demain.',btn:1,gel:1,si:()=>!!X.caisse},
  {w:()=>X.item&&items.includes(X.item)?[X.item.x+.5,.45,X.item.y+.5,44,44]:null,t:'Parfois, un ingrédient traîne dans la rue. Touche-le pour le ramasser : il servira à améliorer tes recettes.',em:'Touche l’ingrédient',ok:()=>!X.item||!items.includes(X.item),gel:1,
@@ -115,7 +132,7 @@ function tgScript(){
  {q:'#sCam',t:'La caméra. Touche ce bouton pour tourner la vue d’un quart de tour.',em:'Touche la caméra',ok:()=>Math.abs((cam.yawT??cam.yaw)-X.yaw)>.3,debut:()=>{ X.yaw=cam.yawT??cam.yaw; X.dist=cam.dist; },si:vis('#sCam'),gel:1},
  {t:'Avec un doigt, fais glisser la vue pour te promener.',em:'Fais glisser la vue',btn:'Suivant',ou:1,ok:()=>Math.hypot(cam.tx-X.c0[0],cam.tz-X.c0[1])>.6,debut:()=>{ X.c0=[cam.tx,cam.tz]; },gel:1,libre:'*'},
  {t:'Avec deux doigts, tu zoomes, tu pivotes et tu inclines la vue. Essaie, puis touche « Suivant ».',btn:1,gel:1,libre:'*',apres:()=>{ try{ resetView(); if(X.dist) cam.dist=X.dist; clampCam(); }catch(e){} }},
- {q:'#goal',t:'Ton objectif du moment est toujours affiché ici. Touche-le.',em:'Touche l’objectif',ok:()=>ui.panel==='today',si:vis('#goal'),gel:1,ouvre:1},
+ {q:'#goal',t:'Ton objectif du moment est toujours affiché ici. Touche-le.',em:'Touche l’objectif',ok:()=>ui.panel==='today',si:vis('#goal'),gel:1,ouvre:'today'},
  {t:'Ce qu’il reste à faire aujourd’hui, et ce que ça rapporte.',btn:1,gel:1,panel:'today',si:()=>ui.panel==='today'},
  {q:'#mx',t:'Pour fermer une fenêtre, touche la croix.',em:'Touche la croix',ok:()=>!ui.panel,si:()=>ui.panel==='today'&&!!tgEl('#mx'),gel:1,panel:'today'},
  lire('#pRate','Ta note. Plus elle est haute, plus les clients sont nombreux. Elle dépend du service, de la propreté et de la déco.'),
@@ -129,14 +146,14 @@ function tgScript(){
  lire('#sVille','La Ville : installe ton bistrot près de ceux des autres joueurs, visite-les, rejoins une confrérie.'),
  lire('#pWatch','L’œil : regarde vivre ton restaurant, sans rien toucher.'),
  lire('#pSet','Les réglages : le son, l’image, la langue, la difficulté et la sauvegarde.'),
- {q:'#bottom [data-open="menu"]',t:'Passons aux menus du bas. Touche « Menu ».',em:'Touche « Menu »',ok:()=>ui.panel==='menu',gel:1,ouvre:1},
+ {q:'#bottom [data-open="menu"]',t:'Passons aux menus du bas. Touche « Menu ».',em:'Touche « Menu »',ok:()=>ui.panel==='menu',gel:1,ouvre:'menu'},
  {t:'Ta carte. Tu choisis ici les plats que tu sers. À force d’être servi, un plat gagne des étoiles de maîtrise et se vend plus cher.',btn:1,gel:1,panel:'menu',si:()=>ui.panel==='menu',apres:()=>closeModal()},
- {q:'#bottom [data-open="staff"]',t:'Touche « Équipe ».',em:'Touche « Équipe »',ok:()=>ui.panel==='staff',gel:1,ouvre:1},
+ {q:'#bottom [data-open="staff"]',t:'Touche « Équipe ».',em:'Touche « Équipe »',ok:()=>ui.panel==='staff',gel:1,ouvre:'staff'},
  {t:'Ton équipe. Mes deux anciens ne resteront pas longtemps : c’est ici que tu recrutes. Un apprenti coûte peu, un expert travaille mieux, mais son salaire tombe chaque soir.',btn:1,gel:1,panel:'staff',si:()=>ui.panel==='staff',apres:()=>closeModal()},
- {q:'#bEdit',t:'Touche « Déco ».',em:'Touche « Déco »',ok:()=>mode==='edit',gel:1,ouvre:1,si:vis('#bEdit')},
+ {q:'#bEdit',t:'Touche « Déco ».',em:'Touche « Déco »',ok:()=>mode==='edit',gel:1,ouvre:'edit',si:vis('#bEdit')},
  {t:'La déco. Ici tu déplaces les meubles, tu en achètes, tu changes les murs et le sol. Une belle salle fait monter ta note.',btn:1,gel:1,edit:1,haut:1,si:()=>mode==='edit'},
  {q:'#editbar [data-e="done"]',t:'À toi : touche un meuble et fais-le glisser ailleurs. Quand tu as fini, touche « Terminer ».',em:'Essaie, puis touche « Terminer »',ok:()=>mode==='play',gel:1,edit:1,haut:1,libre:'*',si:()=>mode==='edit'},
- {q:'#bMore',t:'Touche « Plus ».',em:'Touche « Plus »',ok:()=>ui.panel==='more',gel:1,ouvre:1,si:vis('#bMore')},
+ {q:'#bMore',t:'Touche « Plus ».',em:'Touche « Plus »',ok:()=>ui.panel==='more',gel:1,ouvre:'more',si:vis('#bMore')},
  {t:'Tout le reste est ici : le jardin, la place du marché, tes habitués, les projets du quartier, la boutique, le quiz du jour… Va voir quand tu veux.',btn:1,gel:1,panel:'more',si:()=>ui.panel==='more',apres:()=>closeModal()},
  {q:'#sRush',t:'Dernier outil : le coup de feu. Pendant deux minutes, les clients affluent, tes coups de main sont gratuits et font monter une série. Tu en as trois par jour. Le premier est offert : lance-le maintenant, ou garde-le pour midi.',em:'Touche le coup de feu',btn:'Plus tard',ou:1,ok:()=>!!rush,
   si:()=>!!tgEl('#sRush')&&isOpen()&&!rush&&rushN()<RUSH_MAX&&state.en.v>=RUSH_COST,gel:1,apres:()=>{ if(rush){ X.rush=1; try{ state.en.v=Math.min(EN_MAX,state.en.v+RUSH_COST); const d=dayOf(); d.rush=Math.max(0,(d.rush||1)-1); hud(); }catch(e){} } }},
@@ -153,14 +170,33 @@ function tgRect(s){ let r=null, monde=null;
  else if(monde){ const [sx,sy,sz]=toScreen(monde[0],monde[1],monde[2]); if(sz<=1){ const rx=monde[3]||44, ry=monde[4]||44; r={left:sx-rx,top:sy-ry,right:sx+rx,bottom:sy+ry,width:2*rx,height:2*ry}; } }
  return {r,monde}; }
 // ce point doit être à l'écran, loin des barres du haut et du bas : sinon la vue glisse, juste ce qu'il faut
-function tgCadre(p){ const [sx,sy,sz]=toScreen(p[0],p[1],p[2]), L=64, R=VW-64, T=Math.max(150,VH*.2), B=VH*.6;
+// v0.99.44 : la zone tient compte des colonnes de boutons. Sur un écran étroit, la cuisine se dessine près de la colonne de droite :
+// le jeu y remplace la bulle d'un imprévu par une flèche, et Odette n'avait plus rien à entourer (la flamme du troisième client).
+function tgCadre(p){ const [sx,sy,sz]=toScreen(p[0],p[1],p[2]); let H=null; try{ H=incHudRects(); }catch(e){}
+ let L=Math.max(64,H?H.l+40:0), R=Math.min(VW-64,H?H.r-40:VW); if(R-L<90){ const m=(L+R)/2; L=m-45; R=m+45; }
+ const T=Math.max(150,VH*.2), B=VH*.6;
  if(sz<=1&&sx>=L&&sx<=R&&sy>=T&&sy<=B) return false;
- let g0=null, g1=null; if(sz<=1){ try{ g0=groundAt(sx,sy); g1=groundAt(clamp(sx,L+24,R-24),clamp(sy,T+24,B-24)); }catch(e){} }
+ let g0=null, g1=null; if(sz<=1){ try{ g0=groundAt(sx,sy); g1=groundAt(clamp(sx,L+Math.min(24,(R-L)/3),R-Math.min(24,(R-L)/3)),clamp(sy,T+24,B-24)); }catch(e){} }
  incPan=g0&&g1?[cam.tx+g0.x-g1.x,cam.tz+g0.z-g1.z]:[p[0],p[2]+1.2]; return true; }
 // la couche qui retient les touchers, percée à chaque endroit permis
 function tgTrous(el,T){ const c=el.querySelector('.tuCatch'); if(!c) return; let v='';
  if(T.length){ const p=8; v='polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0'; for(const r of T){ const l=Math.round(r.left-p), t=Math.round(r.top-p), R=Math.round(r.right+p), b=Math.round(r.bottom+p); v+=`,${l}px ${t}px,${l}px ${b}px,${R}px ${b}px,${R}px ${t}px,${l}px ${t}px,0 0`; } v+=')'; }
  if(c._trou!==v){ c._trou=v; c.style.clipPath=v; c.style.webkitClipPath=v; } }
+// v0.99.44 : hors d'un menu, la couche ne couvre plus que les boutons de l'interface (un rectangle par bouton), sauf ceux que
+// l'étape permet. La salle et tout ce qui s'y touche passent au travers.
+const TG_BARRES=['#top','#bottom','#side','#sideL','#rail'], TG_SEULS=['#goal','#dx','#rushbar','#evb','#khandle','#achB','#achN'];
+function tgBoutons(){ const now=performance.now(); if(TG.hud&&now-TG.hudT<250) return TG.hud; TG.hudT=now; const E=new Set();
+ for(const q of TG_BARRES){ const e=document.querySelector(q); if(e) for(const c of e.children) E.add(c); }
+ for(const q of TG_SEULS){ const e=document.querySelector(q); if(e) E.add(e); }
+ for(const e of document.body.children) if(e.tagName==='BUTTON') E.add(e);      // l'heure, la vitesse, les mini-jeux, la Ville, les succès, la météo, les fêtes…
+ const L=[]; for(const e of E){ if(TG.el&&TG.el.contains(e)) continue; const k=e.getBoundingClientRect(); if(k.width<4||k.height<4||(k.width>VW*.9&&k.height>VH*.4)) continue;
+  const cs=getComputedStyle(e); if(cs.display==='none'||cs.visibility==='hidden'||e.classList.contains('hide')) continue; L.push([e,k]); }
+ TG.hud=L; return L; }
+function tgMenus(el,permis){ const c=el.querySelector('.tuCatch'); if(!c) return; let v='polygon(nonzero,0 0';
+ for(const [e,k] of tgBoutons()){ if(permis.some(a=>a===e||a.contains(e)||e.contains(a))) continue;
+  const l=Math.round(k.left), t=Math.round(k.top), R=Math.round(k.right), b=Math.round(k.bottom); v+=`,${l}px ${t}px,${R}px ${t}px,${R}px ${b}px,${l}px ${b}px,${l}px ${t}px,0 0`; }
+ v+=')'; if(c._trou!==v){ c._trou=v; c.style.clipPath=v; c.style.webkitClipPath=v; } }
+const tgDansMenu=s=>!!(s.panel||s.edit);      // une étape qui se passe dans une fenêtre ou dans la déco : l'écran y reste guidé, bouton par bouton
 const tgAgir=s=>!!s.ok&&(!s.btn||!!s.ou)&&!!(s.q||s.w);      // une étape à faire, sur quelque chose de précis
 // garde-fou : huit touchers dans le cadre sans que rien ne se passe (quelque chose d'imprévu a pris le geste). L'équipe reprend
 // alors la main et Odette passe à la suite : on ne reste jamais devant un cadre qui ne répond pas.
@@ -173,10 +209,13 @@ function tgPlace(){ const s=TG.S, el=TG.el; if(!s||!el) return null; const h=el.
  else h.style.cssText='display:none';
  if(r&&!s.haut&&!s.panel){ const bas=r.top+r.height/2>VH/2; b.style.top=bas?'':Math.min(VH-250,r.bottom+22)+'px'; b.style.bottom=bas?Math.min(VH-200,VH-r.top+22)+'px':''; }
  else { const haut=s.haut, bas=s.panel||s.bas||(!haut&&!s.btn)||(!haut&&s.libre==='*'); b.style.top=haut?'84px':bas?'':'34%'; b.style.bottom=bas&&!haut?(s.panel?'18px':'132px'):''; }
- const T=[]; if(r&&agir) T.push(r); if(s.libre&&s.libre!=='*'){ try{ for(const e of document.querySelectorAll(s.libre)){ const q=e.getBoundingClientRect(); if(q.width>0) T.push(q); } }catch(e){} }
- tgTrous(el,T); return r; }
+ if(tgDansMenu(s)){ const T=[]; if(r&&agir) T.push(r); if(s.libre&&s.libre!=='*'){ try{ for(const e of document.querySelectorAll(s.libre)){ const q=e.getBoundingClientRect(); if(q.width>0) T.push(q); } }catch(e){} }
+  tgTrous(el,T); return r; }
+ // dans la salle : seuls les boutons de l'interface sont retenus, sauf celui qu'Odette montre et ceux que l'étape laisse libres
+ const P=[]; try{ if(agir&&s.q){ const q=typeof s.q==='function'?s.q():s.q, e=q?tgEl(q):null; if(e) P.push(e); } if(s.libre&&s.libre!=='*') for(const e of document.querySelectorAll(s.libre)) P.push(e); }catch(e){}
+ tgMenus(el,P); return r; }
 function tgMontre(){ const s=TG.S, el=TG.el; if(!s||!el) return; const agir=tgAgir(s), passif=!!s.ok&&!s.btn&&!agir;
- el.classList.toggle('act',agir); el.classList.toggle('vu',passif); el.classList.toggle('libre',s.libre==='*'); el.classList.toggle('surp',!!s.panel);
+ el.classList.toggle('act',agir); el.classList.toggle('vu',passif); el.classList.toggle('libre',s.libre==='*'); el.classList.toggle('surp',!!s.panel); el.classList.toggle('salle',!tgDansMenu(s)); TG.hud=null;
  el.querySelector('.tuTxt p').textContent=typoS(s.t); el.querySelector('.tuTxt em').textContent=s.em||'';
  el.querySelector('.tuBtns span').textContent=TG_P[s.p]+' · '+s.k+'/'+s.n;
  const nx=el.querySelector('.tuNext'); nx.style.display=s.btn?'':'none'; nx.textContent=typeof s.btn==='string'?s.btn:'Suivant';
@@ -204,6 +243,7 @@ function tgTick(){ const s=TG.S, el=TG.el; if(!TG.on||!s||!el) return;
  el.style.visibility=cache?'hidden':''; if(cache){ TG.gel=false; return; }
  TG.gel=!!s.gel;
  for(const c of TG.c) if(tgVu(c)) c.pat=Math.max(c.pat,TG.x.calme&&TG.x.calme.c===c&&moms.includes(TG.x.calme)?0:45);       // les clients du tutoriel ne partent pas fâchés
+ { const c=TG.c[0]; if(tgAssis(c)){ TG.x.t0=c.table; TG.x.g0=[c.fx,c.fy]; } }      // sa table et sa place : pour le pourboire, la table à débarrasser et le papier, même si le joueur encaisse avant qu'Odette le demande
  if(ui.panel&&ui.panel!==s.panel&&!s.ouvre) closeModal();
  if(mode==='edit'&&!s.edit&&!s.ouvre){ try{ exitEdit(); }catch(e){} }
  if(s.garde){ try{ s.garde(); }catch(e){} }

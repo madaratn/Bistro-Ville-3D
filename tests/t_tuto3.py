@@ -1,9 +1,13 @@
 # Le tutoriel des trois premiers clients (demande : « que toutes les activités qui peuvent être faites par l'utilisateur soient
-# faites pendant ce tutoriel des 3 clients », écran bloqué sur ce qu'Odette montre).
+# faites pendant ce tutoriel des 3 clients »).
 # Une nouvelle partie est jouée comme un joueur, avec de vrais touchers : à chaque étape à faire, on touche ce qu'Odette entoure.
-# On vérifie en route : l'écran bloqué ailleurs, le temps arrêté, le cadre toujours visible et jamais sous la bulle, les fenêtres
-# retenues jusqu'à la fin, la reprise après avoir quitté le jeu, puis tout ce que le joueur a fait de ses mains. Enfin : passer le
-# tutoriel, et les textes en anglais.
+# On vérifie en route : le temps arrêté, le cadre toujours visible et jamais sous la bulle, les fenêtres retenues jusqu'à la fin,
+# la reprise après avoir quitté le jeu, puis tout ce que le joueur a fait de ses mains. Enfin : passer le tutoriel, et les textes
+# en anglais.
+# v0.99.44 (retour d'un joueur : « tu me demandes de toucher la flamme mais tu ne me laisses pas le faire ; bloque juste les autres
+# menus mais laisse l'interaction avec le resto toujours ouverte ») : la salle reste toujours touchable, seuls les boutons de
+# l'interface sont retenus. La partie complète se joue sur un écran de 360×840 (celui de la capture du joueur) : la flamme du
+# troisième client y tombait sous la colonne de boutons de droite, remplacée par une flèche qu'on ne pouvait pas toucher.
 import asyncio, json, os, sys, time, traceback
 from playwright.async_api import async_playwright
 from commun import SORTIE, PRET, DATE_CALME, UNE_FOIS, BRUIT, Resultats, jeu_debug, navigateur, charger, D as DD
@@ -26,6 +30,9 @@ TRACE = """(()=>{ if(window.__tg) return 1; window.__tg=[]; const f=tgFin; tgFin
  const g=tgClient; tgClient=function(n){ const c=g.apply(this,arguments); window.__tg.push(['client',n,c?'arrivé':'PAS ARRIVÉ',custs.length,isOpen()?'ouvert':'fermé']); return c; }; return 1; })()"""
 SONDE = """JSON.stringify((()=>{ const el=document.getElementById('tut'); return {bulle:!!el,classe:el?el.className:'',on:TG.on,i:TG.i,tuto:!!state.tuto,tg3:state.tg3||0,tutS:!!tutS,ancien:!!(tutS&&!tutS.tg),ouvert:isOpen(),clients:custs.map(c=>c.st+(c.tg?'*':'')).join(','),trace:window.__tg||null}; })())"""
 JOURNAL = []
+# des boutons de l'interface qu'Odette ne montre pas : ils ne doivent pas répondre pendant une étape dans la salle
+BOUTONS = ('#bottom [data-open="menu"]', '#bEdit', '#bMore', '#sSpd', '#pSet', '#pWatch', '#sJour', '#goal', '#sMg', '#sRush')
+CENTRE = "q=>{ const e=document.querySelector(q), r=e&&e.getBoundingClientRect(); return r&&r.width?[r.left+r.width/2,r.top+r.height/2]:null; }"
 
 
 # TUTO_TAILLE=690x800 : rejouer le test sur un autre écran (un téléphone pliant ouvert, une tablette) ; TUTO_CAPTURES=dossier : une
@@ -42,7 +49,9 @@ async def nouvelle_partie(p, langue='fr', taille=None):
     taille = taille or TAILLE
     b = await navigateur(p)
     pg = await b.new_page(viewport={'width': taille[0], 'height': taille[1]})
-    await pg.add_init_script(UNE_FOIS + "localStorage.clear(); localStorage.setItem('bv_fete','%s'); localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_lang','%s'); }" % (DATE_CALME, langue))
+    # TUTO_FETES=1 : la partie se joue à la date du jour (Noël, une fête en cours) au lieu d'une date sans fête
+    fete = '' if os.environ.get('TUTO_FETES') else "localStorage.setItem('bv_fete','%s'); " % DATE_CALME
+    await pg.add_init_script(UNE_FOIS + "localStorage.clear(); " + fete + "localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_lang','%s'); }" % langue)
     R.suivre(pg, langue)
     if IPS > 0:
         await pg.add_init_script("(()=>{ const raf=window.requestAnimationFrame.bind(window), pas=%d; window.requestAnimationFrame=cb=>setTimeout(()=>raf(cb),pas); window.cancelAnimationFrame=id=>clearTimeout(id); })();" % max(0, round(1000 / IPS - 16)))
@@ -150,23 +159,50 @@ class Joueur:
 
 
 async def partie_complete(p):
-    b, pg, D = await nouvelle_partie(p)
+    b, pg, D = await nouvelle_partie(p, taille=None if os.environ.get('TUTO_TAILLE') else (360, 840))
     J = Joueur(pg, D)
     e = await J.etat()
     R.ok('nouvelle partie : le tutoriel des trois clients commence', e['tut'] and e['part'].startswith('Client 1') and e['suivant'] and e['gel'], e.get('part') if e['tut'] else await pourquoi(D, J))
     b0 = json.loads(await D(BILAN))
-    # ---- l'étape « Ouvrir » : l'écran est bloqué ailleurs ----
+    # ---- l'étape « Ouvrir » : les autres boutons de l'interface sont retenus, la salle reste touchable ----
     e = await J.jusqua(lambda e: e['act'])
     R.ok('étape « Ouvrir » : à faire soi-même, bistrot fermé', e['act'] and not e['ouvert'] and 'ouvr' in e['texte'].lower(), e['texte'][:60])
-    for q in ('#bottom [data-open="menu"]', '#bEdit', '#bMore', '#sSpd'):
-        c = await pg.evaluate("q=>{ const e=document.querySelector(q), r=e&&e.getBoundingClientRect(); return r&&r.width?[r.left+r.width/2,r.top+r.height/2]:null; }", q)
+    for q in BOUTONS:
+        c = await pg.evaluate(CENTRE, q)
         if c: await pg.mouse.click(c[0], c[1]); await pg.wait_for_timeout(250)
-    await pg.mouse.move(180, 300); await pg.mouse.down(); await pg.mouse.move(120, 340, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(300)
     e1 = await J.etat()
-    R.ok('toucher ailleurs n’ouvre rien, la vue ne bouge pas, la vitesse non plus', e1['panneau'] == '' and e1['mode'] == 'play' and not e1['ouvert'] and abs(e1['camx'] - e['camx']) < .01 and abs(e1['camz'] - e['camz']) < .01 and e1['v'] == 1 and e1['i'] == e['i'], e1)
+    R.ok('toucher un autre bouton n’ouvre rien : ni menu, ni déco, ni réglages, ni mode Regarder, et la vitesse ne change pas', e1['panneau'] == '' and e1['mode'] == 'play' and not e1['ouvert'] and e1['v'] == 1 and e1['i'] == e['i'] and not await D("watch.on||!!rush||mgOn!==null"), e1)
+    await pg.mouse.move(e['vw'] * .5, e['vh'] * .36); await pg.mouse.down(); await pg.mouse.move(e['vw'] * .34, e['vh'] * .42, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(300)
+    e2 = await J.etat()
+    R.ok('la salle, elle, reste touchable : on peut faire glisser la vue', e2['i'] == e['i'] and abs(e2['camx'] - e['camx']) + abs(e2['camz'] - e['camz']) > .3, (e['camx'], e['camz'], e2['camx'], e2['camz']))
+    # ce qu'un toucher dans la salle ne doit pas déclencher pendant le tutoriel : une fenêtre (le vaisselier d'Odette), la visite du Belmont
+    await D("(()=>{ try{ openPanel('souvenirs'); }catch(e){} try{ enterVisit(); }catch(e){} try{ enterEdit('Tables'); }catch(e){} return 1; })()"); await pg.wait_for_timeout(250)
+    e3 = await J.etat()
+    R.ok('… sans ouvrir de fenêtre, entrer en déco ni partir en visite', e3['panneau'] == '' and e3['mode'] == 'play' and not await D("visit.on"), (e3['panneau'], e3['mode']))
     # ---- le premier client, à la main ----
     e = await J.jusqua(lambda e: e['part'].startswith('Client 1') and e['act'] and 'accueillir' in e['texte'])
     R.ok('premier client : il attend qu’on l’accueille (l’équipe laisse faire)', e['tut'] and 'accueillir' in e['texte'] and e['gel'], e.get('texte', '')[:60])
+    # « Touche le client » : les menus ne répondent pas pendant une étape à faire dans la salle
+    for q in BOUTONS:
+        c = await pg.evaluate(CENTRE, q)
+        if c: await pg.mouse.click(c[0], c[1]); await pg.wait_for_timeout(200)
+    e1 = await J.etat()
+    R.ok('pendant « Touche le client », les boutons de l’interface ne répondent pas', e1['tut'] and e1['panneau'] == '' and e1['mode'] == 'play' and e1['v'] == 1 and e1['i'] == e['i'] and e1['ouvert'] and not await D("watch.on||!!rush||mgOn!==null"), e1)
+    # le bistrot ne se ferme pas pendant le tutoriel (deux secondes d'appui sur le panneau de la porte)
+    await D("(()=>{ toggleOpen(); return 1; })()")
+    R.ok('… et on ne ferme pas le bistrot pendant le tutoriel', await D("isOpen()"))
+    # Odette parle des pièces (« Suivant ») : la pièce du pourboire est déjà là, et on peut la ramasser sans attendre qu'elle la montre
+    e = await J.jusqua(lambda e: 'premières pièces' in e['texte'] or e['part'].startswith('Client 2'))
+    piece = await D("(()=>{ const m=TG.x.tip, el=m&&moms.includes(m)?document.querySelector('#momov .mom[data-id=\"'+m.id+'\"]'):null, r=el&&el.getBoundingClientRect(); return r&&r.width?JSON.stringify([r.left+r.width/2,r.top+r.height/2,m.id]):''; })()")
+    if piece and 'premières pièces' in e['texte']:
+        px, py, pid = json.loads(piece)
+        await pg.mouse.click(px, py); await pg.wait_for_timeout(500)
+        e1 = await J.etat()
+        R.ok('pendant qu’Odette montre autre chose, la salle répond : la pièce du pourboire se ramasse', e1['tut'] and e1['i'] == e['i'] and not await D("moms.some(m=>m.id===%d)" % pid), (e['i'], e1.get('i')))
+        e = await J.jusqua(lambda e: e['part'].startswith('Client 2') or 'Il s’en va' in e['texte'] or 'table est sale' in e['texte'])
+        R.ok('… et Odette ne redemande pas de toucher une pièce déjà ramassée', not any('Un pourboire' in x[0][1] for x in J.etapes), [x[0][1][:30] for x in J.etapes[-4:]])
+    else:
+        R.ok('pendant qu’Odette montre autre chose, la salle répond : la pièce du pourboire se ramasse', False, (piece, e.get('texte', '')[:40]))
     e = await J.jusqua(lambda e: e['part'].startswith('Client 2'))
     b1 = json.loads(await D(BILAN))
     R.ok('premier client servi à la main : accueil, commande, plat, addition, pourboire, table, papier', b1['servis'] == b0['servis'] + 1 and b1['aide'] - b0['aide'] >= 5 and b1['gestes'] - b0['gestes'] >= 1 and b1['coins'] > b0['coins'], (b0, b1))
@@ -191,6 +227,16 @@ async def partie_complete(p):
     R.ok('une fenêtre en attente ne s’ouvre pas pendant le tutoriel', e2['file'] >= 1 and e2['panneau'] == '', (e2['file'], e2['panneau']))
     R.ok('deuxième client : la bulle de cuisson et le client impatient ont été touchés', b2['gestes'] - br['gestes'] >= 2, (br['gestes'], b2['gestes']))
     # ---- le troisième client : un imprévu, la caisse, un ingrédient ----
+    e = await J.jusqua(lambda e: e['part'].startswith('Le tour') or 'flamme' in e['texte'])
+    if 'flamme' in e.get('texte', ''):      # la flamme : la vue se recadre pour qu'elle ne soit pas sous une colonne de boutons, et Odette l'entoure
+        t = None
+        for _ in range(16):
+            await pg.wait_for_timeout(250)
+            e = await J.etat(); t = e.get('trou')
+            if t or 'flamme' not in e.get('texte', ''): break
+        fl = json.loads(await D("JSON.stringify((()=>{ const I=TG.x.feu, b=I&&document.querySelector('#incov .inc[data-id=\"'+I.id+'\"]'), a=I&&document.querySelector('#incov .incA[data-go=\"'+I.id+'\"]'); return {bulle:!!(b&&tgEl(b)),fleche:!!(a&&tgEl(a))}; })())"))
+        R.ok('la flamme du troisième client : Odette l’entoure (la bulle elle-même, pas une flèche vers un bouton), dans l’écran', bool(t) and fl['bulle'] and not fl['fleche'] and 0 <= t['l'] and t['l'] + t['w'] <= e['vw'] + 8, (t, fl, e.get('vw')))
+        if CAPTURES: await pg.screenshot(path=os.path.join(CAPTURES, 'flamme.jpg'), type='jpeg', quality=70)
     e = await J.jusqua(lambda e: e['part'].startswith('Le tour'))
     b3 = json.loads(await D(BILAN))
     R.ok('troisième client : la flamme est éteinte', b3['imprevus'] == b2['imprevus'] + 1, (b2['imprevus'], b3['imprevus']))
@@ -199,8 +245,10 @@ async def partie_complete(p):
     # ---- le tour du propriétaire ----
     e = await J.jusqua(lambda e: e['part'].startswith('Le tour') and e['suivant'] and e['libre'] and e['ou'])
     c0 = (e['camx'], e['camz'])
-    await J.pas(e); await pg.wait_for_timeout(400)
-    e = await J.etat()
+    for _ in range(3):      # sur une machine très lente, le premier geste peut tomber entre deux images : un joueur recommencerait
+        await J.pas(e); await pg.wait_for_timeout(500)
+        e = await J.etat()
+        if not e['tut'] or not (e['libre'] and e['ou']): break
     R.ok('faire glisser la vue : l’étape est validée par le geste', e['tut'] and not (e['libre'] and e['ou']) and (abs(e['camx'] - c0[0]) + abs(e['camz'] - c0[1]) > .3), (c0, e.get('camx'), e.get('camz'), e.get('texte', '')[:40]))
     e = await J.jusqua(lambda e: e['panneau'] == 'today')
     R.ok('toucher l’objectif ouvre « Aujourd’hui »', e.get('panneau') == 'today', e.get('panneau'))

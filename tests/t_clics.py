@@ -141,8 +141,10 @@ async def main():
         R.ok('calendrier : le bouton « Tout ouvrir » apparaît', e['n'] == e['jour'] == 10 and 'Tout ouvrir (10)' in e['btn'], e)
         await pg.click('#modal [data-a=noelall]')
         await pg.wait_for_function("()=>document.querySelector('#rw').classList.contains('fin')", timeout=30000)
-        f = json.loads(await D("JSON.stringify({titre:document.querySelector('#rw .rwT b').textContent, sub:document.querySelector('#rw .rwT span').textContent, cartes:[...document.querySelectorAll('#rw .rwC b')].map(b=>b.textContent), reste:noelTodo(), gain:state.coins-%d, total:'+'+fmt(state.coins-%d)+' pièces', btn:!!document.querySelector('#modal [data-a=noelall]'), file:rwQ.length, en:state.en.v, deco:!!noelS().items.noelCour, lait:state.inv.lait||0})" % (e['c0'], e['c0'])))
-        R.ok('calendrier : toutes les cases s’ouvrent d’un geste, dans une seule fenêtre', f['reste'] == 0 and f['gain'] == 2610 and f['total'] in f['cartes'] and '+20 énergie' in f['cartes'] and f['en'] == 20 and f['deco'] and f['titre'] == 'Calendrier de l’Avent'
+        f = json.loads(await D("JSON.stringify({titre:document.querySelector('#rw .rwT b').textContent, sub:document.querySelector('#rw .rwT span').textContent, cartes:[...document.querySelectorAll('#rw .rwC b')].map(b=>b.textContent), reste:noelTodo(), gain:state.coins-%d, total:'+'+fmt(2610)+' pièces', btn:!!document.querySelector('#modal [data-a=noelall]'), file:rwQ.length, en:state.en.v, deco:!!noelS().items.noelCour, lait:state.inv.lait||0})" % e['c0']))
+        # (le service continue pendant que la récompense s'affiche : un client qui paie à ce moment-là ajoute quelques pièces au total du
+        # joueur. On vérifie donc la somme affichée sur la carte, et que le joueur a reçu au moins autant.)
+        R.ok('calendrier : toutes les cases s’ouvrent d’un geste, dans une seule fenêtre', f['reste'] == 0 and 2610 <= f['gain'] < 3010 and f['total'] in f['cartes'] and '+20 énergie' in f['cartes'] and f['en'] == 20 and f['deco'] and f['titre'] == 'Calendrier de l’Avent'
              and f['sub'] == '10 cases ouvertes' and len(f['cartes']) == 7 and f['file'] == 0 and not f['btn'], f)
         await pg.wait_for_timeout(500); await pg.click('#rw'); await pg.wait_for_timeout(300)
         R.ok('calendrier : un toucher referme la fenêtre de récompense', await pg.evaluate("document.querySelector('#rw').className===''"))
