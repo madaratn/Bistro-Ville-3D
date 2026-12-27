@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.44
+# Chez Odette — prototype v0.99.45
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,23 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.45 : l’action d’abord (les boutons à récupérer en haut des fenêtres), et un jardin trié
+Retours d’un joueur : « dans les menus, pour les boutons de récupération, de récompense, d’objectifs, je voudrais que ça soit toujours très visible : en haut quand on ouvre, même pour l’histoire. À chaque fois, je dois scroller en bas pour trouver le bouton pour aller à l’étape suivante » ; « au jardin, des ingrédients débloqués ne se voient qu’en scrollant, au milieu d’autres qui ne sont pas encore ouverts ».
+
+Relevé fait sur un écran de 360×840 (39 fenêtres, tous leurs onglets) : le bouton d’étape de l’histoire était à 665 points du haut pour 649 visibles, les boutons des missions entre 517 et 790, « Retour à l’histoire » tout en bas d’un carnet de 3 359 points.
+
+**Ce qui passe en haut** (`src/ergo.js` : après chaque dessin d’une fenêtre, ce qu’on peut faire ou récupérer tout de suite remonte ; mêmes boutons, mêmes textes, mêmes actions)
+- **Histoire** : le chapitre en cours ouvre la fenêtre, avec son bouton juste sous le titre (« Étape suivante », « Terminer le chapitre », « Commencer le chapitre »). La saison, le duel avec le Belmont et « ta façon de faire » passent après.
+- **Missions du jour** : les missions d’abord (elles étaient sous l’énergie, le coup de feu, les mini-jeux et les défis express), celles qui sont prêtes devant, « Tout récupérer » en tête, et le coffre du jour en premier dès qu’il peut s’ouvrir.
+- **Liste du jour, ingrédients d’exception** : les lignes prêtes à récupérer d’abord.
+- **Bilan du soir** : « Commencer le jour suivant » juste sous les étoiles (il reste aussi en bas, après le détail des comptes).
+- **La Ville** : la récompense de la semaine passée, si elle attend, s’affiche dès l’ouverture (elle n’était que dans l’onglet des classements).
+- **Carnet, scènes, souvenirs, choix d’une graine** : le bouton « Retour » en haut de la liste.
+
+**Le jardin** (`src/ergo_patch.py`) : dans le choix d’une graine, celles qu’on peut planter viennent d’abord, les verrouillées ensuite, de la plus proche à la plus lointaine. Au niveau 2, le basilic et le citron (niveau 1) étaient tout en bas, sous cinq graines verrouillées.
+
+**Tests** : `tests/t_ergo.py` (42 vérifications, sur 360×840 puis 360×640) ouvre chaque fenêtre avec quelque chose à récupérer, vérifie que le bouton se voit sans faire défiler, puis le touche pour de bon (l’histoire avance, la mission est payée, la journée suivante commence, la graine est plantée).
 
 ### v0.99.44 : pendant le tutoriel, la salle reste touchable ; seuls les menus sont retenus
 Retour d’un joueur, capture à l’appui (téléphone de 360 points de large) : « tu me demandes de toucher la flamme mais tu ne me laisses pas le faire ; bloque juste les autres menus, mais laisse l’interaction avec le resto toujours ouverte ».
