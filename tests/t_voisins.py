@@ -9,6 +9,7 @@
 # Le test visite aussi le bistrot d'un vrai joueur, plus grand que le mien (aménagement reçu du réseau, demandé une seule fois).
 #
 #   python3 tests/t_voisins.py            VOISINS_CAPTURES=dossier : des images de la visite · VOISINS_TAILLE=690x800 : autre écran
+#                                         VOISINS_IPS=2 : deux images par seconde, comme sur une machine très lente
 import asyncio, json, os, re, sys, time, traceback
 from playwright.async_api import async_playwright
 from commun import SORTIE, JEU_PROD, Resultats, jeu_debug, navigateur, init_partie, partie, D as DD, charger, PASSER
@@ -16,6 +17,9 @@ from commun import SORTIE, JEU_PROD, Resultats, jeu_debug, navigateur, init_part
 R = Resultats('bistrots voisins vivants, partie du joueur intacte')
 CAP = os.environ.get('VOISINS_CAPTURES')
 LARG, HAUT = [int(x) for x in os.environ.get('VOISINS_TAILLE', '412x880').split('x')]
+# VOISINS_IPS=2 : le jeu ne dessine plus que deux images par seconde, pour imiter une machine très lente (celle de GitHub en dessine trois ou quatre)
+IPS = float(os.environ.get('VOISINS_IPS', '0'))
+LENT = "(()=>{ const raf=window.requestAnimationFrame.bind(window), pas=%d; window.requestAnimationFrame=cb=>setTimeout(()=>raf(cb),pas); window.cancelAnimationFrame=id=>clearTimeout(id); })();" % max(0, round(1000 / IPS - 16)) if IPS > 0 else ''
 
 
 def noms_globaux():
@@ -67,10 +71,12 @@ def pareil(k, a, b):
 # L'état sauvegardé du joueur, à l'exception de ce qui suit l'horloge réelle (énergie qui revient, date de sauvegarde).
 # Ne comptent pas non plus : le compteur qui demande de redessiner la salle (tv), et les petites surprises de la rue (lifeHint…).
 ETAT = "JSON.stringify((()=>{ const s=JSON.parse(JSON.stringify(state)); delete s.lastSave; delete s.tv; if(s.en) delete s.en.t; for(const k of Object.keys(s)) if(/^lifeHint/.test(k)) delete s[k]; return s; })())"
-MONDE = """JSON.stringify({clients:custs.map(c=>[c.id,c.st,+c.x.toFixed(2),+c.y.toFixed(2),c.sitting?1:0,c.seat?c.seat.id:0,c.order?c.order.dish:'',+(c.pat||0).toFixed(1),+(c.t||0).toFixed(2)]),equipe:crew.map(a=>[a.s.id,a.s.role,+a.x.toFixed(2),+a.y.toFixed(2),a.job?Object.keys(a.job).join():'',a.carry||'']),
+# (La note affichée est recalculée par le jeu deux fois par seconde de jeu, à partir de l'état : sur une machine lente, elle peut être
+# en retard d'un calcul au moment du relevé. On la recalcule donc avant chaque relevé, pour comparer deux notes à jour.)
+MONDE = """JSON.stringify((()=>{ try{ calcRating(); }catch(e){} return {clients:custs.map(c=>[c.id,c.st,+c.x.toFixed(2),+c.y.toFixed(2),c.sitting?1:0,c.seat?c.seat.id:0,c.order?c.order.dish:'',+(c.pat||0).toFixed(1),+(c.t||0).toFixed(2)]),equipe:crew.map(a=>[a.s.id,a.s.role,+a.x.toFixed(2),+a.y.toFixed(2),a.job?Object.keys(a.job).join():'',a.carry||'']),
  commandes:orders.map(o=>[o.c&&o.c.id,o.dish,o.st,o.si||0]),boissons:drinkOrders.map(d=>[d.c&&d.c.id,d.k,d.st]),sales:[...dirty],dechets:trash.map(t=>[t.id,t.x,t.y]),objets:items.map(i=>[i.id,+i.t.toFixed(2)]),bulles:moms.map(m=>[m.id,m.k]),
  feux:[...stoveBusy],menage:[...cleaning],bar:[...barBusy],vaisselle:[...dishStack],libres:[...freeSince].length,note:+rating.toFixed(4),simT:+simT.toFixed(3),spawnT:+spawnT.toFixed(3),itemT:+itemT.toFixed(3),rush:!!rush,ev:ev?ev.k:null,recompenses:rwQ.length,succes:achQ.length,
- imprevus:incs.map(I=>[I.id,I.k,I.n||0,I.need||0,+(I.t||0).toFixed(2),+(I.T||0).toFixed(2),I.done?1:0,I.f?I.f.id:0,I.c?I.c.id:0,I.x||0,I.y||0]),casses:[...incBroken],fumees:incSmoke.map(s=>[s.f.id,+s.t.toFixed(2)])})"""
+ imprevus:incs.map(I=>[I.id,I.k,I.n||0,I.need||0,+(I.t||0).toFixed(2),+(I.T||0).toFixed(2),I.done?1:0,I.f?I.f.id:0,I.c?I.c.id:0,I.x||0,I.y||0]),casses:[...incBroken],fumees:incSmoke.map(s=>[s.f.id,+s.t.toFixed(2)])}; })())"""
 # Ce qui reste chez le joueur : sa terrasse (tables, clients attablés, commandes), les passants de sa rue, l'événement en cours.
 DEHORS = """JSON.stringify({terrasse:!!(TERR.root&&TERR.root.visible),places:TERR.seats.map(s=>[s.busy?1:0,s.w&&s.w.sit?1:0,s.ord?s.ord.k:'',s.ord&&s.ord.served?1:0,s.ord?+s.ord.t.toFixed(2):0]),
  boissons:[...TERR.sp.values()].filter(o=>o.visible).length,rue:city.walkers.map(w=>[w.id,+w.fx.toFixed(2),+w.fy.toFixed(2),w.sit?1:0,w.end||'']),
@@ -170,6 +176,8 @@ async def visite():
         ctx = await b.new_context(viewport={'width': LARG, 'height': HAUT})
         pg = await ctx.new_page()
         await pg.add_init_script(init_partie(partie(), "localStorage.setItem('bv_lang','fr');"))
+        if LENT:
+            await pg.add_init_script(LENT)
         R.suivre(pg)
         await charger(pg, jeu_debug())
         D = DD(pg)
@@ -185,13 +193,34 @@ async def visite():
         # le service s'arrête là : on compare le même instant avant et après (la terrasse et la rue aussi sont figées)
         await D("(()=>{ window.__upd=update; update=function(){}; window.__mfx=meteoFx; meteoFx=function(){}; mpS(); state.rugs=state.rugs||[]; for(const a of custs.concat(crew)) if(!a.moving&&a.rotT!==undefined&&a.rot!==undefined) a.rot=a.rotT; return 1; })()")
         await pg.wait_for_timeout(900)
-        m0 = json.loads(await D(MONDE)); e0 = await D(ETAT); d0 = json.loads(await D(DEHORS)); h0 = await D("+gameHour().toFixed(1)"); p0 = json.loads(await D(PERSOS))
+        # Le service est arrêté, mais l'affichage continue d'animer les personnages : un client servi remercie d'un signe de tête
+        # (thankT), un autre finit de se tourner… Sur une machine lente, ces gestes durent plusieurs secondes. On attend donc que deux
+        # relevés pris à une seconde d'écart soient identiques. Un champ qui bouge encore après vingt secondes change tout seul : il
+        # ne dit rien de la visite, on ne le compare pas (même règle plus bas pour les variables globales du jeu).
+        seuls = set(); pa = json.loads(await D(PERSOS)); tours = 0
+        for tours in range(1, 21):
+            await pg.wait_for_timeout(1000)
+            pb = json.loads(await D(PERSOS))
+            bouge = {k for qui in pa for k in set(pa[qui]) | set(pb.get(qui, {})) if not pareil(k, pa[qui].get(k), pb.get(qui, {}).get(k))}
+            pa = pb
+            if not bouge:
+                break
+            seuls = bouge
+        else:
+            pass
+        if not bouge:
+            seuls = set()
+        m0 = json.loads(await D(MONDE)); e0 = await D(ETAT); d0 = json.loads(await D(DEHORS)); h0 = await D("+gameHour().toFixed(1)"); p0 = pa
+        R.ok('service arrêté : les gestes en cours à l’écran sont terminés (ou notés comme changeant tout seuls)', len(seuls) <= 3, (tours, sorted(seuls)))
         R.ok('chez moi : une terrasse avec des clients attablés, des passants dans la rue, une panne de courant en cours', tr['places'] == 4 and tr['attables'] >= 1 and d0['terrasse'] and len(d0['rue']) >= 2 and d0['ev'] and d0['ev'][0] == 'panne' and d0['fx'] and d0['fx'][0] == 'panne' and d0['noir'], (tr, {k: (len(v) if isinstance(v, list) and k == 'rue' else v) for k, v in d0.items()}))
         dedans = "floaters.filter(f=>f.x>=0&&f.x<S&&f.y>=0&&f.y<S).length"      # les textes qui flottent dans ma salle (la rue a les siens)
         f0 = await D(dedans)
         R.ok('chez moi : un service en cours (clients assis, commandes, table sale)', len([c for c in m0['clients'] if c[4]]) >= 4 and len(m0['commandes']) >= 1 and len(m0['sales']) >= 1, {k: len(v) if isinstance(v, list) else v for k, v in m0.items()})
         n = await D(PHOTO + "(%s)" % json.dumps(noms))
-        R.ok('empreinte du jeu prise avant la visite (toutes ses variables globales)', n > 600, n)
+        await pg.wait_for_timeout(1500)
+        await D(PHOTO + "(%s)" % json.dumps(noms))
+        auto = [d[0] for d in json.loads(await D(COMPARE + "(0,1,%s)" % json.dumps(IGNORE)))]      # ce qui change tout seul, service arrêté
+        R.ok('empreinte du jeu prise avant la visite (toutes ses variables globales)', n > 600 and len(auto) <= 6, (n, auto))
 
         # ---- la visite, lancée comme le fait le joueur : la Ville est ouverte, une fenêtre attend son tour derrière elle ----
         nid = await D("(()=>{ const v=MP.all.filter(p=>p.npc).sort((a,b)=>b.lv-a.lv)[0]; return v?v.id:''; })()")
@@ -265,10 +294,10 @@ async def visite():
             diff_e = []
         R.ok('mon état sauvegardé est identique (pièces, niveau, équipe, compteurs du jour, succès, profil de la Ville…)', not diff_e, diff_e[:4])
         p1 = json.loads(await D(PERSOS))
-        diff_p = [(qui, k, str(p0[qui].get(k))[:420], str(p1.get(qui, {}).get(k))[:420]) for qui in p0 for k in set(p0[qui]) | set(p1.get(qui, {})) if not pareil(k, p0[qui].get(k), p1.get(qui, {}).get(k))]
+        diff_p = [(qui, k, str(p0[qui].get(k))[:420], str(p1.get(qui, {}).get(k))[:420]) for qui in p0 for k in set(p0[qui]) | set(p1.get(qui, {})) if k not in seuls and not pareil(k, p0[qui].get(k), p1.get(qui, {}).get(k))]
         R.ok('chacun de mes clients et de mes équipiers est tel que je l’ai laissé, champ par champ (%d personnages)' % len(p0), set(p0) == set(p1) and not diff_p, diff_p[:8])
         await D(PHOTO + "(%s)" % json.dumps(noms))
-        diff = json.loads(await D(COMPARE + "(0,1,%s)" % json.dumps(IGNORE)))
+        diff = json.loads(await D(COMPARE + "(1,2,%s)" % json.dumps(IGNORE + auto)))
         R.ok('aucune autre variable du jeu n’a changé entre avant et après la visite', not diff, diff[:6])
         f1 = await D(dedans)
         R.ok('aucun texte flottant du voisin n’est resté dans ma salle', f1 <= f0, (f0, f1))
