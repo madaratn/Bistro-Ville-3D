@@ -37,8 +37,11 @@ async def main():
         # (toucher et lecture dans le même appel : la classe de l'animation ne dure qu'un instant)
         e = await pg.evaluate("(()=>{ document.querySelector('#tabs button[data-v=potager]').click(); return {tab:document.querySelector('#tabs button.on').dataset.v, sens:document.querySelector('#modal .sheet').className}; })()")
         R.ok('onglet précédent : le contenu arrive par la gauche', e['tab'] == 'potager' and 'tabL' in e['sens'], e)
-        await pg.wait_for_timeout(450)
-        R.ok('l’élan retombe : la fenêtre ne garde pas la marque du glissement', 'tab' not in await pg.evaluate("document.querySelector('#modal .sheet').className"))
+        for _ in range(40):
+            await pg.wait_for_timeout(200)
+            c = await pg.evaluate("document.querySelector('#modal .sheet').className")
+            if 'tab' not in c: break
+        R.ok('l’élan retombe : la fenêtre ne garde pas la marque du glissement', 'tab' not in c, c)
 
         # 3) un glissement du doigt vers la gauche passe à l'onglet suivant, vers la droite au précédent ; un défilement vertical ne change rien
         r = await pg.evaluate(GLISSER, ['#mc', 300, 420, 90, 430, 6]); await pg.wait_for_timeout(120)

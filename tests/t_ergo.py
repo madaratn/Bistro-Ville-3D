@@ -19,13 +19,12 @@ POS = """JSON.stringify((()=>{ const mc=document.getElementById('mc'), r0=mc.get
 
 
 # la fenêtre monte en s'ouvrant : sur une machine lente, un bouton relevé trop tôt n'est pas encore à sa place
+# (deux positions égales ne suffisent pas : l'animation peut ne pas avoir commencé. On attend qu'il n'en reste aucune en cours.)
 async def posee(pg, D):
-    avant = None
-    for _ in range(40):
-        y = await D("JSON.stringify([document.querySelector('.sheet').getBoundingClientRect().top,document.getElementById('mc').getBoundingClientRect().top])")
-        if y == avant:
+    for _ in range(75):
+        if not await pg.evaluate("document.querySelector('#modal').getAnimations({subtree:true}).some(a=>a.playState!=='finished'&&a.effect&&a.effect.getComputedTiming().iterations!==Infinity)"):
             return
-        avant = y; await pg.wait_for_timeout(200)
+        await pg.wait_for_timeout(200)
 
 
 # un vrai toucher, puis on attend son effet (jusqu'à 10 s)
@@ -60,6 +59,8 @@ async def ecran(p, larg, haut):
     pg = await ctx.new_page()
     await pg.add_init_script(init_partie(partie(), "localStorage.setItem('bv_lang','fr');"))
     R.suivre(pg, '%d×%d' % (larg, haut))
+    if os.environ.get('ERGO_CPU'):      # imite une machine lente (ERGO_CPU=6 : six fois plus lente)
+        await (await ctx.new_cdp_session(pg)).send('Emulation.setCPUThrottlingRate', {'rate': float(os.environ['ERGO_CPU'])})
     await charger(pg, jeu_debug())
     D = DD(pg)
     await D(PASSER); await pg.wait_for_timeout(1000); await D(PASSER)

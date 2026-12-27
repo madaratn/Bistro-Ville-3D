@@ -79,11 +79,9 @@ async def main():
         f = json.loads(await D("JSON.stringify({inv:%s.map(k=>state.inv[k]||0),vides:state.garden.slice(0,3).every(p=>!p),btn:!!document.querySelector('#modal [data-a=harvestall]'),toast:document.getElementById('toast').textContent})" % json.dumps(e['ks'])))
         R.ok('potager : les trois parcelles sont récoltées d’un geste', f['vides'] and not f['btn'] and all(f['inv'][i] == e['inv0'][i] + e['rend'][i] for i in range(3)) and '3 parcelles' in f['toast'], f)
         # (on attend que la fenêtre soit posée : le toucher simulé vise une position fixe)
-        y0 = None
-        for _ in range(40):
-            y = await D("document.querySelector('.sheet').getBoundingClientRect().top")
-            if y == y0: break
-            y0 = y; await pg.wait_for_timeout(200)
+        for _ in range(75):
+            if not await pg.evaluate("document.querySelector('#modal').getAnimations({subtree:true}).some(a=>a.playState!=='finished'&&a.effect&&a.effect.getComputedTiming().iterations!==Infinity)"): break
+            await pg.wait_for_timeout(200)
         # … et un toucher n'est pas perdu si la fenêtre se redessine entre l'appui et le relâchement (le potager se rafraîchit chaque seconde)
         e = json.loads(await D("""JSON.stringify((()=>{ const ks=Object.keys(ING).filter(k=>ING[k].g&&ING[k].g.u<=state.level).slice(0,2); ks.forEach((k,i)=>{ state.garden[i]={k,at:Date.now()-(ING[k].g.t+5)*1000}; }); renderPanel();
           const b=document.querySelector('#modal [data-a=harvestall]'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o={bubbles:true,clientX:x,clientY:y,pointerId:1,isPrimary:true};
