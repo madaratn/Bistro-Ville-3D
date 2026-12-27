@@ -37,13 +37,15 @@ def noms_globaux():
 # ne comptent pas). Deux photographies se comparent nom par nom.
 PHOTO = r"""(noms=>{ const ser=(v,d)=>{ if(v===null) return null; if(v===undefined) return '∅'; const t=typeof v; if(t==='number') return Number.isFinite(v)?+v.toFixed(3):String(v); if(t==='string') return v.length>120?v.slice(0,120)+'…'+v.length:v;
    if(t==='boolean') return v; if(t==='function'||t==='symbol') return 'ƒ'; if(typeof Node!=='undefined'&&v instanceof Node) return 'dom';
+   if(v.look!==undefined||(v.s&&v.path!==undefined)) return 'personnage '+(v.s?'équipe '+v.s.id:(v.kind||'client')+' '+v.id);
    if(v.isObject3D||v.isMaterial||v.isBufferGeometry||v.isTexture||v.isColor||v.isVector3||v.isWebGLRenderer||v.isBufferAttribute) return '3d'; if(v instanceof Promise||v instanceof WeakMap||v instanceof AudioNode||(typeof AudioContext!=='undefined'&&v instanceof AudioContext)) return 'x';
    if(d>=4) return Array.isArray(v)?'['+v.length+']':v instanceof Map?'M'+v.size:v instanceof Set?'S'+v.size:'{…}';
    if(v instanceof Map) return {M:[...v].slice(0,300).map(([k,x])=>[ser(k,d+1),ser(x,d+1)])}; if(v instanceof Set) return {S:[...v].slice(0,300).map(x=>ser(x,d+1))};
    if(Array.isArray(v)) return v.slice(0,300).map(x=>ser(x,d+1)).concat(v.length>300?['…'+v.length]:[]);
    if(ArrayBuffer.isView(v)) return 'ta'+v.length; const o={}; let n=0; for(const k of Object.keys(v)){ if(n++>80){ o['…']=Object.keys(v).length; break; } o[k]=ser(v[k],d+1); } return o; };
   const P={}; for(const nm of noms){ let v; try{ v=eval(nm); }catch(e){ continue; } if(typeof v==='function') continue; try{ P[nm]=JSON.stringify(ser(v,0)); }catch(e){ P[nm]='!'+e.message; } } window.__photos=(window.__photos||[]); window.__photos.push(P); return Object.keys(P).length; })"""
-COMPARE = r"""((a,b,ign)=>{ const A=window.__photos[a], B=window.__photos[b], D=[]; for(const k of Object.keys(A)){ if(ign.includes(k)) continue; if(A[k]!==B[k]) D.push([k,(A[k]||'').slice(0,90),(B[k]||'').slice(0,90)]); } return JSON.stringify(D); })"""
+COMPARE = r"""((a,b,ign)=>{ const A=window.__photos[a], B=window.__photos[b], D=[]; for(const k of Object.keys(A)){ if(ign.includes(k)) continue; const x=A[k]||'', y=B[k]||''; if(x!==y){ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++;
+   D.push([k,'…'+x.slice(Math.max(0,i-70),i+50),'…'+y.slice(Math.max(0,i-70),i+50)]); } } return JSON.stringify(D); })"""
 # Ce qui change de toute façon pendant qu'on regarde ailleurs (l'horloge, la caméra, la rue qui vit, les caches d'affichage,
 # les compteurs d'identifiants) et qui n'appartient pas à la partie du joueur.
 IGNORE = ['VZ', 'cam', 'last', 'acc', 'gAcc', 'saveAcc', 'uid', 'occVer', 'oxC', 'TRF', 'toastT', 'AQ', 'PF', 'FL', 'ptrs', 'drag', 'moved', 'parts', 'cars', 'steamAcc', 'city', 'lifeA', 'life', 'lifeW', 'lifeRoadBusy',
@@ -53,7 +55,8 @@ IGNORE = ['VZ', 'cam', 'last', 'acc', 'gAcc', 'saveAcc', 'uid', 'occVer', 'oxC',
           'ovR', 'ovRT', 'elBrkT', 'flowF', 'coinD', 'cfN', 'rateHitT', 'advT', 'momScanT', 'homeT', 'appQuitT', 'watch', 'cineDirt', 'cinePaceT', 'showSt', 'belSunSave', 'visit', 'khd', 'edWas', 'floorDetC', 'kdsCv', 'kdsTex',
           'popAt', 'binOpen', 'BUST', '_bkRel', 'carT', 'incHud', 'lastR', 'floaters', 'icoRe', 'lifePlaneT', 'lifeSay', 'statKey', 'state', 'evFx', 'cityKey', 'crew', 'custs', 'incs', '_sc', '_mdH', '_m', '_g', '_et', '_em', '_mats2', '_hdC', 'HD', 'GFX', 'WNC', 'SWC', 'FCELLC', 'ARTC', 'ARTM', 'RUGM', 'CHK', 'LIT', 'HD_BM', 'HDI', 'scFaceC', 'FOOD_PROTO', 'FOOD_KEYS']
 # Ce que l'affichage anime à chaque image, même quand le service est arrêté : un personnage finit de se tourner (rot rejoint rotT
-# en douceur). On tolère un vingtième de radian sur ces champs-là ; tout le reste doit être identique.
+# en douceur). Le test termine donc ce mouvement au moment où il arrête le service ; il reste une tolérance d'un vingtième de radian
+# sur ce champ-là, par prudence. Tout le reste doit être identique.
 TOURNE = {'rot': .05}
 
 
@@ -77,6 +80,7 @@ DEHORS = """JSON.stringify({terrasse:!!(TERR.root&&TERR.root.visible),places:TER
 PERSOS = """JSON.stringify((()=>{ const R={}, simple=v=>{ const t=typeof v; return t==='number'?(Number.isFinite(v)?+v.toFixed(3):String(v)):(t==='string'||t==='boolean'||v===null)?v:undefined; };
   const sig=v=>{ if(Array.isArray(v)) return 'liste '+v.length+' '+JSON.stringify(v.slice(0,12).map(x=>Array.isArray(x)?x.map(simple):(x&&typeof x==='object')?(x.id!==undefined?'#'+x.id:Object.keys(x).sort().join()):simple(x)));
     if(v&&v.isObject3D) return '3d'; if(typeof v==='function') return 'ƒ'; if(v instanceof Map||v instanceof Set) return 'ens '+v.size;
+    if(v&&typeof v==='object'&&(v.look!==undefined||(v.s&&v.path!==undefined))) return 'personnage '+(v.s?'équipe '+v.s.id:(v.kind||'client')+' '+v.id);
     if(v&&typeof v==='object'){ const o={}; for(const k of Object.keys(v).sort()){ const x=v[k], y=simple(x); o[k]=y!==undefined?y:(x&&typeof x==='object'&&x.id!==undefined)?'#'+x.id:Array.isArray(x)?'liste '+x.length:typeof x; } return (v.id!==undefined?'#'+v.id+' ':'')+JSON.stringify(o).slice(0,400); } return String(v); };
   for(const a of custs.concat(crew)){ const o={}; for(const k of Object.keys(a)){ const v=a[k], y=simple(v); o[k]=y!==undefined?y:sig(v); } R[(a.s?'équipe ':'client ')+(a.s?a.s.id:a.id)]=o; } return R; })())"""
 VISITE = """JSON.stringify((()=>{ const ch=crew.filter(a=>a.s.role==='chef'), wa=crew.filter(a=>a.s.role==='waiter'); const h={}; for(const c of custs) h[c.st]=(h[c.st]||0)+1;
@@ -179,7 +183,7 @@ async def visite():
         await pg.wait_for_timeout(1500)
         await D("(()=>{ if(evFx) evFx.t=1.6; return 1; })()"); await pg.wait_for_timeout(1500)      # la panne est installée : salle dans le noir, bougies allumées
         # le service s'arrête là : on compare le même instant avant et après (la terrasse et la rue aussi sont figées)
-        await D("(()=>{ window.__upd=update; update=function(){}; window.__mfx=meteoFx; meteoFx=function(){}; mpS(); state.rugs=state.rugs||[]; return 1; })()")
+        await D("(()=>{ window.__upd=update; update=function(){}; window.__mfx=meteoFx; meteoFx=function(){}; mpS(); state.rugs=state.rugs||[]; for(const a of custs.concat(crew)) if(!a.moving&&a.rotT!==undefined&&a.rot!==undefined) a.rot=a.rotT; return 1; })()")
         await pg.wait_for_timeout(900)
         m0 = json.loads(await D(MONDE)); e0 = await D(ETAT); d0 = json.loads(await D(DEHORS)); h0 = await D("+gameHour().toFixed(1)"); p0 = json.loads(await D(PERSOS))
         R.ok('chez moi : une terrasse avec des clients attablés, des passants dans la rue, une panne de courant en cours', tr['places'] == 4 and tr['attables'] >= 1 and d0['terrasse'] and len(d0['rue']) >= 2 and d0['ev'] and d0['ev'][0] == 'panne' and d0['fx'] and d0['fx'][0] == 'panne' and d0['noir'], (tr, {k: (len(v) if isinstance(v, list) and k == 'rue' else v) for k, v in d0.items()}))
@@ -261,7 +265,7 @@ async def visite():
             diff_e = []
         R.ok('mon état sauvegardé est identique (pièces, niveau, équipe, compteurs du jour, succès, profil de la Ville…)', not diff_e, diff_e[:4])
         p1 = json.loads(await D(PERSOS))
-        diff_p = [(qui, k, str(p0[qui].get(k))[:90], str(p1.get(qui, {}).get(k))[:90]) for qui in p0 for k in set(p0[qui]) | set(p1.get(qui, {})) if not pareil(k, p0[qui].get(k), p1.get(qui, {}).get(k))]
+        diff_p = [(qui, k, str(p0[qui].get(k))[:420], str(p1.get(qui, {}).get(k))[:420]) for qui in p0 for k in set(p0[qui]) | set(p1.get(qui, {})) if not pareil(k, p0[qui].get(k), p1.get(qui, {}).get(k))]
         R.ok('chacun de mes clients et de mes équipiers est tel que je l’ai laissé, champ par champ (%d personnages)' % len(p0), set(p0) == set(p1) and not diff_p, diff_p[:8])
         await D(PHOTO + "(%s)" % json.dumps(noms))
         diff = json.loads(await D(COMPARE + "(0,1,%s)" % json.dumps(IGNORE)))
