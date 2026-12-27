@@ -1,0 +1,127 @@
+4297|Cuchillo rápido
+4298|Prepara un 15 % más rápido en la mesa de trabajo.
+4299|Fuego vivo
+4300|Cocina un 15 % más rápido en el fogón y en el horno.
+4301|A toda máquina
+4302|Cuando esperan tres comandas, trabaja un 30 % más rápido.
+4303|Sazón perfecta
+4304|Sus platos gustan más: +2 % de satisfacción.
+4305|Buen emplatado
+4306|+5 % de propina en sus platos.
+4307|Plato estrella
+4308|Uno de cada diez platos es excepcional: el cliente paga la mitad más.
+4309|Mano firme
+4310|La mitad de fuegos en su puesto.
+4311|Nada se desperdicia
+4312|La compra del día cuesta un poco menos.
+4313|Reflejos de bombero
+4314|Apaga solo su sartén en tres segundos si no lo haces tú.
+4315|Paso ligero
+4316|Camina un 10 % más rápido.
+4317|Libreta rápida
+4318|Comandas y cuentas un 30 % más rápidas.
+4319|Doble bandeja
+4320|Lleva dos platos listos a la vez.
+4321|Bonita sonrisa
+4322|Los clientes que atiende esperan un 15 % más.
+4323|Buen consejo
+4324|Vende más bebidas: tres de cada cuatro clientes piden una.
+4325|Encanto
+4326|+8 % de propina en sus mesas.
+4327|Bienvenida cuidada
+4328|Los clientes que sienta están más contentos: +2 % de satisfacción.
+4329|Buena memoria
+4330|Nadie se va de sus mesas sin pagar.
+4331|Mediador
+4332|Calma solo una queja en sus mesas en tres segundos.
+4333|Golpe de coctelera
+4334|Prepara los cócteles un 20 % más rápido.
+4335|Hora punta
+4336|Cuando esperan dos bebidas, trabaja un 30 % más rápido.
+4337|Copas escogidas
+4338|Sus bebidas se venden un 20 % más caras.
+4339|Receta de la casa
+4340|Un cliente servido por él está más contento: +2 % de satisfacción.
+4341|Ronda estrella
+4342|Una de cada cinco bebidas deja de propina el doble de su precio.
+4343|Palabra amable
+4344|Su bebida devuelve casi el doble de paciencia al cliente.
+4345|Habituales de la barra
+4346|+6 % de propina de los clientes que ha servido.
+4347|Repara solo la nevera y la barra en seis segundos.
+4348|Buen estropajo
+4349|Limpia una mesa un 35 % más rápido.
+4350|Gran orden
+4351|De paso, limpia también la mesa libre más cercana.
+4352|Mesa impecable
+4353|Los clientes de una mesa que ha limpiado están más contentos: +2 % de satisfacción.
+4354|Entrada acogedora
+4355|La cola espera un 20 % más en la puerta.
+4356|Como nuevo
+4357|+6 % de propina en las mesas que ha limpiado.
+4358|Suelo seco
+4359|Los charcos desaparecen el doble de rápido.
+4360|Buen mantenimiento
+4361|La mitad de averías.
+4362|Manitas de la casa
+4363|Repara solo una máquina en seis segundos.
+4364|Velocidad
+4365|Sabor
+4366|Sangre fría
+4367|Trato
+4368|Buen ojo
+4369|Barra
+4370|Mantenimiento
+4371|Habilidades
+4372|Aprendida
+4373|Aprende primero la habilidad de arriba.
+4374|Se desbloquea en el nivel #.
+4375|Hacen falta 2 puntos.
+4376|Hace falta 1 punto.
+4377|¡Nivel #!
+4378|@ pasa al nivel #: elige una habilidad en Equipo.
+4379|Tu equipo evoluciona
+4380|Diez niveles y nueve habilidades por oficio: abre Equipo para elegir. Cada capítulo de la historia da una lección de Odette, un punto para el empleado que quieras.
+4381|Tus capítulos ya terminados cuentan:
+4382|# lecciones
+4383|# lección
+4384|¡Plato estrella!
+4385|¡Ronda estrella!
+4386|Resuelto por @
+4387|Elegir por mí (# empleados)
+4388|Elegir por mí (# empleado)
+4389|# lecciones de Odette para regalar
+4390|Una lección de Odette para regalar
+4391|Abre un empleado y regálale un punto de habilidad.
+4392|Habilidades · # puntos
+4393|Habilidades · # punto
+4394|Todo el equipo
+4395|Nivel 10 de 10: en la cima de su oficio
+4396|Nivel # de 10
+4397|Nivel # de #
+4398|puntos
+4399|punto
+4400|Aprender · 2 puntos
+4401|Aprender · 1 punto
+4402|Aprender · # puntos
+4403|Aprender · # punto
+4404|Lecciones de Odette: # de # para @
+4405|Tienes # para regalar.
+4406|Tienes una para regalar.
+4407|Termina un capítulo de la historia para ganar una.
+4408|Regalar
+4409|Cada capítulo terminado de la historia da una lección de Odette: un punto más, para quien tú quieras.
+4410|Recuperar los puntos · # monedas
+4411|@ aprende: @
+4412|Lección regalada a @: un punto más.
+4413|@ ha recuperado sus puntos.
+4414|# habilidades aprendidas.
+4415|Una habilidad aprendida.
+4416|· buenos precios en el mercado y cocineros ahorradores
+4417|Un empleado gana experiencia trabajando: va más rápido, su sueldo sube un poco y cada nivel da un punto de habilidad.
+4418|Una lección de Odette
+4419|Un punto de habilidad para regalar al empleado que quieras, en Equipo.
+4420|Una lección de Odette:
+4421|un punto de habilidad para el empleado que quieras
+4422|1 punto
+4423|Elegir por mí (#)

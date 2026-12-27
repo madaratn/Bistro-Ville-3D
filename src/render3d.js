@@ -1145,7 +1145,7 @@ function tap(sx,sy){
  for(const f of state.furn) if(kindOf(f)==='jukebox'&&near(sx,sy,f.x+.5,.5,f.y+.5,40)){ setTrack((state.track||0)+(state.music===false?0:1),f); sfx('pop'); return; }
  for(const it of items){ if(near(sx,sy,it.x+.5,.45,it.y+.5,38)){ state.inv[it.k]=(state.inv[it.k]||0)+1; items=items.filter(i=>i!==it); floatAt(it.x,it.y,'+1 '+ING[it.k].e,'#2f9e63'); sparkle(it.x,it.y,6); toast('Tu as trouvé : '+ING[it.k].e+' '+ING[it.k].n+' !'); sfx('pop'); return; } }
  for(const t of trash){ if(near(sx,sy,t.x+.5,.13,t.y+.5,32)){ trash=trash.filter(x=>x!==t); if(t.tg&&t.tg.job&&t.tg.job.t===t) t.tg.job=null; floatAt(t.x,t.y,'Propre ! +1 XP','#2f9e63'); addXP(1); sfx('pop'); return; } }
- for(const a of crew){ if(near(sx,sy,a.fx+.5,.55,a.fy+.5,30)){ toast(ROLES[a.s.role].e+' '+a.s.name+' — '+ROLES[a.s.role].n+' niv. '+staffLv(a.s)); return; } }
+ for(const a of crew){ if(near(sx,sy,a.fx+.5,.55,a.fy+.5,30)){ toast(ROLES[a.s.role].e+' '+a.s.name+' — '+ROLES[a.s.role].n+' niv. '+evLv(a.s)); return; } }
  for(const c of custs){ if(c.st==='wait'&&near(sx,sy,c.fx+.5,.55,c.fy+.5,30)){ toast('Ce client attend : '+DISHM[c.order.dish].e+' '+DISHM[c.order.dish].n); return; } }
 }
 

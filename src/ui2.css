@@ -1237,3 +1237,22 @@ body.showroom #mepBar,body.visit #mepBar,body.scn #mepBar,body.cine #mepBar,body
 #mc p.ergoR{margin:0 0 8px;text-align:left}
 /* fenêtre ponctuelle plus longue que l'écran : son bouton reste épinglé en bas, le texte défile derrière et s'estompe juste au-dessus */
 #mc p.ergoP{position:sticky;bottom:0;z-index:3;margin:0;padding:22px 0 14px;background:linear-gradient(to bottom,transparent,var(--panel) 20px);box-shadow:0 40px 0 var(--panel)}
+
+/* ===== v0.99.47 : l'évolution de l'équipe ===== */
+.evoB{margin-top:7px}.evoAll{margin:2px 0 10px}
+.evoL{display:flex;align-items:center;gap:9px;background:#fff3d2;border:2px solid #eccb7c;border-radius:14px;padding:8px 10px;margin:0 0 10px;color:#5a3a12;text-align:left}
+.evoL>div{flex:1;min-width:0}.evoL>div>b{display:block;font-size:14px;line-height:1.25}#mc .evoL>div>span{display:block;font-size:12.5px;line-height:1.3;color:#74532a;background:none;border:0;padding:0;margin:0;box-shadow:none}
+.evoL svg,.evoD i svg,.evoN i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.evoL>svg{color:#b97b14}
+.evoH{display:flex;align-items:center;margin:0 0 9px}.evoH .tmF{align-self:center}.evoH .info{flex:1;min-width:0}.evoH .bar{display:block;height:8px;margin-top:5px}.evoH .bar i{background:#3fa368}
+.evoP{flex:0 0 auto;text-align:center;border-radius:12px;padding:4px 10px;margin-left:9px;background:#efe3cf;color:#6b5a4a}.evoP.on{background:#2f8a55;color:#fff}.evoP b{display:block;font-size:20px;line-height:1.1}.evoP span{font-size:11.5px}
+.evoD{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#fff;border:2px solid var(--c);border-radius:16px;padding:10px;margin:0 0 10px;min-height:92px}
+.evoD>i{flex:0 0 42px;height:42px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}.evoD>div{flex:1 1 150px;min-width:0}.evoD b{font-size:15px}.evoD p{margin:2px 0 0;font-size:13.5px;line-height:1.3}.evoD em{display:block;font-style:normal;font-size:12.5px;color:#8a4b14;margin-top:3px}
+.evoD>button{margin-left:auto}.evoK{margin-left:auto;font-weight:700;color:#1f7a48;font-size:13.5px}
+.evoG{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 11px}
+.evoC h4{margin:0 0 6px;text-align:center;font-size:13px;color:#5a3a22}
+.evoN{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:86px;padding:8px 3px 6px;margin:0 0 13px;border-radius:14px;border:2px solid #dccbb0;background:#f6eee0;color:#6b5a4a;font:inherit;font-size:12px;line-height:1.15;font-weight:700;cursor:pointer}
+.evoN:last-child{margin-bottom:0}.evoN+.evoN:before{content:"";position:absolute;top:-15px;left:50%;width:4px;height:13px;margin-left:-2px;background:#dccbb0}
+.evoN i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e2d5bf;color:#8a7a66}
+.evoN.can{background:#fff;border-color:var(--c);color:#3e2412}.evoN.can i{background:#fff;color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.evoN.ok{background:var(--c);border-color:var(--c);color:#fff}.evoN.ok i{background:rgba(255,255,255,.95);color:var(--c)}.evoN.ok+.evoN:before{background:var(--c)}
+.evoN.sel{outline:3px solid #3e2412;outline-offset:1px}

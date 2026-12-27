@@ -112,6 +112,7 @@ function incStep(I,dt,rt,live){
   case 'dash': { const c=I.c; if(c.dead||!custs.includes(c)||c.y>=S){ incFail(I); return; } if(!live) c.pause=Math.max(c.pause||0,.05); else { I.t=incDashLeft(c); I.T=Math.max(I.T,I.t); I.life=(I.life||0)+rt; if(I.life>30) incFail(I); } return; }
  }
  if(!live) return;
+ if(evAuto(I,rt)) return;                                     // un employé formé peut régler l'imprévu lui-même (src/evolution.js)
  I.t-=rt; if(I.t<=0) incFail(I);
 }
 function incEnd(I){ I.done=true; incFinish(I); }
@@ -156,7 +157,7 @@ function incSpawn(){
  if(k==='fire'){ const a=pick(L); incFlame(incAdd('fire',{a,j:a.job,f:a.job.st,T:Math.max(4.5,7-2.5*p)})); }
  else if(k==='broke'){ let t=Math.random()*L.reduce((s,f)=>s+INC_MK[kindOf(f)],0), f=L[0]; for(const x of L){ t-=INC_MK[kindOf(x)]; if(t<=0){ f=x; break; } }
   incBroken.add(f.id); incBlock(f); incAdd('broke',{f,T:incDiff()===2?25:32}); }
- else if(k==='spill'){ const [c,x,y]=pick(L); c.say='Oups !'; c.sayT=1.3; const I=incAdd('spill',{x,y,T:crew.some(a=>a.s.role==='cleaner')?30:90}); incPuddle(I); }
+ else if(k==='spill'){ const [c,x,y]=pick(L); c.say='Oups !'; c.sayT=1.3; const I=incAdd('spill',{x,y,T:evSpill()}); incPuddle(I); }
  else if(k==='complain'){ const c=pick(L); c.ix=1; c.say=pick(INC_COMP); c.sayT=2.6; c.mood='angry'; incAdd('complain',{c,T:Math.max(6,10-3*p)}); }
  else if(k==='allergy'){ const c=pick(L); c.ix=1; c.say=pick(INC_ALG); c.sayT=2.6; incAdd('allergy',{c,T:Math.max(7,11-3*p)}); }
  else if(k==='change'){ const c=pick(L), o=c.order, nd=pick(menuNow().filter(id=>id!==o.dish)); if(!nd) return false; c.ix=1; o.chg=1; c.say='Je change d’avis : '+DISHM[nd].n+' !'; c.sayT=2.6; incAdd('change',{c,nd,T:Math.max(7,11-3*p)}); }

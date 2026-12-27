@@ -1,0 +1,129 @@
+X|Couteau rapide|Quick knife
+X|Prépare 15 % plus vite sur le plan de travail.|Preps 15% faster at the worktop.
+X|Feu vif|High heat
+X|Cuit 15 % plus vite au fourneau et au four.|Cooks 15% faster on the stove and in the oven.
+X|Coup de collier|Full steam
+X|Dès que trois commandes attendent, travaille 30 % plus vite.|When three orders are waiting, works 30% faster.
+X|Assaisonnement juste|Perfect seasoning
+X|Ses plats plaisent davantage : +2 % de satisfaction.|Guests enjoy their dishes more: +2% satisfaction.
+X|Belle assiette|Pretty plating
+X|+5 % de pourboire sur ses plats.|+5% tips on their dishes.
+X|Plat signature|Signature dish
+X|Un plat sur dix est exceptionnel : le client paie moitié plus.|One dish in ten is exceptional: the customer pays half as much again.
+X|Main sûre|Steady hand
+X|Deux fois moins de départs de feu à son poste.|Half as many fires at their station.
+X|Rien ne se perd|Waste not
+X|Les courses du jour coûtent un peu moins cher.|The day’s groceries cost a little less.
+X|Réflexe pompier|Fire reflex
+X|Éteint seul sa poêle en trois secondes si tu ne le fais pas.|Puts out their own pan in three seconds if you don’t.
+X|Pas léger|Light step
+X|Marche 10 % plus vite.|Walks 10% faster.
+X|Carnet rapide|Quick notepad
+X|Commande et addition 30 % plus rapides.|Orders and bills 30% faster.
+X|Double plateau|Double tray
+X|Emporte deux plats prêts à la fois.|Carries two ready dishes at once.
+X|Beau sourire|Winning smile
+X|Les clients qu’il a pris en charge patientent 15 % plus longtemps.|Customers they look after wait 15% longer.
+X|Bon conseil|Good advice
+X|Vend plus de boissons : trois clients sur quatre en prennent une.|Sells more drinks: three customers in four order one.
+X|Du charme|Charm
+X|+8 % de pourboire à ses tables.|+8% tips at their tables.
+X|Accueil soigné|Warm welcome
+X|Les clients qu’il installe sont plus contents : +2 % de satisfaction.|Customers they seat are happier: +2% satisfaction.
+X|Physionomiste|Never forgets a face
+X|Personne ne part sans payer à ses tables.|Nobody leaves their tables without paying.
+X|Médiateur|Peacemaker
+X|Calme seul une plainte à ses tables en trois secondes.|Settles a complaint at their tables in three seconds, unaided.
+X|Coup de shaker|Shaker skills
+X|Prépare les cocktails 20 % plus vite.|Mixes cocktails 20% faster.
+X|Heure de pointe|Peak hour
+X|Dès que deux boissons attendent, travaille 30 % plus vite.|When two drinks are waiting, works 30% faster.
+X|Verres choisis|Fine glasses
+X|Ses boissons se vendent 20 % plus cher.|Their drinks sell for 20% more.
+X|Recette maison|House recipe
+X|Un client servi par lui est plus content : +2 % de satisfaction.|A customer they serve is happier: +2% satisfaction.
+X|Tournée signature|Signature round
+X|Une boisson sur cinq rapporte le double de son prix en pourboire.|One drink in five earns twice its price in tips.
+X|Mot gentil|Kind word
+X|Sa boisson fait patienter le client presque deux fois plus.|Their drink restores almost twice as much patience.
+X|Habitués du bar|Bar regulars
+X|+6 % de pourboire des clients qu’il a servis.|+6% tips from customers they served.
+X|Bricoleur|Handy
+X|Répare seul le frigo et le bar en six secondes.|Fixes the fridge and the bar in six seconds, unaided.
+X|Coup d’éponge|Swift sponge
+X|Nettoie une table 35 % plus vite.|Cleans a table 35% faster.
+X|Grand rangement|Big tidy
+X|En passant, nettoie aussi la table libre la plus proche.|Also cleans the nearest free table on the way.
+X|Table nette|Spotless table
+X|Les clients d’une table qu’il a nettoyée sont plus contents : +2 % de satisfaction.|Customers at a table they cleaned are happier: +2% satisfaction.
+X|Entrée accueillante|Inviting entrance
+X|La file patiente 20 % plus longtemps devant la porte.|The queue waits 20% longer at the door.
+X|Comme neuf|Good as new
+X|+6 % de pourboire aux tables qu’il a nettoyées.|+6% tips at tables they cleaned.
+X|Sol sec|Dry floor
+X|Les flaques disparaissent deux fois plus vite.|Puddles disappear twice as fast.
+X|Entretien suivi|Regular upkeep
+X|Deux fois moins de pannes.|Half as many breakdowns.
+X|Dépanneur maison|In-house repairs
+X|Répare seul une machine en six secondes.|Fixes a machine in six seconds, unaided.
+X|Vitesse|Speed
+X|Goût|Taste
+X|Sang-froid|Cool head
+X|Contact|Rapport
+X|Œil vif|Sharp eye
+X|Comptoir|Counter
+X|Propreté|Cleanliness
+X|Entretien|Upkeep
+X|Compétences|Skills
+X|Apprise|Learned
+X|Apprends d’abord la compétence du dessus.|Learn the skill above first.
+X|Se débloque au niveau #.|Unlocks at level #.
+X|Il faut 2 points.|You need 2 points.
+X|Il faut 1 point.|You need 1 point.
+X|Niveau # !|Level #!
+X|@ passe au niveau # : une compétence à choisir dans Équipe.|@ reaches level #: choose a skill in Team.
+X|Ton équipe évolue|Your team is growing
+X|Dix niveaux et neuf compétences par métier : ouvre Équipe pour choisir. Chaque chapitre de l’histoire donne une leçon d’Odette, un point à offrir à l’employé de ton choix.|Ten levels and nine skills per job: open Team to choose. Each story chapter gives one of Odette’s lessons, a point to offer to the employee of your choice.
+X|Tes chapitres déjà terminés comptent :|The chapters you’ve already finished count:
+X|# leçons|# lessons
+X|# leçon|# lesson
+X|Plat signature !|Signature dish!
+X|Tournée signature !|Signature round!
+X|Réglé par @|Sorted by @
+X|Choisir pour moi (# employés)|Choose for me (# employees)
+X|Choisir pour moi (# employé)|Choose for me (# employee)
+X|# leçons d’Odette à offrir|# of Odette’s lessons to give
+X|Une leçon d’Odette à offrir|One of Odette’s lessons to give
+X|Ouvre un employé et offre-lui un point de compétence.|Open an employee and give them a skill point.
+X|Compétences · # points|Skills · # points
+X|Compétences · # point|Skills · # point
+X|Toute l’équipe|Whole team
+X|Niveau 10 sur 10 : au sommet de son métier|Level 10 of 10: top of the trade
+X|Niveau # sur 10|Level # of 10
+X|Niveau # sur #|Level # of #
+X|points|points
+X|point|point
+X|Apprendre · 2 points|Learn · 2 points
+X|Apprendre · 1 point|Learn · 1 point
+X|Apprendre · # points|Learn · # points
+X|Apprendre · # point|Learn · # point
+X|Leçons d’Odette : # sur # pour @|Odette’s lessons: # of # for @
+X|Tu en as # à offrir.|You have # to give.
+X|Tu en as une à offrir.|You have one to give.
+X|Termine un chapitre de l’histoire pour en gagner une.|Finish a story chapter to earn one.
+X|Offrir|Give
+X|Chaque chapitre terminé de l’histoire donne une leçon d’Odette : un point de plus, à offrir à qui tu veux.|Each finished story chapter gives one of Odette’s lessons: an extra point for whoever you like.
+X|Reprendre les points · # pièces|Take points back · # coins
+X|@ apprend : @|@ learns: @
+X|Leçon offerte à @ : un point de plus.|Lesson given to @: one more point.
+X|@ a repris ses points.|@ got their points back.
+X|# compétences apprises.|# skills learned.
+X|Une compétence apprise.|One skill learned.
+X|· bons prix au marché et cuisiniers économes|· good market prices and thrifty cooks
+X|Un employé gagne de l’expérience en travaillant : il va plus vite, son salaire monte un peu, et chaque niveau donne un point de compétence.|Employees gain experience as they work: they get faster, their pay rises a little, and each level gives a skill point.
+X|Une leçon d’Odette|One of Odette’s lessons
+X|Un point de compétence à offrir à l’employé de ton choix, dans Équipe.|A skill point to give to the employee of your choice, in Team.
+X|Une leçon d’Odette :|One of Odette’s lessons:
+X|un point de compétence pour l’employé de ton choix|a skill point for the employee of your choice
+X|1 point|1 point
+X|Choisir pour moi (#)|Choose for me (#)

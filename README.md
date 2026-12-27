@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.46
+# Chez Odette — prototype v0.99.47
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,19 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.47 : l’équipe évolue (niveaux, compétences) et l’histoire sert enfin à quelque chose
+Retour d’un joueur : « l’histoire ne donne pas beaucoup d’avantages… une grille d’expérience pour les chefs, les serveurs, tout le staff ; quand ils gagnent un niveau, une compétence qui aide dans le service ».
+- **Dix niveaux par employé**, un point de compétence par niveau (environ 18 jours de jeu pour le niveau 10). Un employé ne changeait plus après une journée.
+- **Une grille de neuf compétences par métier** (cuisinier, serveur, barman, agent d’entretien) : trois spécialités de trois paliers (niveaux 1, 4 et 7), qui coûtent 1, 1 et 2 points. Neuf points par les niveaux, douze pour tout apprendre.
+- **Les leçons d’Odette** : chaque chapitre terminé donne un point à offrir à l’employé de son choix (trois au plus chacun). Les chapitres déjà terminés comptent ; un employé qui s’en va rend ses leçons.
+- « Choisir pour moi » place tous les points ; on peut les reprendre contre des pièces ; changer de poste ne perd rien.
+
+**Équilibre** (`tools/sim.py` et le robot joueur, même salle et même équipe de huit, 24 journées par mesure, hors imprévus) : recettes +13 % avec toute l’équipe au niveau 5, +26 % au niveau 10, +28 % avec la grille complète. Les spécialités Vitesse et Goût rapportent autant l’une que l’autre ; la troisième règle les imprévus.
+
+**Défaut ancien corrigé** : quand l’équipe était refaite (chaque soir) pendant qu’un employé tenait un poste, ce poste restait occupé pour toujours, et la cuisine pouvait finir bloquée. Trouvé par la simulation.
+
+Code : `src/evolution.js` (règles, effets, fenêtre), `src/evo_patch.py` (accroches dans le service). **Tests** : `tests/t_evolution.py`.
 
 ### v0.99.46 : le débloqué d’abord partout, et le bouton toujours visible dans les longues fenêtres
 Suite de la v0.99.45, au même endroit (`src/ergo.js`) :

@@ -21483,5 +21483,640 @@
 "On ne ferme pas pendant le tutoriel.",
 "We don’t close during the tutorial.",
 "x:t29.txt"
+],
+[
+"Couteau rapide",
+"Quick knife",
+"x:t30.txt"
+],
+[
+"Prépare 15 % plus vite sur le plan de travail.",
+"Preps 15% faster at the worktop.",
+"x:t30.txt"
+],
+[
+"Feu vif",
+"High heat",
+"x:t30.txt"
+],
+[
+"Cuit 15 % plus vite au fourneau et au four.",
+"Cooks 15% faster on the stove and in the oven.",
+"x:t30.txt"
+],
+[
+"Coup de collier",
+"Full steam",
+"x:t30.txt"
+],
+[
+"Dès que trois commandes attendent, travaille 30 % plus vite.",
+"When three orders are waiting, works 30% faster.",
+"x:t30.txt"
+],
+[
+"Assaisonnement juste",
+"Perfect seasoning",
+"x:t30.txt"
+],
+[
+"Ses plats plaisent davantage : +2 % de satisfaction.",
+"Guests enjoy their dishes more: +2% satisfaction.",
+"x:t30.txt"
+],
+[
+"Belle assiette",
+"Pretty plating",
+"x:t30.txt"
+],
+[
+"+5 % de pourboire sur ses plats.",
+"+5% tips on their dishes.",
+"x:t30.txt"
+],
+[
+"Plat signature",
+"Signature dish",
+"x:t30.txt"
+],
+[
+"Un plat sur dix est exceptionnel : le client paie moitié plus.",
+"One dish in ten is exceptional: the customer pays half as much again.",
+"x:t30.txt"
+],
+[
+"Main sûre",
+"Steady hand",
+"x:t30.txt"
+],
+[
+"Deux fois moins de départs de feu à son poste.",
+"Half as many fires at their station.",
+"x:t30.txt"
+],
+[
+"Rien ne se perd",
+"Waste not",
+"x:t30.txt"
+],
+[
+"Les courses du jour coûtent un peu moins cher.",
+"The day’s groceries cost a little less.",
+"x:t30.txt"
+],
+[
+"Réflexe pompier",
+"Fire reflex",
+"x:t30.txt"
+],
+[
+"Éteint seul sa poêle en trois secondes si tu ne le fais pas.",
+"Puts out their own pan in three seconds if you don’t.",
+"x:t30.txt"
+],
+[
+"Pas léger",
+"Light step",
+"x:t30.txt"
+],
+[
+"Marche 10 % plus vite.",
+"Walks 10% faster.",
+"x:t30.txt"
+],
+[
+"Carnet rapide",
+"Quick notepad",
+"x:t30.txt"
+],
+[
+"Commande et addition 30 % plus rapides.",
+"Orders and bills 30% faster.",
+"x:t30.txt"
+],
+[
+"Double plateau",
+"Double tray",
+"x:t30.txt"
+],
+[
+"Emporte deux plats prêts à la fois.",
+"Carries two ready dishes at once.",
+"x:t30.txt"
+],
+[
+"Beau sourire",
+"Winning smile",
+"x:t30.txt"
+],
+[
+"Les clients qu’il a pris en charge patientent 15 % plus longtemps.",
+"Customers they look after wait 15% longer.",
+"x:t30.txt"
+],
+[
+"Bon conseil",
+"Good advice",
+"x:t30.txt"
+],
+[
+"Vend plus de boissons : trois clients sur quatre en prennent une.",
+"Sells more drinks: three customers in four order one.",
+"x:t30.txt"
+],
+[
+"Du charme",
+"Charm",
+"x:t30.txt"
+],
+[
+"+8 % de pourboire à ses tables.",
+"+8% tips at their tables.",
+"x:t30.txt"
+],
+[
+"Accueil soigné",
+"Warm welcome",
+"x:t30.txt"
+],
+[
+"Les clients qu’il installe sont plus contents : +2 % de satisfaction.",
+"Customers they seat are happier: +2% satisfaction.",
+"x:t30.txt"
+],
+[
+"Physionomiste",
+"Never forgets a face",
+"x:t30.txt"
+],
+[
+"Personne ne part sans payer à ses tables.",
+"Nobody leaves their tables without paying.",
+"x:t30.txt"
+],
+[
+"Médiateur",
+"Peacemaker",
+"x:t30.txt"
+],
+[
+"Calme seul une plainte à ses tables en trois secondes.",
+"Settles a complaint at their tables in three seconds, unaided.",
+"x:t30.txt"
+],
+[
+"Coup de shaker",
+"Shaker skills",
+"x:t30.txt"
+],
+[
+"Prépare les cocktails 20 % plus vite.",
+"Mixes cocktails 20% faster.",
+"x:t30.txt"
+],
+[
+"Heure de pointe",
+"Peak hour",
+"x:t30.txt"
+],
+[
+"Dès que deux boissons attendent, travaille 30 % plus vite.",
+"When two drinks are waiting, works 30% faster.",
+"x:t30.txt"
+],
+[
+"Verres choisis",
+"Fine glasses",
+"x:t30.txt"
+],
+[
+"Ses boissons se vendent 20 % plus cher.",
+"Their drinks sell for 20% more.",
+"x:t30.txt"
+],
+[
+"Recette maison",
+"House recipe",
+"x:t30.txt"
+],
+[
+"Un client servi par lui est plus content : +2 % de satisfaction.",
+"A customer they serve is happier: +2% satisfaction.",
+"x:t30.txt"
+],
+[
+"Tournée signature",
+"Signature round",
+"x:t30.txt"
+],
+[
+"Une boisson sur cinq rapporte le double de son prix en pourboire.",
+"One drink in five earns twice its price in tips.",
+"x:t30.txt"
+],
+[
+"Mot gentil",
+"Kind word",
+"x:t30.txt"
+],
+[
+"Sa boisson fait patienter le client presque deux fois plus.",
+"Their drink restores almost twice as much patience.",
+"x:t30.txt"
+],
+[
+"Habitués du bar",
+"Bar regulars",
+"x:t30.txt"
+],
+[
+"+6 % de pourboire des clients qu’il a servis.",
+"+6% tips from customers they served.",
+"x:t30.txt"
+],
+[
+"Répare seul le frigo et le bar en six secondes.",
+"Fixes the fridge and the bar in six seconds, unaided.",
+"x:t30.txt"
+],
+[
+"Coup d’éponge",
+"Swift sponge",
+"x:t30.txt"
+],
+[
+"Nettoie une table 35 % plus vite.",
+"Cleans a table 35% faster.",
+"x:t30.txt"
+],
+[
+"Grand rangement",
+"Big tidy",
+"x:t30.txt"
+],
+[
+"En passant, nettoie aussi la table libre la plus proche.",
+"Also cleans the nearest free table on the way.",
+"x:t30.txt"
+],
+[
+"Table nette",
+"Spotless table",
+"x:t30.txt"
+],
+[
+"Les clients d’une table qu’il a nettoyée sont plus contents : +2 % de satisfaction.",
+"Customers at a table they cleaned are happier: +2% satisfaction.",
+"x:t30.txt"
+],
+[
+"Entrée accueillante",
+"Inviting entrance",
+"x:t30.txt"
+],
+[
+"La file patiente 20 % plus longtemps devant la porte.",
+"The queue waits 20% longer at the door.",
+"x:t30.txt"
+],
+[
+"Comme neuf",
+"Good as new",
+"x:t30.txt"
+],
+[
+"+6 % de pourboire aux tables qu’il a nettoyées.",
+"+6% tips at tables they cleaned.",
+"x:t30.txt"
+],
+[
+"Sol sec",
+"Dry floor",
+"x:t30.txt"
+],
+[
+"Les flaques disparaissent deux fois plus vite.",
+"Puddles disappear twice as fast.",
+"x:t30.txt"
+],
+[
+"Entretien suivi",
+"Regular upkeep",
+"x:t30.txt"
+],
+[
+"Deux fois moins de pannes.",
+"Half as many breakdowns.",
+"x:t30.txt"
+],
+[
+"Dépanneur maison",
+"In-house repairs",
+"x:t30.txt"
+],
+[
+"Répare seul une machine en six secondes.",
+"Fixes a machine in six seconds, unaided.",
+"x:t30.txt"
+],
+[
+"Vitesse",
+"Speed",
+"x:t30.txt"
+],
+[
+"Goût",
+"Taste",
+"x:t30.txt"
+],
+[
+"Sang-froid",
+"Cool head",
+"x:t30.txt"
+],
+[
+"Contact",
+"Rapport",
+"x:t30.txt"
+],
+[
+"Œil vif",
+"Sharp eye",
+"x:t30.txt"
+],
+[
+"Comptoir",
+"Counter",
+"x:t30.txt"
+],
+[
+"Entretien",
+"Upkeep",
+"x:t30.txt"
+],
+[
+"Compétences",
+"Skills",
+"x:t30.txt"
+],
+[
+"Apprise",
+"Learned",
+"x:t30.txt"
+],
+[
+"Apprends d’abord la compétence du dessus.",
+"Learn the skill above first.",
+"x:t30.txt"
+],
+[
+"Se débloque au niveau #.",
+"Unlocks at level #.",
+"x:t30.txt"
+],
+[
+"Il faut 2 points.",
+"You need 2 points.",
+"x:t30.txt"
+],
+[
+"Il faut 1 point.",
+"You need 1 point.",
+"x:t30.txt"
+],
+[
+"Niveau # !",
+"Level #!",
+"x:t30.txt"
+],
+[
+"@ passe au niveau # : une compétence à choisir dans Équipe.",
+"@ reaches level #: choose a skill in Team.",
+"x:t30.txt"
+],
+[
+"Ton équipe évolue",
+"Your team is growing",
+"x:t30.txt"
+],
+[
+"Dix niveaux et neuf compétences par métier : ouvre Équipe pour choisir. Chaque chapitre de l’histoire donne une leçon d’Odette, un point à offrir à l’employé de ton choix.",
+"Ten levels and nine skills per job: open Team to choose. Each story chapter gives one of Odette’s lessons, a point to offer to the employee of your choice.",
+"x:t30.txt"
+],
+[
+"Tes chapitres déjà terminés comptent :",
+"The chapters you’ve already finished count:",
+"x:t30.txt"
+],
+[
+"# leçons",
+"# lessons",
+"x:t30.txt"
+],
+[
+"# leçon",
+"# lesson",
+"x:t30.txt"
+],
+[
+"Plat signature !",
+"Signature dish!",
+"x:t30.txt"
+],
+[
+"Tournée signature !",
+"Signature round!",
+"x:t30.txt"
+],
+[
+"Réglé par @",
+"Sorted by @",
+"x:t30.txt"
+],
+[
+"Choisir pour moi (# employés)",
+"Choose for me (# employees)",
+"x:t30.txt"
+],
+[
+"Choisir pour moi (# employé)",
+"Choose for me (# employee)",
+"x:t30.txt"
+],
+[
+"# leçons d’Odette à offrir",
+"# of Odette’s lessons to give",
+"x:t30.txt"
+],
+[
+"Une leçon d’Odette à offrir",
+"One of Odette’s lessons to give",
+"x:t30.txt"
+],
+[
+"Ouvre un employé et offre-lui un point de compétence.",
+"Open an employee and give them a skill point.",
+"x:t30.txt"
+],
+[
+"Compétences · # points",
+"Skills · # points",
+"x:t30.txt"
+],
+[
+"Compétences · # point",
+"Skills · # point",
+"x:t30.txt"
+],
+[
+"Toute l’équipe",
+"Whole team",
+"x:t30.txt"
+],
+[
+"Niveau 10 sur 10 : au sommet de son métier",
+"Level 10 of 10: top of the trade",
+"x:t30.txt"
+],
+[
+"Niveau # sur 10",
+"Level # of 10",
+"x:t30.txt"
+],
+[
+"Niveau # sur #",
+"Level # of #",
+"x:t30.txt"
+],
+[
+"points",
+"points",
+"x:t30.txt"
+],
+[
+"point",
+"point",
+"x:t30.txt"
+],
+[
+"Apprendre · 2 points",
+"Learn · 2 points",
+"x:t30.txt"
+],
+[
+"Apprendre · 1 point",
+"Learn · 1 point",
+"x:t30.txt"
+],
+[
+"Apprendre · # points",
+"Learn · # points",
+"x:t30.txt"
+],
+[
+"Apprendre · # point",
+"Learn · # point",
+"x:t30.txt"
+],
+[
+"Leçons d’Odette : # sur # pour @",
+"Odette’s lessons: # of # for @",
+"x:t30.txt"
+],
+[
+"Tu en as # à offrir.",
+"You have # to give.",
+"x:t30.txt"
+],
+[
+"Tu en as une à offrir.",
+"You have one to give.",
+"x:t30.txt"
+],
+[
+"Termine un chapitre de l’histoire pour en gagner une.",
+"Finish a story chapter to earn one.",
+"x:t30.txt"
+],
+[
+"Offrir",
+"Give",
+"x:t30.txt"
+],
+[
+"Chaque chapitre terminé de l’histoire donne une leçon d’Odette : un point de plus, à offrir à qui tu veux.",
+"Each finished story chapter gives one of Odette’s lessons: an extra point for whoever you like.",
+"x:t30.txt"
+],
+[
+"Reprendre les points · # pièces",
+"Take points back · # coins",
+"x:t30.txt"
+],
+[
+"@ apprend : @",
+"@ learns: @",
+"x:t30.txt"
+],
+[
+"Leçon offerte à @ : un point de plus.",
+"Lesson given to @: one more point.",
+"x:t30.txt"
+],
+[
+"@ a repris ses points.",
+"@ got their points back.",
+"x:t30.txt"
+],
+[
+"# compétences apprises.",
+"# skills learned.",
+"x:t30.txt"
+],
+[
+"Une compétence apprise.",
+"One skill learned.",
+"x:t30.txt"
+],
+[
+"· bons prix au marché et cuisiniers économes",
+"· good market prices and thrifty cooks",
+"x:t30.txt"
+],
+[
+"Un employé gagne de l’expérience en travaillant : il va plus vite, son salaire monte un peu, et chaque niveau donne un point de compétence.",
+"Employees gain experience as they work: they get faster, their pay rises a little, and each level gives a skill point.",
+"x:t30.txt"
+],
+[
+"Une leçon d’Odette",
+"One of Odette’s lessons",
+"x:t30.txt"
+],
+[
+"Un point de compétence à offrir à l’employé de ton choix, dans Équipe.",
+"A skill point to give to the employee of your choice, in Team.",
+"x:t30.txt"
+],
+[
+"Une leçon d’Odette :",
+"One of Odette’s lessons:",
+"x:t30.txt"
+],
+[
+"un point de compétence pour l’employé de ton choix",
+"a skill point for the employee of your choice",
+"x:t30.txt"
+],
+[
+"1 point",
+"1 point",
+"x:t30.txt"
+],
+[
+"Choisir pour moi (#)",
+"Choose for me (#)",
+"x:t30.txt"
 ]
 ]

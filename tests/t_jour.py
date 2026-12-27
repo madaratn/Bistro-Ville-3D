@@ -50,7 +50,7 @@ async def main():
         R.ok('les comptes annoncent la nouvelle durée', 'Une journée dure 20 minutes de jeu (7 minutes en vitesse ×3)' in txt.replace('\u00a0', ' '), txt[:160])
         await D("(()=>{ closeModal(); openPanel('staff'); return 1; })()")
         txt = await pg.evaluate("document.querySelector('#mc').innerText")
-        R.ok('l’équipe affiche les salaires du jour', ('%d pièces par jour' % e['total']) in txt.replace('\u00a0', ' ').replace('\u202f', '') and 'demande 3 pièces de plus par niveau' in txt.replace('\u00a0', ' '), txt[:90])
+        R.ok('l’équipe affiche les salaires du jour', ('%d pièces par jour' % e['total']) in txt.replace('\u00a0', ' ').replace('\u202f', '') and 'son salaire monte un peu' in txt.replace('\u00a0', ' '), txt[:90])
         await D("(()=>{ closeModal(); return 1; })()")
 
         # 3) l'horloge : huit heures → 23 h en 1 200 secondes, et la porte ferme à 23 h
