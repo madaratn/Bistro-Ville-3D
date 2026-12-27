@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.45
+# Chez Odette — prototype v0.99.46
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,13 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.46 : le débloqué d’abord partout, et le bouton toujours visible dans les longues fenêtres
+Suite de la v0.99.45, au même endroit (`src/ergo.js`) :
+- **Boutique, sols et murs, recettes, catalogue du mode Déco** : comme au jardin, ce qui est débloqué vient d’abord, le verrouillé ensuite, du niveau le plus proche au plus lointain. Au niveau 2, la boutique mélangeait les deux dans presque tous ses onglets.
+- **Fenêtres d’explication plus longues que l’écran** (« La salle a besoin de toi », « Quoi de neuf ? », « La mise en place » sur un petit écran) : leur bouton reste épinglé en bas, le texte défile derrière. Une fenêtre qui tient à l’écran ne change pas.
+
+**Tests** : `tests/t_ergo.py` vérifie aussi ces listes et ces fenêtres. Le robot attend maintenant que la fenêtre ait fini de monter avant de toucher (`t_ergo`, `t_clics`), et `t_maj` accepte l’essai de plus qu’une machine lente peut faire : ces contrôles échouaient sur la machine de GitHub, pas dans le jeu.
 
 ### v0.99.45 : l’action d’abord (les boutons à récupérer en haut des fenêtres), et un jardin trié
 Retours d’un joueur : « dans les menus, pour les boutons de récupération, de récompense, d’objectifs, je voudrais que ça soit toujours très visible : en haut quand on ouvre, même pour l’histoire. À chaque fois, je dois scroller en bas pour trouver le bouton pour aller à l’étape suivante » ; « au jardin, des ingrédients débloqués ne se voient qu’en scrollant, au milieu d’autres qui ne sont pas encore ouverts ».

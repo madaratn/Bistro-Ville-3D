@@ -1,4 +1,4 @@
-# L'action d'abord (v0.99.45). Retour d'un joueur : « dans les menus, pour les boutons de récupération, de récompense, d'objectifs,
+# L'action d'abord (v0.99.45, fenêtres d'explication en v0.99.46). Retour d'un joueur : « dans les menus, pour les boutons de récupération, de récompense, d'objectifs,
 # je voudrais que ça soit en haut quand on ouvre, même pour l'histoire : à chaque fois je dois scroller en bas pour trouver le bouton
 # pour aller à l'étape suivante » et « au jardin, des ingrédients débloqués ne se voient qu'en faisant défiler, au milieu d'autres
 # qui ne sont pas encore ouverts ».
@@ -18,11 +18,31 @@ POS = """JSON.stringify((()=>{ const mc=document.getElementById('mc'), r0=mc.get
   lignes:[...mc.children].map(e=>(e.tagName==='H3'?'titre':e.classList.contains('row')?'ligne':e.classList.contains('toutP')?'tout':e.tagName.toLowerCase())+(e.classList.contains('ready')?'*':'')+(e.querySelector('button:not([disabled])')?'+':''))}; })())"""
 
 
+# la fenêtre monte en s'ouvrant : sur une machine lente, un bouton relevé trop tôt n'est pas encore à sa place
+async def posee(pg, D):
+    avant = None
+    for _ in range(40):
+        y = await D("JSON.stringify([document.querySelector('.sheet').getBoundingClientRect().top,document.getElementById('mc').getBoundingClientRect().top])")
+        if y == avant:
+            return
+        avant = y; await pg.wait_for_timeout(200)
+
+
+# un vrai toucher, puis on attend son effet (jusqu'à 10 s)
+async def toucher(pg, D, x, effet):
+    await pg.touchscreen.tap(x['x'], x['y'])
+    for _ in range(50):
+        await pg.wait_for_timeout(200)
+        if await D(effet):
+            return True
+    return False
+
+
 async def ouvrir(pg, D, nom, prep, ouvre):
     if prep:
         await D("(()=>{ %s; return 1; })()" % prep)
     await D("(()=>{ try{ modalQ.length=0; closeModal(); }catch(e){} %s; return 1; })()" % ouvre)
-    await pg.wait_for_timeout(450)
+    await pg.wait_for_timeout(450); await posee(pg, D)
     r = json.loads(await D(POS))
     if CAP:
         os.makedirs(CAP, exist_ok=True); await pg.screenshot(path=os.path.join(CAP, nom + '.jpg'), type='jpeg', quality=62)
@@ -55,7 +75,7 @@ async def ecran(p, larg, haut):
     etape0 = await D("state.story.step")
     R.ok('%s · histoire, étape réussie : « Étape suivante » est en haut, prêt à être touché' % e, bool(x) and x['bas'] <= min(r['vu'], 200) and 'suivante' in x['t'].lower(), x)
     if x:
-        await pg.touchscreen.tap(x['x'], x['y'] + await D("document.getElementById('mc').getBoundingClientRect().top*0")); await pg.wait_for_timeout(600)
+        await toucher(pg, D, x, "state.story.step===%d" % (etape0 + 1))
         R.ok('%s · … et le toucher fait bien avancer l’histoire' % e, await D("state.story.step") == etape0 + 1, (etape0, await D("state.story.step")))
         await D("(()=>{ let g=0; while(scOn&&g++<200){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.typing) scTap(); scTap(); } modalQ.length=0; closeModal(); return 1; })()"); await pg.wait_for_timeout(400)
     r = await ouvrir(pg, D, 'histoire_debut', "state.story.seen=-1", "openPanel('story')")
@@ -72,7 +92,7 @@ async def ecran(p, larg, haut):
          bool(tout) and tout['bas'] <= 140 and len(prets) == 2 and all(x['bas'] <= r['vu'] for x in prets) and all(x['bas'] > max(y['bas'] for y in prets) for x in pas), (tout, prets, pas))
     c0 = await D("state.coins")
     if prets:
-        await pg.touchscreen.tap(prets[0]['x'], prets[0]['y']); await pg.wait_for_timeout(500)
+        await toucher(pg, D, prets[0], 'state.coins>%d' % c0)
         R.ok('%s · … et le toucher récupère bien la mission' % e, await D("state.coins") > c0 and await D("dailyCheck().m.filter(m=>m.done).length") == 1, (c0, await D("state.coins")))
     await D("(()=>{ const w=document.getElementById('rw'); if(w) w.className=''; rwQ.length=0; return 1; })()")
     r = await ouvrir(pg, D, 'missions_coffre', "const D=dailyCheck(); D.m.forEach(m=>{ m.done=true; })", "openPanel('daily')")
@@ -93,7 +113,7 @@ async def ecran(p, larg, haut):
     xs = [x for x in r['b'] if x['a'] == 'daygo']
     R.ok('%s · bilan du soir : « Commencer le jour %d » se voit sans défiler (et reste aussi en bas, après les comptes)' % (e, jour + 1), len(xs) == 2 and xs[0]['bas'] <= r['vu'] and xs[1]['bas'] > xs[0]['bas'] + 200, (xs, r['vu']))
     if xs:
-        await pg.touchscreen.tap(xs[0]['x'], xs[0]['y']); await pg.wait_for_timeout(700)
+        await toucher(pg, D, xs[0], '!dayOf().night&&dayOf().n===%d' % (jour + 1))
         R.ok('%s · … et le toucher commence bien la journée suivante' % e, await D("!dayOf().night&&dayOf().n") == jour + 1, await D("JSON.stringify([dayOf().n,!!dayOf().night])"))
     await D("(()=>{ modalQ.length=0; closeModal(); return 1; })()")
 
@@ -103,7 +123,7 @@ async def ecran(p, larg, haut):
         x = bouton(r, 'sback')
         R.ok('%s · %s : « Retour à l’histoire » est en haut de la liste' % (e, nom), bool(x) and x['bas'] <= 80 and r['tout'] > r['vu'], (x, r['vu'], r['tout']))
     if x:
-        await pg.touchscreen.tap(x['x'], x['y']); await pg.wait_for_timeout(500)
+        await toucher(pg, D, x, "ui.panel==='story'")
         R.ok('%s · … et il ramène bien à l’histoire' % e, await D("ui.panel") == 'story', await D("ui.panel"))
 
     # ---- la Ville : la récompense de la semaine passée, si elle attend, dès la carte ----
@@ -111,7 +131,7 @@ async def ecran(p, larg, haut):
     x = bouton(r, 'vclaim')
     R.ok('%s · la Ville : la récompense de la semaine passée se récupère dès l’ouverture (onglet de la carte)' % e, bool(x) and x['bas'] <= 160, x)
     if x:
-        c0 = await D("state.coins"); await pg.touchscreen.tap(x['x'], x['y']); await pg.wait_for_timeout(500)
+        c0 = await D("state.coins"); await toucher(pg, D, x, 'state.coins>%d' % c0)
         r2 = json.loads(await D(POS))
         R.ok('%s · … une fois récupérée, la ligne disparaît de la carte' % e, await D("state.coins") > c0 and bouton(r2, 'vclaim') is None, (c0, await D("state.coins")))
 
@@ -126,9 +146,45 @@ async def ecran(p, larg, haut):
     R.ok('%s · … et « Retour » est aussi en haut de la liste' % e, bool(x) and x['bas'] <= 80, x)
     s = [x for x in r['b'] if x['a'] == 'seed' and not x['off']]
     if s:
-        await pg.touchscreen.tap(s[-1]['x'], s[-1]['y']) if s[-1]['bas'] <= r['vu'] else await pg.touchscreen.tap(s[0]['x'], s[0]['y']); await pg.wait_for_timeout(500)
+        await toucher(pg, D, s[-1] if s[-1]['bas'] <= r['vu'] else s[0], '!!state.garden[0]&&ui.plot==null')
         R.ok('%s · … planter fonctionne comme avant' % e, await D("!!state.garden[0]&&ui.plot==null"), await D("JSON.stringify(state.garden[0])"))
     await D("(()=>{ state.level=10; modalQ.length=0; closeModal(); return 1; })()")
+
+    # ---- boutique, sols et murs, recettes, catalogue déco (niveau 2) : le débloqué d'abord, le verrouillé ensuite, par niveau ----
+    await D("(()=>{ state.level=2; return 1; })()")
+    LISTES = """JSON.stringify((()=>{ const G=new Map(); for(const e of document.querySelectorAll('%s')){ const d=e.dataset; if(['-1','x','rot'].includes(d.tb||d.wo||d.rg||'')) continue; const c=e.parentNode; if(!G.has(c)) G.set(c,[]);
+      const m=(e.textContent||'').match(/niv(?:eau|\\\\.)\\\\s*(\\\\d+)/i); G.get(c).push(e.classList.contains('lock')?(m?+m[1]:999):0); } return [...G.values()]; })())""".replace('\\\\', '\\')
+    melange = []; verrous = 0; ouvertes = 0
+    for pan, onglets in (('shop', ['Tables', 'Chaises', 'Cuisine', 'Bar', 'Déco', 'style']), ('menu', ['plats'])):
+        for t in onglets:
+            await D("(()=>{ closeModal(); openPanel('%s','%s'); return 1; })()" % (pan, t)); await pg.wait_for_timeout(120)
+            for g in json.loads(await D(LISTES % '#mc .card,#mc .dCard')):
+                verrous += sum(n > 0 for n in g); ouvertes += sum(n == 0 for n in g)
+                if g != sorted(g): melange.append((pan, t, g))
+    R.ok('%s · boutique et recettes, niveau 2 : ce qui est débloqué d’abord, le verrouillé ensuite, par niveau' % e, not melange and verrous > 40 and ouvertes > 40, (melange[:2], verrous, ouvertes))
+    await D("(()=>{ closeModal(); enterEdit(); return 1; })()"); await pg.wait_for_timeout(300)
+    melange = []; verrous = 0
+    for t in json.loads(await D("JSON.stringify(ETABS.map(x=>x[0]))")):
+        await D("(()=>{ etab='%s'; editUI(); return 1; })()" % t); await pg.wait_for_timeout(80)
+        for g in json.loads(await D(LISTES % '#eitems .ecard')):
+            verrous += sum(n > 0 for n in g)
+            if g != sorted(g): melange.append((t, g))
+    R.ok('%s · catalogue du mode Déco : le même ordre dans tous les onglets' % e, not melange and verrous > 40, (melange[:2], verrous))
+    await D("(()=>{ etab='murs'; editUI(); return 1; })()")
+    if CAP: await pg.screenshot(path=os.path.join(CAP, 'deco.jpg'), type='jpeg', quality=62)
+    await D("(()=>{ exitEdit(); state.level=10; return 1; })()"); await pg.wait_for_timeout(200)
+
+    # ---- fenêtre d'explication plus longue que l'écran : son bouton épinglé en bas, et la fin du texte lisible au-dessus ----
+    r = await ouvrir(pg, D, 'explication', '', "incIntro('La salle a besoin de toi')")
+    x = bouton(r, 'close')
+    R.ok('%s · explication plus longue que l’écran : son bouton se voit tout de suite, sans défiler' % e, bool(x) and r['tout'] > r['vu'] + 8 and r['haut'] == 0 and x['bas'] <= r['vu'], (x, r['vu'], r['tout']))
+    f = json.loads(await D("(()=>{ const mc=document.getElementById('mc'); mc.scrollTop=mc.scrollHeight; const p=mc.lastElementChild; return JSON.stringify([p.previousElementSibling.getBoundingClientRect().bottom,p.querySelector('button').getBoundingClientRect().top]); })()"))
+    R.ok('%s · … en bas du texte, rien n’est caché derrière le bouton' % e, f[0] <= f[1], f)
+    if x:
+        R.ok('%s · … et le toucher ferme la fenêtre' % e, await toucher(pg, D, x, '!ui.panel'))
+    r = await ouvrir(pg, D, 'courte', '', "achCatchup(3)")
+    R.ok('%s · une fenêtre courte ne change pas (rien d’épinglé)' % e, r['tout'] <= r['vu'] + 8 and not await D("!!document.querySelector('#mc .ergoP')"), (r['vu'], r['tout']))
+    await D("(()=>{ modalQ.length=0; closeModal(); return 1; })()")
     await b.close()
 
 

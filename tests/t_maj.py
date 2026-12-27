@@ -354,9 +354,9 @@ async def cassee(p):
     await pg.evaluate("localStorage.setItem('__t_t',%s); sessionStorage.removeItem('__t_pages')" % json.dumps(json.dumps({'gardeErr': 3, 'garde': 15, 'blocage': 1500, 'pause': 1000})))
     await pg.wait_for_timeout(2000)
     await ouvrir(pg, V0)
-    e = await attendre(pg, lambda e: e['v'] == V0 and rates(e) == 3, 90)
+    e = await attendre(pg, lambda e: e['v'] == V0 and rates(e) >= 3, 90)       # le délai est ici de 1,5 s : une machine lente peut avoir le temps d'un essai de plus
     R.ok('… passé le délai de mise à l’écart, elle a droit à un nouvel essai (un plantage du téléphone n’est pas toujours sa faute)',
-         rates(e) == 3 and TEL.appels.count('WebView.setServerBasePath') == n + 1 and '0.99.92:rien' in e['pages'], (e['s'].get('rate'), TEL.appels.count('WebView.setServerBasePath'), n, e['pages']))
+         rates(e) >= 3 and TEL.appels.count('WebView.setServerBasePath') == n + rates(e) - 2 and '0.99.92:rien' in e['pages'], (e['s'].get('rate'), TEL.appels.count('WebView.setServerBasePath'), n, e['pages']))
     # la version suivante, saine, s'installe
     await pg.evaluate("localStorage.setItem('__t_url',%s)" % json.dumps(SITE + '/v95/'))
     await ouvrir(pg, '0.99.95')

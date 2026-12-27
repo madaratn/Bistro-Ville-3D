@@ -30,12 +30,12 @@ async def main():
         R.ok('le voile derrière la fenêtre n’est plus flouté', e['flou'] == 'none' and 'rgba' in e['fond'], e)
 
         # 2) les onglets : le contenu arrive du côté où l'on va
-        await pg.click('#tabs button[data-v=marche]')
-        e = await pg.evaluate("({tab:document.querySelector('#tabs button.on').dataset.v, sens:document.querySelector('#modal .sheet').className})")
+        # (toucher et lecture dans le même appel : la classe de l'animation ne dure qu'un instant)
+        e = await pg.evaluate("(()=>{ document.querySelector('#tabs button[data-v=marche]').click(); return {tab:document.querySelector('#tabs button.on').dataset.v, sens:document.querySelector('#modal .sheet').className}; })()")
         R.ok('onglet suivant : le contenu arrive par la droite', e['tab'] == 'marche' and 'tabR' in e['sens'], e)
         await pg.wait_for_timeout(450)
-        await pg.click('#tabs button[data-v=potager]')
-        e = await pg.evaluate("({tab:document.querySelector('#tabs button.on').dataset.v, sens:document.querySelector('#modal .sheet').className})")
+        # (toucher et lecture dans le même appel : la classe de l'animation ne dure qu'un instant)
+        e = await pg.evaluate("(()=>{ document.querySelector('#tabs button[data-v=potager]').click(); return {tab:document.querySelector('#tabs button.on').dataset.v, sens:document.querySelector('#modal .sheet').className}; })()")
         R.ok('onglet précédent : le contenu arrive par la gauche', e['tab'] == 'potager' and 'tabL' in e['sens'], e)
         await pg.wait_for_timeout(450)
         R.ok('l’élan retombe : la fenêtre ne garde pas la marque du glissement', 'tab' not in await pg.evaluate("document.querySelector('#modal .sheet').className"))
