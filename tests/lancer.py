@@ -45,6 +45,7 @@ TESTS = [
     ('la rue et la place', [PY, 't_rue.py'], False),      # les passants contournent la fontaine, les bancs et les étals ; le peintre devant sa toile
     ('personnages', [PY, 't_persos.py'], False),      # objectifs, place d'honneur, invités premium d'un jour, talents, fiche en 3D
     ('mouvements', [PY, 't_gestes.py'], False),      # pieds qui ne glissent pas, mains sur les objets, et le même visage à chaque visite
+    ('coffre des récompenses', [PY, 't_coffre.py'], False),      # couvercle aligné, rang sur une ligne, fond opaque, icônes de même taille, trois langues, plié et déplié
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

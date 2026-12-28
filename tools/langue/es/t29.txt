@@ -1,0 +1,20 @@
+X|Nouveau rang|Nuevo rango
+X|Déco exclusive|Decoración exclusiva
+X|@ × #|@ × #
+X|Série de # jour · encore # pour le caviar doré|Racha de # día · faltan # para el caviar dorado
+X|Série de # jours · encore # pour le caviar doré|Racha de # días · faltan # para el caviar dorado
+X|Série de # jours · caviar doré débloqué !|Racha de # días · ¡caviar dorado desbloqueado!
+X|Tes succès te font grimper. Une déco exclusive t’attend dans l’atelier : Murs → Déco murale.|Tus logros te hacen subir. Una decoración exclusiva te espera en el taller: Paredes → Deco de pared.
+X|Tes succès te font grimper. Une déco exclusive t’attend dans l’atelier : Sols → Tapis.|Tus logros te hacen subir. Una decoración exclusiva te espera en el taller: Suelos → Alfombras.
+X|Tes succès te font grimper. Tu es tout en haut !|Tus logros te hacen subir. ¡Estás en lo más alto!
+X|@ se vend maintenant # pièces|@ se vende ahora a # monedas
+X|@ est venu # fois.|@ ha venido # veces.
+X|Une déco de Noël t’attend : Déco → Murs → Déco murale.|Una decoración de Navidad te espera: Deco → Paredes → Deco de pared.
+X|Une déco de Noël t’attend : Déco → Sols → Tapis.|Una decoración de Navidad te espera: Deco → Suelos → Alfombras.
+X|Une déco de Noël t’attend : Déco → Déco (dans ta réserve).|Una decoración de Navidad te espera: Deco → Deco (en tu reserva).
+X|déco de Noël|decoración de Navidad
+X|Commun !|¡Común!
+X|Peu commun !|¡Poco común!
+X|Rare !|¡Raro!
+X|Épique !|¡Épico!
+X|Légendaire !|¡Legendario!

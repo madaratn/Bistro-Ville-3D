@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.52
+# Chez Odette — prototype v0.99.53
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.53 : un vrai coffre
+Retour d’un joueur, capture à l’appui : le coffre des récompenses était laid, son couvercle décroché de la caisse.
+- **Le coffre est redessiné** (`src/coffre.js`, `src/coffre.css`) : une malle en noyer cerclée de laiton, une toque sur la serrure, du velours bordeaux capitonné et un tas de pièces à l’intérieur. Il sautille avant de s’ouvrir, le couvercle bascule sur ses charnières et des pièces jaillissent. C’est le même partout : rang, coffre du jour, ingrédients d’exception, calendrier de l’Avent.
+- **L’écran de récompense se lit mieux** : fond opaque (la fenêtre d’en dessous se voyait à travers les textes), rayons centrés sur le coffre, « Nouveau rang » au-dessus du nom du rang, qui n’est plus coupé au tiret. Quatre lots se rangent deux par deux sur un téléphone plié, en une ligne sur un écran déplié.
+- **Pièce, XP et énergie** ont chacune une vraie icône, toutes de la même taille ; la rareté est écrite plus foncé.
+- **Traductions** : plusieurs phrases de cet écran restaient en français en anglais et en espagnol (série du coffre du jour, explication du rang, « Laitue × 2 », décos de Noël, visites des habitués).
+
+**Tests** : `tests/t_coffre.py` (couvercle posé sur la caisse, rang sur une ligne, fond opaque, icônes de même taille, rien hors de l’écran, en trois langues, plié et déplié).
 
 ### v0.99.52 : des personnages qui bougent mieux
 Demande d’un joueur : « une upgrade des personnages, quelque chose de plus travaillé niveau mouvement, squelette, les gestes simples bien exécutés ». Tout est dans `src/gestes.js` ; le squelette est dans `src/chars_hd.js`.
