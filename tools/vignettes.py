@@ -61,7 +61,7 @@ async def main():
     os.remove(page)
     SEUIL = .002
     hasard = [k for k in fr if ecart(fr[k], bis[k]) > SEUIL]
-    noms = [k for k in fr if k not in hasard and ecart(fr[k], autre[k]) > SEUIL]
+    noms = [k for k in fr if k[0] != 'w' and k not in hasard and ecart(fr[k], autre[k]) > SEUIL]      # (un visage ne porte pas le nom du restaurant : une mèche qui respire suffisait à le croire)
     out = {'v': 1, 't': {}, 'f': {}, 'w': {}, 's': {}, 'l': {'en': {}, 'es': {}}, 'n': sorted(k for g, k in noms), 'e': lum[0]}
     assert all(g == 't' for g, k in noms), noms
     for (g, k), im in fr.items():

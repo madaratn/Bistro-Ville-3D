@@ -1,0 +1,118 @@
+0|Good morning, good morning! I hear the boss does all the mopping alone here. Well, that’s over.
+1|So you’re the boss? The whole street is talking about your dish of the day. I’m Aminata. The blue truck at the market, that was me.
+2|My respects, boss. Basile, twenty-five years in the dining car. I hear the house is always full.
+X|Mado|Mado
+X|Aminata|Aminata
+X|Victoire|Victoire
+X|Dorian|Dorian
+X|Nino|Nino
+X|Agente d’entretien|Cleaner
+X|Cuisinière de rue|Street-food cook
+X|Cheffe étoilée|Three-star chef
+X|Maître d’hôtel|Maître d’
+X|Barman jongleur|Juggling bartender
+X|@ · Agente d’entretien|@ · Cleaner
+X|@ · Cuisinière de rue|@ · Street-food cook
+X|@ · Serveur|@ · Waiter
+X|@ · Cheffe étoilée|@ · Three-star chef
+X|@ · Maître d’hôtel|@ · Maître d’
+X|@ · Barman jongleur|@ · Juggling bartender
+X|@, cheffe étoilée|@, three-star chef
+X|@, maître d’hôtel|@, maître d’
+X|@, barman jongleur|@, juggling bartender
+X|Trente ans ouvreuse au music-hall. Elle connaît tous les refrains, et aucune tache ne lui résiste.|Thirty years as a music-hall usherette. She knows every chorus, and no stain can resist her.
+X|Refrain|Catchy tune
+X|Elle chante en travaillant : toute la salle patiente 15 % plus longtemps.|She sings while she works: the whole room stays patient 15% longer.
+X|Éponge 30 flaques|Mop up 30 puddles
+X|Éponge # flaques|Mop up # puddles
+X|Son camion bleu a nourri tous les marchés de Paris. Elle cuisine vite, fort, et avec le sourire.|Her blue truck fed every market in Paris. She cooks fast, bold and with a smile.
+X|Et hop !|Voilà!
+X|Un plat sur quatre est prêt deux fois plus vite.|One dish in four is ready twice as fast.
+X|Vends 120 plats du jour|Sell 120 dishes of the day
+X|Vends # plats du jour|Sell # dishes of the day
+X|Vingt-cinq ans serveur au wagon-restaurant. Il n’a jamais eu une minute de retard.|Twenty-five years waiting tables in a dining car. He has never been a minute late.
+X|Toujours à l’heure|Always on time
+X|Dès qu’un client attend un peu, il presse le pas : 40 % plus vite.|As soon as a customer has waited a little, he picks up the pace: 40% faster.
+X|Sers 1 200 clients|Serve 1,200 customers
+X|Sers # clients|Serve # customers
+X|Trois étoiles, un palais redoutable, et une veste noire que personne n’a jamais vue tachée.|Three stars, a fearsome palate, and a black jacket nobody has ever seen stained.
+X|Plat de maître|Masterpiece
+X|Ses plats rapportent 20 % de plus, et les clients repartent plus contents.|Her dishes earn 20% more, and customers leave happier.
+X|Il a servi trois présidents et une reine. Il ne dit jamais lesquels.|He has served three presidents and a queen. He never says which ones.
+X|Gants blancs|White gloves
+X|Ses tables laissent 30 % de pourboire en plus, et il porte deux plats à la fois.|His tables tip 30% more, and he carries two dishes at once.
+X|Champion de jonglage de bouteilles. Il n’en a cassé qu’une, et il en parle encore.|Bottle-juggling champion. He has only ever broken one, and he still talks about it.
+X|Le grand numéro|The big act
+X|Plusieurs fois par service, il jongle au comptoir : toute la salle retrouve la patience.|Several times per service, he juggles at the counter: the whole room gets its patience back.
+X|Personnage|Character
+X|Premium|Premium
+X|· @, personnage|· @, character
+X|· @, premium|· @, premium
+X|Mado ! Trente ans ouvreuse au music-hall, et pas une miette entre les rangées.|Mado! Thirty years as a music-hall usherette, and not a crumb between the rows.
+X|Je frotte, je chante, et les clients oublient qu’ils attendent. C’est mon truc. Où est le balai ?|I scrub, I sing, and customers forget they’re waiting. That’s my trick. Where’s the broom?
+X|Quarante assiettes à l’heure, avec deux feux et une glacière. Je l’ai vue faire.|Forty plates an hour, with two burners and a cooler. I’ve seen her do it.
+X|Avec une vraie cuisine, imagine. Un plat sur quatre, je te le sors deux fois plus vite. Et hop !|Now imagine me with a real kitchen. One dish in four, I’ll have it out twice as fast. Voilà!
+X|Il n’a renversé qu’un seul café de toute sa carrière. Dans un virage.|He only ever spilled one coffee in his whole career. On a bend.
+X|Un client qui attend, c’est un train qui va partir. Et je n’ai jamais raté un train.|A waiting customer is a train about to leave. And I’ve never missed a train.
+X|On m’a invitée pour la journée. Bien. Montre-moi tes feux, et range-moi ce persil.|I’ve been invited for the day. Good. Show me your stoves, and put that parsley away.
+X|Victoire en personne… Ses assiettes se vendent plus cher rien qu’à les regarder.|Victoire in person… Her plates sell for more just by being looked at.
+X|« Petite cuisine, bons produits, une équipe qui tient debout. J’ai vu bien pire avec deux étoiles. »|“Small kitchen, good ingredients, a team that holds its own. I’ve seen far worse with two stars.”
+X|Bonjour. J’ai pris la liberté de repasser les nappes. Dorian, maître d’hôtel. Je suis à vous pour la journée.|Good morning. I took the liberty of pressing the tablecloths. Dorian, maître d’. I’m at your service for the day.
+X|Des gants blancs, ici ! Les clients vont laisser des pourboires comme au palace.|White gloves, here! Customers will be tipping like at a grand hotel.
+X|« Une maison charmante. J’ai laissé un plan de table et trois conseils. Rappelez-moi quand vous voulez. »|“A charming house. I’ve left a seating plan and three pieces of advice. Call me back whenever you like.”
+X|Salut la compagnie ! Nino. Donnez-moi trois bouteilles, et reculez d’un pas.|Hey, everyone! Nino. Give me three bottles, and take one step back.
+X|D’un pas seulement ?|Only one step?
+X|« Zéro bouteille cassée ! Bon, une. Mais elle était vide. »|“Zero broken bottles! Well, one. But it was empty.”
+X|Une vieille connaissance passe la journée à Paris. Elle cherche une cuisine où s’occuper les mains. J’ai pensé à la tienne.|An old friend is in Paris for the day. She’s looking for a kitchen to keep her hands busy. I thought of yours.
+X|Nouveau personnage|New character
+X|Invité du jour|Guest of the day
+X|★ @ rejoint ta collection|★ @ joins your collection
+X|★ @ est là jusqu’à ce soir|★ @ is here until tonight
+X|@ rejoint l’équipe.|@ joins the team.
+X|@ t’attend dans Équipe, puis Personnages.|@ is waiting for you: open Staff, then Characters.
+X|@ est là jusqu’à ce soir.|@ is here until tonight.
+X|@ est là jusqu’à ce soir. Sa fiche : Équipe, puis Personnages.|@ is here until tonight. Full profile: open Staff, then Characters.
+X|@ arrive demain matin.|@ arrives tomorrow morning.
+X|@ va se reposer. Ses compétences l’attendent.|@ takes a break. No skill is lost.
+X|@ travaille chez toi jusqu’à ce soir.|@ is working here until tonight.
+X|# plats en cuisine|# dishes cooked
+X|# plat en cuisine|# dish cooked
+X|# boissons et numéros|# drinks and acts
+X|# boisson et numéro|# drink or act
+X|# services en salle|# tasks on the floor
+X|# service en salle|# task on the floor
+X|+# pièces grâce à son talent|+# coins from that talent
+X|Les personnages premium pourront bientôt rester pour de bon. Ce sera un achat ; rien n’est à payer aujourd’hui.|Premium characters will soon be able to stay for good. That will be a purchase; there is nothing to pay today.
+X|À bientôt !|See you soon!
+X|Bravo !|Bravo!
+X|Invite un personnage premium aujourd’hui|Invite a premium character today
+X|Ta collection|Your collection
+X|Personnages|Characters
+X|@ : # sur #|@: # of #
+X|# sur #|# of #
+X|niveau #/# · invité, gratuit jusqu’à ce soir|level #/# · guest, free until tonight
+X|niveau #/# · # par jour|level #/# · # a day
+X|Fiche|Profile
+X|Un invité à la fois|One guest at a time
+X|Prochaine invitation demain|Next invitation tomorrow
+X|Prochaine invitation dans # jours|Next invitation in # days
+X|Inviter demain, gratuitement|Invite tomorrow, for free
+X|Inviter pour la journée, gratuitement|Invite for the day, for free
+X|Mettre au repos|Give a break
+X|Équipe complète : mets un autre personnage au repos, ou libère une place.|Full team: give another character a break, or free up a spot.
+X|Faire entrer dans l’équipe|Bring into the team
+X|Salaire : # par jour.|Wages: # a day.
+X|Salaire : # par jour. Ton premier personnage ne prend la place de personne.|Wages: # a day. Your first character doesn’t take anyone’s spot.
+X|Jusqu’à ce soir|Until tonight
+X|Dans l’équipe|On the team
+X|Au repos|On a break
+X|Demain matin|Tomorrow morning
+X|À gagner en jouant|Earned by playing
+X|Les personnages premium sont les meilleurs de leur métier. Pour l’instant, ils viennent en invités : un tous les trois jours, gratuitement. Plus tard, tu pourras les acheter pour les garder. Rien n’est à payer aujourd’hui.|Premium characters are the best in their trade. For now they come as guests: one every three days, for free. Later, you’ll be able to buy them to keep them. There is nothing to pay today.
+X|D’autres personnages se montrent au niveau #.|More characters appear at level #.
+X|Des personnages à rencontrer|Characters to meet
+X|Trois se gagnent en jouant, trois sont premium. Chacun a son talent. Pour les voir : Équipe, puis Personnages.|Three are earned by playing, three are premium. Each one has a talent. To see them: Staff, then Characters.
+X|invité, gratuit jusqu’à ce soir|guest, free until tonight
+X|Des personnages à gagner : ouvre Équipe|Characters to earn: open Staff
+X|Des personnages premium, en invités gratuits : ouvre Équipe|Premium characters, as free guests: open Staff
+X|Invite un personnage premium pour demain|Invite a premium character for tomorrow

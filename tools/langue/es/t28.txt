@@ -1,0 +1,117 @@
+4424|¡Buenos días, buenos días! Me han dicho que aquí {{el jefe friega solo|la jefa friega sola}}. Pues eso se acabó.
+4425|¿Eres tú {{el jefe|la jefa}}? Toda la calle habla de tu plato del día. Soy Aminata. El camión azul del mercado era yo.
+4426|Mis respetos, {{jefe|jefa}}. Basile, veinticinco años de vagón restaurante. Dicen que la casa no se vacía nunca.
+4427|Mado
+4428|Aminata
+4429|Victoire
+4430|Dorian
+4431|Nino
+4432|Limpiadora
+4433|Cocinera callejera
+4434|Chef de tres estrellas
+4435|Maître
+4436|Barman malabarista
+4437|@ · Limpiadora
+4438|@ · Cocinera callejera
+4439|@ · Camarero
+4440|@ · Chef de tres estrellas
+4441|@ · Maître
+4442|@ · Barman malabarista
+4443|@, chef de tres estrellas
+4444|@, maître
+4445|@, barman malabarista
+4446|Treinta años de acomodadora en el music-hall. Se sabe todos los estribillos, y ninguna mancha se le resiste.
+4447|Estribillo
+4448|Canta mientras trabaja: toda la sala tiene un 15 % más de paciencia.
+4449|Seca 30 charcos
+4450|Seca # charcos
+4451|Su camión azul dio de comer a todos los mercados de París. Cocina rápido, con fuerza y con una sonrisa.
+4452|¡Listo!
+4453|Uno de cada cuatro platos está listo en la mitad de tiempo.
+4454|Vende 120 platos del día
+4455|Vende # platos del día
+4456|Veinticinco años de camarero en el vagón restaurante. Nunca ha llegado ni un minuto tarde.
+4457|Siempre puntual
+4458|En cuanto un cliente espera un poco, aprieta el paso: un 40 % más rápido.
+4459|Atiende a 1 200 clientes
+4460|Tres estrellas, un paladar temible y una chaqueta negra que nadie ha visto nunca manchada.
+4461|Plato maestro
+4462|Sus platos dan un 20 % más, y los clientes se van más contentos.
+4463|Ha servido a tres presidentes y a una reina. Nunca dice a cuáles.
+4464|Guantes blancos
+4465|Sus mesas dejan un 30 % más de propina, y lleva dos platos a la vez.
+4466|Campeón de malabares con botellas. Solo ha roto una, y todavía habla de ella.
+4467|El gran número
+4468|Varias veces por servicio hace malabares en la barra: toda la sala recupera la paciencia.
+4469|Personaje
+4470|Premium
+4471|· @, personaje
+4472|· @, premium
+4473|¡Mado! Treinta años de acomodadora en el music-hall, y ni una miga entre las filas.
+4474|Yo froto, yo canto, y los clientes se olvidan de que esperan. Es mi truco. ¿Dónde está la escoba?
+4475|Cuarenta platos por hora, con dos fuegos y una nevera portátil. La he visto hacerlo.
+4476|Con una cocina de verdad, imagínate. Uno de cada cuatro platos te lo saco en la mitad de tiempo. ¡Listo!
+4477|Solo ha derramado un café en toda su carrera. En una curva.
+4478|Un cliente que espera es un tren a punto de salir. Y yo nunca he perdido un tren.
+4479|Me han invitado a pasar el día. Bien. Enséñame tus fogones, y guárdame ese perejil.
+4480|Victoire en persona… Sus platos se venden más caros con solo mirarlos.
+4481|«Cocina pequeña, buen producto, un equipo que aguanta. He visto cosas mucho peores con dos estrellas.»
+4482|Buenos días. Me he tomado la libertad de planchar los manteles. Dorian, maître. Estoy a su disposición todo el día.
+4483|¡Guantes blancos, aquí! Los clientes van a dejar propinas de gran hotel.
+4484|«Una casa encantadora. He dejado un plano de mesas y tres consejos. Llámeme cuando quiera.»
+4485|¡Hola a todos! Nino. Denme tres botellas y den un paso atrás.
+4486|¿Solo uno?
+4487|«¡Cero botellas rotas! Bueno, una. Pero estaba vacía.»
+4488|Una vieja conocida pasa el día en París. Busca una cocina donde tener las manos ocupadas. He pensado en la tuya.
+4489|Nuevo personaje
+4490|Invitado del día
+4491|★ @ se une a tu colección
+4492|★ @ se queda hasta esta noche
+4493|@ se une al equipo.
+4494|@ te espera en Equipo, y luego Personajes.
+4495|@ se queda hasta esta noche.
+4496|@ se queda hasta esta noche. Su ficha: Equipo, y luego Personajes.
+4497|@ llega mañana por la mañana.
+4498|@ se toma un descanso. Sus habilidades le esperan.
+4499|@ trabaja contigo hasta esta noche.
+4500|# platos cocinados
+4501|# plato cocinado
+4502|# bebidas y números
+4503|# bebida o número
+4504|# tareas en la sala
+4505|# tarea en la sala
+4506|+# monedas gracias a su talento
+4507|Los personajes premium podrán quedarse para siempre dentro de poco. Será una compra; hoy no hay nada que pagar.
+4508|¡Hasta pronto!
+4509|¡Bravo!
+4510|Invita hoy a un personaje premium
+4511|Tu colección
+4512|Personajes
+4513|@: # de #
+4514|# de #
+4515|nivel #/# · invitado, gratis hasta esta noche
+4516|nivel #/# · # al día
+4517|Ficha
+4518|Un invitado a la vez
+4519|Próxima invitación mañana
+4520|Próxima invitación en # días
+4521|Invitar mañana, gratis
+4522|Invitar por hoy, gratis
+4523|Dar un descanso
+4524|Equipo completo: da un descanso a otro personaje o libera un puesto.
+4525|Incorporar al equipo
+4526|Sueldo: # al día.
+4527|Sueldo: # al día. Tu primer personaje no le quita el puesto a nadie.
+4528|Hasta esta noche
+4529|En el equipo
+4530|Descansando
+4531|Mañana por la mañana
+4532|Se ganan jugando
+4533|Los personajes premium son los mejores en su oficio. Por ahora vienen como invitados: uno cada tres días, gratis. Más adelante podrás comprarlos para quedártelos. Hoy no hay nada que pagar.
+4534|Aparecen más personajes en el nivel #.
+4535|Personajes por conocer
+4536|Tres se ganan jugando y tres son premium. Cada uno tiene su talento. Para verlos: Equipo, y luego Personajes.
+4537|invitado, gratis hasta esta noche
+4538|Personajes por ganar: abre Equipo
+4539|Personajes premium, como invitados gratis: abre Equipo
+4540|Invita a un personaje premium para mañana

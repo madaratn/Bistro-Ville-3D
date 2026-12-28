@@ -179,3 +179,5 @@ Salle
 Ombres de contact ½
 Lueurs ¼
 Mélange final
+// la ligne d'un personnage dans Équipe : le texte complet est traduit par « niveau #/# · # par jour » et « niveau #/# · invité… »
+niveau #/10 · #

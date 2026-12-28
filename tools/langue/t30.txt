@@ -81,9 +81,9 @@ X|Se débloque au niveau #.|Unlocks at level #.
 X|Il faut 2 points.|You need 2 points.
 X|Il faut 1 point.|You need 1 point.
 X|Niveau # !|Level #!
-X|@ passe au niveau # : une compétence à choisir dans Équipe.|@ reaches level #: choose a skill in Team.
+X|@ passe au niveau # : une compétence à choisir dans Équipe.|@ reaches level #: choose a skill in Staff.
 X|Ton équipe évolue|Your team is growing
-X|Dix niveaux et neuf compétences par métier : ouvre Équipe pour choisir. Chaque chapitre de l’histoire donne une leçon d’Odette, un point à offrir à l’employé de ton choix.|Ten levels and nine skills per job: open Team to choose. Each story chapter gives one of Odette’s lessons, a point to offer to the employee of your choice.
+X|Dix niveaux et neuf compétences par métier : ouvre Équipe pour choisir. Chaque chapitre de l’histoire donne une leçon d’Odette, un point à offrir à l’employé de ton choix.|Ten levels and nine skills per job: open Staff to choose. Each story chapter gives one of Odette’s lessons, a point to offer to the employee of your choice.
 X|Tes chapitres déjà terminés comptent :|The chapters you’ve already finished count:
 X|# leçons|# lessons
 X|# leçon|# lesson
@@ -122,7 +122,7 @@ X|Une compétence apprise.|One skill learned.
 X|· bons prix au marché et cuisiniers économes|· good market prices and thrifty cooks
 X|Un employé gagne de l’expérience en travaillant : il va plus vite, son salaire monte un peu, et chaque niveau donne un point de compétence.|Employees gain experience as they work: they get faster, their pay rises a little, and each level gives a skill point.
 X|Une leçon d’Odette|One of Odette’s lessons
-X|Un point de compétence à offrir à l’employé de ton choix, dans Équipe.|A skill point to give to the employee of your choice, in Team.
+X|Un point de compétence à offrir à l’employé de ton choix, dans Équipe.|A skill point to give to the employee of your choice, in Staff.
 X|Une leçon d’Odette :|One of Odette’s lessons:
 X|un point de compétence pour l’employé de ton choix|a skill point for the employee of your choice
 X|1 point|1 point

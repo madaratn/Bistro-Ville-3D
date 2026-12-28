@@ -13,6 +13,8 @@ AXE = os.path.join(ICI, 'node_modules', 'axe-core', 'axe.min.js')
 REGLES = ['color-contrast', 'button-name', 'label', 'link-name', 'image-alt', 'input-button-name', 'aria-required-attr', 'aria-valid-attr-value', 'nested-interactive']
 ECRANS = [
     ('jeu', ''), ('menu', "openPanel('menu','carte')"), ('recettes', "openPanel('menu','plats')"), ('équipe', "openPanel('staff')"),
+    ('compétences', "(()=>{ ui.ev=state.staff.find(s=>!s.vet).id; openPanel('evo'); })()"), ('personnages · à gagner', "(()=>{ ui.pk='mado'; openPanel('perso'); })()"),
+    ('personnages · premium', "(()=>{ ui.pk='nino'; openPanel('perso'); })()"),
     ('histoire', "openPanel('story')"), ('carnet', "openPanel('carnet')"), ('aujourd’hui', "openPanel('today')"), ('plus', "openPanel('more')"),
     ('succès', "openPanel('succes')"), ('la Ville', "openPanel('ville','carte')"), ('réglages · jeu', "openPanel('settings','jeu')"),
     ('réglages · image', "openPanel('settings','image')"), ('réglages · partie', "openPanel('settings','partie')"), ('note', "openPanel('rating')"),
@@ -27,7 +29,7 @@ CALME = """async()=>{ const fin=document.getAnimations().filter(a=>a.playState==
  window.__boucles=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getComputedTiming().iterations===Infinity);
  window.__boucles.forEach(a=>{ a.pause(); a.currentTime=0; }); return window.__boucles.length; }"""
 REPRISE = "()=>{ (window.__boucles||[]).forEach(a=>{ try{ a.play(); }catch(e){} }); window.__boucles=[]; }"
-AUSSI = ('menu', 'équipe', 'histoire', 'la Ville', 'réglages · jeu', 'comptes', 'déco')   # en anglais et en espagnol
+AUSSI = ('menu', 'équipe', 'personnages · premium', 'histoire', 'la Ville', 'réglages · jeu', 'comptes', 'déco')   # en anglais et en espagnol
 
 ZONES = r"""(()=>{ const out=[]; const sel='button,a[href],[role=button],input,select,textarea';
  // les animations en boucle (bouton qui se dandine pour attirer l'œil) sont mises au repos le temps de la mesure

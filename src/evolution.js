@@ -38,12 +38,12 @@ const evSpent=s=>evSk(s).reduce((t,k)=>t+evCost(k),0), evPts=s=>evLv(s)-1+(s.le|
 function evCan(s,k){ const L=evSk(s), t=evTier(k); if(L.includes(k)) return [0,'Apprise']; if(t&&!L.includes(k[0]+t)) return [0,'Apprends d’abord la compétence du dessus.'];
  if(evLv(s)<EV_TIER[t]) return [0,'Se débloque au niveau '+EV_TIER[t]+'.']; if(evPts(s)<evCost(k)) return [0,evCost(k)>1?'Il faut 2 points.':'Il faut 1 point.']; return [1,'']; }
 const evOpen=s=>evAll(s.role).some(x=>evCan(s,x[0])[0]);                        // un point à donner, et de quoi le donner
-const evTodo=()=>state.staff.filter(s=>!s.vet&&evOpen(s)).length;
+const evTodo=()=>state.staff.filter(s=>!s.vet&&!s.inv&&evOpen(s)).length;
 const evHas=(s,k)=>!!(s&&s.sk&&s.sk[s.role]&&s.sk[s.role].includes(k));
 const evUse=(a,r,k)=>!!(a&&a.s&&a.s.role===r&&evHas(a.s,k)), evCrew=(r,k)=>crew.some(a=>evUse(a,r,k));
 
 // ---------- l'expérience ----------
-function evGain(a){ const s=a.s; if(!s||warming||cine||(s.ev||0)>=EV_NEED[EV_MAX-1]) return; const b=evLv(s); s.ev=(s.ev||0)+(EV_W[s.role]||1); const n=evLv(s); if(n>b){ floatAt(a.fx,a.fy-.4,'Niveau '+n+' !','#2f9e63'); sparkle(a.fx,a.fy,10,'#ffe08a'); if(!s.vet&&mode==='play'){ toast(s.name+' passe au niveau '+n+' : une compétence à choisir dans Équipe.'); try{ badgeUpd(); }catch(e){} } } }
+function evGain(a){ const s=a.s; if(!s||warming||cine||(s.ev||0)>=EV_NEED[EV_MAX-1]) return; const b=evLv(s); s.ev=(s.ev||0)+(EV_W[s.role]||1); const n=evLv(s); if(n>b){ floatAt(a.fx,a.fy-.4,'Niveau '+n+' !','#2f9e63'); sparkle(a.fx,a.fy,10,'#ffe08a'); if(s.inv) evAutoOne(s); else if(!s.vet&&mode==='play'){ toast(s.name+' passe au niveau '+n+' : une compétence à choisir dans Équipe.'); try{ badgeUpd(); }catch(e){} } } }
 // première fois : l'expérience déjà acquise compte (jusqu'au niveau 5), et chaque chapitre déjà terminé donne sa leçon
 function evInit(vieux){ if(state.evo) return ''; state.evo=1; const st=state.story, ch=st&&st.v?st.ch||0:0; state.lec=(state.lec||0)+ch;
  for(const s of state.staff) if(s.ev===undefined) s.ev=Math.min(EV_NEED[4],Math.round((s.xp||0)*(EV_W[s.role]||1)));
@@ -54,12 +54,12 @@ function evBack(s){ if(s&&s.le){ state.lec=(state.lec||0)+s.le; s.le=0; } }
 { const f=ACT.fire; ACT.fire=function(id){ const s=state.staff.find(x=>x.id==id), n=state.staff.length; const r=f.apply(this,arguments); if(s&&state.staff.length<n) evBack(s); return r; }; }
 
 // ---------- les effets dans le service ----------
-const evWalk=a=>evUse(a,'waiter','v1')||evUse(a,'barman','v2')||evUse(a,'cleaner','v1')?1.1:1;
-const evCook=(a,k)=>(k==='prep'?(evUse(a,'chef','v1')?.85:1):(evUse(a,'chef','v2')?.85:1))/(evUse(a,'chef','v3')&&orders.filter(o=>o.st==='wait'&&!o.cancel).length>=3?1.3:1);
+const evWalk=a=>(evUse(a,'waiter','v1')||evUse(a,'barman','v2')||evUse(a,'cleaner','v1')?1.1:1)*pkPas(a);
+const evCook=(a,k)=>(k==='prep'?(evUse(a,'chef','v1')?.85:1):(evUse(a,'chef','v2')?.85:1))/(evUse(a,'chef','v3')&&orders.filter(o=>o.st==='wait'&&!o.cancel).length>=3?1.3:1)*pkHop(a);
 const evMix=a=>(evUse(a,'barman','v1')?.8:1)/(evUse(a,'barman','v3')&&drinkOrders.filter(d=>d.st==='wait'&&!d.cancel).length>=2?1.3:1);
 const evTab=a=>evUse(a,'waiter','v2')?.7:1, evWipe=a=>evUse(a,'cleaner','v2')?.65:1;
 const evFood=()=>.015*Math.min(3,state.staff.filter(s=>s.role==='chef'&&evHas(s,'s2')).length);
-const evQueue=()=>evCrew('cleaner','g2')?.8:1, evSpill=()=>evCrew('cleaner','s1')?15:crew.some(a=>a.s.role==='cleaner')?30:90;
+const evQueue=()=>(evCrew('cleaner','g2')?.8:1)*pkCalm(), evSpill=()=>evCrew('cleaner','s1')?15:crew.some(a=>a.s.role==='cleaner')?30:90;
 const evChef=c=>c&&c.order?c.order.chef:null, evBar=c=>c&&c.drink&&c.drink.st==='served'?c.drink.by:null;
 function evSat(c){ return (evUse(evChef(c),'chef','g1')?2:0)+(evHas(c.evS,'s1')&&c.evS.role==='waiter'?2:0)+(evUse(evBar(c),'barman','g2')?2:0)+(evHas(c.evC,'g1')&&c.evC.role==='cleaner'?2:0); }
 const evTbl=(c,k)=>!!(c&&c.evW&&c.evW.role==='waiter'&&evHas(c.evW,k));       // le serveur qui a pris sa commande
@@ -79,7 +79,7 @@ const evNet=new Map();                                                          
    if(b){ j.n=(j.n||1)+(dirty.get(b.id)||1); dirty.delete(b.id); freeSince.delete(b.id); evNet.set(b.id,a.s); sparkle(b.x,b.y,5,'#bfe9ff'); } } }; }
 // double plateau : au passe, le serveur prend aussi un second plat prêt, et enchaîne sur l'autre client
 { const f=waiterAI; waiterAI=function(a,dt){ const j=a.job, s=j&&j.s; f(a,dt);
-  if(j&&s==='pick'&&a.job===j&&j.s==='serve'&&!a.tray&&evHas(a.s,'v3')){ const o=orders.find(o=>o!==j.o&&o.st==='ready'&&!o.waiter&&!o.cancel&&o.at===j.o.at&&o.c&&o.c.st==='wait'); if(o){ o.waiter=a; o.st='carried'; a.tray=o; } }
+  if(j&&s==='pick'&&a.job===j&&j.s==='serve'&&!a.tray&&(evHas(a.s,'v3')||a.s.pk==='dorian')){ const o=orders.find(o=>o!==j.o&&o.st==='ready'&&!o.waiter&&!o.cancel&&o.at===j.o.at&&o.c&&o.c.st==='wait'); if(o){ o.waiter=a; o.st='carried'; a.tray=o; } }
   if(!a.job&&a.tray){ const o=a.tray; a.tray=null; if(!o.cancel&&o.st==='carried'&&o.waiter===a&&o.c&&!o.c.dead&&o.c.st==='wait'){ a.job={o,s:'serve'}; a.path=toSeat(a,o.c); a.carry=DISHM[o.dish].e; } } }; }
 function evTrayBack(a){ const o=a&&a.tray; if(!o) return; a.tray=null; if(!o.cancel&&o.st==='carried'&&o.waiter===a){ o.st=o.at&&state.furn.includes(o.at)?'ready':'wait'; o.waiter=null; if(o.st==='wait') o.chef=null; } }
 { const f=ACT.role; ACT.role=function(id){ evTrayBack(crew.find(c=>c.s.id==id)); return f.apply(this,arguments); }; }
@@ -115,7 +115,7 @@ PANELS.evo=function(){ const s=evWho(), R=ROLES[s.role], L=evLv(s), P=evPts(s), 
  let k=ui.es; if(!A.some(x=>x[0]===k)||ui.esW!==s.id){ const o=EV_AUTO[s.role]; k=o.find(q=>evCan(s,q)[0])||o.find(q=>!evSk(s).includes(q))||o[0]; ui.es=k; ui.esW=s.id; }
  const S0=A.find(x=>x[0]===k), C=evCan(s,k), own=evSk(s).includes(k), br=EVO[s.role].find(x=>x[2].includes(S0));
  let h=`<p class="ergoR"><button class="b alt sm" data-a="evback">Toute l’équipe</button></p>
- <div class="evoH"><div class="tmF"><img src="${staffImg(s)}" alt=""></div><div class="info"><div class="t">${s.name} · ${R.n}</div><div class="sub">${mx?'Niveau 10 sur 10 : au sommet de son métier':'Niveau '+L+' sur 10'}</div><span class="bar"><i style="width:${mx?100:Math.round(100*((s.ev||0)-a)/(b-a))}%"></i></span></div><div class="evoP ${P?'on':''}"><b>${P}</b><span>${P>1?'points':'point'}</span></div></div>`;
+ <div class="evoH"><div class="tmF"><img src="${staffImg(s)}" alt=""></div><div class="info"><div class="t">${s.name} · ${pkMet(s)}</div><div class="sub">${mx?'Niveau 10 sur 10 : au sommet de son métier':'Niveau '+L+' sur 10'}</div><span class="bar"><i style="width:${mx?100:Math.round(100*((s.ev||0)-a)/(b-a))}%"></i></span></div><div class="evoP ${P?'on':''}"><b>${P}</b><span>${P>1?'points':'point'}</span></div></div>`;
  h+=`<div class="evoD" style="--c:${br[1]}"><i>${evIc(S0[1])}</i><div><b>${S0[2]}</b><p>${S0[3]}</p>${own||C[0]?'':`<em>${C[1]}</em>`}</div>${own?'<span class="evoK">Apprise</span>':`<button class="b sm green" data-a="evlearn" data-v="${k}" ${C[0]?'':'disabled'}>Apprendre · ${evCost(k)>1?'2 points':'1 point'}</button>`}</div>`;
  h+='<div class="evoG">'+EVO[s.role].map(([n,c,Q])=>`<div class="evoC" style="--c:${c}"><h4>${n}</h4>${Q.map(q=>{ const o=evSk(s).includes(q[0]), y=evCan(s,q[0])[0]; return `<button class="evoN ${o?'ok':y?'can':'no'} ${q[0]===k?'sel':''}" data-a="evsel" data-v="${q[0]}" aria-pressed="${q[0]===k}"><i>${evIc(q[1])}</i><span>${q[2]}</span></button>`; }).join('')}</div>`).join('')+'</div>';
  if(l||le) h+=`<div class="evoL">${evIc('star')}<div><b>Leçons d’Odette : ${le} sur ${EV_LEC} pour ${s.name}</b><span>${l?(l>1?'Tu en as '+l+' à offrir.':'Tu en as une à offrir.'):'Termine un chapitre de l’histoire pour en gagner une.'}</span></div>${l&&le<EV_LEC?'<button class="b sm" data-a="evgive">Offrir</button>':''}</div>`;

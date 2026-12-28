@@ -25,10 +25,12 @@ async def main():
         const r=document.querySelector('#rw'); if(r&&r.className){ r.click(); }
         if(typeof mepCur==='function'&&mepCur()&&!ui.panel&&!scOn){ const P=mepCur(); const L=mepLeft(P); if(L.length){ const x=L[0]; mepTap(x.id); } else if(P.ready){ window.__log.push('O '+H+'ouverture après la mise en place'); setOpen(true); } }
         return 1; }; })()""")
-    await D("(()=>{ state.speed=3; })()")
+    await D("(()=>{ state.speed=3; pkAuto=true; })()")      # les personnages arrivent d'eux-mêmes, comme chez un joueur (src/persos.js)
     t0=time.time(); last=''
     d0=await D("dayOf().n"); c0=await D("state.coins");
-    while time.time()-t0<DUREE:
+    vu=False
+    while time.time()-t0<DUREE or (not vu and time.time()-t0<DUREE+90):      # (jusqu'à ce qu'un personnage se soit présenté)
+      vu=await D("Object.keys(pkS().vu).length>0||state.level<PK_NIVP")
       # avance rapide : on fait tourner la logique directement, comme le robot d'équilibrage, mais avec toutes les fenêtres et messages réels
       await D("(()=>{ for(let i=0;i<600;i++){ update(.1); if(i%20===0) window.__tick(); } })()")
       await pg.wait_for_timeout(250)
@@ -42,6 +44,8 @@ async def main():
     R.ok('le bistrot gagne de l’argent', st['coins']!=c0, (c0,st['coins']))
     R.ok('l’histoire suit son cours (étape en cours lisible)', await D("!!storyStep()"), (st['ch'],st['step']))
     R.ok('des scènes, fenêtres et messages ont été vus', len(log)>=10, len(log))
+    pk=json.loads(await D("JSON.stringify({niv:state.level,gagnes:Object.keys(pkS().o),vus:Object.keys(pkS().vu),invite:pkS().gd||0,reste:state.staff.filter(s=>s.inv&&s.inv<dayNow()).length,equipe:[state.staff.length,maxStaff()]})"))
+    R.ok('un personnage est venu dans la partie, et aucun invité ne s’attarde', (pk['niv']<5 or pk['vus']) and not pk['reste'] and pk['equipe'][0]<=pk['equipe'][1], pk)
     if '-v' in sys.argv:
       for l in log[:200]: print('  ',l[:230])
     await b.close()

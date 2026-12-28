@@ -88,7 +88,7 @@ def attendre_ligne(motif, delai, vues, vivante=False):
     """Attend une ligne « [maj] … » qui contient le motif ; affiche les nouvelles lignes au passage.
     vivante : si l'appli s'arrête avant (l'émulateur n'a pas de vraie puce graphique, le moteur de rendu y tombe parfois),
     on dit pourquoi et on la relance, deux fois au plus."""
-    fin = time.time() + delai; relances = 0
+    debut = time.time(); fin = debut + delai; relances = 0
     while time.time() < fin:
         L = maj()
         for l in L[len(vues):]:
@@ -96,7 +96,9 @@ def attendre_ligne(motif, delai, vues, vivante=False):
         vues[:] = L
         if any(re.search(motif, l) for l in L):
             return True
-        if vivante and relances < 2 and L and not en_vie():
+        # (sans une seule ligne, on lui laisse d'abord quinze secondes : quand les services Google de l'émulateur redémarrent juste après
+        #  le lancement, Android ferme l'appli avec eux avant qu'elle ait écrit quoi que ce soit)
+        if vivante and relances < 2 and (L or time.time() - debut > 15) and not en_vie():
             relances += 1; ARRETS.append(relances)
             print('   !! l’appli s’est arrêtée avant la fin de l’étape. Ce qu’en dit Android :', flush=True)
             for l in pourquoi():

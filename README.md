@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.50
+# Chez Odette — prototype v0.99.51
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -15,7 +15,7 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Circulation | Chacun réserve la case où il va, attend que l'autre passe, contourne ou s'écarte poliment dans les passages étroits ; serveurs chargés et clients prioritaires |
 | Cuisine | Espace réservé aux cuisiniers, réglable (coin, largeur, profondeur) : gazinières, fours, tables de préparation, évier, passe-plat. Chaque plat suit son circuit (découpe → gaz ou four → passe-plat), visible sur le rail des bons |
 | Boissons | Frigo dès le niveau 1 (eau, soda, jus, bière), bar à cocktails au niveau 5 (vin, mojito, cosmopolitan, spritz, whisky), barman |
-| Équipe | Cuisiniers, serveurs (service, boissons, débarrassage), barmans, agents d'entretien. Ils prennent de l'XP et accélèrent (niveau 1 à 5) |
+| Équipe | Cuisiniers, serveurs (service, boissons, débarrassage), barmans, agents d'entretien : dix niveaux, neuf compétences par métier, et des personnages à collectionner, chacun avec son talent |
 | Menu | 15 recettes (entrées, plats, desserts), de 3 à 6 places au menu, niveaux 1 à 10 améliorés avec des ingrédients |
 | Ingrédients | Potager en temps réel (10 graines, parcelles en plus), marché, ingrédients bonus à ramasser sur le trottoir, quiz gourmand (5 questions/jour) |
 | Déco | Catalogue intégré au mode déco (tables, chaises, équipement, bar, déco, 53 sols, 22 tapis, 64 murs, 151 objets muraux, réserve), glisser-déposer, une table emmène ses chaises, pivoter, copier, ranger dans la réserve, vendre, annuler, cases valides en surbrillance, contrôle qui empêche de bloquer le passage |
@@ -23,6 +23,28 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.51 : des personnages à collectionner
+Demande d’un joueur : « beaucoup de personnages pour les chefs, pour les serveurs, le staff et tout, et des personnages premium ». Voici la première série : trois se gagnent en jouant, trois sont premium. Chacun a son visage, sa tenue, sa façon de parler et un talent, en plus des neuf compétences de son métier (`src/persos.js`).
+
+| Personnage | Métier | Comment | Talent | Gain d’une journée* |
+|---|---|---|---|---|
+| Mado | entretien | éponger 30 flaques | elle chante : toute la salle patiente 15 % plus longtemps | + 7 % |
+| Aminata | cuisine | vendre 120 plats du jour | un plat sur quatre est prêt deux fois plus vite | + 6 % |
+| Basile | service | servir 1 200 clients | il presse le pas dès qu’un client attend un peu | + 7 % |
+| Victoire | cuisine | premium | ses plats rapportent 20 % de plus | + 15 % |
+| Dorian | service | premium | 30 % de pourboire en plus, deux plats à la fois | + 15 % |
+| Nino | bar | premium | il jongle au comptoir : toute la salle retrouve la patience | + 12 % |
+
+\* à la place d’un Expert du même métier, sur quatre à sept journées simulées par personnage.
+
+- **Équipe → Personnages** (dès le niveau 3, les premium dès le niveau 5) : les six visages, un anneau qui se remplit avec l’objectif, et la fiche avec le personnage en 3D, vivant. Tout tient à l’écran sans défiler, plié, déplié et sur tablette.
+- **Gagner un personnage** : l’objectif atteint, il se présente dans une petite scène et se met au travail. Le premier ne prend la place de personne. On peut le mettre au repos puis le rappeler : il garde son expérience et ses compétences. Il ne démissionne pas.
+- **Les premium viennent en invités**, gratuitement : un tous les trois jours, pour la journée. Le soir, l’invité salue et dit ce qu’il a rapporté. La première visite est une surprise d’Odette. **Aucun paiement dans cette version** : la fiche dit en toutes lettres qu’ils seront à acheter plus tard, et que rien n’est à payer aujourd’hui.
+- Nouvelles pièces de costume, réutilisables pour les prochaines séries (`src/chars_hd.js`) : fichu à pois, coiffe drapée, képi, feutre, queue-de-pie, bretelles, torchon, galons, étoile, fleur à la boutonnière.
+- En passant, pour tous les personnages : les sourcils ne sont plus cachés par la frange sous un chapeau, la cravate est dans le bon sens (elle se voyait par la tranche), et la lumière de contour ne fait plus d’anneau clair sur les peaux foncées.
+
+**Tests** : `tests/t_persos.py` (objectifs, arrivée, place d’honneur, repos, invités, talents un par un, quinze minutes de service avec les six, sauvegarde). L’essai de mise à jour sur Android relance aussi l’appli quand l’émulateur la ferme avant sa première ligne.
 
 ### v0.99.50 : la place, vue de près
 Retour d’un joueur, capture à l’appui : « ils marchent à travers la fontaine ; sinon, le peintre a la toile à l’envers ».

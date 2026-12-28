@@ -21891,7 +21891,7 @@
 ],
 [
 "@ passe au niveau # : une compétence à choisir dans Équipe.",
-"@ reaches level #: choose a skill in Team.",
+"@ reaches level #: choose a skill in Staff.",
 "x:t30.txt"
 ],
 [
@@ -21901,7 +21901,7 @@
 ],
 [
 "Dix niveaux et neuf compétences par métier : ouvre Équipe pour choisir. Chaque chapitre de l’histoire donne une leçon d’Odette, un point à offrir à l’employé de ton choix.",
-"Ten levels and nine skills per job: open Team to choose. Each story chapter gives one of Odette’s lessons, a point to offer to the employee of your choice.",
+"Ten levels and nine skills per job: open Staff to choose. Each story chapter gives one of Odette’s lessons, a point to offer to the employee of your choice.",
 "x:t30.txt"
 ],
 [
@@ -22096,7 +22096,7 @@
 ],
 [
 "Un point de compétence à offrir à l’employé de ton choix, dans Équipe.",
-"A skill point to give to the employee of your choice, in Team.",
+"A skill point to give to the employee of your choice, in Staff.",
 "x:t30.txt"
 ],
 [
@@ -22118,5 +22118,590 @@
 "Choisir pour moi (#)",
 "Choose for me (#)",
 "x:t30.txt"
+],
+[
+"Bonjour, bonjour ! On m’a dit qu’ici, {{le patron éponge tout seul|la patronne éponge toute seule}}. Ça, c’est fini.",
+"Good morning, good morning! I hear the boss does all the mopping alone here. Well, that’s over.",
+"k31.json"
+],
+[
+"C’est toi, {{le patron|la patronne}} ? Toute la rue parle de ton plat du jour. Aminata. Le camion bleu, au marché, c’était moi.",
+"So you’re the boss? The whole street is talking about your dish of the day. I’m Aminata. The blue truck at the market, that was me.",
+"k31.json"
+],
+[
+"Mes respects, {{patron|patronne}}. Basile, vingt-cinq ans de wagon-restaurant. Il paraît que la maison ne désemplit pas.",
+"My respects, boss. Basile, twenty-five years in the dining car. I hear the house is always full.",
+"k31.json"
+],
+[
+"Mado",
+"Mado",
+"x:t31.txt"
+],
+[
+"Aminata",
+"Aminata",
+"x:t31.txt"
+],
+[
+"Victoire",
+"Victoire",
+"x:t31.txt"
+],
+[
+"Dorian",
+"Dorian",
+"x:t31.txt"
+],
+[
+"Nino",
+"Nino",
+"x:t31.txt"
+],
+[
+"Agente d’entretien",
+"Cleaner",
+"x:t31.txt"
+],
+[
+"Cuisinière de rue",
+"Street-food cook",
+"x:t31.txt"
+],
+[
+"Cheffe étoilée",
+"Three-star chef",
+"x:t31.txt"
+],
+[
+"Maître d’hôtel",
+"Maître d’",
+"x:t31.txt"
+],
+[
+"Barman jongleur",
+"Juggling bartender",
+"x:t31.txt"
+],
+[
+"@ · Agente d’entretien",
+"@ · Cleaner",
+"x:t31.txt"
+],
+[
+"@ · Cuisinière de rue",
+"@ · Street-food cook",
+"x:t31.txt"
+],
+[
+"@ · Serveur",
+"@ · Waiter",
+"x:t31.txt"
+],
+[
+"@ · Cheffe étoilée",
+"@ · Three-star chef",
+"x:t31.txt"
+],
+[
+"@ · Maître d’hôtel",
+"@ · Maître d’",
+"x:t31.txt"
+],
+[
+"@ · Barman jongleur",
+"@ · Juggling bartender",
+"x:t31.txt"
+],
+[
+"@, cheffe étoilée",
+"@, three-star chef",
+"x:t31.txt"
+],
+[
+"@, maître d’hôtel",
+"@, maître d’",
+"x:t31.txt"
+],
+[
+"@, barman jongleur",
+"@, juggling bartender",
+"x:t31.txt"
+],
+[
+"Trente ans ouvreuse au music-hall. Elle connaît tous les refrains, et aucune tache ne lui résiste.",
+"Thirty years as a music-hall usherette. She knows every chorus, and no stain can resist her.",
+"x:t31.txt"
+],
+[
+"Refrain",
+"Catchy tune",
+"x:t31.txt"
+],
+[
+"Elle chante en travaillant : toute la salle patiente 15 % plus longtemps.",
+"She sings while she works: the whole room stays patient 15% longer.",
+"x:t31.txt"
+],
+[
+"Éponge 30 flaques",
+"Mop up 30 puddles",
+"x:t31.txt"
+],
+[
+"Éponge # flaques",
+"Mop up # puddles",
+"x:t31.txt"
+],
+[
+"Son camion bleu a nourri tous les marchés de Paris. Elle cuisine vite, fort, et avec le sourire.",
+"Her blue truck fed every market in Paris. She cooks fast, bold and with a smile.",
+"x:t31.txt"
+],
+[
+"Et hop !",
+"Voilà!",
+"x:t31.txt"
+],
+[
+"Un plat sur quatre est prêt deux fois plus vite.",
+"One dish in four is ready twice as fast.",
+"x:t31.txt"
+],
+[
+"Vends 120 plats du jour",
+"Sell 120 dishes of the day",
+"x:t31.txt"
+],
+[
+"Vends # plats du jour",
+"Sell # dishes of the day",
+"x:t31.txt"
+],
+[
+"Vingt-cinq ans serveur au wagon-restaurant. Il n’a jamais eu une minute de retard.",
+"Twenty-five years waiting tables in a dining car. He has never been a minute late.",
+"x:t31.txt"
+],
+[
+"Toujours à l’heure",
+"Always on time",
+"x:t31.txt"
+],
+[
+"Dès qu’un client attend un peu, il presse le pas : 40 % plus vite.",
+"As soon as a customer has waited a little, he picks up the pace: 40% faster.",
+"x:t31.txt"
+],
+[
+"Sers 1 200 clients",
+"Serve 1,200 customers",
+"x:t31.txt"
+],
+[
+"Trois étoiles, un palais redoutable, et une veste noire que personne n’a jamais vue tachée.",
+"Three stars, a fearsome palate, and a black jacket nobody has ever seen stained.",
+"x:t31.txt"
+],
+[
+"Plat de maître",
+"Masterpiece",
+"x:t31.txt"
+],
+[
+"Ses plats rapportent 20 % de plus, et les clients repartent plus contents.",
+"Her dishes earn 20% more, and customers leave happier.",
+"x:t31.txt"
+],
+[
+"Il a servi trois présidents et une reine. Il ne dit jamais lesquels.",
+"He has served three presidents and a queen. He never says which ones.",
+"x:t31.txt"
+],
+[
+"Gants blancs",
+"White gloves",
+"x:t31.txt"
+],
+[
+"Ses tables laissent 30 % de pourboire en plus, et il porte deux plats à la fois.",
+"His tables tip 30% more, and he carries two dishes at once.",
+"x:t31.txt"
+],
+[
+"Champion de jonglage de bouteilles. Il n’en a cassé qu’une, et il en parle encore.",
+"Bottle-juggling champion. He has only ever broken one, and he still talks about it.",
+"x:t31.txt"
+],
+[
+"Le grand numéro",
+"The big act",
+"x:t31.txt"
+],
+[
+"Plusieurs fois par service, il jongle au comptoir : toute la salle retrouve la patience.",
+"Several times per service, he juggles at the counter: the whole room gets its patience back.",
+"x:t31.txt"
+],
+[
+"Personnage",
+"Character",
+"x:t31.txt"
+],
+[
+"Premium",
+"Premium",
+"x:t31.txt"
+],
+[
+"· @, personnage",
+"· @, character",
+"x:t31.txt"
+],
+[
+"· @, premium",
+"· @, premium",
+"x:t31.txt"
+],
+[
+"Mado ! Trente ans ouvreuse au music-hall, et pas une miette entre les rangées.",
+"Mado! Thirty years as a music-hall usherette, and not a crumb between the rows.",
+"x:t31.txt"
+],
+[
+"Je frotte, je chante, et les clients oublient qu’ils attendent. C’est mon truc. Où est le balai ?",
+"I scrub, I sing, and customers forget they’re waiting. That’s my trick. Where’s the broom?",
+"x:t31.txt"
+],
+[
+"Quarante assiettes à l’heure, avec deux feux et une glacière. Je l’ai vue faire.",
+"Forty plates an hour, with two burners and a cooler. I’ve seen her do it.",
+"x:t31.txt"
+],
+[
+"Avec une vraie cuisine, imagine. Un plat sur quatre, je te le sors deux fois plus vite. Et hop !",
+"Now imagine me with a real kitchen. One dish in four, I’ll have it out twice as fast. Voilà!",
+"x:t31.txt"
+],
+[
+"Il n’a renversé qu’un seul café de toute sa carrière. Dans un virage.",
+"He only ever spilled one coffee in his whole career. On a bend.",
+"x:t31.txt"
+],
+[
+"Un client qui attend, c’est un train qui va partir. Et je n’ai jamais raté un train.",
+"A waiting customer is a train about to leave. And I’ve never missed a train.",
+"x:t31.txt"
+],
+[
+"On m’a invitée pour la journée. Bien. Montre-moi tes feux, et range-moi ce persil.",
+"I’ve been invited for the day. Good. Show me your stoves, and put that parsley away.",
+"x:t31.txt"
+],
+[
+"Victoire en personne… Ses assiettes se vendent plus cher rien qu’à les regarder.",
+"Victoire in person… Her plates sell for more just by being looked at.",
+"x:t31.txt"
+],
+[
+"« Petite cuisine, bons produits, une équipe qui tient debout. J’ai vu bien pire avec deux étoiles. »",
+"“Small kitchen, good ingredients, a team that holds its own. I’ve seen far worse with two stars.”",
+"x:t31.txt"
+],
+[
+"Bonjour. J’ai pris la liberté de repasser les nappes. Dorian, maître d’hôtel. Je suis à vous pour la journée.",
+"Good morning. I took the liberty of pressing the tablecloths. Dorian, maître d’. I’m at your service for the day.",
+"x:t31.txt"
+],
+[
+"Des gants blancs, ici ! Les clients vont laisser des pourboires comme au palace.",
+"White gloves, here! Customers will be tipping like at a grand hotel.",
+"x:t31.txt"
+],
+[
+"« Une maison charmante. J’ai laissé un plan de table et trois conseils. Rappelez-moi quand vous voulez. »",
+"“A charming house. I’ve left a seating plan and three pieces of advice. Call me back whenever you like.”",
+"x:t31.txt"
+],
+[
+"Salut la compagnie ! Nino. Donnez-moi trois bouteilles, et reculez d’un pas.",
+"Hey, everyone! Nino. Give me three bottles, and take one step back.",
+"x:t31.txt"
+],
+[
+"D’un pas seulement ?",
+"Only one step?",
+"x:t31.txt"
+],
+[
+"« Zéro bouteille cassée ! Bon, une. Mais elle était vide. »",
+"“Zero broken bottles! Well, one. But it was empty.”",
+"x:t31.txt"
+],
+[
+"Une vieille connaissance passe la journée à Paris. Elle cherche une cuisine où s’occuper les mains. J’ai pensé à la tienne.",
+"An old friend is in Paris for the day. She’s looking for a kitchen to keep her hands busy. I thought of yours.",
+"x:t31.txt"
+],
+[
+"Nouveau personnage",
+"New character",
+"x:t31.txt"
+],
+[
+"Invité du jour",
+"Guest of the day",
+"x:t31.txt"
+],
+[
+"★ @ rejoint ta collection",
+"★ @ joins your collection",
+"x:t31.txt"
+],
+[
+"★ @ est là jusqu’à ce soir",
+"★ @ is here until tonight",
+"x:t31.txt"
+],
+[
+"@ rejoint l’équipe.",
+"@ joins the team.",
+"x:t31.txt"
+],
+[
+"@ t’attend dans Équipe, puis Personnages.",
+"@ is waiting for you: open Staff, then Characters.",
+"x:t31.txt"
+],
+[
+"@ est là jusqu’à ce soir.",
+"@ is here until tonight.",
+"x:t31.txt"
+],
+[
+"@ est là jusqu’à ce soir. Sa fiche : Équipe, puis Personnages.",
+"@ is here until tonight. Full profile: open Staff, then Characters.",
+"x:t31.txt"
+],
+[
+"@ arrive demain matin.",
+"@ arrives tomorrow morning.",
+"x:t31.txt"
+],
+[
+"@ va se reposer. Ses compétences l’attendent.",
+"@ takes a break. No skill is lost.",
+"x:t31.txt"
+],
+[
+"@ travaille chez toi jusqu’à ce soir.",
+"@ is working here until tonight.",
+"x:t31.txt"
+],
+[
+"# plats en cuisine",
+"# dishes cooked",
+"x:t31.txt"
+],
+[
+"# plat en cuisine",
+"# dish cooked",
+"x:t31.txt"
+],
+[
+"# boissons et numéros",
+"# drinks and acts",
+"x:t31.txt"
+],
+[
+"# boisson et numéro",
+"# drink or act",
+"x:t31.txt"
+],
+[
+"# services en salle",
+"# tasks on the floor",
+"x:t31.txt"
+],
+[
+"# service en salle",
+"# task on the floor",
+"x:t31.txt"
+],
+[
+"+# pièces grâce à son talent",
+"+# coins from that talent",
+"x:t31.txt"
+],
+[
+"Les personnages premium pourront bientôt rester pour de bon. Ce sera un achat ; rien n’est à payer aujourd’hui.",
+"Premium characters will soon be able to stay for good. That will be a purchase; there is nothing to pay today.",
+"x:t31.txt"
+],
+[
+"À bientôt !",
+"See you soon!",
+"x:t31.txt"
+],
+[
+"Bravo !",
+"Bravo!",
+"x:t31.txt"
+],
+[
+"Invite un personnage premium aujourd’hui",
+"Invite a premium character today",
+"x:t31.txt"
+],
+[
+"Ta collection",
+"Your collection",
+"x:t31.txt"
+],
+[
+"Personnages",
+"Characters",
+"x:t31.txt"
+],
+[
+"@ : # sur #",
+"@: # of #",
+"x:t31.txt"
+],
+[
+"# sur #",
+"# of #",
+"x:t31.txt"
+],
+[
+"niveau #/# · invité, gratuit jusqu’à ce soir",
+"level #/# · guest, free until tonight",
+"x:t31.txt"
+],
+[
+"niveau #/# · # par jour",
+"level #/# · # a day",
+"x:t31.txt"
+],
+[
+"Fiche",
+"Profile",
+"x:t31.txt"
+],
+[
+"Un invité à la fois",
+"One guest at a time",
+"x:t31.txt"
+],
+[
+"Prochaine invitation demain",
+"Next invitation tomorrow",
+"x:t31.txt"
+],
+[
+"Prochaine invitation dans # jours",
+"Next invitation in # days",
+"x:t31.txt"
+],
+[
+"Inviter demain, gratuitement",
+"Invite tomorrow, for free",
+"x:t31.txt"
+],
+[
+"Inviter pour la journée, gratuitement",
+"Invite for the day, for free",
+"x:t31.txt"
+],
+[
+"Mettre au repos",
+"Give a break",
+"x:t31.txt"
+],
+[
+"Équipe complète : mets un autre personnage au repos, ou libère une place.",
+"Full team: give another character a break, or free up a spot.",
+"x:t31.txt"
+],
+[
+"Faire entrer dans l’équipe",
+"Bring into the team",
+"x:t31.txt"
+],
+[
+"Salaire : # par jour.",
+"Wages: # a day.",
+"x:t31.txt"
+],
+[
+"Salaire : # par jour. Ton premier personnage ne prend la place de personne.",
+"Wages: # a day. Your first character doesn’t take anyone’s spot.",
+"x:t31.txt"
+],
+[
+"Jusqu’à ce soir",
+"Until tonight",
+"x:t31.txt"
+],
+[
+"Dans l’équipe",
+"On the team",
+"x:t31.txt"
+],
+[
+"Au repos",
+"On a break",
+"x:t31.txt"
+],
+[
+"Demain matin",
+"Tomorrow morning",
+"x:t31.txt"
+],
+[
+"À gagner en jouant",
+"Earned by playing",
+"x:t31.txt"
+],
+[
+"Les personnages premium sont les meilleurs de leur métier. Pour l’instant, ils viennent en invités : un tous les trois jours, gratuitement. Plus tard, tu pourras les acheter pour les garder. Rien n’est à payer aujourd’hui.",
+"Premium characters are the best in their trade. For now they come as guests: one every three days, for free. Later, you’ll be able to buy them to keep them. There is nothing to pay today.",
+"x:t31.txt"
+],
+[
+"D’autres personnages se montrent au niveau #.",
+"More characters appear at level #.",
+"x:t31.txt"
+],
+[
+"Des personnages à rencontrer",
+"Characters to meet",
+"x:t31.txt"
+],
+[
+"Trois se gagnent en jouant, trois sont premium. Chacun a son talent. Pour les voir : Équipe, puis Personnages.",
+"Three are earned by playing, three are premium. Each one has a talent. To see them: Staff, then Characters.",
+"x:t31.txt"
+],
+[
+"invité, gratuit jusqu’à ce soir",
+"guest, free until tonight",
+"x:t31.txt"
+],
+[
+"Des personnages à gagner : ouvre Équipe",
+"Characters to earn: open Staff",
+"x:t31.txt"
+],
+[
+"Des personnages premium, en invités gratuits : ouvre Équipe",
+"Premium characters, as free guests: open Staff",
+"x:t31.txt"
+],
+[
+"Invite un personnage premium pour demain",
+"Invite a premium character for tomorrow",
+"x:t31.txt"
 ]
 ]

@@ -59,7 +59,7 @@ function charSpec(a){
  const S={skin:pk(C_SKIN),hairC:pk(C_HAIRC),hair:pk(['short','short','tuft','bob','long','bun','curly','long','bob']),top:pk(C_TOP),bottom:pk(C_BOT),shoes:pk(C_SHOE),hat:null,extras:[],accent:pk(['#c8553d','#3f8f8a','#e8a23a','#5f8fbf','#b9a2d8']),w:.94+r()*.16,h:.95+r()*.1,kid:!!a.kidF};
  if(r()<.14) S.extras.push('glasses'); if(r()<.09) S.hat=pk(['beret','strawhat','cap']); if(r()<.1) S.extras.push('scarf');
  if(S.kid){ S.hair=pk(['tuft','pigtails','bob','short','curly']); if(r()<.3) S.hat='bow'; S.extras=S.extras.filter(e=>e!=='glasses'); }
- if(a.s){ Object.assign(S,STAFF_LOOKS[a.s.variant]||STAFF_LOOKS[a.s.role]||{},a.s.outfit||{}); S.extras=[...(S.extras||[])]; if(!S.hat&&r()<0) S.hat=null; }
+ if(a.s){ const W=a.s.pk&&WHO_LOOK[a.s.pk]; Object.assign(S,STAFF_LOOKS[a.s.variant]||STAFF_LOOKS[a.s.role]||{},(W?W.outfit:a.s.outfit)||{}); S.extras=[...(S.extras||[])]; if(!S.hat&&r()<0) S.hat=null; }
  if(!a.s&&L.fit){ Object.assign(S,L.fit); S.extras=[...(S.extras||[])]; }
  return S;
 }
@@ -206,7 +206,8 @@ function animCharC(a,o,dt,T){
   if(a.carry||a.tub){ aL=aR=1.15; zL=zR=-.05; if(a.carry&&a.arr>0&&!a.moving){ lean=.25; aL=aR=1.0; } }
   if((o.sqK||0)>.55){ const e=Math.min(1,(o.sqK-.55)/.45); if(a.carry||a.tub){ aL=aR=1.15+1.55*e; zL=zR=-.05; } else { aL=aR=.12; zL=zR=-.3*e; } lean-=.06*e; }   // on se fait mince : plateau au-dessus de la tête, bras serrés
   if(a.tab){ aL=1.15; aR=1.2+(a.tab===1?Math.max(0,Math.sin(T*7))*.18:0); zL=zR=-.1; pit=.3+Math.max(0,Math.sin(T*2.2))*.1; }
-  if(still&&!a.carry&&!a.tab){
+  if(a.pkN>0){ const q=T*9.5; aL=1.5+Math.sin(q)*.5; aR=1.5+Math.sin(q+Math.PI)*.5; zL=zR=.03; pit=-.2+Math.sin(q*.5)*.05; lean=-.04; }      // le numéro du barman jongleur (src/persos.js)
+  else if(still&&!a.carry&&!a.tab){
    if(job&&job.s==='work'){ pit=.3;
     if(stK==='prep'||stK==='counter'){ aL=1.0; aR=.95+Math.max(0,Math.sin(T*12))*.4; lean=.12; }
     else if(stK==='oven'){ const p=.5+.5*Math.sin(T*.9+id); lean=.25+.2*p; aL=aR=1.0; }
@@ -248,13 +249,14 @@ function animCharC(a,o,dt,T){
  o.head.rotation.set(o.pit,o.yaw+(o.hd?sw*.07*mv:0),Math.sin(T*.9+id)*.03+sw*.03*mv);
  // visage
  o.blinkT-=dt; if(o.blinkT<=0) o.blinkT=rnd(2,5.5);
- const happy=a.mood==='happy'||laughing||a.thankT>0||(a.s&&a.wave>0)||eating;
+ const happy=a.mood==='happy'||laughing||a.thankT>0||(a.s&&(a.wave>0||a.pkN>0))||eating;
  const sad=a.mood==='angry'||(!a.s&&a.pat<35&&(a.st==='wait'||a.st==='order'||a.st==='queue'));
- const op=laughing||(talking&&Math.sin(T*13+id)>.1)||(a.st==='look'&&a.t>.6);
+ const op=laughing||(talking&&Math.sin(T*13+id)>.1)||(a.st==='look'&&a.t>.6)||(a.pkCh>0&&Math.sin(T*9+id)>.1);
  if(o.hd) hdFace(a,o,dt,T,{happy,sad,op,laughing,eating,talking,hT,chew:a.st==='eat'&&a.sitting&&!talking}); else {
  o.eyes.visible=!happy; o.arcs.visible=happy; o.eyes.scale.y=o.blinkT<.12?.12:1; o.eyes.position.y=o.blinkT<.12?.132:0;
  o.smile.visible=!op; o.open.visible=op; o.smile.rotation.z=sad?0:Math.PI; o.smile.position.y=sad?.06:.085; o.open.scale.y=laughing?1.25:.8; }
  // objets
+ if(a.pkN>0||o.jg) pkJongle(a,o,T);
  o.tray.visible=!!a.carry; if(a.carry) setFood(o.tray,o.tsp,a.carry,.022);
  { const e=Math.max(0,Math.min(1,((o.sqK||0)-.55)/.45)); if(o.trY===undefined){ o.trY=o.tray.position.y; o.trZ=o.tray.position.z; o.tbY=o.tub.position.y; o.tbZ=o.tub.position.z; }
   o.tray.position.y=o.trY+.48*e; o.tray.position.z=o.trZ-.21*e; o.tub.position.y=o.tbY+.42*e; o.tub.position.z=o.tbZ-.19*e; }
