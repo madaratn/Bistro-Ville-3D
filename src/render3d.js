@@ -5,10 +5,11 @@ const cv=$('#c');
 // à neuf (jamais celles que le joueur a choisies dans les Réglages) ; si le téléphone peine encore, elles rebaisseront.
 let NEUF49=false; try{ if(localStorage.getItem('bv_q49')!=='1'){ localStorage.setItem('bv_q49','1'); if(localStorage.getItem('bv_qman')!=='1'){ NEUF49=true; const auto=+(localStorage.getItem('bv_aq')||0)>0; for(const k of ['bv_ao','bv_gfx','bv_aq']) localStorage.removeItem(k); if(auto){ localStorage.removeItem('bv_hd'); if(localStorage.getItem('bv_lite')==='1') localStorage.removeItem('bv_lite'); } } } }catch(e){}
 let LITE=false; try{ const ua=navigator.userAgent||'', q=new URLSearchParams(location.search), pref=localStorage.getItem('bv_lite'); LITE=q.get('lite')==='1'||pref==='1'||(pref!=='0'&&((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||/Android [4-8][.;]/.test(ua))); }catch(e){}
-const PXR=()=>(LITE?1:Math.min(2,window.devicePixelRatio||1))*([1,.8,.6][optG('res',0)]||1);
+let lgFin=1.3;      // finesse du mode léger, en points d'image par point d'écran (src/leger.js la baisse si le téléphone peine)
+const PXR=()=>Math.min(LITE?lgFin:2,window.devicePixelRatio||1)*([1,.8,.6][optG('res',0)]||1);
 // v0.99.49 : sur un écran tactile, pas d'anticrénelage 4× sur l'image finale (les effets se dessinent à côté, à deux points par point d'écran :
 // il ne servait qu'à quadrupler la mémoire à relire), et une image opaque : le téléphone n'a plus à la mélanger avec le fond de la page.
-const GL_AA=(()=>{ if(LITE) return false; try{ return !matchMedia('(pointer:coarse)').matches||localStorage.getItem('bv_gfx')==='0'; }catch(e){ return true; } })();      // (au doigt, les effets d'image lissent eux-mêmes les bords ; sans eux, c'est la puce qui s'en charge)
+const GL_AA=(()=>{ if(LITE) return true; try{ return !matchMedia('(pointer:coarse)').matches||localStorage.getItem('bv_gfx')==='0'; }catch(e){ return true; } })();      // (au doigt, les effets d'image lissent eux-mêmes les bords ; sans eux, c'est la puce qui s'en charge)
 const GL_CTX=(()=>{ try{ return cv.getContext('webgl2',{alpha:false,depth:true,stencil:false,antialias:GL_AA,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'}); }catch(e){ return null; } })();
 const renderer=new THREE.WebGLRenderer(GL_CTX?{canvas:cv,context:GL_CTX}:{canvas:cv,antialias:GL_AA,powerPreference:'high-performance'});
 renderer.setPixelRatio(PXR());

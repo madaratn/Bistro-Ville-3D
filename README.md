@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.57
+# Chez Odette — prototype v0.99.58
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.58 : le mode léger, plus beau
+Question d'un joueur : le jeu ne saccade plus, mais est-ce pareil dans les autres modes ? Chaque qualité (Haute, Équilibrée, Légère, sans effets) a été mesurée et photographiée, plié et déplié, de jour et de nuit. Le mode léger demandait déjà environ un tiers de travail en moins au processeur, mais son image avait trois défauts (`src/leger.js`).
+- **Bords lissés** : ils étaient en escalier. La puce graphique les lisse, et l'image est un peu plus fine (1,3 point par point d'écran au lieu de 1). Si le téléphone passe sous 42 images par seconde, elle revient à la finesse d'avant pour une semaine.
+- **Des ombres au sol** : personnages et meubles flottaient. Une tache douce sous chacun, toutes en un seul dessin (moins de 0,1 ms par image, processeur ralenti 4×).
+- **Les couleurs de la qualité Haute** : elles étaient ternes sans les effets d'image. Chaque matière fait maintenant le réglage elle-même, aussi quand le joueur coupe les effets.
+- **Début de l'histoire en images** (celui du mode léger) : les deux derniers employés ont chacun leur visage, la signature de l'acte tient sur sa ligne, le dernier bouton reste à droite.
+
+**Tests** : `tests/t_leger.py`.
 
 ### v0.99.57 : une seule langue, choisie dès le début
 Retour de plusieurs joueurs : « il y a des choses qui commencent en français, qui se finissent en anglais » et « le choix de la langue n’est pas intuitif ».

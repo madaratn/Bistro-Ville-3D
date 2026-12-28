@@ -22,6 +22,7 @@ TESTS = [
     ('prologue en 3D', [PY, 't_prologue.py'], False),
     ('jeu publié', [PY, 't_publie.py'], False),
     ('langues', [PY, 't_langues.py'], False),
+    ('mode léger', [PY, 't_leger.py'], False),
     ('accessibilité', [PY, 't_acces.py'], False),
     ('retour Android', [PY, 't_retour.py'], False),
     ('rappels et photo', [PY, 't_partage.py'], False),
