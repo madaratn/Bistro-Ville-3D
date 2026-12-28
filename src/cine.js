@@ -75,23 +75,17 @@ function cineDecay(C,k){
  if(k>.85&&state.wall!==0){ state.wall=0; state.floor=0; state.tv=(state.tv||0)+1; }
 }
 function cinePrologue(done){
- const real=state, a=real.staff[0]?real.staff[0].name:'Léa', b=real.staff[1]?real.staff[1].name:'Hugo', P=k=>foodThumbs['who:'+k]||'';
+ const real=state, P=k=>foodThumbs['who:'+k]||'';
  const who=(k,name)=>`<div class="inWho"><span style="border-color:${SAGA_WHO[k][1]}"><img src="${P(k)}" alt=""></span><b style="color:${SAGA_WHO[k][1]}">${name||SAGA_WHO[k][0]}</b></div>`;
  const el=document.createElement('div'); el.id='prolog'; el.className='cine load'; document.body.appendChild(el);
- el.innerHTML='<div class="ciTop"><div class="inBars"></div></div><div class="ciMid"><div class="ciLoad">Il y a vingt ans…</div><div class="ciCard"></div><div class="inStar"><i>★</i><span>5,0</span></div><i class="ciStamp">SAISIE</i></div><div class="inCap"><small></small><p></p><div class="inBtns"><button class="prS" id="prSkip">Passer</button><button class="b" id="prNext">Suite ›</button></div></div>';
+ el.innerHTML='<div class="ciTop"><div class="inBars"></div></div><div class="ciMid"><div class="ciLoad">Ce matin…</div><div class="ciCard"></div><div class="inStar"><i>★</i><span>5,0</span></div><i class="ciStamp">SAISIE</i></div><div class="inCap"><small></small><p></p><div class="inBtns"><button class="prS" id="prSkip">Passer</button><button class="b" id="prNext">Suite ›</button></div></div>';
  document.body.classList.add('cine'); wiping=true;
  const kc=()=>[KR.x0+KR.w/2,KR.y0+KR.d/2];
+ // v0.99.64 : trois pages au lieu de dix, et chaque page se tourne par un geste (s.act) : déchirer l'avis, reprendre la dette…
  const SC=[
-  {y:'Il y a vingt ans',mus:{mn:0,en:1,bpm:124,snap:1},d:10,star:[5,5],cam:()=>{ const f=fitDist(); return [[S/2,S/2+.6,f*.62,Math.PI/4-.55,.62],[S/2,S/2+.3,f*.44,Math.PI/4+.25,.55]]; },t:'Chez Odette, on faisait la queue jusqu’au bout de la rue. La plus grande salle de la ville, une brigade de onze, et les meilleures assiettes de la ville.'},
-  {y:'La grande salle',mus:{mn:0,en:1,bpm:124},d:8,star:[5,5],cam:()=>{ const f=fitDist(); return [[S*.2,S*.62,f*.2,Math.PI/4+.1,.36],[S*.72,S*.55,f*.24,Math.PI/4-.25,.4]]; },t:'Le poêle à bois ronflait tout l’hiver. Des cuivres aux murs, des tonneaux, des lanternes, des nappes à carreaux : on venait autant pour le décor que pour l’assiette.'},
-  {y:'Aux fourneaux',mus:{mn:0,en:.9,bpm:120},d:8,star:[5,5],cam:()=>{ const f=fitDist(), k=kc(); return [[k[0]+1,k[1]+1.6,f*.3,Math.PI/4+.25,.5],[k[0]+.2,k[1]+.8,f*.2,Math.PI/4+.75,.42]]; },t:'En cuisine, Mamie Odette dirigeait tout. Les mariages, les anniversaires, les dimanches en famille : tout le quartier a un souvenir à sa table.'},
-  {y:'Puis un hiver…',mus:{mn:1,en:.42,bpm:84},d:8,dim:1,card:()=>`${who('o')}<div class="inBill"><u>Clinique Saint-Roch</u><span>Soins</span><b data-cnt="18400">0</b><span>Traitement</span><b data-cnt="27900">0</b><span>Convalescence</span><b data-cnt="9600">0</b></div>`,t:'Odette tombe gravement malade. Les soins coûtent une fortune. Elle paie tout, sans rien dire à personne.'},
-  {y:'Le déclin',mus:{mn:1,en:.6,bpm:92},d:14,star:[5,1.8],speed:5,decline:1,cam:()=>{ const f=fitDist(); return [[S/2,S/2+.3,f*.46,Math.PI/4+.25,.55],[S/2,S/2+.6,f*.66,Math.PI/4-.35,.68]]; },t:'Sans elle aux fourneaux, la salle se vide. Il faut vendre le piano, puis les cuivres, puis les tables. Les cuisiniers partent un à un. Les étoiles tombent.'},
-  {y:'Un matin',mus:{mn:1,en:.12,bpm:60},d:8,star:[1.8,1.8],grey:1,stamp:1,card:()=>who('p'),cam:()=>{ const f=fitDist(); return [[S/2,S/2+.6,f*.66,Math.PI/4-.35,.68],[S/2,S-1,f*.4,Math.PI/4-.1,.5]]; },t:'M. Pinson, de la banque, arrive avec un avis de saisie. Le bistrot doit cinquante mille pièces. Il vient prendre les clés.'},
-  {y:'Mais…',mus:{mn:1,en:.3,bpm:66},d:9,dim:1,grey:1,card:()=>`<div class="inDeed"><u>Acte de propriété</u><span>Établissement</span><b>Bistrot « Chez Odette »</b><span>Propriétaire</span><b class="inYou">Toi</b><em>Signé : Odette, il y a trois ans</em></div><div class="inDebt">Dette à reprendre<b data-cnt="50000">0</b></div>`,t:'En ouvrant le dossier, il découvre qu’Odette a mis le bistrot à ton nom. Personne ne peut le saisir… si tu acceptes l’héritage. Et la dette qui va avec.'},
-  {y:'À l’hôpital',mus:{mn:1,en:.42,bpm:72},d:10,dim:1,grey:1,big:1,card:()=>who('o'),t:'« Tu viens de finir tes études, tu as la vie devant toi. Je ne t’oblige à rien. Mais ce bistrot, je l’ai ouvert avec un fourneau d’occasion et trois chaises. Il mérite mieux qu’un cadenas. »'},
-  {y:'Aujourd’hui',mus:{mn:0,en:.62,bpm:96},d:10,restore:1,cam:()=>{ const f=fitDist(); return [[S/2+.25,S/2+.7,f*.8,Math.PI/4+.5,.7],[S/2+.25,S/2+.7,f*.5,Math.PI/4,.57]]; },t:`Voilà ce qu’il reste. De toute la brigade, seuls ${a} et ${b} sont encore là. Ils ne vont plus très vite, et ils ont promis à Odette de tenir un mois, pas plus. Après, il faudra recruter.`},
-  {y:'À toi de jouer',mus:{mn:0,en:1,bpm:128,snap:1},d:9,last:1,big:1,card:()=>who('o'),t:'« Une dernière chose. Mon carnet de recettes, j’en ai donné les pages aux gens du quartier. Retrouve-les. Et ne laisse jamais partir quelqu’un le ventre vide. »'}];
+  {y:'Ce matin',mus:{mn:1,en:.3,bpm:66},d:8,dim:1,card:()=>who('p')+imAvis(),t:IM_PRO[0],act:'Déchirer l’avis',tear:1},
+  {y:'Mais…',mus:{mn:1,en:.45,bpm:80},d:8,dim:1,card:()=>imActe(),t:IM_PRO[1],act:'Je reprends le bistrot'},
+  {y:'Il y a vingt ans',mus:{mn:0,en:1,bpm:124,snap:1},d:10,star:[5,5],cam:()=>{ const f=fitDist(); return [[S/2,S/2+.6,f*.62,Math.PI/4-.55,.62],[S/2,S/2+.3,f*.44,Math.PI/4+.25,.55]]; },t:IM_PRO[2],last:1}];
  let i=-1, restored=false; const musOn=real.music!==false;
  const restore=()=>{ cineOr=false; if(restored) return; restored=true; if(state===real){ el.classList.remove('grey'); return; } state=real; setSize(); rebuildOcc(); cineWorldReset(); buildCrew(); calcRating(); state.tv=(state.tv||0)+1; modalQ.length=0; closeModal(); el.classList.remove('grey'); };
  let ended=false; const end=()=>{ if(ended) return; ended=true; cineOr=false; cineMusicStop(); restore(); setTimeout(()=>{ try{ musicStart(); }catch(e){} },1500); cine=null; wiping=false; document.body.classList.remove('cine'); cam.yaw=cam.yawT=Math.PI/4; cam.pitch=cam.pitchT=.57; centerCam(); real.prolog=1; save(); hud(); el.classList.add('out'); setTimeout(()=>el.remove(),600); done&&done(); };
@@ -102,8 +96,8 @@ function cinePrologue(done){
   const c=el.querySelector('.ciCard'); c.className='ciCard'+(s.card?' on':'')+(s.big?' big':'')+(s.stamp?' side':''); c.innerHTML=s.card?s.card():''; cine.nums=[...c.querySelectorAll('[data-cnt]')];
   el.querySelector('.inBars').innerHTML=SC.map((_,k)=>`<i class="${k<i?'done':k===i?'on':''}" style="--t:${s.d}s"></i>`).join('');
   el.querySelector('.inCap small').textContent=s.y; const p=el.querySelector('.inCap p'); p.textContent=s.t; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
-  el.querySelector('#prNext').textContent=s.last?'J’accepte le défi':'Suite ›'; el.querySelector('#prSkip').style.display=s.last?'none':''; };
- el.addEventListener('click',e=>{ if(e.target.closest('#prSkip')) return end(); if(e.target.closest('#prNext')){ audioInit(); sfx('pop'); go(); } });
+  el.querySelector('#prNext').textContent=s.last?'J’accepte le défi':s.act; el.querySelector('#prSkip').style.display=s.last?'none':''; };
+ el.addEventListener('click',e=>{ if(e.target.closest('#prSkip')) return end(); if(e.target.closest('#prNext')||e.target.closest('.imAvis')) imGeste(el,cine&&cine.s,go); });
  setTimeout(()=>{ if(ended) return; try{ cineGolden(); }catch(err){ console.warn(err); state=real; restored=true; setSize(); rebuildOcc(); cineWorldReset(); buildCrew(); } go();
   // v0.99.42 : la scène se construit derrière la carte « Il y a vingt ans… ». Avant, la carte se levait tout de suite : on voyait
   // les premières images se bâtir (87 meubles, 47 personnages, une soixantaine de programmes pour la puce graphique), d'où les
@@ -124,7 +118,7 @@ function cineTick(){
  const el=document.getElementById('prolog'); if(!el) return;
  if(s.star){ const sp=el.querySelector('.inStar span'); if(sp) sp.textContent=(s.star[0]+(s.star[1]-s.star[0])*e).toFixed(1).replace('.',','); }
  if(C.nums&&C.nums.length){ const q=Math.min(1,C.t/(s.d*.65)); for(const n of C.nums) n.textContent=Math.round(+n.dataset.cnt*q).toLocaleString('fr-FR')+' pièces'; }
- if(k>=1&&!s.last){ C.go(); }
+ 
 }
 
 /* --- musique du prologue : un vrai thème, rythmé et joyeux, qui ralentit et passe en mineur avec l'histoire, puis revient d'un coup --- */

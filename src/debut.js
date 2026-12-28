@@ -21,7 +21,7 @@ function tutPlace(el,s){ const h=el.querySelector('.tuHole'), b=el.querySelector
  if(r&&r.width>0){ const p=8; h.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`; const low=r.top+r.height/2>innerHeight/2; b.style.top=low?'':Math.min(innerHeight-250,r.bottom+22)+'px'; b.style.bottom=low?Math.min(innerHeight-200,innerHeight-r.top+22)+'px':''; }
  else { h.style.cssText='display:none'; b.style.top=s.pos==='low'?'':'34%'; b.style.bottom=s.pos==='low'?'130px':''; } }
 // une nouvelle partie : rien de « nouveau » à annoncer, des conseils au fil du jeu
-function debutFresh(){ state.debut=1; state.n96=1; state.n97=1; state.n99=1; state.saga1=1; state.saga5=1; state.saga6=1; state.lifeHint2=1; if(!state.tips) state.tips={}; }
+function debutFresh(){ if(!state.im) state.im={}; state.debut=1; state.n96=1; state.n97=1; state.n99=1; state.saga1=1; state.saga5=1; state.saga6=1; state.lifeHint2=1; if(!state.tips) state.tips={}; }
 const debutBusy=()=>!!(scBusy()||modalQ.length||ui.panel||(typeof titleOn!=='undefined'&&titleOn)||(typeof cine!=='undefined'&&cine)||mode!=='play');
 showTuto=function(){
  if(tutS) return;
@@ -65,9 +65,14 @@ const TIPS=[
  {k:'staff',q:'#bottom [data-open="staff"]',when:()=>gameHour()>=17||dayOf().n>=2,t:'L’équipe. Mes deux anciens ne resteront pas longtemps : c’est ici que tu recrutes. Un apprenti coûte peu, un expert travaille mieux mais son salaire tombe chaque soir.'},
  {k:'deco',q:'#bEdit',when:()=>gameHour()>=19||dayOf().n>=2,t:'La déco. Déplace les meubles, change les murs et le sol, choisis un style, même pendant le service. Une belle salle fait monter ta note.'},
  {k:'mg',q:'#sTous',tir:'#sMg',when:()=>dayOf().n>=2||(state.en&&state.en.v<5&&state.served>=3),t:'Les mini-jeux. Cinq petits jeux, trois parties chacun par journée. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.'},
+ {k:'sto',q:'#sTous',tir:'#sSto',when:()=>!!state.im&&state.served>=12,t:'L’histoire du bistrot, chapitre par chapitre. Chaque étape réussie rapporte gros.'},
+ {k:'day',q:'#sTous',tir:'#sDay',when:()=>!!state.im&&gameHour()>=17,t:'Les missions du jour : de petits défis, avec des pièces à la clé.'},
+ {k:'ach',q:'#sTous',tir:'#sAch',when:()=>!!state.im&&dayOf().n>=2&&gameHour()>=13,t:'Tes succès : des paliers à franchir et des récompenses à récupérer.'},
+ {k:'ville',q:'#sTous',tir:'#sVille',when:()=>!!state.im&&dayOf().n>=3,t:'La Ville : installe ton bistrot près de ceux des autres joueurs, visite-les, rejoins une confrérie.'},
+ {k:'set',q:'#pSet',when:()=>!!state.im&&dayOf().n>=3&&gameHour()>=12,t:'Les réglages : le son, l’image, la langue, la difficulté et la sauvegarde.'},
  {k:'more',q:'#bMore',when:()=>dayOf().n>=2,t:'Ici : l’histoire, le jardin, la place du marché où tes voisins tiennent boutique, tes habitués, les projets du quartier et les comptes.'},
  {k:'place',when:()=>dayOf().n>=2&&gameHour()>=9.5,t:'En face du bistrot, il y a la place du marché. Fais glisser la vue pour te promener dans le quartier, et touche tes voisins pour les saluer.'},
- {k:'cam',q:'#sCam',when:()=>dayOf().n>=2&&gameHour()>=11,t:'La caméra. Ce bouton tourne la vue. Avec deux doigts, tu peux aussi pivoter, incliner et zoomer.'}];
+ {k:'cam',q:'#sCam',when:()=>(!!state.im&&state.served>=7)||(dayOf().n>=2&&gameHour()>=11),t:'La caméra. Ce bouton tourne la vue. Avec deux doigts, tu peux aussi pivoter, incliner et zoomer.'}];
 function tipFree(){ return state.tuto&&!tutS&&mode==='play'&&!dayOf().night&&!ui.panel&&!modalQ.length&&!scBusy()&&!document.getElementById('tut')&&!(typeof titleOn!=='undefined'&&titleOn)&&!(typeof cine!=='undefined'&&cine)&&!(typeof visit!=='undefined'&&visit.on)&&!(typeof watch!=='undefined'&&watch.on)&&!(typeof mgOn!=='undefined'&&mgOn)&&!(typeof rwS!=='undefined'&&rwS)&&!(typeof rush!=='undefined'&&rush); }
 function tipShow(s){ const el=tutBox(); el.classList.add('tip'); const S2=tutS={el,i:0,tip:s.k};
  el.querySelector('.tuTxt p').textContent=typoS(s.t); el.querySelector('.tuSkip').style.display='none'; el.querySelector('.tuNext').textContent='Compris';

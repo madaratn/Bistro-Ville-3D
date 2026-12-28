@@ -1,0 +1,46 @@
+X|Ce matin|This morning
+X|Ce matin…|This morning…
+X|Déchirer l’avis|Tear up the notice
+X|Je reprends le bistrot|I’ll take over the bistro
+X|AVIS DE SAISIE|SEIZURE NOTICE
+X|50 000 pièces|50,000 coins
+X|M. Pinson, de la banque, cloue un avis de saisie sur la porte du bistrot de Mamie Odette. Demain, il change les serrures.|Mr Pinson, from the bank, is nailing a seizure notice to the door of Grandma Odette’s bistro. Tomorrow, he changes the locks.
+X|Odette est tombée malade et a tout dépensé pour se soigner. Mais il y a trois ans, elle a mis le bistrot à ton nom : personne ne peut le saisir si tu reprends la dette.|Odette fell ill and spent everything on her treatment. But three years ago, she put the bistro in your name: nobody can seize it if you take on the debt.
+X|« Voilà ce que c’était. Rembourse la banque, retrouve les pages de mon carnet, et fais revenir la foule. »|“This is what it used to be. Pay back the bank, find the pages of my notebook, and bring the crowds back.”
+X|Personne ?|Nobody?
+X|Tu es là ? Il n’y a personne à la porte, et les clients repartent. J’ai arrêté l’horloge en t’attendant.|Are you there? There’s nobody at the door, and customers are leaving. I’ve stopped the clock while I wait for you.
+X|Je suis là !|I’m here!
+X|J’ai marché toute la journée. Je meurs de faim !|I’ve been walking all day. I’m starving!
+X|Je n’ai rien avalé depuis hier. Il me faut du solide !|I haven’t eaten since yesterday. I need something filling!
+X|Je voudrais quelque chose de léger, s’il vous plaît.|I’d like something light, please.
+X|Une petite faim, pas plus. Que me conseillez-vous ?|Just a little hungry, that’s all. What do you recommend?
+X|J’ai envie de sucré. Vous avez quelque chose ?|I’m craving something sweet. Do you have anything?
+X|C’est l’heure du goûter ! Qu’est-ce que vous me proposez ?|It’s snack time! What do you suggest?
+X|Que lui conseilles-tu ?|What do you recommend?
+X|Parfait !|Perfect!
+X|Bof…|Meh…
+X|Ton équipe progresse|Your team is improving
+X|L’accueil est assuré|The door is covered
+X|Ton serveur t’a bien regardé faire : il accueille maintenant les clients à la porte. Tu peux toujours y aller avant lui.|Your waiter has been watching you: they now welcome customers at the door. You can still get there first.
+X|Bravo !|Well done!
+X|M. Pinson, ce soir|Mr Pinson, tonight
+X|Dette d’Odette|Odette’s debt
+X|Sauve le bistrot de Mamie Odette|Save Grandma Odette’s bistro
+X|Pour M. Pinson, ce soir|For Mr Pinson, tonight
+X|Dette remboursée|Debt paid back
+X|Pages du carnet retrouvées|Notebook pages found
+X|La visite de M. Pinson|Mr Pinson’s visit
+X|« Cinq cents pièces, le compte y est. Je range l’avis de saisie… pour l’instant. »|“Five hundred coins, it’s all there. I’ll put the seizure notice away… for now.”
+X|« Il me fallait 500 pièces. Je repasserai demain soir. Ne me faites pas ressortir les serrures. »|“I needed 500 coins. I’ll be back tomorrow evening. Don’t make me bring out the locks again.”
+X|PAYÉ|PAID
+X|Première échéance réglée. La dette descend à|First payment made. The debt is down to
+X|En caisse ce soir :|In the till tonight:
+X|Accueille vite, conseille bien et touche les pourboires : chaque client content rapporte plus.|Welcome people quickly, give good advice and tap the tips: every happy customer brings in more.
+X|Voir le bilan|See the day’s results
+X|Il lève la main, mais il hésite. Touche-le et conseille-lui un plat : bien conseillé, il paie mieux.|They’re raising a hand, but can’t decide. Tap them and recommend a dish: good advice means better pay.
+X|À présent, ton équipe t’aide : ton serveur prend la commande, sert et encaisse. Toi, tu gardes la porte : sans accueil, un client repart.|Now your team helps you: your waiter takes the order, serves and collects the bill. You keep the door: with no welcome, a customer leaves.
+X|Un client arrive.|A customer is coming.
+X|À toi : touche-le pour l’accueillir.|Your turn: tap them to welcome them.
+X|Je repasse ce soir, à la fermeture. Il me faudra 500 pièces en caisse. Ce n’est qu’un début : la dette, elle, est de 50 000.|I’ll be back tonight, at closing time. I’ll need 500 coins in the till. That’s only a start: the debt itself is 50,000.
+X|Tu sais servir. Et voici pourquoi tu joues : ton but est toujours affiché ici. Touche-le.|You know how to serve. And here’s why you’re playing: your goal is always shown here. Tap it.
+X|En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd’hui, et ce que ça rapporte.|At the top, your goal: save the bistro. Below, what you can do today, and what it earns you.

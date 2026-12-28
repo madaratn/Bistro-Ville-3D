@@ -17,7 +17,6 @@ RX("say(C.intro,'Chapitre '+(st.ch+1)+' · '+C.t); save(); }",
 RX("const C=SAGA[st.ch]; st.seen=st.ch; if(st.step===0&&!st.started){ st.started=1; storySnap(); }","const C=SAGA[st.ch]; if(st.step===0&&!st.started){ st.started=1; storySnap(); }")
 RX("  say(C.outro,'Chapitre '+(ch+1)+' · '+C.t);","  st.out=ch; sceneQ({lines:C.outro,title:C.t,story:1,mus:C.musO,after:()=>{ if(state.story) delete state.story.out; save(); }});")
 # le prologue annonçait encore 12 000 pièces sur l'acte de propriété
-RX('<div class="inDebt">Dette à reprendre<b data-cnt="12000">0</b></div>','<div class="inDebt">Dette à reprendre<b data-cnt="50000">0</b></div>')
 
 # une scène ne se fait jamais couper : ni par une fenêtre qui se ferme, ni par une récompense qui tombe
 RX("function nextModal(){ const fn=modalQ.shift(); if(fn&&fn.scene){","function nextModal(){ if(scOn) return; if(modalQ.length&&modalQ[0].scene&&typeof rush!=='undefined'&&rush){ clearTimeout(nextModal._t); nextModal._t=setTimeout(nextModal,1200); return; } const fn=modalQ.shift(); if(fn&&fn.scene){")

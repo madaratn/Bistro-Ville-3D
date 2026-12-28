@@ -72,7 +72,7 @@ RX("try{ dxTick(); nbTick(); }catch(e){}","try{ dxTick(); nbTick(); rwFlush(); }
 RX("L’histoire commence au niveau 2. Encore quelques clients à servir !","L’histoire commence dès la fin du tutoriel.")
 RX("<p class=\"sub center\">Chez Odette — prototype v","<p class=\"sub center\">Chez Odette · prototype v")
 # -- le prologue annonçait douze mille pièces de dette : c'est cinquante mille depuis l'équilibrage
-RX("douze mille pièces","cinquante mille pièces",2)
+RX("douze mille pièces","cinquante mille pièces")
 # -- tutoriel : l'objectif est visible quand Odette en parle, et les guillemets ne se retrouvent plus seuls en début de ligne
 RX("const show=mode==='play'&&!!state.tuto&&!rush&&!visit.on; if(el._s!==show)","const show=mode==='play'&&(!!state.tuto||!!tutS)&&!rush&&!visit.on; if(el._s!==show)")
 RX("el.querySelector('.tuTxt p').textContent=s.t;","el.querySelector('.tuTxt p').textContent=String(s.t).replace(/ ([:;!?»%])/g,'\\u00a0$1').replace(/« /g,'«\\u00a0');")

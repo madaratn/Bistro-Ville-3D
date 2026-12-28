@@ -50,6 +50,7 @@ TESTS = [
     ('coffre des récompenses', [PY, 't_coffre.py'], False),      # couvercle aligné, rang sur une ligne, fond opaque, icônes de même taille, trois langues, plié et déplié
     ('profil', [PY, 't_profil.py'], False),      # icône, pseudo, nom du restaurant, chiffres, sauvegarde
     ('écran dégagé', [PY, 't_ecran.py'], False),      # Jeux, Ville, Succès et la fête dans un tiroir : trois langues, plié, déplié, couché
+    ('le joueur d’abord', [PY, 't_implique.py'], False),      # nouvelle partie : prologue en trois pages, accueil, pause, conseil, M. Pinson ; ancienne partie inchangée
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

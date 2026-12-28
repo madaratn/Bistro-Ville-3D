@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.63
+# Chez Odette — prototype v0.99.64
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,23 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.64 : le joueur d'abord
+Retours de joueurs du 28 décembre : « on ne comprend pas pourquoi on joue », « trop simple », « ils ont laissé le jeu jouer tout seul », « la scène d'intro est trop longue ». Demande : que le joueur soit impliqué dès la première interaction.
+
+Mesuré avant, sur une partie neuve, après le tutoriel : **sans rien toucher en service**, 64 clients servis le premier jour, aucun de perdu, de l'argent gagné tous les soirs, et les trois étapes du chapitre 1 remplies toutes seules. En jouant : 81 clients, deux fois plus d'argent, aucun client perdu non plus.
+
+**Seulement pour une nouvelle partie** (`state.im`, posé par `debutFresh`). Une ancienne partie ne l'a pas : rien n'y change.
+- **Le prologue tient en trois pages** (neuf en mode léger et dix en 3D avant), et chacune se tourne par un geste : déchirer l'avis de saisie, reprendre le bistrot, accepter le défi. Plus rien n'avance tout seul. La première scène perd deux répliques.
+- **« Passer » ne couvre plus tout l'écran** : la zone de toucher élargie des boutons (`button::after`) se calait sur la page entière. En mode léger, toucher l'écran n'importe où sautait tout le prologue, donc le but du jeu.
+- **À la porte, c'est le joueur qui accueille** : une main verte au-dessus du client, 30 secondes, sans coût d'énergie. Sinon il repart fâché. Après deux tablées perdues sans un seul toucher, le jeu se met en pause (« Tu es là ? »). Le serveur prend le relais à la fin du chapitre 1, au plus tard le jour 4.
+- **Le conseil** : un client hésite, on lui propose un des deux plats selon ce qu'il dit. Bon choix : client plus content et moitié du prix du plat en plus. Mauvais : client moins content. Au premier client du tutoriel, puis environ toutes les 70 secondes, plus rarement après le jour 3.
+- **Le but reste à l'écran** : une ligne au-dessus de l'objectif (500 pièces pour M. Pinson le premier soir, puis la dette d'Odette), et une carte en haut d'« Aujourd'hui ». Le soir, M. Pinson passe avant le bilan ; s'il manque des pièces, il revient le lendemain.
+- **Le tour des boutons est raccourci** : il ne garde que ce que le joueur fait lui-même. La caméra, la note, le niveau, l'histoire, les missions, la Ville et les réglages arrivent en conseils au fil du jeu (`TIPS`, `src/debut.js`).
+
+Mesuré après : sans rien toucher, le jeu s'arrête au bout d'environ une minute. En jouant, les recettes sont proches d'avant et les 500 pièces sont réunies dès le premier soir.
+
+Code : `src/implique.js`, `src/implique_patch.py`, `src/implique.css`. Test : `tests/t_implique.py` (plié, déplié ; `en` ou `es` en argument).
 
 ### v0.99.63 : la colonne de droite aussi, et les réglages dans le profil
 

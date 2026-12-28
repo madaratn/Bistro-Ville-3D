@@ -1,0 +1,46 @@
+X|Ce matin|Esta mañana
+X|Ce matin…|Esta mañana…
+X|Déchirer l’avis|Romper el aviso
+X|Je reprends le bistrot|Me quedo con el bistró
+X|AVIS DE SAISIE|AVISO DE EMBARGO
+X|50 000 pièces|50.000 monedas
+X|M. Pinson, de la banque, cloue un avis de saisie sur la porte du bistrot de Mamie Odette. Demain, il change les serrures.|El señor Pinson, del banco, clava un aviso de embargo en la puerta del bistró de la abuela Odette. Mañana cambia las cerraduras.
+X|Odette est tombée malade et a tout dépensé pour se soigner. Mais il y a trois ans, elle a mis le bistrot à ton nom : personne ne peut le saisir si tu reprends la dette.|Odette enfermó y lo gastó todo en curarse. Pero hace tres años puso el bistró a tu nombre: nadie puede embargarlo si asumes la deuda.
+X|« Voilà ce que c’était. Rembourse la banque, retrouve les pages de mon carnet, et fais revenir la foule. »|«Así era antes. Paga al banco, encuentra las páginas de mi cuaderno y haz que vuelva la gente.»
+X|Personne ?|¿Nadie?
+X|Tu es là ? Il n’y a personne à la porte, et les clients repartent. J’ai arrêté l’horloge en t’attendant.|¿Estás ahí? No hay nadie en la puerta y los clientes se van. He parado el reloj mientras te espero.
+X|Je suis là !|¡Aquí estoy!
+X|J’ai marché toute la journée. Je meurs de faim !|He caminado todo el día. ¡Me muero de hambre!
+X|Je n’ai rien avalé depuis hier. Il me faut du solide !|No como nada desde ayer. ¡Necesito algo contundente!
+X|Je voudrais quelque chose de léger, s’il vous plaît.|Quisiera algo ligero, por favor.
+X|Une petite faim, pas plus. Que me conseillez-vous ?|Tengo un poco de hambre, nada más. ¿Qué me recomienda?
+X|J’ai envie de sucré. Vous avez quelque chose ?|Me apetece algo dulce. ¿Tiene algo?
+X|C’est l’heure du goûter ! Qu’est-ce que vous me proposez ?|¡Es la hora de la merienda! ¿Qué me propone?
+X|Que lui conseilles-tu ?|¿Qué le recomiendas?
+X|Parfait !|¡Perfecto!
+X|Bof…|Psé…
+X|Ton équipe progresse|Tu equipo progresa
+X|L’accueil est assuré|La puerta está atendida
+X|Ton serveur t’a bien regardé faire : il accueille maintenant les clients à la porte. Tu peux toujours y aller avant lui.|Tu camarero te ha observado bien: ahora recibe a los clientes en la puerta. Aún puedes adelantarte.
+X|Bravo !|¡Bravo!
+X|M. Pinson, ce soir|El señor Pinson, esta noche
+X|Dette d’Odette|Deuda de Odette
+X|Sauve le bistrot de Mamie Odette|Salva el bistró de la abuela Odette
+X|Pour M. Pinson, ce soir|Para el señor Pinson, esta noche
+X|Dette remboursée|Deuda pagada
+X|Pages du carnet retrouvées|Páginas del cuaderno encontradas
+X|La visite de M. Pinson|La visita del señor Pinson
+X|« Cinq cents pièces, le compte y est. Je range l’avis de saisie… pour l’instant. »|«Quinientas monedas, está todo. Guardo el aviso de embargo… por ahora.»
+X|« Il me fallait 500 pièces. Je repasserai demain soir. Ne me faites pas ressortir les serrures. »|«Necesitaba 500 monedas. Volveré mañana por la noche. No me haga sacar otra vez las cerraduras.»
+X|PAYÉ|PAGADO
+X|Première échéance réglée. La dette descend à|Primer plazo pagado. La deuda baja a
+X|En caisse ce soir :|En caja esta noche:
+X|Accueille vite, conseille bien et touche les pourboires : chaque client content rapporte plus.|Recibe rápido, aconseja bien y toca las propinas: cada cliente contento deja más dinero.
+X|Voir le bilan|Ver el balance
+X|Il lève la main, mais il hésite. Touche-le et conseille-lui un plat : bien conseillé, il paie mieux.|Levanta la mano, pero duda. Tócalo y recomiéndale un plato: bien aconsejado, paga mejor.
+X|À présent, ton équipe t’aide : ton serveur prend la commande, sert et encaisse. Toi, tu gardes la porte : sans accueil, un client repart.|Ahora tu equipo te ayuda: tu camarero toma el pedido, sirve y cobra. Tú atiendes la puerta: si nadie lo recibe, el cliente se va.
+X|Un client arrive.|Llega un cliente.
+X|À toi : touche-le pour l’accueillir.|Te toca: tócalo para recibirlo.
+X|Je repasse ce soir, à la fermeture. Il me faudra 500 pièces en caisse. Ce n’est qu’un début : la dette, elle, est de 50 000.|Volveré esta noche, al cierre. Necesitaré 500 monedas en caja. Es solo el principio: la deuda es de 50.000.
+X|Tu sais servir. Et voici pourquoi tu joues : ton but est toujours affiché ici. Touche-le.|Ya sabes servir. Y esto es por lo que juegas: tu meta siempre se muestra aquí. Tócala.
+X|En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd’hui, et ce que ça rapporte.|Arriba, tu meta: salvar el bistró. Debajo, lo que puedes hacer hoy y lo que da.

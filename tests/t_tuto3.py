@@ -103,6 +103,8 @@ class Joueur:
         tutoriel est fini). Agir sur l'état déjà lu compte : entre deux lectures, une étape « à regarder » peut laisser la place à
         une étape « à faire », et le joueur la ferait avant que l'appelant l'ait vue (une fois sur quatre pour « accueillir »)."""
         pg = self.pg
+        if await pg.evaluate("!!document.querySelector('.imC')"):      # la carte de conseil (v0.99.64) : on propose le bon plat
+            await pg.click('.imC [data-ok="1"], .imC [data-i]:not([data-ok])'); self.conseils = getattr(self, 'conseils', 0) + 1; await pg.wait_for_timeout(300); e = None
         if e is None:
             e = await self.etat()
         if not e['tut']:
@@ -208,7 +210,7 @@ async def partie_complete(p):
     R.ok('premier client servi à la main : accueil, commande, plat, addition, pourboire, table, papier', b1['servis'] == b0['servis'] + 1 and b1['aide'] - b0['aide'] >= 5 and b1['gestes'] - b0['gestes'] >= 1 and b1['coins'] > b0['coins'], (b0, b1))
     R.ok('les coups de main sont offerts (énergie intacte)', b1['en'] == b0['en'], (b0['en'], b1['en']))
     # ---- le deuxième client : quitter le jeu au milieu, puis revenir ----
-    e = await J.jusqua(lambda e: e['part'].startswith('Client 2') and e['vu'])
+    e = await J.jusqua(lambda e: e['part'].startswith('Client 2') and e['vu'] and e['v'] == 2)
     R.ok('deuxième client : l’équipe travaille, le joueur regarde (vitesse ×2 choisie)', e['tut'] and e['vu'] and e['v'] == 2 and not e['gel'], e)
     await D("(()=>{ save(); return 1; })()")
     await pg.reload(); await pg.wait_for_function(PRET, timeout=150000)
@@ -243,13 +245,7 @@ async def partie_complete(p):
     R.ok('… encaissé par le joueur, et un ingrédient ramassé dans la rue', b3['servis'] >= b0['servis'] + 2 and b3['inv'] >= b2['inv'] + 1, (b3['servis'], b2['inv'], b3['inv']))
     R.ok('la caisse et les imprévus seront présentés comme d’habitude aux jours 2 et 3', not b3['vuFeu'] and not b3['vuCaisse'] and not b3['intro2'], b3)
     # ---- le tour du propriétaire ----
-    e = await J.jusqua(lambda e: e['part'].startswith('Le tour') and e['suivant'] and e['libre'] and e['ou'])
-    c0 = (e['camx'], e['camz'])
-    for _ in range(3):      # sur une machine très lente, le premier geste peut tomber entre deux images : un joueur recommencerait
-        await J.pas(e); await pg.wait_for_timeout(500)
-        e = await J.etat()
-        if not e['tut'] or not (e['libre'] and e['ou']): break
-    R.ok('faire glisser la vue : l’étape est validée par le geste', e['tut'] and not (e['libre'] and e['ou']) and (abs(e['camx'] - c0[0]) + abs(e['camz'] - c0[1]) > .3), (c0, e.get('camx'), e.get('camz'), e.get('texte', '')[:40]))
+    R.ok('le premier client a été conseillé par le joueur, et les trois accueillis à la porte', getattr(J, 'conseils', 0) == 1 and sum('accueillir' in x[0][1] for x in J.etapes) >= 3, (getattr(J, 'conseils', 0), sum('accueillir' in x[0][1] for x in J.etapes)))
     e = await J.jusqua(lambda e: e['panneau'] == 'today')
     R.ok('toucher l’objectif ouvre « Aujourd’hui »', e.get('panneau') == 'today', e.get('panneau'))
     e = await J.jusqua(lambda e: e['act'] and e['panneau'] == 'today')
@@ -264,14 +260,14 @@ async def partie_complete(p):
         if e['panneau']: vus.add(e['panneau'])
         if e['mode'] == 'edit': vus.add('déco')
         await J.pas(e)
-    R.ok('les quatre menus du bas ont été ouverts par le joueur', {'menu', 'staff', 'more', 'déco'} <= vus, sorted(vus))
+    R.ok('la carte, l’équipe et la déco ont été ouvertes par le joueur', {'menu', 'staff', 'déco'} <= vus, sorted(vus))
     e = await J.etat(); bf0 = json.loads(await D(BILAN))
     R.ok('dernière bulle : le coup de feu offert est lancé (énergie rendue, pas compté dans les trois du jour)', e['tut'] and e['fin'] and bf0['rush'] and bf0['en'] == b0['en'] and bf0['rushJour'] == 0, bf0)
     await pg.screenshot(path=os.path.join(SORTIE, 'tuto3_fin.png'))
     await pg.click('#tut .tuNext'); await pg.wait_for_timeout(3200)
     bf = json.loads(await D(BILAN))
     R.ok('fin : tutoriel fait, 50 pièces offertes, plus rien de bloqué', bf['tuto'] and bf['tg3'] == 1 and bf['coins'] >= bf0['coins'] + 50 and not bf['on'] and not bf['gel'] and not bf['solo'] and not bf['inc'] and bf['incs'] == 0 and bf.get('tg3p') is None, bf)
-    R.ok('ce que le tutoriel a montré ne revient pas en conseil', all(k in bf['conseils'].split(',') for k in ('coins', 'spd', 'rush', 'en', 'menu', 'staff', 'deco', 'more', 'cam')), bf['conseils'])
+    R.ok('ce que le tutoriel a montré ne revient pas en conseil', all(k in bf['conseils'].split(',') for k in ('coins', 'spd', 'rush', 'en', 'menu', 'staff', 'deco')) and 'cam' not in bf['conseils'].split(','), bf['conseils'])
     # ce que le joueur a vu en route
     ordre = []
     for x in J.parts:
@@ -334,8 +330,8 @@ async def passer(p):
     bf = json.loads(await D(BILAN))
     R.ok('second toucher : tutoriel passé, rien ne reste bloqué', bf['tuto'] and bf['tg3'] == 2 and not bf['on'] and not bf['gel'] and not bf['solo'] and 'all' in bf['conseils'], bf)
     # le service continue tout seul : le client du tutoriel est servi par l'équipe
-    r = json.loads(await D("JSON.stringify((()=>{ const s0=state.served; let g=0; while(g++<3000&&state.served===s0){ update(.1); if(ui.panel){ modalQ.length=0; closeModal(); } } return {servis:state.served-s0,pas:g}; })())"))
-    R.ok('après avoir passé : l’équipe sert le client toute seule', r['servis'] >= 1, r)
+    r = json.loads(await D("JSON.stringify((()=>{ const s0=state.served; let g=0; while(g++<3000&&state.served===s0){ update(.1); const h=custs.find(c=>c.st==='host'); if(h) goSeat(h); if(ui.panel){ modalQ.length=0; closeModal(); } } return {servis:state.served-s0,pas:g}; })())"))
+    R.ok('après avoir passé : l’équipe sert le client que le joueur accueille', r['servis'] >= 1, r)
     await b.close()
 
 

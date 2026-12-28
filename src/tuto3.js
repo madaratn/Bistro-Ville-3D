@@ -6,7 +6,8 @@
      débarrasser, ramasser un papier). Son équipe le laisse faire.
    - 2e client : l'équipe travaille, le joueur découvre la vitesse et les bulles (cuisson, client impatient).
    - 3e client : un imprévu et la caisse (qui n'arrivent pour de bon qu'aux jours 2 et 3), puis un ingrédient trouvé dans la rue.
-   - ensuite, le tour du propriétaire : la caméra, l'objectif, chaque bouton autour de l'écran, les quatre menus, le coup de feu.
+   - ensuite, le tour du propriétaire (raccourci en v0.99.64) : le but, la carte, l'équipe, la déco, le coup de feu. Le reste
+     arrive en conseils (TIPS, src/debut.js).
    Trois sortes d'étapes :
    - à lire (bouton « Suivant ») ;
    - à faire : Odette entoure ce qu'il faut toucher, et le temps du jeu s'arrête (personne ne s'impatiente, rien ne disparaît) ;
@@ -71,8 +72,10 @@ const tgBulle=(bulle,fleche)=>tgEl(bulle)?bulle:(tgEl(fleche)?fleche:bulle);
 function tgPourboire(){ const X=TG.x; if(X.tipFait) return; X.tipFait=1; try{ const g=X.g0; X.tip=moms.find(m=>m.k==='tip')||(g?momAdd('tip',g[0]+.5,.95,g[1]+.5,24,{v:3,gx:g[0],gy:g[1]}):null); }catch(e){ X.tip=null; } }
 function tgScript(){
  const C=n=>TG.c[n], X=TG.x, D0=incDiff()>0, vis=q=>()=>!!tgEl(q);
- const lire=(q,t)=>({q,t,btn:1,gel:1,si:vis(q)});      // un bouton de l'écran, montré et expliqué
- const range=(q,t)=>({...lire(q,t),si:()=>ecrMontre(q.slice(1)),debut:()=>ecrOuvre(true,true)});      // un bouton rangé dans le tiroir (src/ecran.js) : le tiroir s'ouvre pour le montrer
+ // à la porte, c'est le joueur qui accueille (src/implique.js)
+ const porte=n=>[{t:'Un client arrive.',ok:()=>!tgVu(C(n))||C(n).st==='host'||C(n).st==='walkIn'||C(n).sitting,max:16,si:()=>imAcc()&&tgVu(C(n)),
+   force:()=>{ const c=C(n); if(tgVu(c)&&['enter','look','queue'].includes(c.st)){ c.st='host'; c.hostT=0; c.hostBy=null; c.path=[]; } }},
+  {w:()=>tgSurClient(C(n)),t:'À toi : touche-le pour l’accueillir.',em:'Touche le client',ok:()=>C(n).st!=='host'&&C(n).st!=='look',si:()=>imAcc()&&tgVu(C(n))&&(C(n).st==='host'||C(n).st==='look'),gel:1}];
  const P0=[
  {t:'Bienvenue chez toi ! On va servir nos trois premiers clients ensemble. Tu fais chaque geste toi-même : c’est comme ça que le métier rentre.',btn:1,gel:1},
  {q:'#bOpen',t:'D’abord, ouvre la porte : touche ce bouton. Les clients ne viennent que si c’est ouvert.',em:'Touche « Ouvrir »',ok:()=>isOpen(),si:()=>!isOpen(),gel:1},
@@ -80,7 +83,7 @@ function tgScript(){
   force:()=>{ const c=C(0); if(tgVu(c)&&(c.st==='enter'||c.st==='look'||c.st==='queue')){ c.st='host'; c.hostT=0; c.hostBy=null; c.path=[]; } }},
  {w:()=>tgSurClient(C(0)),t:'Il attend à l’entrée. Touche-le pour l’accueillir : il ira s’asseoir.',em:'Touche le client',ok:()=>C(0).st!=='host'&&C(0).st!=='look',si:()=>tgVu(C(0))&&(C(0).st==='host'||C(0).st==='look'),gel:1},
  {t:'Il s’installe et regarde la carte.',ok:()=>!tgVu(C(0))||C(0).st==='order',max:26,force:()=>{ const c=C(0); if(tgAssis(c)&&c.st==='menu'){ c.st='order'; c.ordT=0; c.hand=1.5; } },si:()=>tgVu(C(0))},
- {w:()=>tgSurClient(C(0)),t:'Il lève la main : il a choisi. Touche-le pour prendre sa commande.',em:'Touche le client',ok:()=>C(0).st!=='order',si:()=>tgAssis(C(0))&&C(0).st==='order',gel:1},
+ {w:()=>tgSurClient(C(0)),t:'Il lève la main, mais il hésite. Touche-le et conseille-lui un plat : bien conseillé, il paie mieux.',em:'Touche le client',ok:()=>C(0).st!=='order',si:()=>tgAssis(C(0))&&C(0).st==='order',gel:1},
  {w:()=>{ const a=crew.find(a=>a.s.role==='chef'); return a?[a.fx+.5,.8,a.fy+.5,46,60]:null; },t:'La commande part en cuisine. Ton cuisinier s’y met tout de suite.',btn:1,si:()=>tgVu(C(0))&&!!C(0).order},
  {t:'Ça mijote…',ok:()=>!tgVu(C(0))||!C(0).order||C(0).order.st==='ready'||C(0).st!=='wait',max:45,si:()=>tgVu(C(0))&&!!C(0).order&&C(0).st==='wait'},
  {w:()=>{ const o=C(0).order; return o&&o.at?tgSurMeuble(o.at,.78):null; },t:'Le plat est prêt sur le passe-plat. Touche-le pour le prendre.',em:'Touche le plat',ok:()=>!!picked&&picked.o===C(0).order,si:()=>tgVu(C(0))&&!!C(0).order&&C(0).order.st==='ready',gel:1,
@@ -103,7 +106,8 @@ function tgScript(){
  {q:'#sEn',t:'Ce que tu viens de faire à la place de ton équipe, ce sont des coups de main. Chacun coûte 1 d’énergie : elle est ici, et elle revient toute seule. Pendant ce tutoriel, ils sont offerts.',btn:1,gel:1}];
  // ---------- deuxième client : l'équipe travaille ----------
  const P1=[
- {t:'À présent, laisse faire ton équipe : ton serveur accueille, prend la commande, sert et encaisse. Toi, tu donnes un coup de main quand tu veux.',btn:1,gel:1,debut:()=>{ TG.solo=false; },apres:()=>{ tgClient(1); }},
+ {t:'À présent, ton équipe t’aide : ton serveur prend la commande, sert et encaisse. Toi, tu gardes la porte : sans accueil, un client repart.',btn:1,gel:1,debut:()=>{ TG.solo=false; },apres:()=>{ tgClient(1); }},
+ ...porte(1),
  {q:'#sSpd',t:'Tu trouves ça long ? Touche ce bouton : le temps passe deux fois plus vite.',em:'Touche la vitesse',ok:()=>gameSpeed()>1,si:()=>!!tgEl('#sSpd')&&gameSpeed()===1,gel:1},
  {t:'Regarde ton équipe travailler. Le même bouton passe en ×3, puis revient à la vitesse normale.',ok:()=>!tgVu(C(1))||(C(1).st==='wait'&&!!tgChef(C(1)))||C(1).st==='eat'||C(1).st==='bill',max:70,si:()=>tgVu(C(1)),libre:'#sSpd'},
  {q:()=>X.cuit?'#momov .mom[data-id="'+X.cuit.id+'"]':null,w:()=>X.cuit?[X.cuit.x,X.cuit.y,X.cuit.z]:null,t:'Une étoile en cuisine ! Touche-la : la cuisson est parfaite et le plat sort plus vite.',em:'Touche l’étoile',ok:()=>!X.cuit||!moms.includes(X.cuit),gel:1,
@@ -114,6 +118,7 @@ function tgScript(){
  // ---------- troisième client : un imprévu, la caisse, un ingrédient trouvé ----------
  const P2=[
  {t:'Dernier client. Avec lui, je te montre deux choses qui t’attendent dans les prochains jours : les imprévus et la caisse.',btn:1,gel:1,debut:()=>{ TG.solo=false; },apres:()=>{ tgClient(2); }},
+ ...porte(2),
  {t:'Ton équipe s’en occupe.',ok:()=>!tgVu(C(2))||(C(2).st==='wait'&&!!tgChef(C(2),true))||C(2).st==='eat'||C(2).st==='bill',max:70,si:()=>tgVu(C(2)),libre:'#sSpd'},
  {q:()=>X.feu?tgBulle('#incov .inc[data-id="'+X.feu.id+'"]','#incov .incA[data-go="'+X.feu.id+'"]'):null,w:()=>X.feu?incAnchor(X.feu):null,t:'Un imprévu ! Une flamme en cuisine. Touche-la vite pour l’éteindre : sinon, le plat est perdu.',em:'Touche la flamme',ok:()=>!X.feu||!!X.feu.done||!incs.includes(X.feu),gel:1,
   debut:()=>{ const a=tgChef(C(2),true); if(!a) return; const j=a.job, S2=incS(), vu=S2.seen.fire; j.t=Math.max(j.t,2.4); j.T=Math.max(j.T,j.t); TG.inc=true;
@@ -128,26 +133,11 @@ function tgScript(){
   debut:()=>{ try{ const ens=(DX+DXO+1)/2;      // loin de l'écriteau « Ouvert » et des portes : un toucher trop près de l'écriteau lui revient
     X.item=items.find(it=>it.t>2&&Math.abs(it.x+.5-ens)>1.6&&it.x!==DX&&it.x!==DXO)||null; if(X.item) X.item.t=Math.max(X.item.t,90); else { X.item={id:uid++,x:clamp(DX-1,0,S-1),y:S,k:pick(ingEasy()),t:90}; items.push(X.item); } }catch(e){ X.item=null; } },saute:()=>!X.item}];      // s'il y en a déjà un dans la rue, c'est celui-là qu'Odette montre
  // ---------- le tour du propriétaire ----------
- const P3=[
- {t:'Voilà pour le service. Maintenant, le tour du propriétaire : tout ce qu’il y a autour de l’écran.',btn:1,gel:1,debut:()=>{ TG.solo=false; state.speed=1; }},
- {q:'#sCam',t:'La caméra. Touche ce bouton pour tourner la vue d’un quart de tour.',em:'Touche la caméra',ok:()=>Math.abs((cam.yawT??cam.yaw)-X.yaw)>.3,debut:()=>{ X.yaw=cam.yawT??cam.yaw; X.dist=cam.dist; },si:vis('#sCam'),gel:1},
- {t:'Avec un doigt, fais glisser la vue pour te promener.',em:'Fais glisser la vue',btn:'Suivant',ou:1,ok:()=>Math.hypot(cam.tx-X.c0[0],cam.tz-X.c0[1])>.6,debut:()=>{ X.c0=[cam.tx,cam.tz]; },gel:1,libre:'*'},
- {t:'Avec deux doigts, tu zoomes, tu pivotes et tu inclines la vue. Essaie, puis touche « Suivant ».',btn:1,gel:1,libre:'*',apres:()=>{ try{ resetView(); if(X.dist) cam.dist=X.dist; clampCam(); }catch(e){} }},
- {q:'#goal',t:'Ton objectif du moment est toujours affiché ici. Touche-le.',em:'Touche l’objectif',ok:()=>ui.panel==='today',si:vis('#goal'),gel:1,ouvre:'today'},
- {t:'Ce qu’il reste à faire aujourd’hui, et ce que ça rapporte.',btn:1,gel:1,panel:'today',si:()=>ui.panel==='today'},
+ const P3=[      // v0.99.64 : seulement ce que le joueur fait lui-même. Les autres boutons s'expliquent au moment utile (TIPS, src/debut.js)
+ {q:'#goal',t:'Tu sais servir. Et voici pourquoi tu joues : ton but est toujours affiché ici. Touche-le.',em:'Touche l’objectif',ok:()=>ui.panel==='today',debut:()=>{ TG.solo=false; state.speed=1; },si:vis('#goal'),gel:1,ouvre:'today'},
+ {t:'En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd’hui, et ce que ça rapporte.',btn:1,gel:1,panel:'today',si:()=>ui.panel==='today'},
  {q:'#mx',t:'Pour fermer une fenêtre, touche la croix.',em:'Touche la croix',ok:()=>!ui.panel,si:()=>ui.panel==='today'&&!!tgEl('#mx'),gel:1,panel:'today'},
- lire('#pRate','Ta note. Plus elle est haute, plus les clients sont nombreux. Elle dépend du service, de la propreté et de la déco.'),
- lire('#pLvl','Ton niveau. Il monte en servant des clients et débloque des plats, des meubles et des employés.'),
- lire('#sJour','L’heure du jeu. À 23 h on ferme, et le bilan du jour tombe. Touche ici quand tu veux voir tes comptes.'),
- lire('#sMeteo','La météo du jour. Elle change le nombre de clients.'),
- {q:'#sTous',t:'Ce bouton range tout le reste : l’histoire, les missions, les mini-jeux, la Ville, tes succès et les fêtes. Un chiffre rouge ? Des récompenses t’attendent.',em:'Touche ce bouton',ok:()=>ECR.on,si:vis('#sTous'),gel:1},
- range('#sSto','L’histoire du bistrot, chapitre par chapitre. Chaque étape réussie rapporte gros.'),
- range('#sDay','Les missions du jour : de petits défis, avec des pièces à la clé.'),
- range('#sMg','Les mini-jeux. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.'),
- range('#sAch','Tes succès : des paliers à franchir et des récompenses à récupérer.'),
- range('#sVille','La Ville : installe ton bistrot près de ceux des autres joueurs, visite-les, rejoins une confrérie.'),
- {...lire('#pWatch','L’œil : regarde vivre ton restaurant, sans rien toucher.'),debut:()=>ecrOuvre(false)},
- lire('#pSet','Les réglages : le son, l’image, la langue, la difficulté et la sauvegarde.'),
+ {q:'#sTous',t:'Ce bouton range tout le reste : l’histoire, les missions, les mini-jeux, la Ville, tes succès et les fêtes. Un chiffre rouge ? Des récompenses t’attendent.',em:'Touche ce bouton',ok:()=>ECR.on,si:vis('#sTous'),gel:1,apres:()=>setTimeout(()=>ecrOuvre(false),1400)},
  {q:'#bottom [data-open="menu"]',t:'Passons aux menus du bas. Touche « Menu ».',em:'Touche « Menu »',ok:()=>ui.panel==='menu',gel:1,ouvre:'menu'},
  {t:'Ta carte. Tu choisis ici les plats que tu sers. À force d’être servi, un plat gagne des étoiles de maîtrise et se vend plus cher.',btn:1,gel:1,panel:'menu',si:()=>ui.panel==='menu',apres:()=>closeModal()},
  {q:'#bottom [data-open="staff"]',t:'Touche « Équipe ».',em:'Touche « Équipe »',ok:()=>ui.panel==='staff',gel:1,ouvre:'staff'},
@@ -155,8 +145,6 @@ function tgScript(){
  {q:'#bEdit',t:'Touche « Déco ».',em:'Touche « Déco »',ok:()=>mode==='edit',gel:1,ouvre:'edit',si:vis('#bEdit')},
  {t:'La déco. Ici tu déplaces les meubles, tu en achètes, tu changes les murs et le sol. Une belle salle fait monter ta note.',btn:1,gel:1,edit:1,haut:1,si:()=>mode==='edit'},
  {q:'#editbar [data-e="done"]',t:'À toi : touche un meuble et fais-le glisser ailleurs. Quand tu as fini, touche « Terminer ».',em:'Essaie, puis touche « Terminer »',ok:()=>mode==='play',gel:1,edit:1,haut:1,libre:'*',si:()=>mode==='edit'},
- {q:'#bMore',t:'Touche « Plus ».',em:'Touche « Plus »',ok:()=>ui.panel==='more',gel:1,ouvre:'more',si:vis('#bMore')},
- {t:'Tout le reste est ici : le jardin, la place du marché, tes habitués, les projets du quartier, la boutique, le quiz du jour… Va voir quand tu veux.',btn:1,gel:1,panel:'more',si:()=>ui.panel==='more',apres:()=>closeModal()},
  {q:'#sRush',t:'Dernier outil : le coup de feu. Pendant deux minutes, les clients affluent, tes coups de main sont gratuits et font monter une série. Tu en as trois par jour. Le premier est offert : lance-le maintenant, ou garde-le pour midi.',em:'Touche le coup de feu',btn:'Plus tard',ou:1,ok:()=>!!rush,
   si:()=>!!tgEl('#sRush')&&isOpen()&&!rush&&rushN()<RUSH_MAX&&state.en.v>=RUSH_COST,gel:1,apres:()=>{ if(rush){ X.rush=1; try{ state.en.v=Math.min(EN_MAX,state.en.v+RUSH_COST); const d=dayOf(); d.rush=Math.max(0,(d.rush||1)-1); hud(); }catch(e){} } }},
  {t:'C’est parti pour deux minutes ! Accueille, prends les commandes, sers et encaisse : touche tout ce que tu peux. Je t’offre 50 pièces. Et n’oublie pas : on ne laisse jamais partir quelqu’un le ventre vide.',btn:'C’est parti !',gel:1,fin:1,si:()=>!!X.rush},
@@ -266,7 +254,7 @@ function tgFin(passe){ if(!TG.on) return; const el=TG.el, X=TG.x; clearInterval(
  for(const c of TG.c) if(c) c.cashT=undefined;
  if(tutS&&tutS.tg) tutS=null; state.tuto=true; delete state.tg3p; if(ui.panel) closeModal(); if(mode==='edit'){ try{ exitEdit(); }catch(e){} }
  // ce que le tutoriel a montré ne revient pas en conseil ; le reste arrive au fil des jours
- if(!state.tips) state.tips={}; if(passe) state.tips={all:1}; else { for(const k of ['coins','spd','rate','jour','rush','en','lvl','menu','staff','deco','mg','more','cam']) state.tips[k]=1; tipT=performance.now(); try{ earn(50); floatAt(DX,S-1,'+50',null,true); sfx('coin'); }catch(e){} }
+ if(!state.tips) state.tips={}; if(passe) state.tips={all:1}; else { for(const k of ['coins','spd','rush','en','menu','staff','deco']) state.tips[k]=1; tipT=performance.now(); try{ earn(50); floatAt(DX,S-1,'+50',null,true); sfx('coin'); }catch(e){} }
  state.tg3=passe?2:1; if(passe&&!(state.served>0)) state.debutC=0;      // tutoriel passé d'entrée : le premier client d'une nouvelle partie arrive comme avant
  try{ spawnT=Math.min(spawnT,rush?0:3); }catch(e){}      // les clients reviennent
  save(); if(el){ el.classList.add('out'); setTimeout(()=>el.remove(),350); } try{ hud(); }catch(e){}

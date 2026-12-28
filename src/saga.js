@@ -34,11 +34,9 @@ function sagaCotise(){ let h=0; try{ for(const k in NB) h+=nbHearts(k); }catch(e
 const SAGA=[
  // ───────── Saison 1 : L'héritage ─────────
  {s:0,t:'Les clés du bistrot',sub:'Quarante ans de la vie d’Odette, et maintenant c’est à toi.',
-  intro:[['o','Premier jour, {{N}}. Ne cherche pas à tout faire : ouvre la porte, sers ce qui vient, et regarde mes deux anciens travailler. Donne-leur un coup de main quand ça coince.'],
-         ['p/stern','Je repasserai ce soir pour le premier bilan. Recettes d’un côté, salaires, électricité et prêt de l’autre. On verra de quel côté penche la balance.'],
+  intro:[['p/stern','Je repasse ce soir, à la fermeture. Il me faudra 500 pièces en caisse. Ce n’est qu’un début : la dette, elle, est de 50 000.'],
          ['?','pinson',[['« Vous prendrez bien un café en attendant, M. Pinson ? »',{h:1,fr:['p',1]},[['p/oh','Un… café ? Le règlement ne prévoit pas… Bon. Un petit. Sans sucre. Et vous ne m’avez pas vu le boire.']]],
-                        ['« La maison ne fait pas crédit, M. Pinson. Vous non plus, je crois. »',{p:1},[['p','… Touché. Je note que la maison a du répondant.']]]]],
-         ['o/warm','Et surveille le petit sourire, en haut de l’écran : c’est ton élan. Chaque client qui repart content le fait grandir, et les pourboires avec. Un seul qui s’en va fâché, et tout retombe à zéro.']],
+                        ['« La maison ne fait pas crédit, M. Pinson. Vous non plus, je crois. »',{p:1},[['p','… Touché. Je note que la maison a du répondant.']]]]]],
   steps:[{g:G('served',15,'Rouvre le bistrot : sers 15 clients'),say:['o','Tu entends ? Les fourchettes, les rires… Ça faisait trop longtemps que cette salle se taisait.']},
          {g:G('happy',8,'Rends 8 clients ravis'),say:['o','Un client ravi en ramène deux. Un client fâché en fait fuir dix. C’est toute la comptabilité que je connais.']},
          {g:G('earned',300,'Encaisse 300 pièces'),say:['p','Ce n’est pas lourd. Mais c’est plus qu’hier, et hier il n’y avait rien. Je repasserai.']}],

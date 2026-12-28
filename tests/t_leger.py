@@ -32,14 +32,13 @@ async def image(p):
 
 
 async def debut(p, lang, w, h):
-    b, pg, D = await ouvrir(p, None, "localStorage.setItem('bv_lang','%s');" % lang, w, h, dpr=1); fr = []; duo = None; n = 0
+    b, pg, D = await ouvrir(p, None, "localStorage.setItem('bv_lang','%s');" % lang, w, h, dpr=1); fr = []; n = 0
     while await pg.evaluate("!!document.querySelector('#prolog #prNext')") and n < 15:
         await pg.wait_for_timeout(250); t = await pg.evaluate("(document.querySelector('#prolog')||{}).innerText||''")      # (la dernière image peut se retirer pendant l'attente)
-        if lang != 'fr' and any(m in t for m in ('De toute la brigade', 'en cuisine', 'en salle', 'Suite', 'Odette tombe')):
+        if lang != 'fr' and any(m in t for m in ('Pinson, de la banque', 'Déchirer', 'reprends', 'Odette est tomb', 'Rembourse')):
             fr.append(t[:120])
-        d = await pg.evaluate("[...document.querySelectorAll('#prolog .inDuo img')].map(i=>i.src)"); duo = d or duo
         await pg.evaluate("document.querySelector('#prNext')?.click()"); n += 1
-    R.ok('début de l’histoire en images (%s, %d×%d) : tout est traduit, les deux employés ont chacun leur visage' % (lang, w, h), n >= 8 and not fr and duo and len(duo) == 2 and duo[0] != duo[1], (n, fr, len(duo or []))); await b.close()
+    R.ok('début de l’histoire en images (%s, %d×%d) : trois pages, tout est traduit' % (lang, w, h), 3 <= n <= 6 and not fr, (n, fr)); await b.close()
 
 
 async def main():

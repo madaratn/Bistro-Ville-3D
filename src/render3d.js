@@ -972,6 +972,8 @@ function updOverlay(){
   if(c.say){ let inc=false; try{ inc=incs.some(x=>!x.done&&x.c===c); }catch(e){} ovPut('s'+c.id,c.fx+.5,c.sitting?1.2:1.1,c.fy+.5,'ob','<div class="say'+(inc?' sayI':'')+'">'+c.say+'</div>'); }   // une demande spéciale en cours : la bulle se décale pour ne pas passer sous son icône
   if(c.st==='look'&&c.grp&&c.grp.lead!==c){}
   else if(c.st==='look'){ ovPut('c'+c.id,c.fx+.5,1.18,c.fy+.5,'ob','<div class="th">'+(c.t>.6?'🤔':'👀')+'</div>'); }
+  else if(c.st==='host'&&!c.hostBy&&imAcc()&&(!c.grp||c.grp.m.find(m=>!m.dead&&m.st==='host')===c)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob imO','<div class="bb"><span>👋</span></div>'); if(e){ const p=imPart(c); ovVar(e,'--p',p.toFixed(0)+'%'); ovVar(e,'--c',p<40?'#e5484d':'#2fae6e'); } }
+  else if(imDem(c)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob imO','<div class="bb imD"><span><b>?</b></span></div>'); if(e){ ovVar(e,'--p',Math.min(100,c.imQ/18*100).toFixed(0)+'%'); ovVar(e,'--c','#8a5cf0'); } }
   else if(c.st==='order'&&!c.orderBy&&c.ordT>2.5){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>📝</span></div>`); if(e){ ovVar(e,'--p',c.pat.toFixed(0)+'%'); ovVar(e,'--c',`${patC(c.pat,1.2,62,52)}`); } }
   else if(c.st==='bill'&&!c.billBy&&c.billT>2&&!incCashOf(c)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>🧾</span></div>`); if(e){ ovVar(e,'--p','100%'); ovVar(e,'--c','#c9b79c'); } }
   else if(c.st==='queue'&&c.pat<55){ const e=ovPut('c'+c.id,c.fx+.5,h,c.fy+.5,'ob',`<div class="bb"><span>⏳</span></div>`); if(e){ ovVar(e,'--p',c.pat.toFixed(0)+'%'); ovVar(e,'--c',`${patC(c.pat,1.2,72,48)}`); } }
@@ -1178,8 +1180,8 @@ function tap(sx,sy){
  // le joueur en salle : accueillir, prendre la commande, encaisser
  { const c=custs.find(k=>!k.dead&&((k.st==='host'||(k.st==='look'&&k.seat))||(k.sitting&&k.table&&((k.st==='order'&&!k.orderBy)||(k.st==='bill'&&!k.billBy))))&&near(sx,sy,k.fx+.5,.55,k.fy+.5,40));
   if(c){ const grp=c.grp?c.grp.m.filter(m=>!m.dead):[c];
-   if(c.st==='host'||c.st==='look'){ if(!spendHelp()) return; grp.filter(m=>m.st==='host'||m.st==='look').forEach((m,i)=>goSeat(m,i*.4)); c.say='👋'; c.sayT=1; sfx('pop'); floatAt(c.fx,c.fy,'👍 +1 XP','#2f9e63'); addXP(1); return; }
-   if(c.st==='order'){ const ps=grp.filter(m=>m.st==='order'&&!m.orderBy&&m.sitting); if(grp.some(m=>m.sitting&&m.st==='menu')){ toast('Ils n’ont pas encore choisi…'); return; } if(!spendHelp()) return; ps.forEach(m=>placeOrder(m)); sfx('send'); floatAt(c.fx,c.fy,'📝 +1 XP','#2f9e63'); addXP(1); return; }
+   if(c.st==='host'||c.st==='look'){ if(imAcc()) dailyAdd('help',1); else if(!spendHelp()) return; grp.filter(m=>m.st==='host'||m.st==='look').forEach((m,i)=>goSeat(m,i*.4)); c.say='👋'; c.sayT=1; sfx('pop'); floatAt(c.fx,c.fy,'👍 +1 XP','#2f9e63'); addXP(1); return; }
+   if(c.st==='order'){ const ps=grp.filter(m=>m.st==='order'&&!m.orderBy&&m.sitting); if(grp.some(m=>m.sitting&&m.st==='menu')){ toast('Ils n’ont pas encore choisi…'); return; } if(imTap(c)) return; if(!spendHelp()) return; ps.forEach(m=>placeOrder(m)); sfx('send'); floatAt(c.fx,c.fy,'📝 +1 XP','#2f9e63'); addXP(1); return; }
    if(c.st==='bill'){ if(incCashOf(c)) return incCashTap(c); if(!spendHelp()) return; grp.filter(m=>m.st==='bill'&&!m.billBy).forEach(m=>finishMeal(m)); return; } } }
  for(const f of state.furn){ const k=kindOf(f); if(k!=='counter'&&k!=='bar') continue; if(!near(sx,sy,f.x+.5,.72,f.y+.5,38)) continue;
   const it=orders.find(o=>o.st==='ready'&&o.at===f&&!o.cancel)||drinkOrders.find(d=>d.st==='ready'&&d.at===f&&!d.cancel);

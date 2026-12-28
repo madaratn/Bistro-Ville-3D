@@ -285,7 +285,7 @@ body.showroom #top,body.showroom #bottom,body.showroom #side,body.showroom #side
 @keyframes inTxt{from{opacity:0;transform:translateY(6px)}}
 .inBtns{display:flex;justify-content:space-between;align-items:center}
 .inBtns #prNext{margin-left:auto}
-.inBtns .prS{position:static;color:#8a6a4a;background:none;border:0;font:600 14px Fredoka,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 4px}
+.inBtns .prS{position:relative;color:#8a6a4a;background:none;border:0;font:600 14px Fredoka,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 4px}
 /* la salle */
 .inRoom{position:absolute;inset:0;background:linear-gradient(180deg,#f8dca8 0,#f8dca8 30%,#d9a56a 30%,#c98b52 100%);transition:filter 2s}
 .inWall{position:absolute;left:0;right:0;top:0;height:30%;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,#f3cf96,#f8dca8);border-bottom:8px solid #8a5730}
