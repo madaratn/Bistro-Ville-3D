@@ -25,6 +25,8 @@ async def un(b, lg, w, h):
         await D("(()=>{ rwS=null; rwQ.length=0; const e=$('#rw'); if(e) e.className=''; achRankUp(%d); return 1; })()" % r)
         await pg.wait_for_function("()=>document.querySelector('#rw').classList.contains('fin')", timeout=60000)
         await pg.wait_for_timeout(1200)
+        # sur une machine lente, le couvercle s'ouvre et les lots tombent encore : on attend la fin de tout ce qui bouge (sauf ce qui tourne en boucle)
+        await pg.wait_for_function("()=>document.querySelectorAll('#rw .rkI').length===3&&!document.querySelector('#rw').getAnimations({subtree:true}).some(a=>a.playState!=='finished'&&a.effect&&a.effect.getComputedTiming().iterations!==Infinity)", timeout=60000)
         m = await pg.evaluate(MESURE); o, c = m['ouvert'], m['caisse']
         R.ok(n + 'couvercle ouvert centré et posé sur la caisse', abs(o['cx'] - c['cx']) < 2 and o['y'] < c['y'] - 40 and abs(o['b'] - c['y']) < 8 and m['ferme'] == 0, (o, c, m['ferme']))
         R.ok(n + 'rang sur une ligne', m['lignes'] == 1 or (r == 7 and lg == 'en' and w < 400 and m['lignes'] == 2), m['lignes'])

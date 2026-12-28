@@ -33,11 +33,11 @@ async def main():
         e = json.loads(await J("[ui.panel,document.getElementById('pfNom').value===state.name,document.getElementById('pfPseudo').value]"))
         R.ok('toucher l’icône ouvre le profil, avec le nom et le pseudo déjà connus', e == ['profil', True, 'Alex'], e)
         R.ok('plié : rien ne dépasse', json.loads(await J(TIENT)) == [True, 0])
-        await pg.tap('[data-a=pfic]'); await pg.wait_for_timeout(700)
+        await pg.tap('#modal [data-a=pfic]'); await pg.wait_for_timeout(700)
         R.ok('plié, icônes ouvertes : rien ne dépasse', json.loads(await J(TIENT)) == [True, 0])
         if CAP: await pg.screenshot(path=os.path.join(CAP, 'icones.png'))
-        await pg.fill('#pfPseudo', 'Sam'); await pg.tap('[data-a=pfset][data-v=b2]'); await pg.wait_for_timeout(500)
-        e = json.loads(await J("[state.prof.ic,state.me.n,state.me.g,!document.querySelector('.pfG'),document.querySelector('#pAva img').src===pfUrl('b2')]"))
+        await pg.fill('#pfPseudo', 'Sam'); await pg.tap('#modal [data-a=pfset][data-v=b2]'); await pg.wait_for_timeout(500)
+        e = json.loads(await J("[state.prof.ic,state.me.n,state.me.g,!document.querySelector('#modal .pfG'),document.querySelector('#pAva img').src===pfUrl('b2')]"))
         R.ok('icône choisie, affichée en haut ; le pseudo en cours de frappe est gardé', e == ['b2', 'Sam', 'm', True, True], e)
 
         # 3) les noms : nettoyés, limités, jamais vides ; fermer la fenêtre pendant la frappe ne perd rien
@@ -52,10 +52,10 @@ async def main():
 
         # 4) les chiffres sont ceux de la partie
         await D("(()=>{ openPanel('profil'); return 1; })()"); await pg.wait_for_timeout(700)
-        e = json.loads(await J("[[...document.querySelectorAll('.pfS b')].map(x=>x.textContent.replace(/\\s/g,'')),[String(dayNow()),String(aT('served')),String(seatCount()),String(state.staff.length)]]"))
+        e = json.loads(await J("[[...document.querySelectorAll('#modal .pfS b')].map(x=>x.textContent.replace(/\\s/g,'')),[String(dayNow()),String(aT('served')),String(seatCount()),String(state.staff.length)]]"))
         R.ok('les chiffres du bistrot', e[0][1:5] == e[1] and len(e[0]) == 6, e)
         await D("(()=>{ closeModal(); openPanel('more'); return 1; })()"); await pg.wait_for_timeout(700)
-        await pg.tap('.moreB[data-v=profil]'); await pg.wait_for_timeout(700)
+        await pg.tap('#modal .moreB[data-v=profil]'); await pg.wait_for_timeout(700)
         R.ok('Plus → Profil', await D("ui.panel") == 'profil')
 
         # 5) registre pas encore signé : on le propose, sans décider à la place du joueur
