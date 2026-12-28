@@ -203,7 +203,7 @@ function sdGrandit(I){ const cap=Math.max(4,I.cap*2), im=new THREE.InstancedMesh
 // (I.d garde les derniers nombres exacts : une chaise qui n'a pas bougé ne coûte que quelques comparaisons)
 function sdMet(I,e){ if(I.n>=I.cap){ if(!I.cap) SD.inst.set(I.key,I); sdGrandit(I); } const d=I.d, o=I.n++*16; if(d[o+12]===e[12]&&d[o+13]===e[13]&&d[o+14]===e[14]&&d[o]===e[0]&&d[o+1]===e[1]&&d[o+2]===e[2]&&d[o+5]===e[5]&&d[o+6]===e[6]&&d[o+10]===e[10]) return; const a=I.a; for(let k=0;k<16;k++) d[o+k]=a[o+k]=e[k]; I.ch=true; }
 function sdCueille(o){ if(!o.visible) return; if(o.sd) sdMet(o.sd,o.matrixWorld.elements); const c=o.children; for(let i=0,l=c.length;i<l;i++) sdCueille(c[i]); }
-const _sdS=new THREE.Sphere(new THREE.Vector3(),3.4), SD_TENU=['tray','tub','tab','tpe','menuB','phone','fork'];
+const _sdS=new THREE.Sphere(new THREE.Vector3(),3.4), SD_TENU=['tray','tub','tab','tpe','menuB','phone','fork','pal','bro'];
 function sdEnsemble(){ for(const I of SD.inst.values()) I.n=0;
  for(const r of scene.children){ if(r===cityRoot||r===staticRoot||r===SD.root||!r.visible) continue;
   // les personnages : on ne fouille pas leurs os, on sait ce qu'ils peuvent tenir

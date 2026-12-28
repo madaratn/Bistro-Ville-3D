@@ -8,7 +8,7 @@ let LITE=false; try{ const ua=navigator.userAgent||'', q=new URLSearchParams(loc
 const PXR=()=>(LITE?1:Math.min(2,window.devicePixelRatio||1))*([1,.8,.6][optG('res',0)]||1);
 // v0.99.49 : sur un écran tactile, pas d'anticrénelage 4× sur l'image finale (les effets se dessinent à côté, à deux points par point d'écran :
 // il ne servait qu'à quadrupler la mémoire à relire), et une image opaque : le téléphone n'a plus à la mélanger avec le fond de la page.
-const GL_AA=(()=>{ if(LITE) return false; try{ return !matchMedia('(pointer:coarse)').matches; }catch(e){ return true; } })();
+const GL_AA=(()=>{ if(LITE) return false; try{ return !matchMedia('(pointer:coarse)').matches||localStorage.getItem('bv_gfx')==='0'; }catch(e){ return true; } })();      // (au doigt, les effets d'image lissent eux-mêmes les bords ; sans eux, c'est la puce qui s'en charge)
 const GL_CTX=(()=>{ try{ return cv.getContext('webgl2',{alpha:false,depth:true,stencil:false,antialias:GL_AA,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'}); }catch(e){ return null; } })();
 const renderer=new THREE.WebGLRenderer(GL_CTX?{canvas:cv,context:GL_CTX}:{canvas:cv,antialias:GL_AA,powerPreference:'high-performance'});
 renderer.setPixelRatio(PXR());
@@ -813,7 +813,7 @@ function syncFurn(T,n){
   if(!o){ o={g:buildFurn(f.t,f),key}; try{ furnBake(o.g,key); }catch(e){ console.warn('bake',f.t,e); } furnRoot.add(o.g); fObjs.set(f.id,o); }
   if(o.kv!==kv){ o.kv=kv; o.kt=f.t; o.st=o.g.userData.kind==='chair'?seatTable(f):null; }
   const g=o.g, ud=g.userData; g.position.set(f.x+.5,0,f.y+.5);
-  if(ud.kind==='chair'){ const t=o.st; if(t){ const off=.43-.25*(f.pull||0); g.position.x+=(t.x-f.x)*off; g.position.z+=(t.y-f.y)*off; } } g.visible=!((sel===f||ghostChairs.has(f))&&ghost);
+  if(ud.kind==='chair'){ const t=o.st; if(t){ const off=.43-.25*(mode==='edit'?0:f.pull||0); g.position.x+=(t.x-f.x)*off; g.position.z+=(t.y-f.y)*off; } } g.visible=!((sel===f||ghostChairs.has(f))&&ghost);
   g.rotation.set(0,furnRot(f)*Math.PI/2,0);      // toute l'orientation, pas seulement le pivot : une chaise retournée sur sa table pour la mise en place revient ainsi à l'endroit (v0.99.39 : elle restait à l'envers, sous le plancher)
   { const pt=popAt.get(f.id); if(pt!==undefined){ const k=(performance.now()-pt)/380; if(k>=1){ popAt.delete(f.id); g.scale.setScalar(1); } else g.scale.setScalar(1+.18*Math.sin(k*Math.PI)*(1-k)); } }
   if(ud.anim) ud.anim(T);

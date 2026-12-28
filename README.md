@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.49
+# Chez Odette — prototype v0.99.50
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,16 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.50 : la place, vue de près
+Retour d’un joueur, capture à l’appui : « ils marchent à travers la fontaine ; sinon, le peintre a la toile à l’envers ».
+- **Les passants contournent les obstacles** (`src/rue.js`) : la ville dresse une carte de ce qui gêne le passage, et chacun cherche le plus court chemin autour. Avant, ils allaient en ligne droite : les flâneurs passaient un cinquième de leur temps dans la fontaine, un banc ou un étal. Un vieux décalage d’un mètre dans leurs trajets est corrigé aussi (facteur à côté de la porte, clients à côté de l’étal).
+- **Le peintre** peint devant sa toile, palette dans une main, pinceau dans l’autre.
+- **La fontaine** est un vrai bassin, à sec avec quelques feuilles mortes tant qu’elle n’est pas remise en eau (c’était un socle plein).
+- **Bords lissés** (`net4` dans `src/image.js`) : au doigt, les contours de la 3D étaient en escalier.
+- La guirlande de la place a un fil (ses ampoules flottaient) ; les lanternes des étals encadrent l’enseigne (elles cachaient le visage des marchands) ; le ruban du chapeau de paille ne fait plus de dents de scie ; le bandeau des succès ne dépasse plus en haut de l’écran ; à l’atelier, une chaise reculée par un client revient contre sa table.
+
+**Tests** : `tests/t_rue.py` (dix minutes de rue sans traverser quoi que ce soit, le peintre face à sa toile, le bandeau hors de l’écran).
 
 ### v0.99.49 : fluide sur tous les téléphones
 Demande d’un joueur : « optimise le jeu au maximum, n’hésite pas à faire grossir la taille du jeu si c’est mieux pour que ça soit fluide pour tous les téléphones ». L’image ne change pas ; tout ce qui la prépare, si.

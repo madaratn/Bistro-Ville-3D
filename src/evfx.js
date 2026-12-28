@@ -8,7 +8,8 @@ function evActTick(a,dt){
  const o=aObjs.get(a); if(o&&a.prop&&!a.propOk){ a.propOk=1; try{ const p=a.prop(); if(p) o.root.add(p); }catch(e){} }
  if(a.path.length){ moveAgent(a,dt); return; } a.moving=false; a.v=0;
  const s=a.plan[0]; if(!s){ a.dead=1; return; }
- if(s.pts){ a.plan.shift(); a.x=Math.round(a.fx); a.y=Math.round(a.fy); a.path=s.pts.map(p=>[p[0],p[1],1]); if(s.sp) a.speed=s.sp; }
+ if(s.pts){ a.plan.shift(); a.x=Math.round(a.fx); a.y=Math.round(a.fy); a.path=s.pts.map(p=>[p[0],p[1],0,0]);      // (deux zéros : le point exact. Un « 1 » y décalait tout le monde d'un mètre vers la droite)
+  if(s.sp) a.speed=s.sp; }
  else if(s.in){ a.plan.shift(); a.x=Math.round(a.fx); a.y=Math.round(a.fy); a.speed=1.05; let p=null; try{ p=bfs(a.x,a.y,(x,y)=>x===s.in[0]&&y===s.in[1],false); }catch(e){} a.path=p||[]; }
  else { if(!s.on){ s.on=1; if(s.fn) try{ s.fn(a); }catch(e){} } s.w-=dt; if(s.w<=0) a.plan.shift(); }
 }

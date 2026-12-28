@@ -32,8 +32,8 @@ function lifeParade(L,k){ const P=L.par={k,t:0,A:[]}, mk=(o,x,z,sp)=>{ const a=l
    ()=>{ const g=new THREE.Group(); for(const s of [-1,1]){ const cy=mesh(CY(.12,.12,.012,12),gold(),s*.16,.62,.2,false); cy.rotation.z=Math.PI/2; g.add(cy); } return g; },
    ()=>{ const g=new THREE.Group(); const t=mesh(new THREE.ConeGeometry(.07,.34,10,1,true),gold(),0,.82,.3,false); t.rotation.x=-Math.PI/2; g.add(t); return g; },
    ()=>{ const g=new THREE.Group(); const d=mesh(CY(.24,.24,.16,14),lfM('#3f9bd6'),0,.55,.24,false); d.rotation.x=Math.PI/2; g.add(d); return g; }];
-  props.forEach((pf,i)=>{ const row=i?Math.ceil(i/2):0, sd=i?(i%2?-1:1):0; const a=mk(un(),-18-row*.95,z+sd*.42,1.05); a.prop=pf; a.path=[[S+27-row*.95-.5,z+sd*.42-.5,1]]; }); toast('Écoute… La fanfare du village traverse la rue !'); }
- else if(k==='school'){ const z=S+4.8; for(let i=0;i<7;i++){ const a=mk(i?{kidF:1}:{look:Object.assign(randLook(),{body:'#7a5c9a'})},S+26+i*.6,z,.78); a.path=[[-18+i*.6-.5,z-.5,1]]; } }
+  props.forEach((pf,i)=>{ const row=i?Math.ceil(i/2):0, sd=i?(i%2?-1:1):0; const a=mk(un(),-18-row*.95,z+sd*.42,1.05); a.prop=pf; a.path=[[S+27-row*.95-.5,z+sd*.42-.5,0,0]]; }); toast('Écoute… La fanfare du village traverse la rue !'); }
+ else if(k==='school'){ const z=S+4.8; for(let i=0;i<7;i++){ const a=mk(i?{kidF:1}:{look:Object.assign(randLook(),{body:'#7a5c9a'})},S+26+i*.6,z,.78); a.path=[[-18+i*.6-.5,z-.5,0,0]]; } }
  else if(k==='peloton'){ for(let i=0;i<(LITE?5:9);i++){ const g=lfBike(); const b={g,x:-19-i*.75-Math.random()*.3,v:5+Math.random()*.25,z:S+2.45+(i%3)*.45}; g.position.set(b.x,0,b.z); fxRoot.add(g); L.pel.push(b); } toast('La course cycliste passe devant le bistrot !'); }
  else if(k==='wedding'){ for(let i=0;i<3;i++){ const c0={x:-19-i*2.4,z:S+2.5,v:1.9,c:i?pick(CAR_COLS):'#fbfbfb',k:false}; const g=makeCar(c0); for(const s of [-1,1]){ const bw=mesh(SP(.07,8,6),lfM('#ff8fb6'),.5,.42,s*.2,false); g.add(bw); } if(!i){ for(let j=0;j<4;j++) g.add(mesh(SP(.045,6,5),lfM(['#ffffff','#ff8fb6'][j%2]),-.75-j*.12,.1,(j%2-.5)*.2,false)); } fxRoot.add(g); L.wed.push({g,x:c0.x,v:c0.v,lead:!i}); } toast('Un mariage ! Le cortège klaxonne en passant.'); }
 }
@@ -82,7 +82,7 @@ function lifeStatue(root,L){ const g=new THREE.Group(), st=lfM('#d8cdb8',{roughn
  g.add(mesh(CY(.2,.3,.62,14),br,0,1.61,0)); g.add(mesh(CA(.17,.3),br,0,2.1,0)); g.add(mesh(SP(.17,14,10),br,0,2.55,0)); g.add(mesh(SP(.1,10,8),br,0,2.72,-.06)); for(const s of [-1,1]){ const a=mesh(CA(.05,.34),br,s*.2,2.1,.1); a.rotation.x=-.9; a.rotation.z=-s*.3; g.add(a); } g.add(mesh(CY(.2,.2,.03,16),br,0,2.02,.36,false)); g.add(mesh(SP(.11,10,8,0,Math.PI*2,0,Math.PI/2),br,0,2.03,.36,false));
  g.position.set(L.c-6.4,0,S+12.9); g.rotation.y=Math.PI/4; g.userData.side='-'; g.visible=false; root.add(g); L.gStatue=g; L.statP=[L.c-6.4,S+12.9]; }
 function lifeProjVis(L){ if(L.pvT&&L.t-L.pvT<.5) return; L.pvT=L.t; const on=k=>projHas(k);
- if(L.water) L.water.visible=on('fontaine'); for(const d of L.ducks||[]) d.visible=on('fontaine');
+ if(L.water) L.water.visible=on('fontaine'); if(L.sec) L.sec.visible=!on('fontaine'); for(const d of L.ducks||[]) d.visible=on('fontaine');
  for(const o of L.gPlay||[]) o.visible=on('jeux'); if(L.gCar) L.gCar.visible=on('manege'); if(L.gStatue) L.gStatue.visible=on('statue'); }
 function lifeProjFx(k){ const L=life; if(!L) return; const P={moulin:[-7.5,-15.5],fontaine:[L.fx,L.fz],jeux:[L.c+13.5,S+10.2],fanfare:[S/2,S+3],manege:L.carP,feux:[L.c,S+17],train:[L.c,-18],statue:L.statP}[k]; L.pvT=0; lifeProjVis(L);
  if(P){ cam.tx=clamp(P[0],-15,S+19); cam.tz=clamp(P[1],-6,S+19); for(let i=0;i<5;i++) setTimeout(()=>{ try{ sparkle(P[0]-.5+rnd(-1.5,1.5),P[1]-.5+rnd(-1.5,1.5),10); if(k==='feux'||k==='statue') lifeFirework(P[0]+rnd(-3,3),rnd(5,8),P[1]+rnd(-1,2)); }catch(e){} },i*350); }

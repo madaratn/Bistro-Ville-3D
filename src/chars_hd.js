@@ -185,7 +185,7 @@ const HDP={
  cap:()=>hdT('cap',()=>hgJoin(hgCap(24,7,hdHL(.38,.3,.24,.2),()=>1.125,{rim:.93}),hgSph(14,6,(x,y,z)=>[x*.125,.222+y*.01-Math.max(0,z)*.03,.2+z*.1]),hgEll(7,5,0,.351,0,.018,.01,.018))),
  beret:()=>hdT('beret',()=>hgMove(hgJoin(hgRot(hgSph(18,9,(x,y,z)=>[x*.2,y*.06,z*.19]),0,0,-.16),hgEll(6,5,0,.07,0,.01,.02,.01)),.02,.312,-.01)),
  straw:()=>hdT('straw',()=>hgJoin(hgLoft(hgY([[.262,.33],[.27,.33],[.285,.17],[.38,.15],[.395,.12]]),26,{flip:1,capB:.008}),hgLoft(hgY([[.262,.33],[.255,.3],[.262,.15]]),26,{}))),
- strawBand:()=>hdT('strawB',()=>hgLoft(hgY([[.288,.172],[.318,.164]]),24,{flip:1})),
+ strawBand:()=>hdT('strawB',()=>hgLoft(hgY([[.287,.1775],[.32,.1715]]),26,{flip:1})),      // (un vrai jeu entre le ruban et la paille : trop juste, il se montrait en dents de scie)
  captain:()=>hdT('capt',()=>hgLoft(hgY([[.262,.161,.157],[.30,.16,.156],[.318,.18,.175],[.35,.186,.18],[.366,.13,.126]]),24,{flip:1,capB:.008})),
  captVisor:()=>hdT('captV',()=>hgSph(14,6,(x,y,z)=>[x*.12,.266+y*.01-Math.max(0,z)*.035,.2+z*.09])),
  captBand:()=>hdT('captB',()=>hgLoft(hgY([[.264,.1635,.1595],[.298,.1625,.1585]]),24,{flip:1})),

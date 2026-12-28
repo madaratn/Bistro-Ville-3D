@@ -42,6 +42,7 @@ TESTS = [
     ('évolution de l’équipe', [PY, 't_evolution.py'], False),      # niveaux, grille de compétences, leçons d'Odette, effets en service
     ('assis et chapeaux', [PY, 't_assise.py'], False),      # assis sur le siège (pas dedans), cheveux sous le chapeau
     ('affichage allégé', [PY, 't_rendu.py'], False),      # vignettes prêtes, même image avec huit fois moins de dessins, rien qui se prépare en pleine partie, lampes, finesse automatique
+    ('la rue et la place', [PY, 't_rue.py'], False),      # les passants contournent la fontaine, les bancs et les étals ; le peintre devant sa toile
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

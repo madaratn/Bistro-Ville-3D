@@ -9,7 +9,7 @@ function lfStall(root,x,z,o){ const g=new THREE.Group(), wood=lfM('#8a5a36'), dk
  const aw=ownMesh(new THREE.BoxGeometry(2.4,.04,1.15),new THREE.MeshStandardMaterial({map:stripeTex(o.awn,'#fff3dc',9),roughness:.85}),0,1.86,-.36); aw.rotation.x=-.2; g.add(aw);
  for(let i=0;i<9;i++) g.add(mesh(new THREE.BoxGeometry(.2,.12,.02),lfM(i%2?o.awn:'#fff3dc'),-.96+i*.24,1.9,.2,false));
  const sg=ownMesh(new THREE.PlaneGeometry(2.3,.5),new THREE.MeshStandardMaterial({map:signBoard(o.sign,o.sbg,o.sfg||'#fff3dc',2.3,.5),transparent:true,roughness:.7}),0,2.3,.14,false); g.add(sg);
- lantern(g,-.8,1.5,.3); lantern(g,.8,1.5,.3);
+ lantern(g,-1.3,2.24,.3); lantern(g,1.3,2.24,.3);      // (de chaque côté de l'enseigne : devant l'étal, elles cachaient le visage du marchand)
  g.position.set(x,0,z); root.add(g); return g; }
 function lfBird(){ const g=new THREE.Group(), gr=lfM(pick(['#8f97a3','#a9aeb6','#7d8794','#c9c4bb'])); const b=mesh(SP(.07,10,8),gr,0,.08,0); b.scale.set(.8,.75,1.25); g.add(b); const h=new THREE.Group(); h.position.set(0,.14,.07); h.add(mesh(SP(.04,8,6),gr,0,0,0)); const bk=mesh(new THREE.ConeGeometry(.012,.04,6),lfM('#e8a23a'),0,0,.05,false); bk.rotation.x=Math.PI/2; h.add(bk); g.add(h);
  const w=[-1,1].map(s=>{ const p=new THREE.Group(); p.position.set(s*.04,.1,0); const m=mesh(new THREE.BoxGeometry(.13,.012,.09),gr,s*.065,0,0,false); p.add(m); g.add(p); return p; }); g.userData={h,w}; return g; }
@@ -61,8 +61,10 @@ function buildLife(root){ lifeA=[]; const c=S/2, zs=S+8.15, L=life={birds:[],fl:
   for(const s of [-1,1]) g.add(mesh(CY(.02,.02,1.2,6),lfM('#8a5a36'),s*.47,.6,-.2)); const sg=ownMesh(new THREE.PlaneGeometry(1,.3),new THREE.MeshStandardMaterial({map:signBoard('Limonade de Zoé','#ffd23f','#b8323a',1,.3),transparent:true,roughness:.7}),0,1.12,-.19,false); g.add(sg);
   g.position.set(x,0,z); root.add(g); L.keep.push({k:'z',x,z:z-.42,kid:1,say:['Limonade ! Une pièce !','C’est moi qui l’ai faite !','Avec de vrais citrons !']}); }
  // --- la fontaine ---
- { const g=new THREE.Group(), st=lfM('#d8cdb8',{roughness:.9}); g.add(mesh(CY(1.0,1.08,.3,24),st,0,.15,0)); const wt=mesh(CY(.9,.9,.04,24),lfM('#6fc3e8',{transparent:true,opacity:.8,roughness:.1,metalness:.2}),0,.29,0,false); g.add(wt); L.water=wt;
-  g.add(mesh(CY(.11,.16,.75,12),st,0,.6,0)); g.add(mesh(CY(.42,.14,.12,18),st,0,1.0,0)); g.add(mesh(CY(.36,.36,.03,18),lfM('#6fc3e8',{transparent:true,opacity:.8,roughness:.1}),0,1.06,0,false)); g.add(mesh(SP(.08,10,8),st,0,1.16,0));
+ { const g=new THREE.Group(), st=lfM('#d8cdb8',{roughness:.9}); const bs=mesh(new THREE.LatheGeometry([[1.08,0],[1.03,.27],[1.02,.3],[.9,.3],[.88,.27],[.87,.1],[.001,.1]].map(([x,y])=>new THREE.Vector2(x,y)),28),st,0,0,0); bs.userData.own=1; g.add(bs); g.add(mesh(CY(.86,.86,.02,24),lfM('#b3a78f',{roughness:.95}),0,.1,0,false));      // v0.99.50 : un vrai bassin, avec son rebord (c'était un socle plein)
+  const wt=mesh(CY(.88,.88,.03,24),lfM('#6fc3e8',{transparent:true,opacity:.8,roughness:.1,metalness:.2}),0,.235,0,false); g.add(wt); L.water=wt;
+  { const sec=new THREE.Group(); L.sec=sec; for(let i=0;i<9;i++){ const an=i*2.4, r=.3+(i*37%50)/100, f=mesh(CY(.045,.03,.008,5),lfM(['#c9772e','#b5653a','#d9a13e','#8a6a3a'][i%4]),Math.cos(an)*r,.118,Math.sin(an)*r,false); f.rotation.set((i%3-1)*.25,an,(i%2-.5)*.3); sec.add(f); } g.add(sec); }
+  g.add(mesh(CY(.11,.16,.75,12),st,0,.6,0)); g.add(mesh(CY(.42,.14,.12,18),st,0,1.0,0)); wt.add(mesh(CY(.36,.36,.03,18),lfM('#6fc3e8',{transparent:true,opacity:.8,roughness:.1}),0,1.06-.235,0,false)); g.add(mesh(CY(.36,.36,.01,18),lfM('#b3a78f',{roughness:.95}),0,1.058,0,false)); g.add(mesh(SP(.08,10,8),st,0,1.16,0));
   g.position.set(c-.4,0,S+9.35); root.add(g); L.fx=c-.4; L.fz=S+9.35; }
  garland(root,c-8.4,2.15,zs+.35,c-3.2,2.15,zs+.35,12); garland(root,c-3.2,2.15,zs+.35,c+3.2,2.35,zs+.35,14); garland(root,c+3.2,2.15,zs+.35,c+8.4,2.15,zs+.35,12);
  for(const bx of [c-2.6,c+1.6]){ const b=makeBench('#5f8a6e'); b.position.set(bx,0,S+10.6); b.rotation.y=Math.PI; root.add(b); }
@@ -70,7 +72,7 @@ function buildLife(root){ lifeA=[]; const c=S/2, zs=S+8.15, L=life={birds:[],fl:
  for(const K of L.keep){ const W=WHO_LOOK[K.k]; if(!W) continue; const a=lfAgent({id:W.id+500,s:{id:W.id,role:'story',outfit:W.outfit},kidF:K.kid},K.x,K.z); a.keep=K; K.a=a; a.idle=Math.random()*4; }
  // --- les badauds, l'enfant au ballon ---
  if(!LITE){ for(let i=0;i<6;i++){ const a=lfAgent({},c-8+i*3,S+9.2+Math.random()*.8); a.stroll=1; a.speed=.85+Math.random()*.2; L.str.push(a); }
-  const k=lfAgent({kidF:1},L.fx+1.7,L.fz); k.run=1; k.speed=1.9; k.ang=0; k.prop=()=>{ const g=new THREE.Group(); g.add(mesh(SP(.12,12,10),lfM(pick(['#e5484d','#4fc3f7','#ffd23f']),{roughness:.3}),.22,1.25,0)); g.add(mesh(CY(.004,.004,.62,4),lfM('#fff'),.22,.88,0,false)); return g; }; L.kid=k; }
+  const k=lfAgent({kidF:1},L.fx+1.42,L.fz); k.run=1; k.speed=1.9; k.ang=0; k.prop=()=>{ const g=new THREE.Group(); g.add(mesh(SP(.12,12,10),lfM(pick(['#e5484d','#4fc3f7','#ffd23f']),{roughness:.3}),.22,1.25,0)); g.add(mesh(CY(.004,.004,.62,4),lfM('#fff'),.22,.88,0,false)); return g; }; L.kid=k; }
  // --- pigeons, chat ---
  for(let i=0;i<(LITE?3:7);i++){ const b=lfBird(); b.userData.x=L.fx+rnd(-2.4,2.4); b.userData.z=S+10.3+rnd(-.5,.5); b.userData.ph=Math.random()*6; b.userData.m=0; b.userData.t=rnd(6,16); b.position.set(b.userData.x,.02,b.userData.z); b.rotation.y=Math.random()*6; root.add(b); L.birds.push(b); }
  L.cat=lfCat(); L.cat.userData.x=c-6; L.cat.userData.d=1; L.cat.userData.p=0; L.cat.position.set(c-6,.27,S+6.45); root.add(L.cat);
@@ -84,20 +86,20 @@ function buildLife(root){ lifeA=[]; const c=S/2, zs=S+8.15, L=life={birds:[],fl:
  L.trees=[[-6,S+5.3],[1.5,S+5.4],[S-2,S+5.3],[S+5,S+5.4],[-2.4,1],[S+1.6,1.6]];
 }
 function lfStroll(a){ const L=life, r=Math.random(); let x,z; if(r<.62){ const K=pick(L.keep); x=K.x+rnd(-.5,.5); z=K.kid?K.z+1.05:L.zs+rnd(.75,1.0); a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(3,6),fn:q=>{ q.rotT=Math.PI; if(Math.random()<.3) q.hop=.4; }}); }
- else if(r<.8){ const an=Math.random()*6.28; x=L.fx+Math.cos(an)*1.55; z=L.fz+Math.abs(Math.sin(an))*1.3+.3; a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(2,5),fn:q=>{ q.rotT=Math.atan2(L.fx-x,L.fz-z); }}); }
+ else if(r<.8){ const an=Math.random()*6.28; x=L.fx+Math.cos(an)*2; z=L.fz+Math.abs(Math.sin(an))*1.7+.3; a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(2,5),fn:q=>{ q.rotT=Math.atan2(L.fx-x,L.fz-z); }}); }
  else if(r<.9&&L.accP){ x=L.accP[0]+rnd(-1,1); z=L.accP[1]-rnd(1.1,1.6); a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(4,9),fn:q=>{ q.rotT=0; if(Math.random()<.5) q.hop=.4; }}); }
  else if(r<.96&&L.carP&&projHas('manege')){ const an=rnd(2.2,4.2); x=L.carP[0]+Math.cos(an)*2.3; z=L.carP[1]+Math.sin(an)*2.3; a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(4,8),fn:q=>{ q.rotT=Math.atan2(L.carP[0]-x,L.carP[1]-z); }}); }
  else { x=L.c+rnd(-8.5,8.5); z=S+rnd(9.4,11.2); a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(.5,2)}); } }
 function lifeTick(dt,T){ const L=life; if(!L) return; { const h=!!(cine||visit.on); if(h!==L.hid){ L.hid=h; for(const a of lifeA) a.hide=h; } if(h) return; } L.t+=dt; dt=Math.min(dt,.1);
  for(const a of lifeA){ if(a.stroll){ if(!a.plan.length&&!a.path.length) lfStroll(a); evActTick(a,dt); a.dead=0; }
-  else if(a.run){ a.ang+=dt*1.9/1.75; const x=L.fx+Math.cos(a.ang)*1.75, z=L.fz+Math.sin(a.ang)*1.75; a.fx=x-.5; a.fy=z-.5; a.rot=a.rotT=Math.atan2(-Math.sin(a.ang),Math.cos(a.ang)); a.moving=true; a.v=1.9; a.ph+=dt*9; const o=aObjs.get(a); if(o&&a.prop&&!a.propOk){ a.propOk=1; o.root.add(a.prop()); } }
+  else if(a.run){ a.ang+=dt*1.9/1.42; const x=L.fx+Math.cos(a.ang)*1.42, z=L.fz+Math.sin(a.ang)*1.42; a.fx=x-.5; a.fy=z-.5; a.rot=a.rotT=Math.atan2(-Math.sin(a.ang),Math.cos(a.ang)); a.moving=true; a.v=1.9; a.ph+=dt*9; const o=aObjs.get(a); if(o&&a.prop&&!a.propOk){ a.propOk=1; o.root.add(a.prop()); } }
   else if(a.keep){ a.idle-=dt; if(a.idle<=0){ a.idle=rnd(3,7); a.rotT=rnd(-.5,.5); if(Math.random()<.35) a.hop=.4; } } }
  if(!state.lifeHint2&&state.tuto&&mode==='play'&&L.t>25&&!ui.panel&&!ev){ state.lifeHint2=1; toast('Nouveau : la place du marché, en face du bistrot. Fais glisser la vue pour te promener dans le quartier, et touche tes voisins pour les saluer.'); }
  lifeSay-=dt; if(lifeSay<=0&&mode==='play'&&!ui.panel){ lifeSay=rnd(7,13); const K=pick(L.keep); if(K.a){ floatAt(K.x-.5,K.z-.5,pick(K.say),SAGA_WHO[K.k]?SAGA_WHO[K.k][1]:'#3a2a1f'); K.a.hop=.45; } }
  if(!LITE){ for(const p of L.smoke) if(Math.random()<dt*2.2) spawnPart(GLOW,'#f4efe6',p[0]+rnd(-.04,.04),p[1],p[2],rnd(.1,.3),rnd(.45,.7),rnd(-.05,.05),2.2,.16,2.2,false);
   if(projHas('fontaine')&&Math.random()<dt*26){ const an=Math.random()*6.28; spawnPart(GLOW,'#bfe9ff',L.fx,1.22,L.fz,Math.cos(an)*rnd(.25,.5),rnd(.9,1.5),Math.sin(an)*rnd(.25,.5),.75,.09,0,false); }
   if(Math.random()<dt*.8){ const t=pick(L.trees); spawnPart(STAR,pick(['#e8a23a','#c9772e','#d9c04a','#b5653a']),t[0]+rnd(-.5,.5),rnd(1.6,2.3),t[1]+rnd(-.5,.5),rnd(-.3,.3),rnd(-.1,.2),rnd(-.2,.3),2.2,.1,0,false); } }
- if(L.water) L.water.position.y=.29+Math.sin(T*3)*.006; if(L.flag) L.flag.rotation.y=Math.sin(T*5)*.35;
+ if(L.water) L.water.position.y=.235+Math.sin(T*3)*.006; if(L.flag) L.flag.rotation.y=Math.sin(T*5)*.35;
  // pigeons
  let scare=false; if(L.kid&&Math.sin(L.kid.ang)>.92) scare=Math.random()<dt*1.2;
  for(const b of L.birds){ const u=b.userData; u.t-=dt;

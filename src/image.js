@@ -57,12 +57,24 @@ const IMG_FS={
  gauss:IMG_T+`uniform sampler2D tC; uniform vec2 dir; uniform float P[6], R[6]; uniform int n; uniform float p0; void main(){ vec3 s=texture(tC,vUv*uK).rgb*p0; for(int i=0;i<n;i++){ vec2 d=dir*R[i]; s+=(texture(tC,clamp(vUv+d,vec2(0.),vec2(1.))*uK).rgb+texture(tC,clamp(vUv-d,vec2(0.),vec2(1.))*uK).rgb)*P[i]; } o=vec4(s,1.); }`,
  somme:IMG_T+`uniform sampler2D t0,t1,t2,t3; uniform vec4 f; void main(){ vec2 u=vUv*uK; o=vec4(texture(t0,u).rgb*f.x+texture(t1,u).rgb*f.y+texture(t2,u).rgb*f.z+texture(t3,u).rgb*f.w,1.); }`,
  // le dernier passage
- fin:IMG_T+`uniform sampler2D tC,tA,tB; uniform vec2 res,px; uniform float ao,lu,tilt,vig,sat,con,warm,expo,net; uniform vec3 tint;
+ fin:IMG_T+`uniform sampler2D tC,tA,tB; uniform vec2 res,px; uniform float ao,lu,tilt,vig,sat,con,warm,expo,net,lis; uniform vec3 tint;
  vec3 rrt(vec3 v){ vec3 a=v*(v+.0245786)-.000090537, b=v*(.983729*v+.4329510)+.238081; return a/b; }
  vec3 aces(vec3 c){ const mat3 I=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777), O=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602); c*=expo/.6; return clamp(O*rrt(I*c),0.,1.); }
  vec3 lit(vec2 u){ return texture(tC,clamp(u,vec2(0.),1.-px*.5)*uK).rgb; }
+ float lum(vec3 c){ float l=dot(c,vec3(.3,.59,.11)); return sqrt(l/(1.+l)); }
+ // v0.99.50 : les bords en escalier. Un bord se reconnaît au contraste avec les quatre voisins ; on le suit de part et d'autre jusqu'à ses bouts, et on
+ // relit l'image un peu à côté, d'autant plus qu'on est près d'une marche (principe du « FXAA »). Loin d'un bord, on garde le point tel quel.
+ vec3 net4(vec2 u,vec3 c,float a){ vec3 N=lit(u+vec2(0.,px.y)), Z=lit(u-vec2(0.,px.y)), E=lit(u+vec2(px.x,0.)), W=lit(u-vec2(px.x,0.)); float m=lum(c), n=lum(N), s=lum(Z), e=lum(E), w=lum(W), hi=max(m,max(max(n,s),max(e,w))), lo=min(m,min(min(n,s),min(e,w))), r=hi-lo;
+  if(lis<.5||r<max(.028,hi*.1)){ if(net>0.) c=clamp(c+(c-(N+Z+E+W)*.25)*net*(1.-a*2.),min(c,min(min(N,Z),min(E,W))),max(c,max(max(N,Z),max(E,W)))); return c; }
+  float nw=lum(lit(u+vec2(-px.x,px.y))), ne=lum(lit(u+px)), sw=lum(lit(u-px)), se=lum(lit(u+vec2(px.x,-px.y)));
+  bool hz=abs(nw+sw-2.*w)+2.*abs(n+s-2.*m)+abs(ne+se-2.*e)>=abs(nw+ne-2.*n)+2.*abs(e+w-2.*m)+abs(sw+se-2.*s);
+  float A=hz?n:e, B=hz?s:w, ga=A-m, gb=B-m, pas=hz?px.y:px.x, g=.25*max(abs(ga),abs(gb)), mi=.5*m; if(abs(ga)>=abs(gb)) mi+=.5*A; else { mi+=.5*B; pas=-pas; }
+  vec2 q=u, o=hz?vec2(px.x,0.):vec2(0.,px.y); if(hz) q.y+=pas*.5; else q.x+=pas*.5; vec2 q1=q-o, q2=q+o; float l1=lum(lit(q1))-mi, l2=lum(lit(q2))-mi; bool f1=abs(l1)>=g, f2=abs(l2)>=g;
+  for(int i=0;i<9;i++){ if(f1&&f2) break; float k=i<3?1.:i<6?2.:4.; if(!f1){ q1-=o*k; l1=lum(lit(q1))-mi; f1=abs(l1)>=g; } if(!f2){ q2+=o*k; l2=lum(lit(q2))-mi; f2=abs(l2)>=g; } }
+  float d1=hz?u.x-q1.x:u.y-q1.y, d2=hz?q2.x-u.x:q2.y-u.y, t=d1<d2?l1:l2, x=(t<0.)!=(m<mi)?.5-min(d1,d2)/(d1+d2):0., v=clamp(abs((2.*(n+s+e+w)+nw+ne+sw+se)/12.-m)/r,0.,1.); v=(3.-2.*v)*v*v; x=max(x,v*v*.55);
+  if(hz) u.y+=x*pas; else u.x+=x*pas; return lit(u); }
  void main(){ vec3 c=lit(vUv); float d=abs(vUv.y-.52)*2., a=smoothstep(.5,1.,d)*tilt;
-  if(net>0.&&a<.5){ vec3 n=lit(vUv+vec2(0.,px.y)), s=lit(vUv-vec2(0.,px.y)), e=lit(vUv+vec2(px.x,0.)), w=lit(vUv-vec2(px.x,0.)), mn=min(c,min(min(n,s),min(e,w))), mx=max(c,max(max(n,s),max(e,w))); c=clamp(c+(c-(n+s+e+w)*.25)*net*(1.-a*2.),mn,mx); }
+  if(a<.5&&lis+net>0.) c=net4(vUv,c,a);
   if(a>.01){ vec2 q=a*2.6/res; vec3 s=c*2.; for(int i=0;i<10;i++){ float t=float(i)*.6283+d*3., r=.45+.55*fract(float(i)*.618); s+=lit(vUv+vec2(cos(t),sin(t))*q*r); } c=s/12.; }
   if(ao>.5){ float k=texture(tA,vUv*uK).r; c*=vec3(k)+(1.-k)*tint; }
   if(lu>.5) c+=texture(tB,vUv*uK).rgb;
@@ -110,7 +122,7 @@ function imgRend(M){ const gl=IMG.gl, st=renderer.state, {P,T,A}=M, W=M.W, H=M.H
   prog('gauss'); for(let i=0;i<4;i++){ const G=M.gs[i], [a,b]=D[i]; gl.uniform1i(U.n,G.n); f1('p0',G.p0); gl.uniform1fv(U.P,G.P); gl.uniform1fv(U.R,G.R); vers(T['h'+i],a,b); n=0; tex('tC',src.t); f2('uK',sk[0],sk[1]); f2('dir',1/a,0); trace(); vers(T['v'+i],a,b); n=0; tex('tC',T['h'+i].t); f2('uK',K[i][0],K[i][1]); f2('dir',0,1/b); trace(); src=T['v'+i]; sk=K[i]; }
   const r=.55, q=GFX.bloom.strength, F=x=>(x+(1.2-2*x)*r)*q; prog('somme'); vers(T.lu,D[0][0],D[0][1]); for(let i=0;i<4;i++) tex('t'+i,T['v'+i].t); f2('uK',K[0][0],K[0][1]); gl.uniform4f(U.f,F(1)+F(.8),F(.6),F(.4),F(.2)); trace(); M.lk=K[0]; }
  // 4. le mélange, directement à l'écran
- const fu=GFX.fin.uniforms, cv=renderer.domElement; prog('fin'); if(old){ renderer.setRenderTarget(old); st.viewport(_imV.set(0,0,old.width,old.height)); } else vers(null,cv.width,cv.height); tex('tC',tC); tex('tA',AO?T.a1.t:tC); tex('tB',LU?T.lu.t:tC); f2('uK',kx,ky); f2('px',1/w,1/h); f2('res',W,H); f1('ao',AO?1:0); f1('lu',LU?1:0); f1('tilt',fu.tilt.value); f1('vig',fu.vig.value); f1('sat',1.14); f1('con',1.05); f1('warm',.03); f1('expo',renderer.toneMappingExposure); f1('net',s<.97?Math.min(.9,(1-s)*2.2):0); gl.uniform3f(U.tint,.2,.11,.07); trace();
+ const fu=GFX.fin.uniforms, cv=renderer.domElement; prog('fin'); if(old){ renderer.setRenderTarget(old); st.viewport(_imV.set(0,0,old.width,old.height)); } else vers(null,cv.width,cv.height); tex('tC',tC); tex('tA',AO?T.a1.t:tC); tex('tB',LU?T.lu.t:tC); f2('uK',kx,ky); f2('px',1/w,1/h); f2('res',W,H); f1('ao',AO?1:0); f1('lu',LU?1:0); f1('tilt',fu.tilt.value); f1('vig',fu.vig.value); f1('sat',1.14); f1('con',1.05); f1('warm',.03); f1('expo',renderer.toneMappingExposure); f1('lis',GFX_AA?0:1); f1('net',s<.97?Math.min(.6,(1-s)*1.5):0); gl.uniform3f(U.tint,.2,.11,.07); trace();
  st.activeTexture(gl.TEXTURE0); st.buffers.depth.setTest(true); st.buffers.depth.setMask(true); renderer.setRenderTarget(old); }      // la profondeur redevient modifiable : sans cela, l'ombre de l'image suivante ne serait pas effacée
 { const f=gfxInit; gfxInit=function(){ if(!IMG.on) return f(); try{ imgInit(); }catch(e){ console.warn('image',e); IMG.on=false; GFX.comp=null; f(); } }; }
 // le téléphone peut reprendre la puce graphique à un jeu mis de côté : au retour, nos passages et leurs images sont refaits

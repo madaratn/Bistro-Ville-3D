@@ -48,7 +48,7 @@ PHOTO = r"""(noms=>{ const ser=(v,d)=>{ if(v===null) return null; if(v===undefin
    if(Array.isArray(v)) return v.slice(0,300).map(x=>ser(x,d+1)).concat(v.length>300?['…'+v.length]:[]);
    if(ArrayBuffer.isView(v)) return 'ta'+v.length; const o={}; let n=0; for(const k of Object.keys(v)){ if(n++>80){ o['…']=Object.keys(v).length; break; } o[k]=ser(v[k],d+1); } return o; };
   const P={}; for(const nm of noms){ let v; try{ v=eval(nm); }catch(e){ continue; } if(typeof v==='function') continue; try{ P[nm]=JSON.stringify(ser(v,0)); }catch(e){ P[nm]='!'+e.message; } } window.__photos=(window.__photos||[]); window.__photos.push(P); return Object.keys(P).length; })"""
-COMPARE = r"""((a,b,ign)=>{ const A=window.__photos[a], B=window.__photos[b], D=[]; for(const k of Object.keys(A)){ if(ign.includes(k)) continue; const x=A[k]||'', y=B[k]||''; if(x!==y){ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++;
+COMPARE = r"""((a,b,ign)=>{ const A=window.__photos[a], B=window.__photos[b], D=[]; for(const k of Object.keys(A)){ if(ign.includes(k)||/^_sd/.test(k)) continue; const x=A[k]||'', y=B[k]||''; if(x!==y){ let i=0; while(i<x.length&&i<y.length&&x[i]===y[i]) i++;
    D.push([k,'…'+x.slice(Math.max(0,i-70),i+50),'…'+y.slice(Math.max(0,i-70),i+50)]); } } return JSON.stringify(D); })"""
 # Ce qui change de toute façon pendant qu'on regarde ailleurs (l'horloge, la caméra, la rue qui vit, les caches d'affichage,
 # les compteurs d'identifiants) et qui n'appartient pas à la partie du joueur.
@@ -58,7 +58,7 @@ IGNORE = ['VZ', 'cam', 'last', 'acc', 'gAcc', 'saveAcc', 'uid', 'occVer', 'oxC',
           'TERR', 'terrSp', 'occ', 'occ2', 'KR', 'S', 'DX', 'DXO', 'ui', 'modalQ', 'dlg', 'hudT', 'goalAt', 'incHudT', 'incFxA', 'achT0', 'achNudT', 'tipT', 'tipBusyT', 'mepVT', 'mepFxT', 'noelBtnT', 'nlWT', 'nlSnow', 'f2FwT', 'F2',
           'ovR', 'ovRT', 'elBrkT', 'flowF', 'coinD', 'cfN', 'rateHitT', 'advT', 'momScanT', 'homeT', 'appQuitT', 'watch', 'cineDirt', 'cinePaceT', 'showSt', 'belSunSave', 'visit', 'khd', 'edWas', 'floorDetC', 'kdsCv', 'kdsTex',
           'popAt', 'binOpen', 'BUST', '_bkRel', 'carT', 'incHud', 'lastR', 'floaters', 'icoRe', 'lifePlaneT', 'lifeSay', 'statKey', 'state', 'evFx', 'cityKey', 'crew', 'custs', 'incs', '_sc', '_mdH', '_m', '_g', '_et', '_em', '_mats2', '_hdC', 'HD', 'GFX', 'WNC', 'SWC', 'FCELLC', 'ARTC', 'ARTM', 'RUGM', 'CHK', 'LIT', 'HD_BM', 'HDI', 'scFaceC', 'FOOD_PROTO', 'FOOD_KEYS',
-          'LAMPES', 'SD', 'SDF', 'SDG', 'SDP', 'FOU', 'PREP', 'IMG', 'RES', '_sdCol']      # (v0.99.49 : l'affichage en groupe garde ses recettes et ses places)
+          'LAMPES', 'SD', 'SDF', 'SDG', 'SDP', 'FOU', 'PREP', 'IMG', 'RES', 'RUE']      # (v0.99.49 : l'affichage en groupe garde ses recettes et ses places ; ses brouillons de calcul commencent par _sd)
 # Ce que l'affichage anime à chaque image, même quand le service est arrêté : un personnage finit de se tourner (rot rejoint rotT
 # en douceur). Le test termine donc ce mouvement au moment où il arrête le service ; il reste une tolérance d'un vingtième de radian
 # sur ce champ-là, par prudence. Tout le reste doit être identique.

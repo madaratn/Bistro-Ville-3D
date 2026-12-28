@@ -192,6 +192,7 @@ function animCharC(a,o,dt,T){
   lean=.14+Math.sin(T*1.3)*.07+Math.max(0,Math.sin(b))*.03; pit=.2+Math.sin(T*1.3+.6)*.1+Math.max(0,Math.sin(b*2))*.03; gz=Math.sin(T*.65)*.28;
   if(fl>.9){ const e=Math.sin((fl-.9)/.1*Math.PI); aR=1.12+e*.95; zR=-.1-e*.25; pit-=.22*e; lean-=.08*e; } }
  if(a.reachW>.01){ aR=Math.max(aR,1.1*a.reachW); }
+ if(a.peint&&still){ const u=(T*.19)%1; aL=1.2; zL=-.12; if(u<.72){ aR=1.78+Math.sin(T*4.2)*.1; zR=-.1+Math.sin(T*1.7)*.2; pit=.02+Math.sin(T*1.7)*.04; } else { aR=1.05; zR=-.55+Math.sin(T*9)*.06; pit=.34; } }      // le peintre : la touche sur la toile, puis la couleur sur la palette
  // gestes du personnel du Belmont
  if(a.belHold){ aL=aR=1.15; zL=zR=-.05; if(still&&a.wait>0&&a.face){ lean=.24; aL=aR=1.0; } }
  if(a.belCook&&still){ const ph=T*4.4+id*1.3, m=(T*.1+id*.37)%1; pit=.3; lean=.1; if(m<.55){ aR=1.15+Math.sin(ph)*.1; zR=Math.sin(ph)*.22; aL=.75; } else if(m<.85){ aL=1.0; aR=.95+Math.max(0,Math.sin(T*12+id))*.4; lean=.14; } else { aR=2.0; zR=-.2; pit=-.05; aL=.6; } }
