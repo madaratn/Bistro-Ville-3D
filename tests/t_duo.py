@@ -44,8 +44,9 @@ async def main():
         # 2) à l'écran, chaque chaise est contre sa table : 0,86 case d'écart, le milieu reste libre
         # Si un client est en train de s'asseoir ou de se lever, sa chaise est reculée le temps du geste (1,4 s de jeu, soit près de
         # 5 s sur une machine qui n'affiche que trois images par seconde : c'est arrivé sur GitHub). On attend donc jusqu'à 20 secondes.
+        # Et si le mode déco s'est ouvert au milieu du geste, le service est arrêté et la chaise reste reculée : on la remet au repos.
         for _ in range(100):
-            e = json.loads(await D("""JSON.stringify((()=>{ render(); const a=fObjs.get(%d).g.position, b=fObjs.get(%d).g.position; return {ax:+a.x.toFixed(2), bx:+b.x.toFixed(2), az:+a.z.toFixed(2), bz:+b.z.toFixed(2)}; })())""" % (A, B)))
+            e = json.loads(await D("""JSON.stringify((()=>{ if(mode==='edit') for(const f of state.furn) f.pull=0; render(); const a=fObjs.get(%d).g.position, b=fObjs.get(%d).g.position; return {ax:+a.x.toFixed(2), bx:+b.x.toFixed(2), az:+a.z.toFixed(2), bz:+b.z.toFixed(2)}; })())""" % (A, B)))
             if abs((e['ax'] - e['bx']) - .86) < .02:
                 break
             await pg.wait_for_timeout(200)
