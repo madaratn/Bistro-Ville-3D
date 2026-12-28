@@ -422,9 +422,9 @@ function buildFurn(t,f){
   const flames=[];
   for(const [x,z] of bpos){ const tr=add(g,mesh(TO(.085,.012),grate,x,.595,z,false)); tr.rotation.x=Math.PI/2; g.add(mesh(new THREE.BoxGeometry(.2,.012,.015),grate,x,.6,z,false)); g.add(mesh(new THREE.BoxGeometry(.015,.012,.2),grate,x,.6,z,false));
    const fl=new THREE.Group(); for(let i=0;i<8;i++){ const c=mesh(geo('flame',()=>new THREE.ConeGeometry(.018,.06,6)),flameM,Math.cos(i*Math.PI/4)*.06,.615,Math.sin(i*Math.PI/4)*.06,false); fl.add(c); } fl.position.set(x,0,z); fl.position.x=x; fl.visible=false; g.add(fl); flames.push(fl); }
-  const pot=new THREE.Group(); pot.add(mesh(CY(.13,.12,.15,24),M('#c8ccd2',{metalness:.7,roughness:.25}),0,.075,0)); pot.add(mesh(CY(.135,.135,.015,24),M('#a7abb2',{metalness:.7,roughness:.3}),0,.155,0)); pot.add(mesh(SP(.022),M('#33363c'),0,.17,0));
+  const pot=new THREE.Group(); pot.add(mesh(CY(.14,.13,.11,24),M('#c8ccd2',{metalness:.7,roughness:.25}),0,.055,0)); pot.add(mesh(CY(.145,.145,.015,24),M('#a7abb2',{metalness:.7,roughness:.3}),0,.115,0)); pot.add(mesh(SP(.022),M('#33363c'),0,.13,0)); for(const d of [-1,1]){ const an=mesh(TO(.028,.008),M('#33363c'),d*.145,.085,0,false); an.rotation.x=Math.PI/2; pot.add(an); }
   pot.position.set(bpos[0][0],.6,bpos[0][1]); pot.visible=false; g.add(pot);
-  const pan=new THREE.Group(); pan.add(mesh(CY(.14,.12,.04,24),M('#2b2d31',{metalness:.5,roughness:.4}),0,.02,0)); const hd=mesh(CY(.012,.012,.2,8),M('#2b2d31'),0,.03,.2,false); hd.rotation.x=Math.PI/2; pan.add(hd);
+  const pan=new THREE.Group(); pan.add(mesh(CY(.14,.12,.04,24),M('#2b2d31',{metalness:.5,roughness:.4}),0,.02,0)); const hd=mesh(CY(.012,.014,.17,8),M('#2b2d31'),0,.032,.2,false); hd.rotation.x=Math.PI/2-.12; pan.add(hd);
   pan.position.set(bpos[3][0],.6,bpos[3][1]); pan.visible=false; g.add(pan);
   ud.cook=stoveStage(g,flames,pot,pan,bpos);
   ud.steamAt=new THREE.Vector3(bpos[0][0],.8,bpos[0][1]);
@@ -457,11 +457,11 @@ function buildFurn(t,f){
   g.add(mesh(RB(.8,.02,.72,.008),steel,0,.14,0,false));
   g.add(mesh(RB(.86,.05,.8,.012),pro?steel:M('#c9935e',{roughness:.6}),0,.555,0));
   if(pro) g.add(mesh(RB(.86,.18,.03,.01),steel,0,.67,-.39));
-  g.add(mesh(RB(.36,.025,.26,.01),M('#e8c48f',{roughness:.7}),-.08,.592,.05,false));
-  const knife=new THREE.Group(); knife.add(mesh(new THREE.BoxGeometry(.16,.004,.035),M('#e9edf1',{metalness:.8,roughness:.2}),0,0,0,false)); knife.add(mesh(new THREE.BoxGeometry(.08,.015,.022),M('#2b2d31'),-.12,0,0,false)); knife.position.set(.08,.61,.06); g.add(knife);
+  const pl=new THREE.Group(); g.add(pl); ud.poste=pl; pl.add(mesh(RB(.36,.025,.26,.01),M('#e8c48f',{roughness:.7}),-.08,.592,.05,false));
+  const knife=new THREE.Group(); knife.add(mesh(new THREE.BoxGeometry(.16,.004,.035),M('#e9edf1',{metalness:.8,roughness:.2}),0,0,0,false)); knife.add(mesh(new THREE.BoxGeometry(.08,.015,.022),M('#2b2d31'),-.12,0,0,false)); knife.position.set(.08,.61,.06); pl.add(knife);
   for(const [x,z,c] of [[.26,-.22,'#e74c3c'],[.3,-.12,'#f39c12'],[.2,-.28,'#5fb54f']]) g.add(mesh(SP(.04,10,8),M(c,{roughness:.5}),x,.61,z,false));
-  const ing=emoSprite('🥬',.2); ing.position.set(-.08,.68,.05); ing.visible=false; g.add(ing); const ingH=new THREE.Group(); ingH.position.set(-.1,.605,.03); ingH.scale.setScalar(.85); g.add(ingH);
-  ud.cook=prepStage(g,ing,ingH,knife);
+  const ing=emoSprite('🥬',.2); ing.position.set(-.08,.68,.05); ing.visible=false; pl.add(ing); const ingH=new THREE.Group(); ingH.position.set(-.1,.605,.03); ingH.scale.setScalar(.85); pl.add(ingH);
+  ud.cook=prepStage(g,ing,ingH,knife,pl);
   break;}
  case 'sink':{
   const wood=M('#c9935e',{roughness:.6}), steel=M('#d7dce2',{roughness:.2,metalness:.6});
@@ -601,7 +601,7 @@ function buildFurn(t,f){
   for(const x of [-.36,-.3]) g.add(mesh(CY(.03,.025,.08,12),M('#e8f4fb',{transparent:true,opacity:.5,roughness:.05}),x,.67,.3,false));
   const shk=new THREE.Group(); shk.add(mesh(CY(.04,.048,.15,14),M('#d7dce2',{metalness:.85,roughness:.18}),0,.075,0)); shk.add(mesh(CY(.028,.04,.05,14),M('#c3c9d0',{metalness:.85,roughness:.2}),0,.175,0));
   shk.position.set(-.12,.63,.12); shk.visible=false; g.add(shk);
-  ud.cook=(on)=>{ shk.visible=!!on; if(on){ const T=performance.now()/1000; shk.position.y=.63+Math.abs(Math.sin(T*11))*.07; shk.rotation.z=Math.sin(T*11)*.35; } };
+  ud.cook=(on)=>{ shk.visible=!!on&&!HD.on; if(on){ const T=performance.now()/1000; shk.position.y=.63+Math.abs(Math.sin(T*11))*.07; shk.rotation.z=Math.sin(T*11)*.35; } };
   itemsGroup(g,.76,3,.24); ud.items.position.z=.2;
   break;}
  case 'decor': decor3D(g,F.m,ud); break;
@@ -1084,7 +1084,7 @@ function render(){
  for(const c of custs) if(c.st==='eat'&&c.table&&c.order){ const a=tableItems.get(c.table.id)||[]; a.push({e:DISHM[c.order.dish].e,dx:c.x-c.table.x,dz:c.y-c.table.y,pr:clamp(1-c.t/(c.eatT||8.5),0,.97)}); tableItems.set(c.table.id,a); }
  for(const o of orders) if(o.st==='ready'&&o.at){ const a=readyAt.get(o.at.id)||[]; a.push(DISHM[o.dish].e); readyAt.set(o.at.id,a); }
  for(const d of drinkOrders) if(d.st==='ready'&&d.at){ const a=readyAt.get(d.at.id)||[]; a.push({e:DRINKM[d.k].e,dr:1}); readyAt.set(d.at.id,a); }
- for(const c of custs) if(c.sitting&&c.table&&c.drinkOn&&(c.st==='wait'||c.st==='eat'||c.st==='done')){ const a=tableItems.get(c.table.id)||[]; const dx=c.x-c.table.x, dz=c.y-c.table.y; a.push({e:c.drinkOn,dr:1,dx:(dx*.22-dz*.2)/.24,dz:(dz*.22+dx*.2)/.24}); tableItems.set(c.table.id,a); }
+ for(const c of custs) if(c.sitting&&c.table&&c.drinkOn&&!(aObjs.get(c)||0).boit&&(c.st==='wait'||c.st==='eat'||c.st==='done')){ const a=tableItems.get(c.table.id)||[]; const dx=c.x-c.table.x, dz=c.y-c.table.y; a.push({e:c.drinkOn,dr:1,dx:(dx*.22-dz*.2)/.24,dz:(dz*.22+dx*.2)/.24}); tableItems.set(c.table.id,a); }
  for(const a of crew) if(a.job&&a.job.s==='work'&&a.job.st){ const j=a.job, o=j.o, sp=o.steps&&o.steps[o.si]; cookAt.set(j.st.id,o.dish); cookInfo.set(j.st.id,{k:j.T?Math.min(1,Math.max(0,1-j.t/j.T)):0,fin:!!(sp&&sp.f),last:!!(o.steps&&o.si>=o.steps.length-1)}); }
  for(const a of crew) if(a.job&&(a.job.s==='mix'||a.job.s==='wash')&&a.job.st) cookAt.set(a.job.st.id,true);
  syncFurn(T,n); try{ mepChairs(); }catch(e){} syncAgents(dt,T); agentRoot.visible=mode!=='edit'&&mode!=='show'; syncSmall(T); updEditVis(T);
@@ -1429,52 +1429,59 @@ function holdStop(){ if(holdTm){ clearTimeout(holdTm); holdTm=null; } if(holdEl)
 /* ===== v0.61 : la préparation en cuisine, étape par étape ===== */
 const ING_ACT={ble:'roll',oeuf:'whisk',lait:'whisk',beurre:'whisk',chocolat:'whisk',miel:'whisk',riz:'whisk'};
 const POT_DISH=['soupe','pates','curry','ramen'], CUT_DISH={pizza:'wheel',poulet:'knife',tarte:'knife',gateau:'knife',steak:'knife',croissant:'sugar'};
-function prepStage(g,ing,ingH,knife){
+// v0.99.52 : le poste (planche, couteau, saladier…) est un petit plateau qui se tourne vers celui qui travaille et s'approche du bord ;
+// chaque ustensile dit où on le tient (ud.pR main droite, ud.pL main gauche) et le geste qui va avec (ud.geste) : src/gestes.js y met les mains.
+function posteVers(ud,p,cx,cz,r,on){ const th=on&&ud.cap!==undefined?ud.cap:0, c=Math.cos(th), s=Math.sin(th), k=on?r:0, e=.25; if(!on){ p.position.x+=(0-p.position.x)*e; p.position.z+=(0-p.position.z)*e; p.rotation.y+=angDiff(p.rotation.y,0)*e; if(Math.abs(p.position.x)+Math.abs(p.position.z)+Math.abs(p.rotation.y)<.002){ p.position.x=p.position.z=0; p.rotation.y=0; } return; }
+ p.position.x+=(s*k-(cx*c+cz*s)-p.position.x)*e; p.position.z+=(c*k-(-cx*s+cz*c)-p.position.z)*e; p.rotation.y+=angDiff(p.rotation.y,th)*e; }
+const CHOP=T=>{ const c=T*2.7, n=Math.floor(c)%7, u=c-Math.floor(c); return n>5?{h:.045,n:0}:{h:u<.28?.05*(1-u/.28):u<.42?0:.05*Math.sin((u-.42)/.58*Math.PI/2),n}; };      // six coups de couteau, puis une pause pour rapprocher les légumes
+function prepStage(g,ing,ingH,knife,pl){ const ud=g.userData;
  const steel=M('#d9dde3',{metalness:.8,roughness:.25}), wood=M('#c9935e',{roughness:.6});
- const dough=mesh(SP(.07,16,12),M('#f3e2bd',{roughness:.85}),-.08,.62,.05,false); dough.visible=false; g.add(dough);
- const pin=new THREE.Group(); pin.add(mesh(CY(.022,.022,.26,12).clone().rotateZ(Math.PI/2),wood,0,0,0,false)); for(const d of [-1,1]) pin.add(mesh(CY(.01,.01,.07,8).clone().rotateZ(Math.PI/2),M('#8a5730'),d*.16,0,0,false)); pin.visible=false; g.add(pin);
- const flour=mesh(CY(.13,.13,.003,18),M('#fffaf0',{roughness:1,transparent:true,opacity:.7}),-.08,.606,.05,false); flour.visible=false; g.add(flour);
+ const dough=mesh(SP(.07,16,12),M('#f3e2bd',{roughness:.85}),-.08,.62,.05,false); dough.visible=false; pl.add(dough);
+ const pin=new THREE.Group(); pin.add(mesh(CY(.022,.022,.26,12).clone().rotateZ(Math.PI/2),wood,0,0,0,false)); for(const d of [-1,1]) pin.add(mesh(CY(.01,.01,.07,8).clone().rotateZ(Math.PI/2),M('#8a5730'),d*.16,0,0,false)); pin.visible=false; pl.add(pin);
+ const flour=mesh(CY(.13,.13,.003,18),M('#fffaf0',{roughness:1,transparent:true,opacity:.7}),-.08,.606,.05,false); flour.visible=false; pl.add(flour);
  const bowl=new THREE.Group(); bowl.add(mesh(CY(.11,.07,.08,20),M('#f4f1ea',{roughness:.3}),0,.04,0,false)); const mix=mesh(CY(.095,.095,.006,18),M('#f6dc7a',{roughness:.4}),0,.07,0,false); bowl.add(mix);
- const whisk=new THREE.Group(); whisk.add(mesh(CY(.006,.006,.16,6),steel,0,.1,0,false)); for(let i=0;i<4;i++){ const w=mesh(TO(.022,.003),steel,0,.03,0,false); w.rotation.y=i*Math.PI/4; w.scale.y=1.6; whisk.add(w); } whisk.rotation.z=.35; bowl.add(whisk);
- bowl.position.set(-.08,.6,.05); bowl.visible=false; g.add(bowl);
- const fin=new THREE.Group(); fin.position.set(-.08,.607,.04); fin.scale.setScalar(.95); g.add(fin); const finS=emoSprite('🍽️',.2); finS.visible=false; fin.add(finS);
- const wheel=new THREE.Group(); const wd=mesh(CY(.045,.045,.006,20).clone().rotateX(Math.PI/2),steel,0,0,0,false); wheel.add(wd); const wh=mesh(CY(.01,.01,.12,8),M('#c8423a'),0,.07,0,false); wh.rotation.z=.5; wh.position.x=-.03; wheel.add(wh); wheel.visible=false; g.add(wheel);
- const dust=[]; for(let i=0;i<7;i++){ const d=mesh(SP(.008,6,5),M('#fffaf0'),0,0,0,false); d.visible=false; g.add(d); dust.push(d); }
+ const whisk=new THREE.Group(); whisk.add(mesh(CY(.006,.006,.16,6),steel,0,.1,0,false)); for(let i=0;i<4;i++){ const w=mesh(TO(.022,.003),steel,0,.03,0,false); w.rotation.y=i*Math.PI/4; w.scale.y=1.6; whisk.add(w); } whisk.rotation.set(.42,0,-.2); bowl.add(whisk);
+ bowl.position.set(-.08,.6,.05); bowl.visible=false; pl.add(bowl);
+ const fin=new THREE.Group(); fin.position.set(-.08,.607,.04); fin.scale.setScalar(.95); pl.add(fin); const finS=emoSprite('🍽️',.2); finS.visible=false; fin.add(finS);
+ const wheel=new THREE.Group(); const wd=mesh(CY(.045,.045,.006,20).clone().rotateX(Math.PI/2),steel,0,0,0,false); wheel.add(wd); const wh=mesh(CY(.01,.01,.12,8),M('#c8423a'),0,.07,0,false); wh.rotation.z=.5; wh.position.x=-.03; wheel.add(wh); wheel.visible=false; pl.add(wheel);
+ const dust=[]; for(let i=0;i<7;i++){ const d=mesh(SP(.008,6,5),M('#fffaf0'),0,0,0,false); d.visible=false; pl.add(d); dust.push(d); }
  const hideAll=()=>{ dough.visible=pin.visible=flour.visible=bowl.visible=fin.visible=wheel.visible=false; for(const d of dust) d.visible=false; ingH.visible=false; ing.visible=false; knife.position.set(.08,.61,.06); knife.rotation.set(0,0,0); };
- const chop=(T)=>{ knife.position.set(.03,.61+Math.max(0,Math.sin(T*14))*.05,.06); knife.rotation.z=Math.max(0,Math.sin(T*14))*.3; };
- const sprinkle=(T,col)=>{ dust.forEach((d,i)=>{ const ph=(T*1.6+i/7)%1; d.visible=true; d.material=M(col||'#fffaf0'); d.position.set(-.08+Math.sin(i*2.4)*.07,.78-ph*.16,.04+Math.cos(i*1.7)*.06); }); };
- return (dish,info)=>{ hideAll(); if(!dish||!DISHM[dish]) return; const d=DISHM[dish], T=performance.now()/1000, k=info?info.k:0;
+ const chop=(T)=>{ const c=CHOP(T), x=-.05-c.n*.017; knife.position.set(x,.622+c.h*.75,.075); knife.rotation.set(0,Math.PI/2,-c.h*5,'YXZ'); ud.geste='coupe'; ud.pR=[knife,-.115,.012,0]; ud.pL=[pl,-.175,.655,.07+(c.n===0?.0:.004)]; };
+ const sprinkle=(T,col)=>{ ud.geste='pincee'; ud.pR=[pl,-.05,.81,.06]; dust.forEach((d,i)=>{ const ph=(T*1.6+i/7)%1; d.visible=true; d.material=M(col||'#fffaf0'); d.position.set(-.08+Math.sin(i*2.4)*.07,.78-ph*.16,.04+Math.cos(i*1.7)*.06); }); };
+ return (dish,info)=>{ hideAll(); ud.geste=ud.pR=ud.pL=null; posteVers(ud,pl,-.08,.05,.215,!!(dish&&DISHM[dish])); if(!dish||!DISHM[dish]) return; const d=DISHM[dish], T=performance.now()/1000, k=info?info.k:0;
   if(info&&info.fin){ // après la cuisson : on découpe, on tranche ou on saupoudre, puis on dresse
    fin.visible=true; setFood(fin,finS,d.e,0); const c=CUT_DISH[dish];
-   if(c==='wheel'){ wheel.visible=true; const u=(k*2)%1, sec=k<.5; wheel.position.set(sec?-.08+(u-.5)*.22:-.08,.66,sec?.04:.04+(u-.5)*.22); wheel.rotation.y=sec?0:Math.PI/2; wd.rotation.z=-u*14; }
-   else if(c==='knife'){ const u=(k*3)%1; knife.position.set(-.08+(Math.floor(k*3)-1)*.05,.67-Math.sin(u*Math.PI)*.05,.06); knife.rotation.set(0,Math.PI/2,0); }
+   if(c==='wheel'){ wheel.visible=true; const u=(k*2)%1, sec=k<.5; wheel.position.set(sec?-.08+(u-.5)*.22:-.08,.66,sec?.04:.04+(u-.5)*.22); wheel.rotation.y=sec?0:Math.PI/2; wd.rotation.z=-u*14; ud.geste='roulette'; ud.pR=[wheel,-.05,.125,0]; }
+   else if(c==='knife'){ const u=(k*3)%1; knife.position.set(-.08+(Math.floor(k*3)-1)*.05,.67-Math.sin(u*Math.PI)*.05,.075+Math.sin(u*Math.PI*4)*.02); knife.rotation.set(0,Math.PI/2,0); ud.geste='coupe'; ud.pR=[knife,-.115,.012,0]; ud.pL=[pl,-.2,.65,.08]; }
    else sprinkle(T,c==='sugar'?'#fffaf0':'#6fbf55');
    return; }
   const nI=d.ing.length, segs=nI+(info&&info.last?1:0), seg=Math.min(segs-1,Math.floor(k*segs)), kk=k*segs-seg;
   if(seg>=nI){ fin.visible=true; setFood(fin,finS,d.e,0); const e=Math.min(1,kk*1.6); fin.scale.setScalar(.95*(.3+.7*e)); sprinkle(T,'#6fbf55'); return; }
   fin.scale.setScalar(.95); const key=d.ing[seg], act=ING_ACT[key]||'chop';
-  if(act==='roll'){ dough.visible=pin.visible=flour.visible=true; const f=.6+kk*1.3; dough.scale.set(f,Math.max(.14,1-kk*.86),f); dough.position.y=.607+.07*Math.max(.14,1-kk*.86); pin.position.set(-.08,.64+.03*(1-kk),.05+Math.sin(T*7)*.09); }
-  else if(act==='whisk'){ bowl.visible=true; whisk.position.set(Math.cos(T*13)*.04,0,Math.sin(T*13)*.04); mix.material=M(key==='chocolat'?'#5a3422':key==='lait'||key==='riz'?'#fffaf0':'#f6dc7a',{roughness:.4});
+  if(act==='roll'){ dough.visible=pin.visible=flour.visible=true; const f=.6+kk*1.3; dough.scale.set(f,Math.max(.14,1-kk*.86),f); dough.position.y=.607+.07*Math.max(.14,1-kk*.86); pin.position.set(-.08,.64+.03*(1-kk),.05+Math.sin(T*4.6)*.075); ud.geste='rouleau'; ud.pR=[pin,.15,.0,0]; ud.pL=[pin,-.15,.0,0]; }
+  else if(act==='whisk'){ bowl.visible=true; ud.geste='fouet'; ud.pR=[whisk,0,.165,0]; ud.pL=[bowl,-.105,.075,.03]; whisk.position.set(Math.cos(T*13)*.04,0,Math.sin(T*13)*.04); mix.material=M(key==='chocolat'?'#5a3422':key==='lait'||key==='riz'?'#fffaf0':'#f6dc7a',{roughness:.4});
    if(kk<.45){ ingH.visible=true; setFood(ingH,ing,ING[key]?ING[key].e:'🥚',0); ingH.position.set(-.08,.78-kk*.3,.05); ingH.scale.setScalar(.6); ing.visible=!ingH.userData.fo; } }
   else { ingH.visible=true; ingH.position.set(-.1,.605,.03); ingH.scale.setScalar(.85); setFood(ingH,ing,ING[key]?ING[key].e:'🥬',0); ing.visible=!ingH.userData.fo; chop(T); }
  };
 }
 function stoveStage(g,flames,pot,pan,bpos){
  const item=new THREE.Group(); item.position.set(0,.035,0); item.scale.setScalar(.62); pan.add(item); const itS=emoSprite('🍳',.16); itS.visible=false; item.add(itS);
- const ladle=new THREE.Group(); ladle.add(mesh(CY(.007,.007,.2,6),M('#8a5730'),0,.1,0,false)); ladle.rotation.z=.35; pot.add(ladle); ladle.position.y=.1;
- const soup=mesh(CY(.115,.115,.004,18),M('#e8823a',{roughness:.3}),0,.15,0,false); pot.add(soup); const lid=pot.children[1], knob=pot.children[2];
- const p0=pan.position.clone();
+ const ladle=new THREE.Group(); ladle.add(mesh(CY(.007,.007,.2,6),M('#8a5730'),0,.1,0,false)); ladle.rotation.set(.95,0,-.25,'YXZ'); pot.add(ladle); ladle.position.y=.09;
+ const soup=mesh(CY(.125,.125,.004,18),M('#e8823a',{roughness:.3}),0,.105,0,false); pot.add(soup); const lid=pot.children[1], knob=pot.children[2];
+ const p0=pan.position.clone(), q0=pot.position.clone(), ud=g.userData, f0=flames[0], f3=flames[3];
+ // le feu et la casserole viennent sur le devant, du côté du cuisinier : il a la queue de la poêle sous la main gauche, qu'il soit tout près ou dans l'angle
+ const pres=(o,fl,av,cote)=>{ const th=ud.cap||0, s=Math.sin(th), c=Math.cos(th); o.position.x=clamp(s*av-c*cote,-.23,.23); o.position.z=clamp(c*av+s*cote,-.23,.23); fl.position.x=o.position.x; fl.position.z=o.position.z; return th; };
  return (dish,info)=>{ const on=!!dish, isPot=on&&POT_DISH.includes(dish), T=performance.now()/1000, k=info?info.k:0;
   pot.visible=on&&isPot; pan.visible=on&&!isPot; flames[0].visible=on&&isPot; flames[3].visible=on&&!isPot;
-  if(!on||!DISHM[dish]){ pan.position.copy(p0); pan.rotation.set(0,0,0); return; }
+  ud.geste=ud.pR=ud.pL=null; ud.saute=0; if(!on||!DISHM[dish]){ pan.position.copy(p0); pan.rotation.set(0,0,0); pot.position.copy(q0); return; }
   flames[0].scale.y=flames[3].scale.y=.8+Math.sin(T*20)*.2;
-  if(isPot){ lid.visible=knob.visible=false; soup.material=M(dish==='pates'?'#f2e2a0':dish==='ramen'?'#e9c98a':dish==='curry'?'#e0a02a':'#e8823a',{roughness:.3}); soup.position.y=.148+Math.sin(T*9)*.003; ladle.position.set(Math.cos(T*3.2)*.06,.1,Math.sin(T*3.2)*.06); ladle.rotation.y=-T*3.2; }
+  if(isPot){ lid.visible=knob.visible=false; soup.material=M(dish==='pates'?'#f2e2a0':dish==='ramen'?'#e9c98a':dish==='curry'?'#e0a02a':'#e8823a',{roughness:.3}); soup.position.y=.113+Math.sin(T*9)*.0015; pot.rotation.y=pres(pot,f0,clamp((ud.loin||.6)-.36,.04,.32),.02); ladle.position.set(Math.cos(T*3.2)*.05,.085,Math.sin(T*3.2)*.045); ud.geste='louche'; ud.pR=[ladle,0,.175,0]; }
   else { setFood(item,itS,DISHM[dish].e,0); itS.visible=!item.userData.fo; const u=k>.42&&k<.6?(k-.42)/.18:0, h=Math.sin(u*Math.PI); // on fait sauter à mi-cuisson
-   pan.position.set(p0.x,p0.y+h*.05,p0.z); pan.rotation.x=-h*.35; item.position.y=.035+h*.16; item.rotation.x=u*Math.PI*2; if(!u){ pan.position.x=p0.x+Math.sin(T*9)*.006; item.rotation.x=0; } }
+   const th=pres(pan,f3,clamp((ud.loin||.6)-.425,0,.3),.1), q=u<.35?-Math.sin(u/.35*Math.PI)*.012:h*.055; pan.position.y=p0.y+Math.max(0,q); pan.rotation.set(-h*.3+(u&&u<.3?.12*Math.sin(u/.3*Math.PI):0),th-.12,0,'YXZ'); ud.geste='poele'; ud.saute=u; ud.pL=[pan,0,.048,.265]; item.position.y=.035+h*.16; item.rotation.x=u*Math.PI*2; if(!u){ pan.position.x+=Math.sin(T*9)*.004; item.rotation.x=0; } }
  };
 }
 // four : le plat entre au début de la cuisson et ressort à la fin
 function ovenSlide(g,y,z){ const h=new THREE.Group(); h.scale.setScalar(.8); g.add(h); const sp=emoSprite('🍕',.18); sp.visible=false; h.add(sp);
- const peel=mesh(RB(.3,.012,.26,.004),M('#c9935e',{roughness:.6}),0,-.012,0,false); h.add(peel); const hd=mesh(CY(.012,.012,.3,8).clone().rotateX(Math.PI/2),M('#8a5730'),0,-.012,.27,false); h.add(hd);
- return (dish,info)=>{ const k=info?info.k:0, inn=k<.16, out=k>.84; if(!dish||!DISHM[dish]||(!inn&&!out)){ h.visible=false; return; } h.visible=true; setFood(h,sp,DISHM[dish].e,0); sp.visible=!h.userData.fo;
-  const u=inn?k/.16:(1-k)/.16, e=u*u*(3-2*u); h.position.set(0,y+.02,z+.02+(1-e)*.36); h.scale.setScalar(.8*(inn?1:1.05)); }; }
+ const peel=mesh(RB(.3,.012,.26,.004),M('#c9935e',{roughness:.6}),0,-.012,0,false); h.add(peel); const hd=mesh(CY(.012,.014,.16,8).clone().rotateX(Math.PI/2),M('#8a5730'),0,-.012,.2,false); h.add(hd);
+ return (dish,info)=>{ g.userData.pR=null; const k=info?info.k:0, inn=k<.16, out=k>.84; if(!dish||!DISHM[dish]||(!inn&&!out)){ h.visible=false; return; } h.visible=true; setFood(h,sp,DISHM[dish].e,0); sp.visible=!h.userData.fo;
+  const u=inn?k/.16:(1-k)/.16, e=u*u*(3-2*u); h.position.set(0,y+.02,z-.1+(1-e)*.22); g.userData.pR=[h,0,-.012,.235]; h.scale.setScalar(.8*(inn?1:1.05)); }; }

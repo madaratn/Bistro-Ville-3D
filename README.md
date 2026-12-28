@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.51
+# Chez Odette — prototype v0.99.52
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.52 : des personnages qui bougent mieux
+Demande d’un joueur : « une upgrade des personnages, quelque chose de plus travaillé niveau mouvement, squelette, les gestes simples bien exécutés ». Tout est dans `src/gestes.js` ; le squelette est dans `src/chars_hd.js`.
+
+- **Squelette** : 37 os au lieu de 27. La colonne, le cou, les épaules, les doigts, le pouce et le bout des pieds bougent séparément ; les coudes et les genoux se placent tout seuls à partir de l’endroit où la main ou le pied doit être.
+- **Marche** : le pied posé reste sur place au lieu de glisser, la cadence suit la vitesse, le bassin et les épaules se répondent. À l’arrêt, le poids passe d’une jambe à l’autre, et chacun a ses petits gestes.
+- **Gestes du métier** : la main suit l’objet. Poêle et spatule, louche, couteau, rouleau, fouet, four, éponge et assiette, chiffon, shaker, tablette, terminal, bac. Le plateau est porté sur la main à hauteur d’épaule et posé à deux mains. Les ustensiles du fourneau et du plan de travail se tournent vers le cuisinier.
+- **À table et dans la rue** : tirer sa chaise, s’asseoir, lire le menu, appeler, parler, boire, manger, téléphoner ; les musiciens, le pêcheur, le balayeur et le peintre tiennent leurs instruments.
+- **Mme Fourchette changeait de tête à chaque visite** (signalé avec deux captures) : ses cheveux, son corps et sa tenue étaient tirés au sort, avec un chapeau posé par-dessus. Elle porte maintenant toujours la tenue de son portrait et tient son carnet dans la main. Même correction pour Rosa, l’inspecteur, les voisins qui viennent dîner et l’extraterrestre, qui est enfin vert. Règle à garder : quelqu’un qui a un nom passe par `WHO_LOOK` (`evActor({who:…})`), et `charNo` fixe tout ce qui est tiré au sort pour lui.
+- **Lisibilité** : les petits textes qui s’envolent (« Elle observe ») ont un contour clair, et l’accent de « Équipe » ne touche plus son bouton.
+- Nouveau test `tests/t_gestes.py` : glissement des pieds, mains sur les objets, os valides, même visage à chaque visite.
 
 ### v0.99.51 : des personnages à collectionner
 Demande d’un joueur : « beaucoup de personnages pour les chefs, pour les serveurs, le staff et tout, et des personnages premium ». Voici la première série : trois se gagnent en jouant, trois sont premium. Chacun a son visage, sa tenue, sa façon de parler et un talent, en plus des neuf compétences de son métier (`src/persos.js`).

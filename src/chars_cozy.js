@@ -53,9 +53,11 @@ const CHAR_EXTRAS={
  bib:(b,h,S)=>{ const p=mesh(RB(.17,.15,.02,.01),_cm(S.accent),0,.24,.142,false); p.rotation.x=-.1; b.add(p); for(const s of [-1,1]) b.add(mesh(new THREE.BoxGeometry(.025,.13,.012),_cm(S.accent),s*.07,.33,.11,false)); },
  glasses:(b,h,S)=>{ const g=_cm('#3a2a22',{roughness:.3}); for(const s of [-1,1]){ const r=mesh(TO(.04,.007),g,s*.07,.15,.182,false); h.add(r); } h.add(mesh(new THREE.BoxGeometry(.06,.008,.008),g,0,.15,.19,false)); },
 };
+// le numéro dont dépend tout ce qui est tiré au sort : quelqu'un qui a un nom garde toujours le même, à chaque visite (v0.99.52)
+function charNo(a){ const k=hdWho(a); return k?WHO_LOOK[k].id:(a.look&&a.look.no)||a.id||(a.s?a.s.id:3)*7; }
 // fiche d'un personnage : tout ce qui le décrit (facile à surcharger)
 function charSpec(a){
- const id=a.id||(a.s?a.s.id:3)*7, r=seeded(id*13+5), L=a.look||{}, pk=arr=>arr[Math.floor(r()*arr.length)];
+ const L=a.look||{}, id=charNo(a), r=seeded(id*13+5), pk=arr=>arr[Math.floor(r()*arr.length)];
  const S={skin:pk(C_SKIN),hairC:pk(C_HAIRC),hair:pk(['short','short','tuft','bob','long','bun','curly','long','bob']),top:pk(C_TOP),bottom:pk(C_BOT),shoes:pk(C_SHOE),hat:null,extras:[],accent:pk(['#c8553d','#3f8f8a','#e8a23a','#5f8fbf','#b9a2d8']),w:.94+r()*.16,h:.95+r()*.1,kid:!!a.kidF};
  if(r()<.14) S.extras.push('glasses'); if(r()<.09) S.hat=pk(['beret','strawhat','cap']); if(r()<.1) S.extras.push('scarf');
  if(S.kid){ S.hair=pk(['tuft','pigtails','bob','short','curly']); if(r()<.3) S.hat='bow'; S.extras=S.extras.filter(e=>e!=='glasses'); }
@@ -118,18 +120,20 @@ const _mats2=new Map(); function geo2(k,f){ let m=_mats2.get(k); if(!m){ m=f(); 
 function staffTarget(a){
  const j=a.job; if(!j||a.moving||(a.path&&a.path.length)||a.detour) return null;
  const F=(f,d)=>f?[f.x,f.y,d||.6]:null, C=c=>c&&!c.dead?[c.fx,c.fy,.55]:null;
- if(j.pl) return j.s==='wash'||j.s==='tosink'?F(j.sink||j.st):j.s==='go'?F(j.r):null;
+ const pres=f=>f&&HD.on?kindOf(f)==='oven'?.88:.545+.09*Math.min(Math.abs(f.x-a.fx),Math.abs(f.y-a.fy)):.6;      // au plus près du meuble ; dans l'angle, un peu plus loin (le coin dépasse)
+ if(j.pl) return j.s==='wash'||j.s==='tosink'?F(j.sink||j.st,pres(j.sink||j.st)):j.s==='go'?F(j.r):null;
  if(j.cl) return j.s==='bin'?F(j.b,.45):j.s==='drop'||j.s==='todish'?F(j.r||j.b):F(j.t,.46);
  if(j.svc) return j.svc==='greet'?(j.s==='hello'||j.s==='go'?(j.c&&!j.c.dead?[j.c.fx,j.c.fy,9]:null):F(j.t2,.5)):F(j.t,.5);
- if(j.d) return j.s==='dfetch'?F(j.f,.62):j.s==='dpick'?F(j.d.at):j.s==='dserve'?C(j.d.c):F(j.st);
+ if(j.d) return j.s==='dfetch'?F(j.f,.62):j.s==='dpick'?F(j.d.at):j.s==='dserve'?C(j.d.c):F(j.st,pres(j.st));
  if(j.s==='trash') return j.ph==='bin'?F(j.b,.5):null;
- if(j.o){ if(j.s==='pick') return F(j.o.at); if(j.s==='serve') return C(j.o.c); if(j.s==='bring') return F(j.ctr); return F(j.st); }
+ if(j.o){ if(j.s==='pick') return F(j.o.at); if(j.s==='serve') return C(j.o.c); if(j.s==='bring') return F(j.ctr); return F(j.st,pres(j.st)); }
  return null;
 }
 // Où se trouve le dessus de l'assise (v0.99.48, retour d'un joueur : « les personnages sont dans la chaise, pas sur la chaise, pareil pour
 // le banc »). Avant, tout le monde s'asseyait à la même hauteur, cuisses noyées dans le siège et pieds dessous.
 const SEAT_TOP={bistro:.234,thonet:.225,deck:.226,wicker:.245,diner:.24,stool:.232,zen:.23,ladder:.225,log:.224,tolix:.223,royal:.235,fold:.226};
 function seatTop(a){ if(a.wspot) return .258; const F=a.seat&&typeof a.seat==='object'&&FURN[a.seat.t]; if(F) return F.cs?SEAT_TOP[F.cs]||.23:F.big?.235:.24; return a.party?.34:a.venue?.3:.235; }
+const _gsc={}; function GSC_(seated,talking,laughing,still,stK,sq){ const C=_gsc; C.seated=seated; C.talking=talking; C.laughing=laughing; C.still=still; C.stK=stK; C.sq=sq; return C; }      // ce que src/gestes.js a besoin de savoir
 function animCharC(a,o,dt,T){
  const id=a.id||(a.s?a.s.id:3), job=a.job;
  if(a.seq||a.seatGeo) o.sitK=a.sitK||0; else o.sitK+=((a.sitting?1:0)-o.sitK)*Math.min(1,dt*4.5); const k=o.sitK;
@@ -138,7 +142,8 @@ function animCharC(a,o,dt,T){
   const tx=a.fx+Math.cos(r0)*lane, tz=a.fy-Math.sin(r0)*lane;
   if(o.vx===undefined||Math.hypot(tx-o.vx,tz-o.vz)>1.6){ o.vx=tx; o.vz=tz; o.ry=r0; }
   const sqz=a.path&&a.path[0]&&a.path[0].length>2||Math.abs(a.fx-a.x)>.05||Math.abs(a.fy-a.y)>.05&&a.y<S; const f=1-Math.exp(-dt/(free?(sqz?.12:.3):.09)), ox=o.vx, oz=o.vz; o.vx+=(tx-o.vx)*f; o.vz+=(tz-o.vz)*f;
-  const sp=dt>0?Math.hypot(o.vx-ox,o.vz-oz)/dt:0; o.spd=(o.spd||0)+(sp-(o.spd||0))*Math.min(1,dt*10); o.wph=(o.wph||0)+o.spd*dt*6.4;
+  const sp=dt>0?Math.hypot(o.vx-ox,o.vz-oz)/dt:0; o.spd=(o.spd||0)+(sp-(o.spd||0))*Math.min(1,dt*10); o.wph=(o.wph||0)+(o.hd?o.spd*dt*6.2832/gsCycle(o.spd/o.root.scale.x*1.1,o.root.scale.x):o.spd*dt*6.4);      // (v0.99.52 : la cadence suit la longueur du pas, src/gestes.js)
+  
   o.ry=lerpAng(o.ry,free&&sp>.15?Math.atan2(o.vx-ox,o.vz-oz):(a.rot===undefined?(a.rotT??0):a.rot),Math.min(1,dt*(free?7:9))); }
  // se faufiler entre tables et chaises (1), longer un obstacle (2) : le personnel passe de profil, plateau levé, sans jamais sauter (v0.99.31)
  { const n0=a.path&&a.path[0]&&a.path[0].length>2?a.path[0]:null, inOb=a.y<S&&inRest(a.x,a.y)&&blocked(a.x,a.y);
@@ -157,7 +162,7 @@ function animCharC(a,o,dt,T){
  o.mv+=(((o.spd||0)>.1&&k<.3?1:0)-o.mv)*Math.min(1,dt*8);
  const sw=Math.sin(o.wph||0), mv=o.mv, sp=clamp((o.spd||0)/1.1,.45,1.2);
  const kd=o.S&&o.S.kid;
- let y=(o.hd?seatTop(a)-(kd?.092:.094)*o.sc-(a.belPiano?.054:0):.235-.15*o.sc)*k+Math.abs(Math.cos(o.wph||0))*.022*mv;
+ let y=(o.hd?seatTop(a)-(HDL.hy-(kd?.058:.056))*o.sc-(a.belPiano?.054:0):.235-.15*o.sc)*k+(o.hd?0:Math.abs(Math.cos(o.wph||0))*.022*mv);
  if(a.hop>0){ a.hop-=dt; y+=Math.sin((1-a.hop/.5)*Math.PI)*.07; }
  if(a.scoot>.01) y+=a.scoot*.02;
  if(a.yOff) y+=a.yOff;
@@ -169,7 +174,7 @@ function animCharC(a,o,dt,T){
  let aL=.05,aR=.05,zL=.12,zR=.12,lean=(a.lean||0),pit=0,gz, eating=false;
  const breathe=1+Math.sin(T*1.6+id)*.012;
  // marche : bras qui balancent
- aL-=sw*.55*mv*sp; aR+=sw*.55*mv*sp;
+ if(o.hd){ const q=Math.cos((o.wph||0)-.25)*.62*mv*Math.min(1.15,sp+.1); aL+=q; aR-=q; } else { aL-=sw*.55*mv*sp; aR+=sw*.55*mv*sp; }
  if(seated){
   if(a.st==='queue'){ aL=aR=.5; }
   else { aL=aR=1.05; zL=zR=.0; lean+=.06;
@@ -234,7 +239,7 @@ function animCharC(a,o,dt,T){
  // ----- application lissée -----
  const s=Math.min(1,dt*10), P=o.P;
  P.aL+=(aL-P.aL)*s; P.aR+=(aR-P.aR)*s; P.zL+=(zL-P.zL)*s; P.zR+=(zR-P.zR)*s; P.lean+=(lean-P.lean)*Math.min(1,dt*6);
- if(o.hd) hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe); else {
+ if(o.hd) hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe,GSC_(seated,talking,laughing,still,a.s&&job&&(job.st||job.sink)?kindOf(job.st||job.sink):null,Math.max(0,Math.min(1,((o.sqK||0)-.55)/.45)))); else {
  // bras : [0] = main droite (x<0), [1] = main gauche
  o.arms[0].rotation.set(-P.aR,0,-P.zR); o.arms[1].rotation.set(-P.aL,0,P.zL);
  const lg=-1.45*k; o.legs[0].rotation.x=lg+sw*.75*mv*sp; o.legs[1].rotation.x=lg-sw*.75*mv*sp;
@@ -245,8 +250,8 @@ function animCharC(a,o,dt,T){
  if(a.lookAt&&a.sitting){ const L2=a.lookAt; hT=clamp(angDiff(a.rot,Math.atan2(L2.fx-a.fx,L2.fy-a.fy)),-1.1,1.1); }
  if(a.s&&!job&&!a.moving) hT=Math.sin(T*.45+(a.ph||0))*.55;
  if(gz!==undefined) hT=gz;
- o.yaw+=(hT-o.yaw)*Math.min(1,dt*4.5); o.pit+=(pit-o.pit)*Math.min(1,dt*6);
- o.head.rotation.set(o.pit,o.yaw+(o.hd?sw*.07*mv:0),Math.sin(T*.9+id)*.03+sw*.03*mv);
+ if(o.hd){ hT=gsTete(a,o,dt,T,hT,pit); if(a.st==='eat'&&a.sitting) eating=!!GSD.mange; } else { o.yaw+=(hT-o.yaw)*Math.min(1,dt*4.5); o.pit+=(pit-o.pit)*Math.min(1,dt*6);
+ o.head.rotation.set(o.pit,o.yaw+(o.hd?sw*.07*mv:0),Math.sin(T*.9+id)*.03+sw*.03*mv); }
  // visage
  o.blinkT-=dt; if(o.blinkT<=0) o.blinkT=rnd(2,5.5);
  const happy=a.mood==='happy'||laughing||a.thankT>0||(a.s&&(a.wave>0||a.pkN>0))||eating;
@@ -258,7 +263,7 @@ function animCharC(a,o,dt,T){
  // objets
  if(a.pkN>0||o.jg) pkJongle(a,o,T);
  o.tray.visible=!!a.carry; if(a.carry) setFood(o.tray,o.tsp,a.carry,.022);
- { const e=Math.max(0,Math.min(1,((o.sqK||0)-.55)/.45)); if(o.trY===undefined){ o.trY=o.tray.position.y; o.trZ=o.tray.position.z; o.tbY=o.tub.position.y; o.tbZ=o.tub.position.z; }
+ if(o.hd) o.trY=.505; else { const e=Math.max(0,Math.min(1,((o.sqK||0)-.55)/.45)); if(o.trY===undefined){ o.trY=o.tray.position.y; o.trZ=o.tray.position.z; o.tbY=o.tub.position.y; o.tbZ=o.tub.position.z; }
   o.tray.position.y=o.trY+.48*e; o.tray.position.z=o.trZ-.21*e; o.tub.position.y=o.tbY+.42*e; o.tub.position.z=o.tbZ-.19*e; }
  o.tub.visible=!!a.tub&&!a.carry&&!a.wipe; o.tubPl.visible=a.tub===2;
  o.tab.visible=a.tab===1; o.tpe.visible=a.tab===2;

@@ -1,7 +1,7 @@
 /* =========================================================
    PERSONNAGES HD (v0.97) — un seul maillage articulé par personnage
    ---------------------------------------------------------
-   Chaque personnage est UN objet dessiné : une peau souple (squelette de 27 os) dont la couleur est
+   Chaque personnage est UN objet dessiné : une peau souple (squelette de 37 os) dont la couleur est
    portée par les sommets. Les coudes et les genoux plient, les mains tiennent les objets, le visage
    a de vrais yeux (iris, reflets, paupières), des sourcils et une bouche qui bougent.
    Pour décliner un personnage : hdSpec() (qui il est) puis hdItems() (les pièces qui le composent).
@@ -10,13 +10,18 @@
 const HD={on:true,q:.72,qBust:1.25,out:{value:0},mat:null,tpl:new Map(),rim:new THREE.Vector4(1,.94,.84,.32)};
 try{ if(localStorage.getItem('bv_hd')==='0') HD.on=false; }catch(e){}
 try{ if(LITE) HD.q=.56; }catch(e){}
-const HDN=['root','body','chest','head','armR','foreR','handR','armL','foreL','handL','legR','shinR','footR','legL','shinL','footL','eyeR','eyeL','irisR','irisL','browR','browL','arcs','mSmile','mOpen','hair1','hair2'];
+const HDN=['root','body','chest','head','armR','foreR','handR','armL','foreL','handL','legR','shinR','footR','legL','shinL','footL','eyeR','eyeL','irisR','irisL','browR','browL','arcs','mSmile','mOpen','hair1','hair2',
+ // v0.99.52 : le bas du dos, le cou, les épaules, les doigts, les pouces et les orteils (à la fin : les numéros des autres os ne changent pas)
+ 'spine','neck','epR','epL','doiR','doiL','pouR','pouL','ortR','ortL'];
 const HDI={}; HDN.forEach((n,i)=>HDI[n]=i);
-const HDPAR={root:null,body:'root',chest:'body',head:'body',armR:'chest',foreR:'armR',handR:'foreR',armL:'chest',foreL:'armL',handL:'foreL',legR:'root',shinR:'legR',footR:'shinR',legL:'root',shinL:'legL',footL:'shinL',eyeR:'head',eyeL:'head',irisR:'eyeR',irisL:'eyeL',browR:'head',browL:'head',arcs:'head',mSmile:'head',mOpen:'head',hair1:'head',hair2:'head'};
+const HDPAR={root:null,body:'root',spine:'body',chest:'spine',neck:'chest',head:'neck',epR:'chest',epL:'chest',armR:'epR',foreR:'armR',handR:'foreR',doiR:'handR',pouR:'handR',armL:'epL',doiL:'handL',pouL:'handL',ortR:'footR',ortL:'footL',foreL:'armL',handL:'foreL',legR:'body',shinR:'legR',footR:'shinR',legL:'body',shinL:'legL',footL:'shinL',eyeR:'head',eyeL:'head',irisR:'eyeR',irisL:'eyeL',browR:'head',browL:'head',arcs:'head',mSmile:'head',mOpen:'head',hair1:'head',hair2:'head'};
 // position de repos de chaque os, dans le repère de son parent (w = carrure, h = taille du buste)
-function hdRest(S){ const w=S.w,h=S.h; return {root:[0,0,0],body:[0,.15,0],chest:[0,.12*h,0],head:[0,.4*h+.02,0],
- armR:[-.15*w,.165*h,0],foreR:[0,-.085,0],handR:[0,-.078,0],armL:[.15*w,.165*h,0],foreL:[0,-.085,0],handL:[0,-.078,0],
- legR:[-.068,.15,0],shinR:[0,-.068,0],footR:[0,-.062,0],legL:[.068,.15,0],shinL:[0,-.068,0],footL:[0,-.062,0],
+// les membres (v0.99.52) : bras et avant-bras, cuisse et mollet, cheville et hanche. Un peu plus longs qu'avant : les mains arrivent aux objets et les pas se voient.
+const HDL={ua:.1,fa:.094,th:.095,sh:.085,an:.02,hy:.2}, HDAK=(HDL.ua+HDL.fa)/.163, HDLK=(HDL.th+HDL.sh)/.13;
+function hdRest(S){ const w=S.w,h=S.h,L=HDL; return {root:[0,0,0],body:[0,L.hy,0],spine:[0,.05*h,0],chest:[0,.07*h,0],neck:[0,.24*h,0],head:[0,.04*h+.02,0],
+ epR:[-.06*w,.17*h,0],armR:[-.09*w,-.005*h,0],foreR:[0,-L.ua,0],handR:[0,-L.fa,0],epL:[.06*w,.17*h,0],armL:[.09*w,-.005*h,0],foreL:[0,-L.ua,0],handL:[0,-L.fa,0],
+ doiR:[.002,-.044,.003],doiL:[-.002,-.044,.003],pouR:[.008,-.018,.024],pouL:[-.008,-.018,.024],
+ legR:[-.068,0,0],shinR:[0,-L.th,0],footR:[0,-L.sh,0],ortR:[0,-.008,.055],legL:[.068,0,0],shinL:[0,-L.th,0],footL:[0,-L.sh,0],ortL:[0,-.008,.055],
  eyeR:[-.072,.152,.168],eyeL:[.072,.152,.168],irisR:[0,0,0],irisL:[0,0,0],browR:[-.072,.209,.172],browL:[.072,.209,.172],arcs:[0,.146,.176],mSmile:[0,.086,.182],mOpen:[0,.074,.18],hair1:[0,.27,-.15],hair2:[0,.27,-.15]}; }
 
 // ---------- géométrie : petites fabriques sans couture (les normales sont recalculées, bien lisses) ----------
@@ -97,8 +102,8 @@ const HDTP={ // profils du buste, du bas vers le haut : [y, rx, rz]
  f:[[-.03,.07,.06],[-.008,.12,.102],[.03,.146,.128],[.07,.156,.138],[.115,.14,.126],[.16,.141,.128],[.21,.144,.13],[.26,.134,.116],[.30,.12,.1],[.335,.096,.084],[.36,.066,.063],[.378,.052,.05]],
  r:[[-.03,.075,.07],[-.008,.13,.115],[.03,.162,.148],[.07,.176,.162],[.115,.18,.168],[.16,.18,.166],[.21,.17,.15],[.26,.154,.13],[.30,.136,.11],[.335,.106,.09],[.36,.072,.068],[.378,.056,.054]]};
 const hdTr=(bt,y,ix)=>{ const P=HDTP[bt]||HDTP.m; if(y<=P[0][0]) return P[0][ix]; for(let i=0;i<P.length-1;i++) if(y<=P[i+1][0]){ const u=(y-P[i][0])/(P[i+1][0]-P[i][0]); return P[i][ix]+(P[i+1][ix]-P[i][ix])*u; } return P[P.length-1][ix]; };
-// os des pièces du buste : 0 bassin, 1 poitrine, 2 tête, 3 cuisse gauche, 4 cuisse droite
-const hdWT=(x,y,z)=>y<.2?[0,1,1-sst(.07,.2,y)]:y>.352?[1,2,1-sst(.352,.43,y)]:[1,1,1];
+// os des pièces du buste : 0 bassin, 1 poitrine, 2 tête, 3 cuisse gauche, 4 cuisse droite, 5 bas du dos, 6 cou
+const hdWT=(x,y,z)=>y<.09?[0,5,1-sst(.0,.09,y)]:y<.2?[5,1,1-sst(.09,.19,y)]:y<.33?[1,1,1]:y<.385?[1,6,1-sst(.33,.385,y)]:[6,2,1-sst(.385,.44,y)];
 const hdWSk=(x,y,z)=>{ const f=Math.max(0,z)/(Math.hypot(x,z)||1), wl=f*sst(.08,-.04,y)*.78*sst(.004,.075,Math.abs(x)); return [0,x>0?3:4,1-wl]; };     // jupes et tabliers : le devant suit les cuisses
 const hdRing=(bt,y,d)=>[0,y,0,hdTr(bt,y,1)+d,hdTr(bt,y,2)+d];
 const hdFz=(bt,x,y,d)=>Math.sqrt(Math.max(0,1-Math.pow(x/hdTr(bt,y,1),2)))*hdTr(bt,y,2)+(d||0);      // où est le devant du buste
@@ -130,12 +135,15 @@ const HDP={
  arm:kind=>hdT('arm'+kind,()=>{ const SH=[[.042,.016],[.03,.033],[.014,.0435],[-.004,.047]], A=SH.concat([[-.03,.0435],[-.06,.039],[-.085,.036],[-.11,.034],[-.14,.031],[-.158,.0295]]); let R, cap={};
    if(kind==='long'){ R=A; cap={capA:.006,capB:-.006}; } else if(kind==='up'){ R=SH.map(r=>[r[0],r[1]+.002]).concat([[-.03,.0465],[-.06,.0435],[-.07,.0435],[-.066,.034]]); cap={capA:.006}; } else if(kind==='low'){ R=[[-.05,.036],[-.085,.0345],[-.11,.0325],[-.14,.0295],[-.16,.027]]; cap={capB:-.005}; }
    else { R=[[-.14,.0345],[-.146,.036],[-.16,.036],[-.166,.03]]; cap={capB:-.002}; }
-   const g=hgLoft(hgY(R),12,cap); g.wf=(x,y,z)=>[0,1,sst(-.105,-.065,y)]; return g; }),
- hand:()=>hdT('hand',()=>hgJoin(hgSph(12,9,(x,y,z)=>[x*.029*(1-.12*Math.max(0,-y)),-.036+y*.042,.004+z*.035*(1+.1*Math.max(0,-y))]),hgMove(hgRot(hgEll(8,6,0,0,0,.0125,.022,.0135),.5,0,-.35),.02,-.03,.026))),
+   const g=hgMap(hgLoft(hgY(R),12,cap),(x,y,z)=>[x,y<0?y*HDAK:y,z]); g.wf=(x,y,z)=>[0,1,sst(-HDL.ua-.022,-HDL.ua+.022,y)]; return g; }),
+ // la main (v0.99.52) : une paume, trois doigts et un pouce, chacun sur son os (main droite ; la gauche est son miroir)
+ hand:()=>hdT('hand',()=>hgSph(12,9,(x,y,z)=>[x*.0235*(1-.1*Math.max(0,-y)),-.024+y*.033,.003+z*.034*(1+.08*Math.max(0,-y))])),
+ doigts:()=>hdT('doigts',()=>hgJoin(...[-.021,0,.021].map((z,i)=>hgTube([[0,.012,z*.9],[.0,-.006,z],[.003,-.021,z*1.03],[.007,i===1?-.036:-.032,z*1.02]],t=>[.0128*(t>.9?.62:1),.0122*(t>.9?.62:1)],7,{up:[1,0,0]})))),
+ pouce:()=>hdT('pouce',()=>hgTube([[-.004,.008,-.006],[.004,-.002,.006],[.011,-.013,.014],[.0135,-.021,.0165]],t=>.0122*(t>.9?.62:1),7,{up:[1,0,0]})),
  leg:kind=>hdT('leg'+kind,()=>{ let R, cap={};
    if(kind==='long'){ R=[[.03,.052],[0,.058],[-.035,.0545],[-.068,.051],[-.10,.0475],[-.124,.0465],[-.128,.04]]; } else if(kind==='up'){ R=[[.03,.053],[0,.06],[-.035,.057],[-.066,.055],[-.07,.055],[-.066,.044]]; } else { R=[[-.05,.049],[-.068,.048],[-.10,.044],[-.13,.04]]; cap={capB:-.004}; }
-   const g=hgLoft(hgY(R),12,cap); g.wf=(x,y,z)=>[0,1,sst(-.09,-.046,y)]; return g; }),
- shoe:()=>hdT('shoe',()=>{ const g=hgSph(14,10,(x,y,z)=>{ const zz=z*.079+.028, w=z<0?.86+.14*(1+z):1, yy=Math.max(-.02,-.012+y*.036*(z>0?1+.12*z:1)); return [x*.051*w,yy,zz]; }); g.xf=(x,y,z)=>y<-.0115?1:0; return g; }),
+   const g=hgMap(hgLoft(hgY(R),12,cap),(x,y,z)=>[x,y<0?y*HDLK:y,z]); g.wf=(x,y,z)=>[0,1,sst(-HDL.th-.026,-HDL.th+.026,y)]; return g; }),
+ shoe:()=>hdT('shoe',()=>{ const g=hgSph(14,10,(x,y,z)=>{ const zz=z*.079+.028, w=z<0?.86+.14*(1+z):1, yy=Math.max(-.02,-.012+y*.036*(z>0?1+.12*z:1)); return [x*.051*w,yy,zz]; }); g.xf=(x,y,z)=>y<-.0115?1:0; g.wf=(x,y,z)=>[0,1,1-sst(.035,.07,z)]; return g; }),
  sock:()=>hdT('sock',()=>hgLoft(hgY([[.018,.044],[.006,.045],[-.004,.044]]),10,{})),
  // ---------- la tête ----------
  head:()=>hdT('head',()=>{ const g=hgSph(28,20,(x,y,z)=>{ let fx=1,fz=1; if(y<0){ const t=-y; fx=1-.12*t*t; fz=1-.06*t*t; } if(z<0) fz*=1.03; const ch=Math.exp(-((y+.34)*(y+.34))/.07)*.04*Math.abs(x)*(z>-.2?1:.4); return [x*HDH[0]*fx*(1+ch),HDH[3]+y*HDH[1],z*HDH[2]*fz]; });
@@ -204,7 +212,7 @@ const HDP={
  tails:bt=>hdT('tails'+bt,()=>{ const mk=s=>hgMap(hgLoft([.142,.1,.05,-.01,-.07,-.12].map((y,i)=>[0,y,0,hdTr(bt,Math.max(y,.04),1)+.013+i*.0035,hdTr(bt,Math.max(y,.04),2)+.015+i*.0075]),10,{a0:Math.PI+(s>0?.05:-.92),a1:Math.PI+(s>0?.92:-.05)}),(x,y,z)=>{ const u=Math.min(1,Math.abs(Math.atan2(x,-z))/.92); return [x,y<.09?y+(.09-y)*.62*u*u:y,z]; }); const g=hgJoin(mk(-1),mk(1)); g.wf=hdWSk; return g; }),      // queue-de-pie
  epingle:bt=>hdT('epin'+bt,()=>{ const P=[0,0,.009],I=[]; for(let i=0;i<10;i++){ const r=i%2?.0125:.029, a=i/10*Math.PI*2; P.push(Math.sin(a)*r,Math.cos(a)*r,0); I.push(0,1+(i+1)%10,1+i); } const x=.076, y=.272, g=hgMove(hgRot({P,I},-.1,.5,0),x,y,hdFz(bt,x,y,.012)); g.wf=hdWT; return g; }),      // l'étoile sur le cœur
  rose:(bt,k)=>hdT('rose'+bt+k,()=>{ const x=.066, y=.288, z=hdFz(bt,x,y,.016), g=k?hgJoin(hgEll(7,5,x-.013,y-.014,z-.002,.013,.007,.006),hgEll(7,5,x+.014,y-.012,z-.002,.013,.007,.006)):hgJoin(hgEll(10,8,x,y,z,.0155,.0145,.0125),hgMove(hgRot(hgTorus(.009,.009,.0036,10,5),1.2,0,0),x,y+.002,z+.009)); g.wf=hdWT; return g; }),
- galon:()=>hdT('galon',()=>{ const r=(a,q)=>hgLoft(hgY([[a,q-.002],[a-.002,q],[a-.0075,q-.0004],[a-.0095,q-.0024]]),14,{}), g=hgJoin(r(-.114,.0362),r(-.13,.0348)); g.wf=(x,y,z)=>[0,1,sst(-.105,-.065,y)]; return g; }),
+ galon:()=>hdT('galon',()=>{ const r=(a,q)=>hgLoft(hgY([[a,q-.002],[a-.002,q],[a-.0075,q-.0004],[a-.0095,q-.0024]]),14,{}), g=hgJoin(r(-.114*HDAK,.0362),r(-.13*HDAK,.0348)); g.wf=(x,y,z)=>[0,1,sst(-HDL.ua-.022,-HDL.ua+.022,y)]; return g; }),
  lisere:()=>hdT('lis',()=>{ const g=hgMove(hgTorus(.0645,.0605,.0042,22,5),0,.3865,0); g.wf=hdWT; return g; }),
  bow:()=>hdT('bowH',()=>{ const mk=s=>hgMove(hgRot(hgEll(9,7,0,0,0,.05,.036,.022),0,0,s*.35),.09+s*.046,.335,.03); return hgJoin(mk(-1),mk(1),hgEll(7,6,.09,.33,.035,.02,.022,.02)); }),
 };
@@ -230,7 +238,7 @@ const _hdUM=THREE.Object3D.prototype.updateMatrix, hdOsUM=function(){ if(this.hd
 function hdOs(b){ b.rotation._onChange(()=>{ b.hdT=true; }); b.updateMatrix=hdOsUM; }
 function hdRig(S){ const R=hdRest(S), bones=HDN.map(n=>{ const b=new THREE.Bone(); b.name=n; b.position.fromArray(R[n]); hdOs(b); return b; }); HDN.forEach((n,i)=>{ const p=HDPAR[n]; if(p) bones[HDI[p]].add(bones[i]); });
  const E=.385; bones[HDI.eyeL].rotation.y=E; bones[HDI.eyeR].rotation.y=-E; bones[HDI.browL].rotation.y=E; bones[HDI.browR].rotation.y=-E; if(S.kid) bones[HDI.head].scale.setScalar(1.1);
- const wp={}; for(const n of HDN){ const p=HDPAR[n], q=R[n]; wp[n]=p?[wp[p][0]+q[0],wp[p][1]+q[1],wp[p][2]+q[2]]:q.slice(); } return {bones,wp,E}; }
+ const wp={}, ou=n=>{ if(wp[n]) return wp[n]; const p=HDPAR[n], q=R[n], b=p?ou(p):[0,0,0]; return wp[n]=[b[0]+q[0],b[1]+q[1],b[2]+q[2]]; }; HDN.forEach(ou); return {bones,wp,E}; }
 // matière unique : la « sorte » de surface (tissu, peau, cheveux, brillant, lumineux, métal) voyage dans le canal alpha des couleurs
 function hdMat(){ if(HD.mat) return HD.mat; const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0});
  m.onBeforeCompile=sh=>{ sh.uniforms.uRim={value:HD.rim}; sh.uniforms.uHdOut=HD.out;
@@ -249,7 +257,7 @@ const HD_EYES=['#4a2f1a','#3a2616','#5a3a22','#6b4a26','#3f6f9f','#4f7a4a','#5f6
 const HD_GREY=['#d9d6d0','#c4c2c0','#a3a3a8','#e6e3dc'];
 function hdWho(a){ if(a.s&&a.s.pk&&WHO_LOOK[a.s.pk]) return a.s.pk; const fit=(a.s&&a.s.outfit)||(a.look&&a.look.fit); if(fit) for(const k in WHO_LOOK) if(WHO_LOOK[k].outfit===fit) return k; return null; }
 function hdSpec(a){
- const S=charSpec(a), id=a.id||(a.s?a.s.id:3)*7, r=seeded(id*29+11), L=a.look||{}, pk=arr=>arr[Math.floor(r()*arr.length)], who=hdWho(a), P=(who&&PORTRAIT[who])||{}, role=a.s?(a.s.variant||a.s.role):null, staff=!!(role&&STAFF_LOOKS[role]), ex=S.extras||[];
+ const S=charSpec(a), id=charNo(a), r=seeded(id*29+11), L=a.look||{}, pk=arr=>arr[Math.floor(r()*arr.length)], who=hdWho(a), P=(who&&PORTRAIT[who])||{}, role=a.s?(a.s.variant||a.s.role):null, staff=!!(role&&STAFF_LOOKS[role]), ex=S.extras||[];
  S.who=who; S.fem=who?!!P.fem:staff&&a.s.name?NAMES.indexOf(a.s.name)%2===0:r()<.5; S.age=who?(P.age||0):S.kid?-1:staff?(r()<.3?1:0):(r()<.2?2:r()<.6?1:0); if(S.age<0) S.kid=true;
  if(!who&&!staff&&S.age===2&&r()<.8) S.hairC=pk(HD_GREY);
  if(S.kid&&!who){ const q=hdC(S.hairC), mx=Math.max(q.r,q.g,q.b), mn=Math.min(q.r,q.g,q.b); if(mx-mn<.1&&mx>.25) S.hairC=pk(['#6b4423','#3a2616','#c98a3a','#e0b050','#a8552a','#2b2b30']); }
@@ -282,16 +290,17 @@ function hdSpec(a){
   else if(fit==='dress'){ bot='dress'; sl=r()<.5?'short':'none'; col=r()<.5?'ring':null; belt=r()<.5; }
   if(bot!=='dress'){ const q=r(); bot=S.fem?(q<.5?'pants':q<.82?'skirt':'shorts'):(q<.86?'pants':'shorts'); }
   if(ex.includes('scarf')) neckw='scarf'; else if(S.fem&&r()<.14) neckl=true; if((bot==='shorts'||bot==='skirt')&&r()<.35) sock='#ffffff'; }
- if(a.st==='life'&&(a.pose||a.par||a.prop)&&L.body){ S.top=L.body; if(L.pants) S.bottom=L.pants; if(L.hat&&!S.hatK){ S.hatK='cap'; S.hatC=L.hat; } }
+ if(!who&&(a.st==='ev'||a.st==='life'&&(a.pose||a.par||a.prop))&&L.body){ S.top=L.body; if(L.pants) S.bottom=L.pants; if(L.hat&&!S.hatK){ S.hatK='cap'; S.hatC=L.hat; } }
  if(vest&&!S.sleeveC&&lap) S.sleeveC=vest;
  Object.assign(S,{fit,sl,bot,col,btn,vest,vlow,apron,apC,neckw,tail,belt,glove,lap,sock,neckl}); if(who&&WHO_LOOK[who].hd) Object.assign(S,WHO_LOOK[who].hd);      // la tenue propre à un personnage a le dernier mot
+ if(L.hd) Object.assign(S,L.hd);
  S.eyeO=S.age===2?.84:1;
  S.trim=dark(S.top)?shade(S.top,.22):shade(S.top,-.14); S.sole=S.shoes==='#f2efe6'||S.shoes==='#ffffff'?'#d9d2c4':dark(S.shoes)?shade(S.shoes,.18):shade(S.shoes,-.4);
  return S; }
 
 // ---------- la liste des pièces d'un personnage ----------
 const HD_BM={};
-function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.body,I.chest,I.head,I.legL,I.legR],aR:[I.armR,I.foreR],aL:[I.armL,I.foreL],hR:[I.handR],hL:[I.handL],lR:[I.legR,I.shinR],lL:[I.legL,I.shinL],fR:[I.footR],fL:[I.footL],H:[I.head],H1:[I.head,I.hair1],H2:[I.head,I.hair2],eR:[I.eyeR],eL:[I.eyeL],iR:[I.irisR],iL:[I.irisL],bR:[I.browR],bL:[I.browL],arcs:[I.arcs],mS:[I.mSmile],mO:[I.mOpen]}); }
+function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.body,I.chest,I.head,I.legL,I.legR,I.spine,I.neck],aR:[I.armR,I.foreR],aL:[I.armL,I.foreL],hR:[I.handR],hL:[I.handL],lR:[I.legR,I.shinR],lL:[I.legL,I.shinL],fR:[I.footR,I.ortR],fL:[I.footL,I.ortL],dR:[I.doiR],dL:[I.doiL],pR:[I.pouR],pL:[I.pouL],H:[I.head],H1:[I.head,I.hair1],H2:[I.head,I.hair2],eR:[I.eyeR],eL:[I.eyeL],iR:[I.irisR],iL:[I.irisL],bR:[I.browR],bL:[I.browL],arcs:[I.arcs],mS:[I.mSmile],mO:[I.mOpen]}); }
  const it=[], T=HDP, K=HDK, bt=S.bt, w=S.w, h=S.h, M=HD_BM;
  const add=(t,at,c,k,bm,o)=>{ if(!t||!t.n) return null; const e=Object.assign({t,at,c:typeof c==='string'?hdC(c):c,k:k===undefined?1:k,bm},o||{}); if(typeof e.c2==='string') e.c2=hdC(e.c2); it.push(e); return e; };
  const tor=(t,c,k,o)=>add(t,wp.body,c,k,M.T,Object.assign({sx:w,sy:h},o||{})), hd=(t,c,k,bm,o)=>add(t,wp.head,c,k,bm||M.H,o);
@@ -315,7 +324,7 @@ function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.b
  for(const s of [-1,1]){ const A=s<0?wp.armR:wp.armL, bm=s<0?M.aR:M.aL, H=s<0?wp.handR:wp.handL;
   if(S.sl==='long'){ add(T.arm('long'),A,slC,1,bm); add(T.arm('cuff'),A,S.fit==='chef'||!S.sleeveC&&!S.vest?shade(slC,-.08):'#ffffff',1,bm); if(S.galon) add(T.galon(),A,S.galon,K.metal,bm); }
   else { add(T.arm('up'),A,S.sl==='none'?skin:slC,S.sl==='none'?K.skin:1,bm); add(T.arm('low'),A,skin,K.skin,bm); }
-  add(T.hand(),H,S.glove||skin,S.glove?K.cloth:K.skin,s<0?M.hR:M.hL,{mir:s>0}); }
+  const gc=S.glove||skin, gk=S.glove?K.cloth:K.skin, m={mir:s>0}; add(T.hand(),H,gc,gk,s<0?M.hR:M.hL,m); add(T.doigts(),s<0?wp.doiR:wp.doiL,gc,gk,s<0?M.dR:M.dL,m); add(T.pouce(),s<0?wp.pouR:wp.pouL,gc,gk,s<0?M.pR:M.pL,m); }
  // jambes et chaussures
  const bare=dress||skirt, tights=bare&&S.age===2?'#6b5b62':null;
  for(const s of [-1,1]){ const Lg=s<0?wp.legR:wp.legL, bm=s<0?M.lR:M.lL, F=s<0?wp.footR:wp.footL, fb=s<0?M.fR:M.fL;
@@ -356,29 +365,18 @@ function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.b
 
 // ---------- création ----------
 function makeCharHD(a,q){ const q0=HD.q; let S,rig,geo; HD.q=q||q0; try{ S=hdSpec(a); rig=hdRig(S); geo=hdBuildGeo(hdItems(S,rig.wp,rig.E)); } finally{ HD.q=q0; } const mesh=new THREE.SkinnedMesh(geo,hdMat());
- mesh.castShadow=true; mesh.receiveShadow=true; mesh.userData.cg=1; mesh.add(rig.bones[0]); mesh.updateMatrixWorld(true); mesh.bind(new THREE.Skeleton(rig.bones)); mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.48,0),.74);
+ mesh.castShadow=true; mesh.receiveShadow=true; mesh.userData.cg=1; mesh.add(rig.bones[0]); mesh.updateMatrixWorld(true); mesh.bind(new THREE.Skeleton(rig.bones)); mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.53,0),.8);
  const root=new THREE.Group(), sc=S.kid?.8:1.1; root.scale.setScalar(sc); root.add(mesh);
  const B={}; HDN.forEach((n,i)=>B[n]=rig.bones[i]);
- const pr=charProps(), hold=new THREE.Group(); B.body.add(hold); for(const p of [pr.tray,pr.tub,pr.tab,pr.tpe,pr.menuB]){ p.visible=false; hold.add(p); }
- pr.tray.position.set(0,.262,.275); pr.tub.position.set(0,.2,.29); pr.tab.position.set(0,.245,.215); pr.tpe.position.set(0,.245,.215); pr.menuB.position.set(0,.3,.22);
+ const pr=charProps(), hold=new THREE.Group(); B.root.add(hold);      // (ce qu'il porte à deux mains : src/gestes.js le place, et les mains le suivent)
+ for(const p of [pr.tray,pr.tub,pr.tab,pr.tpe,pr.menuB]){ p.visible=false; hold.add(p); }
+ 
  pr.fork.visible=false; pr.fork.position.set(0,.115,.012); B.handR.add(pr.fork); pr.phone.visible=false; pr.phone.position.set(0,-.05,.03); pr.phone.rotation.set(1.95,0,0); B.handR.add(pr.phone);
  for(const g of [pr.tray,pr.tub,pr.tab,pr.tpe,pr.menuB,pr.fork,pr.phone]) g.traverse(m=>{ if(m.isMesh) m.castShadow=false; });
  B.arcs.scale.setScalar(.001); B.mOpen.scale.setScalar(.001); B.mSmile.scale.set(.9,.7,1);
  return Object.assign({hd:true,root,mesh,B,S,by0:B.browL.position.y,body:B.body,head:B.head,legs:[B.legR,B.legL],arms:[B.armR,B.armL],role:a.s?a.s.role:null,sc,sx:0,sz:0,sitK:a.sitting?1:0,mv:0,blinkT:rnd(1,4),yaw:0,pit:0,P:{aL:0,aR:0,zL:0,zR:0,lean:0,legL:0,legR:0}},pr); }
 
-// ---------- animation : les mêmes intentions que les personnages « cosy » (animCharC), jouées par un vrai squelette ----------
-const hdBend=A=>Math.max(0,Math.sin(Math.min(A,2.3)))*1.05+.16;
-function hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe){ const B=o.B, P=o.P, cw=Math.cos(o.wph||0);
- // bras : l'épaule donne la direction, le coude plie d'autant plus que la main monte devant
- const bR=hdBend(P.aR), bL=hdBend(P.aL); B.armR.rotation.set(-(P.aR-bR*.5),0,-P.zR); B.foreR.rotation.x=-bR; B.armL.rotation.set(-(P.aL-bL*.5),0,P.zL); B.foreL.rotation.x=-bL;
- // jambes : le genou plie pendant que la jambe revient vers l'avant ; assis, cuisses à l'horizontale et mollets pendants
- const lg=-1.45*k, tap=a.sitting&&a.st==='wait'&&a.pat<35?Math.max(0,Math.sin(T*11))*.3:0;
- const hR=lg+sw*.72*mv*sp, hL=lg-sw*.72*mv*sp, kR=1.45*k+mv*(.1+Math.max(0,-cw)*sp)-tap, kL=1.45*k+mv*(.1+Math.max(0,cw)*sp);
- B.legR.rotation.x=hR; B.shinR.rotation.x=kR; B.footR.rotation.x=-(hR+kR)+.22*k; B.legL.rotation.x=hL; B.shinL.rotation.x=kL; B.footL.rotation.x=-(hL+kL)+.22*k;
- // assis : la cuisse s'allonge jusqu'au bord du siège et le mollet pend devant (debout, k=0 : rien ne change)
- { const th=-.068*(1+.95*k), sh=1+.75*k; B.shinR.position.y=B.shinL.position.y=th; B.shinR.scale.y=B.shinL.scale.y=sh; B.footR.scale.y=B.footL.scale.y=1/sh; }
- // buste : le bassin et les épaules tournent en sens contraire quand on marche
- B.body.rotation.set(P.lean*.55,-sw*.07*mv,sw*.05*mv); B.chest.rotation.set(P.lean*.45,sw*.17*mv,-sw*.03*mv); const br=breathe-1; B.chest.scale.set(1+br*1.3,1+br*.7,1+br*1.8); }
+// ---------- le visage (le corps, lui, est animé par src/gestes.js) ----------
 function hdFace(a,o,dt,T,F){ const B=o.B, id=a.id||(a.s?a.s.id:3), hid=.001, blink=o.blinkT<.13, sq=F.happy&&!F.eating;
  const es=1.14, ey=(blink?.1:(o.S.eyeO||1))*es; if(sq){ B.eyeR.scale.setScalar(hid); B.eyeL.scale.setScalar(hid); B.arcs.scale.setScalar(es); } else { B.eyeR.scale.set(es,ey,1); B.eyeL.scale.set(es,ey,1); B.arcs.scale.setScalar(hid); }
  // regard : les iris devancent un peu la tête

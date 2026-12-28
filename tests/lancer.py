@@ -44,6 +44,7 @@ TESTS = [
     ('affichage allégé', [PY, 't_rendu.py'], False),      # vignettes prêtes, même image avec huit fois moins de dessins, rien qui se prépare en pleine partie, lampes, finesse automatique
     ('la rue et la place', [PY, 't_rue.py'], False),      # les passants contournent la fontaine, les bancs et les étals ; le peintre devant sa toile
     ('personnages', [PY, 't_persos.py'], False),      # objectifs, place d'honneur, invités premium d'un jour, talents, fiche en 3D
+    ('mouvements', [PY, 't_gestes.py'], False),      # pieds qui ne glissent pas, mains sur les objets, et le même visage à chaque visite
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

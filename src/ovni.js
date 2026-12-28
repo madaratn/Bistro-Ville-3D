@@ -131,18 +131,18 @@ function ovniSaucer(){ const g=new THREE.Group(), body=evM('#c9d2dc',{metalness:
 function ovniBeam(){ const m=new THREE.MeshBasicMaterial({color:'#8dffb0',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,blending:THREE.AdditiveBlending});
  const b=mesh(new THREE.CylinderGeometry(.34,.85,1,28,1,true),m,0,0,0,false); b.renderOrder=3; return b; }
 function ovniAntennae(){ const g=new THREE.Group(), st=evM('#7bd66c'), bl=new THREE.MeshStandardMaterial({color:'#fff59d',emissive:'#ffeb3b',emissiveIntensity:1.4});
- for(const x of [-.07,.07]){ const s=mesh(CY(.012,.012,.2,6),st,x,1.08,0,false); s.rotation.z=x>0?-.25:.25; g.add(s); g.add(mesh(SP(.035,8,6),bl,x*1.9,1.19,0,false)); } return g; }
+ for(const x of [-.07,.07]){ const s=mesh(CY(.012,.012,.2,6),st,x,.98,0,false); s.rotation.z=x>0?-.25:.25; g.add(s); g.add(mesh(SP(.035,8,6),bl,x*1.36,1.08,0,false)); } g.userData.tete=1; return g; }
 function ovniFxStart(F){ const ax=DX+.5+2.1, az=S+2.2;
  F.ax=ax; F.az=az; F.cur=[]; F.ufo=ovniSaucer(); F.ufo.position.set(ax-9,10,az-6); fxRoot.add(F.ufo); F.objs.push(F.ufo);
  F.beam=ovniBeam(); fxRoot.add(F.beam); F.objs.push(F.beam); F.beam.visible=false;
- const a=evActor({skin:'#86d96b',hair:'#86d96b',body:'#c9d2dc',pants:'#9aa4b0',shoe:'#c9d2dc',gl:true,hat:null,skirt:false,hs:0},ax-.5,S+1,ovniAntennae); a.hide=true; F.acts.push(a); F.al=a;
+ const a=evActor({skin:'#86d96b',hair:'#86d96b',body:'#c9d2dc',pants:'#9aa4b0',tenue:{shoes:'#c9d2dc',hat:null,extras:[],w:.96,h:.94},no:9870,hd:{fem:false,bt:'m',age:0,wr:false,frk:false,lips:null,ear:null,hr:'bald',mous:null,beard:0,glasses:null,eye:'#151820',smile:2,fit:'tee',sl:'long',bot:'pants',col:'ring',btn:0,vest:null,sleeveC:null,lap:false,neckw:null,tail:false,belt:true,neckl:false,sock:null}},ax-.5,S+1,ovniAntennae); a.hide=true; F.acts.push(a); F.al=a;
  evWait(a,3.6,q=>{ q.hide=false; for(let i=0;i<10;i++) spawnPart(GLOW,'#8dffb0',q.fx+.5+rnd(-.3,.3),rnd(.2,1.2),q.fy+.5+rnd(-.3,.3),0,rnd(.3,.9),0,.8,.5,1.2,true); });
  evGo(a,[[DX+1,S+1]],1.1); evWait(a,.1,q=>{ q.rotT=Math.PI; q.hop=.5; });
  try{ incPan=[ax-1,az-2.2]; }catch(e){} }
 // les curieux arrivent des deux côtés de la rue avec leur appareil photo
 function ovniCrowd(F){ const spots=[[DX-1.6,S+1.6],[DX-.4,S+2.3],[DX+3.4,S+1.4],[DX+4.4,S+2.2],[DX+1.6,S+2.6]];
  spots.forEach((p,i)=>{ const from=i%2?DX+12:DX-11, cols=['#ff5d8f','#ffd23f','#4fc3f7','#ff9a3d','#b388ff'];
-  const a=evActor({body:cols[i],hat:null},from,S+1+(i%2?.4:.9),evCam); F.acts.push(a); F.cur.push(a);
+  const a=evActor({body:cols[i],hat:null},from,S+1+(i%2?.4:.9),evCam); evPhoto(a); F.acts.push(a); F.cur.push(a);
   evWait(a,i*.9); evGo(a,[[p[0],p[1]]],1.5+Math.random()*.4); evWait(a,.1,q=>{ q.rotT=Math.atan2(F.ax-(q.fx+.5),F.az-(q.fy+.5)); }); }); }
 function ovniFxTick(F,dt,T){ const u=F.ufo, ax=F.ax, az=F.az, a=F.al;
  for(const [i,l] of u.userData.L.entries()) l.material.emissiveIntensity=(Math.sin(T*8+i*1.3)>0?2.2:.4);

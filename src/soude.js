@@ -203,7 +203,7 @@ function sdGrandit(I){ const cap=Math.max(4,I.cap*2), im=new THREE.InstancedMesh
 // (I.d garde les derniers nombres exacts : une chaise qui n'a pas bougé ne coûte que quelques comparaisons)
 function sdMet(I,e){ if(I.n>=I.cap){ if(!I.cap) SD.inst.set(I.key,I); sdGrandit(I); } const d=I.d, o=I.n++*16; if(d[o+12]===e[12]&&d[o+13]===e[13]&&d[o+14]===e[14]&&d[o]===e[0]&&d[o+1]===e[1]&&d[o+2]===e[2]&&d[o+5]===e[5]&&d[o+6]===e[6]&&d[o+10]===e[10]) return; const a=I.a; for(let k=0;k<16;k++) d[o+k]=a[o+k]=e[k]; I.ch=true; }
 function sdCueille(o){ if(!o.visible) return; if(o.sd) sdMet(o.sd,o.matrixWorld.elements); const c=o.children; for(let i=0,l=c.length;i<l;i++) sdCueille(c[i]); }
-const _sdS=new THREE.Sphere(new THREE.Vector3(),3.4), SD_TENU=['tray','tub','tab','tpe','menuB','phone','fork','pal','bro'];
+const _sdS=new THREE.Sphere(new THREE.Vector3(),3.4), SD_TENU=['tray','tub','tab','tpe','menuB','phone','fork','pal','bro','outil','outil2','serv'];
 function sdEnsemble(){ for(const I of SD.inst.values()) I.n=0;
  for(const r of scene.children){ if(r===cityRoot||r===staticRoot||r===SD.root||!r.visible) continue;
   // les personnages : on ne fouille pas leurs os, on sait ce qu'ils peuvent tenir
@@ -264,35 +264,36 @@ function sdDivers(){ if(signG&&!signG.sdV){ signG.sdV=1; sdBloc(signG,'panneau',
  for(const o of aObjs.values()) if(o.on!==false&&o.hd) for(const q of o.root.children) if(!q.isSkinnedMesh&&!q.sdV){ q.sdV=1; if(q.isGroup) sdBloc(q,null,sdMob(q.userData)); } }
 
 /* ---------- les personnages : tous en un seul dessin ---------- */
-// Chaque personnage était un dessin (deux avec son ombre) et envoyait ses 27 os dans sa propre petite image. Ici, tous partagent le même
+// Chaque personnage était un dessin (deux avec son ombre) et envoyait ses 27 os (37 depuis la v0.99.52) dans sa propre petite image. Ici, tous partagent le même
 // grand maillage et la même image d'os : une ligne par personnage. Un nouveau venu n'écrit que sa part.
+const FNB=HDN.length;
 const FOU={V:4096,I:19200,N:0,qui:[],g:null,me:null,D:null,tex:null,haut:-1,mat:null,dm:null,plein:[]};
 const FOU_VS=`attribute vec2 aBo; attribute vec2 aBw; uniform highp sampler2D sdO;
-void fouOs(float b,out vec4 x,out vec4 y,out vec4 z){ int k=int(b+.5); ivec2 p=ivec2((k%27)*3,k/27); x=texelFetch(sdO,p,0); y=texelFetch(sdO,p+ivec2(1,0),0); z=texelFetch(sdO,p+ivec2(2,0),0); }`;
+void fouOs(float b,out vec4 x,out vec4 y,out vec4 z){ int k=int(b+.5); ivec2 p=ivec2((k%${HDN.length})*3,k/${HDN.length}); x=texelFetch(sdO,p,0); y=texelFetch(sdO,p+ivec2(1,0),0); z=texelFetch(sdO,p+ivec2(2,0),0); }`;
 const FOU_M=`vec4 fX,fY,fZ,gX,gY,gZ; fouOs(aBo.x,fX,fY,fZ); fouOs(aBo.y,gX,gY,gZ); fX=fX*aBw.x+gX*aBw.y; fY=fY*aBw.x+gY*aBw.y; fZ=fZ*aBw.x+gZ*aBw.y;`;
 const FOU_P='vec4 fP=vec4(position,1.); vec3 transformed=vec3(dot(fX,fP),dot(fY,fP),dot(fZ,fP));';
 function fouGrandit(){ const N=FOU.N?FOU.N*2:24, old=FOU.g, g=new THREE.BufferGeometry(), at=(n,a,k,z)=>{ const b=new THREE.BufferAttribute(a,k,z); if(old&&old.attributes[n]) a.set(old.attributes[n].array); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute(n,b); };
  at('position',new Float32Array(N*FOU.V*3),3); at('normal',new Int16Array(N*FOU.V*4),4,true); at('color',new Uint16Array(N*FOU.V*4),4,true); at('aBo',new Uint16Array(N*FOU.V*2),2); at('aBw',new Uint16Array(N*FOU.V*2),2,true);
  const ix=new Uint32Array(N*FOU.I); if(old) ix.set(old.index.array); g.setIndex(new THREE.BufferAttribute(ix,1)); g.index.setUsage(THREE.DynamicDrawUsage); g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e6);
- const D=new Float32Array(81*N*4); if(FOU.D) D.set(FOU.D); const T=new THREE.DataTexture(D,81,N,THREE.RGBAFormat,THREE.FloatType); T.needsUpdate=true; if(FOU.tex) FOU.tex.dispose(); FOU.tex=T; FOU.D=D; FOU.N=N;
+ const D=new Float32Array(3*FNB*N*4); if(FOU.D) D.set(FOU.D); const T=new THREE.DataTexture(D,3*FNB,N,THREE.RGBAFormat,THREE.FloatType); T.needsUpdate=true; if(FOU.tex) FOU.tex.dispose(); FOU.tex=T; FOU.D=D; FOU.N=N;
  if(!FOU.mat){ const b=hdMat(), m=FOU.mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0}); FOU.u={value:T}; m.onBeforeCompile=sh=>{ b.onBeforeCompile(sh); sh.uniforms.sdO=FOU.u; sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+FOU_VS).replace('#include <beginnormal_vertex>',FOU_M+' vec3 objectNormal=vec3(dot(fX.xyz,normal),dot(fY.xyz,normal),dot(fZ.xyz,normal));').replace('#include <begin_vertex>',FOU_P); }; m.customProgramCacheKey=()=>'hd3f';
   const d=FOU.dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}); d.onBeforeCompile=sh=>{ sh.uniforms.sdO=FOU.u; sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+FOU_VS).replace('#include <begin_vertex>',FOU_M+FOU_P); }; d.customProgramCacheKey=()=>'hd3fd'; }
  FOU.u.value=T; if(FOU.me) SD.root.remove(FOU.me); const me=FOU.me=new THREE.Mesh(g,FOU.mat); me.customDepthMaterial=FOU.dm; me.frustumCulled=false; me.matrixAutoUpdate=false; me.castShadow=!LITE; me.receiveShadow=true; SD.root.add(me); if(old) old.dispose(); FOU.g=g; }
 // un personnage arrive : il prend la première ligne libre et y écrit sa forme
-function fouEntre(o){ const G=o.mesh.geometry, A=G.attributes, n=A.position.count, k=G.index.count; if(n>FOU.V||k>FOU.I||o.mesh.skeleton.bones.length!==27||A.color.itemSize!==4) return -1;
+function fouEntre(o){ const G=o.mesh.geometry, A=G.attributes, n=A.position.count, k=G.index.count; if(n>FOU.V||k>FOU.I||o.mesh.skeleton.bones.length!==FNB||A.color.itemSize!==4) return -1;
  let s=FOU.qui.indexOf(null); if(s<0) s=FOU.qui.length; if(s>=FOU.N){ if(FOU.N>=192) return -1; fouGrandit(); } FOU.qui[s]=o; const g=FOU.g.attributes, v0=s*FOU.V, i0=s*FOU.I, q=x=>x<=0?0:x>=1?65535:Math.round(x*65535);
  g.position.array.set(A.position.array.subarray(0,n*3),v0*3); const N=g.normal.array, C=g.color.array, B=g.aBo.array, W=g.aBw.array, an=A.normal.array, ac=A.color.array, ab=A.skinIndex.array, aw=A.skinWeight.array;
- for(let i=0;i<n;i++){ const a=(v0+i)*4, b=(v0+i)*2, j=i*4; N[a]=an[i*3]*32767; N[a+1]=an[i*3+1]*32767; N[a+2]=an[i*3+2]*32767; C[a]=q(ac[j]); C[a+1]=q(ac[j+1]); C[a+2]=q(ac[j+2]); C[a+3]=q(ac[j+3]); B[b]=s*27+ab[j]; B[b+1]=s*27+ab[j+1]; W[b]=q(aw[j]); W[b+1]=65535-W[b]; }
+ for(let i=0;i<n;i++){ const a=(v0+i)*4, b=(v0+i)*2, j=i*4; N[a]=an[i*3]*32767; N[a+1]=an[i*3+1]*32767; N[a+2]=an[i*3+2]*32767; C[a]=q(ac[j]); C[a+1]=q(ac[j+1]); C[a+2]=q(ac[j+2]); C[a+3]=q(ac[j+3]); B[b]=s*FNB+ab[j]; B[b+1]=s*FNB+ab[j+1]; W[b]=q(aw[j]); W[b+1]=65535-W[b]; }
  const I=FOU.g.index.array, ai=G.index.array; for(let i=0;i<k;i++) I[i0+i]=v0+ai[i]; I.fill(v0,i0+k,i0+FOU.I);
  for(const nom of ['position','normal','color','aBo','aBw']){ const t=g[nom]; t.addUpdateRange(v0*t.itemSize,n*t.itemSize); t.needsUpdate=true; } FOU.g.index.addUpdateRange(i0,FOU.I); FOU.g.index.needsUpdate=true; return s; }
-function fouSort(o){ if(!o||o.fou===undefined) return; const s=o.fou; o.fou=undefined; if(s>=0&&FOU.qui[s]===o){ FOU.qui[s]=null; FOU.D.fill(0,s*324,(s+1)*324); FOU.ch=true; } }
+function fouSort(o){ if(!o||o.fou===undefined) return; const s=o.fou; o.fou=undefined; if(s>=0&&FOU.qui[s]===o){ FOU.qui[s]=null; FOU.D.fill(0,s*FNB*12,(s+1)*FNB*12); FOU.ch=true; } }
 { const f=charFree; charFree=function(o){ fouSort(o); return f(o); }; }
 const sdAutre=p=>{ for(const c of p.children){ if(!c.visible) continue; if((c.isMesh||c.isSprite||c.isPoints)&&!c.sd&&(c.layers.mask&1)) return true; if(sdAutre(c)) return true; } return false; };      // reste-t-il, là-dessous, quelque chose à dessiner à l'ancienne ?
 function fouPas(){ if(!FOU.N) fouGrandit(); const vis=agentRoot.visible, D=FOU.D; let haut=-1, ch=!!FOU.ch; FOU.ch=false;
  for(const o of aObjs.values()){ if(!o.hd||!o.mesh) continue; let s=o.fou; if(s===undefined){ if(!vis||o.on===false||!o.root.visible) continue; s=o.fou=fouEntre(o); if(s>=0){ o.mesh.layers.set(SD_L); o.mesh.sdOs=true; } } if(s<0) continue;
-  let k=s*324; if(!vis||o.on===false||!o.root.visible){ if(D[k]||D[k+1]||D[k+2]||D[k+3]){ D.fill(0,k,k+324); ch=true; } continue; }
+  let k=s*FNB*12; if(!vis||o.on===false||!o.root.visible){ if(D[k]||D[k+1]||D[k+2]||D[k+3]){ D.fill(0,k,k+FNB*12); ch=true; } continue; }
   if(s>haut) haut=s; if(o.root.sdDort&&(D[k]||D[k+1]||D[k+2])) continue; ch=true; let reste=false; for(const t of SD_TENU){ const p=o[t]; if(p&&p.visible&&(((p.isMesh||p.isSprite)&&!p.sd)||sdAutre(p))){ reste=true; break; } } o.mesh.visible=reste;      // (caché, la bibliothèque ne parcourt plus ses os ; sdMonde, lui, continue)
-  const B=o.mesh.skeleton.bones, V=o.mesh.skeleton.boneInverses; for(let i=0;i<27;i++){ const a=B[i].matrixWorld.elements, b=V[i].elements, b0=b[0],b1=b[1],b2=b[2],b4=b[4],b5=b[5],b6=b[6],b8=b[8],b9=b[9],b10=b[10],b12=b[12],b13=b[13],b14=b[14];
+  const B=o.mesh.skeleton.bones, V=o.mesh.skeleton.boneInverses; for(let i=0;i<FNB;i++){ const a=B[i].matrixWorld.elements, b=V[i].elements, b0=b[0],b1=b[1],b2=b[2],b4=b[4],b5=b[5],b6=b[6],b8=b[8],b9=b[9],b10=b[10],b12=b[12],b13=b[13],b14=b[14];
    for(let r=0;r<3;r++){ const x=a[r], y=a[4+r], z=a[8+r]; D[k++]=x*b0+y*b1+z*b2; D[k++]=x*b4+y*b5+z*b6; D[k++]=x*b8+y*b9+z*b10; D[k++]=x*b12+y*b13+z*b14+a[12+r]; } } }
  FOU.me.visible=haut>=0; FOU.g.setDrawRange(0,(haut+1)*FOU.I); if(ch) FOU.tex.needsUpdate=true; }
 

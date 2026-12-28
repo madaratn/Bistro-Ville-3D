@@ -72,7 +72,7 @@ function buildLife(root){ lifeA=[]; const c=S/2, zs=S+8.15, L=life={birds:[],fl:
  for(const K of L.keep){ const W=WHO_LOOK[K.k]; if(!W) continue; const a=lfAgent({id:W.id+500,s:{id:W.id,role:'story',outfit:W.outfit},kidF:K.kid},K.x,K.z); a.keep=K; K.a=a; a.idle=Math.random()*4; }
  // --- les badauds, l'enfant au ballon ---
  if(!LITE){ for(let i=0;i<6;i++){ const a=lfAgent({},c-8+i*3,S+9.2+Math.random()*.8); a.stroll=1; a.speed=.85+Math.random()*.2; L.str.push(a); }
-  const k=lfAgent({kidF:1},L.fx+1.42,L.fz); k.run=1; k.speed=1.9; k.ang=0; k.prop=()=>{ const g=new THREE.Group(); g.add(mesh(SP(.12,12,10),lfM(pick(['#e5484d','#4fc3f7','#ffd23f']),{roughness:.3}),.22,1.25,0)); g.add(mesh(CY(.004,.004,.62,4),lfM('#fff'),.22,.88,0,false)); return g; }; L.kid=k; }
+  const k=lfAgent({kidF:1},L.fx+1.42,L.fz); k.run=1; k.speed=1.9; k.ang=0; k.tient=()=>({L:[.22,.58,.02,[-.2,.8,.4],IN,1]}); k.prop=()=>{ const g=new THREE.Group(); g.add(mesh(SP(.12,12,10),lfM(pick(['#e5484d','#4fc3f7','#ffd23f']),{roughness:.3}),.22,1.25,0)); g.add(mesh(CY(.004,.004,.62,4),lfM('#fff'),.22,.88,0,false)); return g; }; L.kid=k; }
  // --- pigeons, chat ---
  for(let i=0;i<(LITE?3:7);i++){ const b=lfBird(); b.userData.x=L.fx+rnd(-2.4,2.4); b.userData.z=S+10.3+rnd(-.5,.5); b.userData.ph=Math.random()*6; b.userData.m=0; b.userData.t=rnd(6,16); b.position.set(b.userData.x,.02,b.userData.z); b.rotation.y=Math.random()*6; root.add(b); L.birds.push(b); }
  L.cat=lfCat(); L.cat.userData.x=c-6; L.cat.userData.d=1; L.cat.userData.p=0; L.cat.position.set(c-6,.27,S+6.45); root.add(L.cat);
