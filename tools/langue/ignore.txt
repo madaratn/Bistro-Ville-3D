@@ -181,3 +181,6 @@ Lueurs ¼
 Mélange final
 // la ligne d'un personnage dans Équipe : le texte complet est traduit par « niveau #/# · # par jour » et « niveau #/# · invité… »
 niveau #/10 · #
+// Ordre de calcul des angles (src/gestes.js, src/render3d.js) : du code, jamais affiché
+YXZ
+XYZ

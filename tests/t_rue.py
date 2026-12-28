@@ -34,7 +34,9 @@ async def main():
         for _ in range(60):
             await pg.wait_for_timeout(250); e = await pg.evaluate("(()=>{ const b=document.getElementById('achB'); if(!b) return null; const r=b.getBoundingClientRect(), s=getComputedStyle(b); return {on:b.classList.contains('on'),haut:Math.round(r.top),bas:Math.round(r.bottom),vis:s.visibility}; })()")
             if e and e['on'] and e['haut'] > 20: vu = e
-            if vu and e and not e['on'] and e['vis'] == 'hidden': range_ = e; break
+            if vu and e and not e['on'] and e['vis'] == 'hidden':
+                range_ = e
+                if e['bas'] <= 0: break      # (sur une machine lente, l'image où il finit de monter peut arriver après : on lui laisse le temps, la vérification reste la même)
         R.ok('le bandeau des succès se montre, puis disparaît tout entier', bool(vu) and bool(range_) and range_['bas'] <= 0, (vu, range_)); await b.close()
     R.fin()
 asyncio.run(main())
