@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.52
+# Chez Odette — prototype v0.99.55
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,26 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.55 : des serveurs plus réactifs
+Demande d’un joueur : « un petit peu plus fluide niveau déplacement des serveurs, qu’ils n’aient pas trop de temps à réfléchir pour aller voir un client ; pas trop rapide, mais pas aussi lent ». Tout est dans `src/reactif_patch.py`.
+
+Ce qui les ralentissait n’était pas surtout leur vitesse : ils passaient un cinquième de leur temps arrêtés en route, à laisser passer un collègue ou un client, et ils traversaient la salle dans un ordre fixe, sans regarder qui était près.
+
+| Quatorze minutes de service, salle pleine, trois serveurs (moyenne de plusieurs services simulés, sans imprévus) | avant | après |
+|---|---|---|
+| Du client prêt à la commande prise | 14 s | 10 s |
+| Du plat prêt au plat servi | 14 s | 10 s |
+| Attente d’une boisson | 40 s | 22 s |
+| Clients partis fâchés | 10 | 0 |
+
+- **L’accueil** : un serveur part dès que le client passe la porte, au lieu d’attendre qu’il ait fini de regarder la salle.
+- **Le choix de la tâche** (`waiterPick`) : chaque demande a une note (importance, attente, patience du client, moins le trajet). À attente égale, il va au plus près ; un client oublié finit toujours par passer devant. Si un collègue libre est nettement plus près, il la lui laisse.
+- **Les croisements** : deux employés qui se croisent se frôlent de l’épaule au lieu de s’arrêter. Le client reste prioritaire, mais on ne l’attend plus jusqu’à cinq secondes. Toujours aucun saut.
+- **L’allure** (`staffPas`) : + 17 % pour un débutant, presque rien pour un expert, déjà rapide. Niveaux, expérience, « Pas léger », « Carnet rapide » et « Double plateau » gardent leur effet. Les cuisiniers ne changent pas.
+- **Équilibre** : à ces heures pleines, on sert un quart de clients en plus, donc les recettes montent d’autant. À surveiller si l’argent rentre trop vite.
+
+**Tests** : `tests/t_reactif.py` (allure par rang, choix de la tâche, accueil dès la porte, dix minutes de service sans saut ni serveur planté).
 
 ### v0.99.52 : des personnages qui bougent mieux
 Demande d’un joueur : « une upgrade des personnages, quelque chose de plus travaillé niveau mouvement, squelette, les gestes simples bien exécutés ». Tout est dans `src/gestes.js` ; le squelette est dans `src/chars_hd.js`.
