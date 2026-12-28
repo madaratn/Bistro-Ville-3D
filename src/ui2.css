@@ -284,6 +284,7 @@ body.showroom #top,body.showroom #bottom,body.showroom #side,body.showroom #side
 .inCap p.in{animation:inTxt .6s}
 @keyframes inTxt{from{opacity:0;transform:translateY(6px)}}
 .inBtns{display:flex;justify-content:space-between;align-items:center}
+.inBtns #prNext{margin-left:auto}
 .inBtns .prS{position:static;color:#8a6a4a;background:none;border:0;font:600 14px Fredoka,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 4px}
 /* la salle */
 .inRoom{position:absolute;inset:0;background:linear-gradient(180deg,#f8dca8 0,#f8dca8 30%,#d9a56a 30%,#c98b52 100%);transition:filter 2s}
@@ -330,7 +331,7 @@ body.showroom #top,body.showroom #bottom,body.showroom #side,body.showroom #side
 .inDeed b{font-size:17px}
 .inDeed .inYou{color:#27a05c;font-size:26px;animation:inGlow 1.2s ease-in-out 1.2s infinite}
 @keyframes inGlow{50%{text-shadow:0 0 14px #63d98f;scale:1.08}}
-.inDeed em{font-size:12px;color:#7a5a3a;margin-top:6px}
+.inDeed em{grid-column:1/3;font-size:12px;color:#7a5a3a;margin-top:6px}
 .inDebt{background:linear-gradient(180deg,#e5484d,#a8262b);border:3px solid #6a1418;border-radius:14px;padding:7px 18px;text-align:center;font-weight:700;font-size:13px;animation:inPop .6s 1.6s cubic-bezier(.3,1.5,.5,1) backwards}
 .inDebt b{display:block;font-size:24px}
 .inDoor{position:relative;width:min(240px,80%);height:120px;border-radius:12px;background:linear-gradient(180deg,#8a5730,#5e3719);border:4px solid #3e2412;display:flex;align-items:flex-start;justify-content:center;padding-top:12px}

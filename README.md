@@ -24,6 +24,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.57 : le mode léger, plus beau
+Question d'un joueur : le jeu ne saccade plus, mais est-ce pareil dans les autres modes ? Chaque qualité (Haute, Équilibrée, Légère, sans effets) a été mesurée et photographiée, plié et déplié, de jour et de nuit. Le mode léger demandait déjà environ un tiers de travail en moins au processeur, mais son image avait trois défauts (`src/leger.js`).
+- **Bords lissés** : ils étaient en escalier. La puce graphique les lisse, et l'image est un peu plus fine (1,3 point par point d'écran au lieu de 1). Si le téléphone passe sous 42 images par seconde, elle revient à la finesse d'avant pour une semaine.
+- **Des ombres au sol** : personnages et meubles flottaient. Une tache douce sous chacun, toutes en un seul dessin (moins de 0,1 ms par image, processeur ralenti 4×).
+- **Les couleurs de la qualité Haute** : elles étaient ternes sans les effets d'image. Chaque matière fait maintenant le réglage elle-même, aussi quand le joueur coupe les effets.
+- **Début de l'histoire en images** (celui du mode léger) : les deux derniers employés ont chacun leur visage, la signature de l'acte tient sur sa ligne, le dernier bouton reste à droite.
+- **Traductions** : les phrases qui citent deux prénoms (« il ne reste que Théo et Inès ») restaient en français en anglais et en espagnol, dans tous les modes.
+
+**Tests** : `tests/t_leger.py`.
 ### v0.99.55 : des serveurs plus réactifs
 Demande d’un joueur : « un petit peu plus fluide niveau déplacement des serveurs, qu’ils n’aient pas trop de temps à réfléchir pour aller voir un client ; pas trop rapide, mais pas aussi lent ». Tout est dans `src/reactif_patch.py`.
 
