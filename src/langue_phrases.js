@@ -8,6 +8,11 @@
    tools/langue/verif.py refuse une phrase recollée qui manque ici.
    ========================================================= */
 const LG_PHRASES=[
+ // la plonge express (un mot en gras coupe la phrase en morceaux : chacun a sa ligne)
+ ['Touche les','Tap the','Toca los'],
+ ['assiettes sales','dirty plates','platos sucios'],
+ ['Aucune assiette','No plates yet','Aún ningún plato'],
+ ['menu','menu','menú'],
  // annonces et messages du service
  ['📦 {#1} objet‹s› rangé‹s› dans la réserve','📦 {1} {1:item|items} put in storage','📦 {1} {1:objeto guardado|objetos guardados} en la reserva'],
  ['📦 {1} rangé dans la réserve','📦 {1} put in storage','📦 {1}: guardado en la reserva'],

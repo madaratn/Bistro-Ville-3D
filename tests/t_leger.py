@@ -34,7 +34,7 @@ async def image(p):
 async def debut(p, lang, w, h):
     b, pg, D = await ouvrir(p, None, "localStorage.setItem('bv_lang','%s');" % lang, w, h, dpr=1); fr = []; duo = None; n = 0
     while await pg.evaluate("!!document.querySelector('#prolog #prNext')") and n < 15:
-        await pg.wait_for_timeout(250); t = await pg.evaluate("document.querySelector('#prolog').innerText")
+        await pg.wait_for_timeout(250); t = await pg.evaluate("(document.querySelector('#prolog')||{}).innerText||''")      # (la dernière image peut se retirer pendant l'attente)
         if lang != 'fr' and any(m in t for m in ('De toute la brigade', 'en cuisine', 'en salle', 'Suite', 'Odette tombe')):
             fr.append(t[:120])
         d = await pg.evaluate("[...document.querySelectorAll('#prolog .inDuo img')].map(i=>i.src)"); duo = d or duo

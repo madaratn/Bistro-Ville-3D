@@ -51,6 +51,8 @@ def main():
     if out.returncode != 0:
         print(out.stderr[-2000:]); sys.exit(2)
     recollees = json.loads(out.stdout)
+    # un mot seul en gras (« les assiettes <b>sales</b> ») : textes.py le prend pour du code, et « sales » est aussi un mot anglais
+    statiques += [[m, 'mot en gras'] for m in sorted(set(re.findall(r'<(?:b|i|em|strong)>([a-zà-ÿœ’-]{2,})</', main)))]
     ignore = set()
     p_ign = os.path.join(ICI, 'ignore.txt')
     if os.path.exists(p_ign):
