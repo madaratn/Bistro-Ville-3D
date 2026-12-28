@@ -111,7 +111,7 @@ const LG_RX=LG_T==='es'?ES_RX:EN_RX;
 const lgCap=x=>x.charAt(0).toUpperCase()+x.slice(1), lgLow=x=>x.charAt(0).toLowerCase()+x.slice(1);
 // une phrase connue, ou connue à des nombres près (# dans le dictionnaire)
 // les noms (plats, ingrédients, voisins) deviennent @ : « @ a adoré : +# pièces, +# @. »
-let LG_NRE=null;
+let LG_NRE=null, LG_NRE2=null;
 function lgNames(){ if(LG_NRE!==null) return LG_NRE; const N=new Set(['le Capitaine','Capitaine Yann','M. Pinson','Mme Fourchette','Mme Pichon','Monsieur Albert','Victor Belmont','Mamie Odette']);
  try{ for(const k in DISHM) N.add(DISHM[k].n); for(const d of DRINKS) N.add(d.n); for(const k in ING) N.add(ING[k].n); for(const k in NB){ N.add(NB[k].n); if(NB[k].s) N.add(NB[k].s); } for(const n of NAMES) N.add(n); for(const k in PK) N.add(PK[k].nom); }catch(e){}   // les prénoms de l'équipe aussi : « Au revoir, @ »
  const L=[...N].filter(Boolean).map(lgN).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
@@ -121,7 +121,7 @@ function lgLook(k){ let r=EN.get(k); if(r!==undefined) return r;
  if(/\d/.test(k)){ const nums=[]; const t=EN.get(k.replace(LG_NUM,m=>(nums.push(m),'#'))); if(t!==undefined){ let i=0; return t.replace(/#/g,()=>lgNum(nums[i++]??'')); } }
  const re=lgNames(); if(re){ const caps=[], nums=[]; const t=k.replace(re,m=>(caps.push(m),'@')); if(caps.length){ const t2=t.replace(LG_NUM,m=>(nums.push(m),'#')); const v=EN.get(t2); if(v!==undefined){ let i=0,j=0; return v.replace(/[#@]/g,c=>c==='#'?lgNum(nums[i++]??''):lgName(caps[j++]??'')); } } }
  // les phrases écrites dans le dictionnaire avec # à la place d'un prénom (« seuls # et # sont encore là ») : prénoms et nombres dans l'ordre
- if(re){ const v0=[]; const t=k.replace(new RegExp(re.source+'|'+LG_NUM.source,'g'),m=>(v0.push(m),'#')); const v=v0.length?EN.get(t):undefined; if(v!==undefined){ let i=0; const r=v.replace(/#/g,()=>{ const m=v0[i++]??''; return /^\d/.test(m)?lgNum(m):lgName(m); }); return LG_T==='es'?r.replace(/ y (?=[IÍ])/g,' e '):r; } }
+ if(re){ const v0=[]; const t=k.replace(LG_NRE2||(LG_NRE2=new RegExp(re.source+'|'+LG_NUM.source,'g')),m=>(v0.push(m),'#')); const v=v0.length?EN.get(t):undefined; if(v!==undefined){ let i=0; const r=v.replace(/#/g,()=>{ const m=v0[i++]??''; return /^\d/.test(m)?lgNum(m):lgName(m); }); return LG_T==='es'?r.replace(/ y (?=[IÍ])/g,' e '):r; } }
  if(k.includes('ma grande')){ const r=lgLook(k.replace(/ma grande/g,'mon grand')); return r&&LG_T==='es'?r.replace(/\bmi niño\b/g,'mi niña').replace(/\bMi niño\b/g,'Mi niña'):r; }   // en espagnol, Odette dit « mi niño » ou « mi niña »
  for(const [rx,rep] of LG_RX){ if(rx.test(k)) return k.replace(rx,rep); }
  return undefined; }

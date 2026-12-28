@@ -1,5 +1,5 @@
 /* =========================================================
-   LE MODE LÉGER, PLUS BEAU (v0.99.57)
+   LE MODE LÉGER, PLUS BEAU (v0.99.58)
    Sans les effets d'image, trois choses manquaient : les bords étaient en escalier, les personnages et les meubles flottaient (aucune ombre au
    sol) et les couleurs étaient ternes. Chacune revient ici par le chemin le moins cher :
    - bords : l'anticrénelage de la puce graphique (GL_AA) et une image un peu plus fine (lgFin) ; si le téléphone peine, elle redevient comme avant ;

@@ -24,7 +24,7 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
-### v0.99.57 : le mode léger, plus beau
+### v0.99.58 : le mode léger, plus beau
 Question d'un joueur : le jeu ne saccade plus, mais est-ce pareil dans les autres modes ? Chaque qualité (Haute, Équilibrée, Légère, sans effets) a été mesurée et photographiée, plié et déplié, de jour et de nuit. Le mode léger demandait déjà environ un tiers de travail en moins au processeur, mais son image avait trois défauts (`src/leger.js`).
 - **Bords lissés** : ils étaient en escalier. La puce graphique les lisse, et l'image est un peu plus fine (1,3 point par point d'écran au lieu de 1). Si le téléphone passe sous 42 images par seconde, elle revient à la finesse d'avant pour une semaine.
 - **Des ombres au sol** : personnages et meubles flottaient. Une tache douce sous chacun, toutes en un seul dessin (moins de 0,1 ms par image, processeur ralenti 4×).

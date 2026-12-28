@@ -1,4 +1,4 @@
-# Le mode léger (v0.99.57) : bords lissés, ombres au sol, couleurs, finesse qui suit le téléphone ; et le début de l'histoire en images.
+# Le mode léger (v0.99.58) : bords lissés, ombres au sol, couleurs, finesse qui suit le téléphone ; et le début de l'histoire en images.
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.async_api import async_playwright
