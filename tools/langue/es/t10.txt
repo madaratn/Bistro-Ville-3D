@@ -167,7 +167,7 @@
 2496|Montado al momento, flambeado delante de usted.
 2497|Esfera de chocolate y pan de oro
 2498|Una cáscara que se funde bajo un caramelo caliente, corazón de praliné.
-2499|Champán millésimé
+2499|Champán de añada
 2500|Por copas, servido de la fuente de la sala.
 2501|Cortinas de terciopelo y ventanales
 2502|Cinco ventanales en arco de más de dos metros, cubiertos de terciopelo granate recogido con alzapaños dorados.
