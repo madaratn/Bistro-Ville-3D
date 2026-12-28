@@ -197,13 +197,25 @@ function gsAssis(a,o,G,D,dt,T,C){ const id=a.id||0, tb=!!(a.table&&a.seatGeo!==u
   const c=(T*.045+id*.27)%1; if(c<.22){ gL(.05,.565,.165,[-.3,.9,-.2],[-.35,.1,-.9],.6,0,[.6,-1,.35]); D.L.mx=1.35; D.lean+=.11; D.rol=.13; D.yaw=Math.sin(T*.5+id)*.3; } else if(c>.5&&c<.62){ gR(.02,y+.004,.21,[-.75,-.1,.6],BAS,.5); gL(.02,y+.03,.205,[-.75,-.1,.6],BAS,.5); } else if(c>.8&&c<.93){ D.lean-=.09; D.pit=-.08; D.yaw=Math.sin(c*40)*.5; } }
  return true; }
 
+// ---------- la chaise : la tirer, la remettre, s'y poser ----------
+// Les deux mains tiennent le haut du dossier (ou le bord d'un tabouret) et ne le lâchent pas pendant que la chaise bouge.
+function gsDossier(a,o,G,D){ const S=a.seatGeo, ch=S&&S.ch, f=ch&&fObjs.get(ch.id); if(!f||!S.l) return false; const g=f.g, u=g.userData; if(u.hD===undefined){ g.updateMatrixWorld(true); u.hD=clamp(new THREE.Box3().setFromObject(g).max.y-.02,.2,.47); }
+ const bas=clamp((.4-u.hD)/.2,0,1), duo=Math.abs(angDiff(S.face,S.fg))>.5, M=[]; for(const v of duo?[.15,.06]:[.12,-.09]){ _gw.set(g.position.x-S.d[0]*.145+S.l[0]*v,u.hD,g.position.z-S.d[1]*.145+S.l[1]*v); gsDans(o,_gw); M.push([_gw.x,_gw.y,Math.max(.08,_gw.z)]); }
+ M.sort((p,q)=>p[0]-q[0]); gR(-M[0][0],M[0][1],M[0][2],[-.1,-.55,.85],BAS,.9,1); gL(M[1][0],M[1][1],M[1][2],[-.1,-.55,.85],BAS,.9,1); D.R.mx=D.L.mx=1.45;
+ const t=a.tire||0; D.lean+=(.2+.36*bas)*a.reachW-.2*(1-.7*bas)*t; D.by-=.05*bas*a.reachW+.012*Math.abs(t); D.bz-=.02*t; D.pit=.26; D.yaw=0; D.vif=1; return true; }
+function gsSiege(a,o,D,k){ const q=a.seq, y=gsHaut(o,.225), ph=q&&(q.ph==='stand'?q.sub:q.ph), t=q?q.t:0, bord=(z,cu)=>{ gR(.165,y,z,[-.1,-1,.25],IN,cu); gL(.165,y,z,[-.1,-1,.25],IN,cu); };
+ if(ph==='scoot'||ph==='back'){ const s=(a.scoot||0)*(ph==='back'?-1:1); bord(.03,.85); D.lean+=.1+.16*s; D.by+=.012*(a.scoot||0); D.pit=.2; D.sh=.012*(a.scoot||0); return; }      // il tient le siège sous lui et l'amène
+ if(ph==='sit'&&t<.5){ D.yaw=.75*Math.sin(Math.min(1,t*2.2)*Math.PI); D.pit=.25; }                                                                   // un coup d'œil derrière lui
+ if(ph==='sit'&&k>.45||ph==='up'&&k>.55){ bord(.0,.6); return; }                                                                                     // en appui sur le siège
+ gR(.1,.27+.05*(1-k),.1,[-.15,-.45,.9],BAS,.25); gL(.1,.27+.05*(1-k),.1,[-.15,-.45,.9],BAS,.25); }                                                     // puis les mains sur les cuisses
+
 // ---------- debout, dans la rue ou en visite ----------
 function gsDebout(a,o,G,D,dt,T,C){
  if(o.umb&&o.umb.visible){ o.umb.position.set(.07,.02,.15); gL(.15,.5,.15,[-.75,.1,.65],IN,1,0,[.7,-.9,-.1]); return true; }
  if(a.tient){ const t=a.tient(T,C.mv); if(t.R) gR(...t.R); if(t.L) gL(...t.L); if(t.lean!==undefined) D.lean=t.lean; if(t.pit!==undefined) D.pit=t.pit; if(t.yaw!==undefined) D.yaw=t.yaw; if(t.outil) D.outil=t.outil; if(t.outil2) D.outil2=t.outil2; return true; }
  if(a.belHold){ gR(.15,.48,.2,[-.15,0,1],[-.7,.7,0],.45); gL(.15,.48,.2,[-.15,0,1],[-.7,.7,0],.45); if(C.still&&a.wait>0&&a.face) D.lean=.22; return true; }
  if(!C.still) return false;
- if(a.reachW>.02){ const y=gsHaut(o,.43); gR(.1,y,.235,[-.1,-.3,1],BAS,.85); gL(.1,y,.235,[-.1,-.3,1],BAS,.85); D.lean+=.16*a.reachW; D.pit=.2; return true; }
+ if(a.reachW>.02&&gsDossier(a,o,G,D)) return true;
  if(a.peint){ const u=gsFrac(T*.19); gL(.09,.42,.18,[-.5,.1,.85],HAUT,.4); if(u<.72){ const q=T*4.2; gR(.02+Math.sin(T*1.7)*.09,.56+Math.sin(q)*.035,.245,[-.05,.1,1],IN,.95); D.R.mx=1.4; D.tw=Math.sin(T*1.7)*.08; D.pit=.02; D.lean=.05; } else { gR(-.03+Math.cos(T*9)*.02,.475,.2+Math.sin(T*9)*.015,[-.5,-.6,.5],IN,.95); D.pit=.32; } return true; }
  if(a.belCook){ const m=gsFrac(T*.1+(a.id||0)*.37), y=.55; D.lean=.18; D.pit=.32; if(m<.55){ const c=T*4.4; gR(.04+Math.cos(c)*.05,y+.05,.24+Math.sin(c)*.03,[-.1,-.75,.65],IN,.9); gL(.13,y,.23,[-.2,-.3,.95],BAS,.9); D.outil='spatule'; } else { const c=gsFrac(T*2.8); gR(.05,y+.02+.03*(1-gsLis(0,.3,c)+gsLis(.5,1,c)),.24,[-.1,-.3,.95],[-.8,-.6,0],1); gL(.05,y,.24,[-.6,-.5,.6],BAS,.75); } return true; }
  if(a.belInspect){ gR(.05,.575,.18,[-.35,.9,-.15],[-.3,.2,-.9],.7,0,[.5,-.9,.1]); gL(-.015,.4,.165,[-1,.1,.2],VERS,.5,0,[.75,-.6,0]); D.lean=.18+Math.sin(T*.9)*.04; D.pit=.26; return true; }
@@ -220,7 +232,7 @@ function gsPose(a,o,G,D,dt,T,k,C){ const mv=C.mv, v=C.v, ph=C.ph, c1=Math.cos(ph
  const debout=!C.seated&&k<.35; let pris=false;
  if(C.seated) { pris=gsPorte(a,o,G,D,dt,T,C)||gsAssis(a,o,G,D,dt,T,C); G.pgT=Math.max(G.pgT,1.5); }
  else if(debout||a.reachW>0){ if(gsPorte(a,o,G,D,dt,T,C)) pris=true; else if(a.s&&gsTravail(a,o,G,D,dt,T,C)) pris=true; else if(gsDebout(a,o,G,D,dt,T,C)) pris=true; }
- else { G.ob.k=null; if(a.seq||a.sitDir){ const e=Math.sin(k*Math.PI); gR(.1,.27+.05*(1-k),.1,[-.15,-.45,.9],BAS,.25); gL(.1,.27+.05*(1-k),.1,[-.15,-.45,.9],BAS,.25); D.lean+=.12*e; } }      // s'asseoir, se lever : les mains sur les cuisses
+ else { G.ob.k=null; if(a.seq||a.sitDir){ const e=Math.sin(k*Math.PI); gsSiege(a,o,D,k); D.lean+=.12*e; } }      // s'asseoir, se lever
  if(pris&&!C.seated) G.pg=null;
  if(!pris&&debout){
   if(C.still){ // il attend : son poids passe d'une jambe à l'autre

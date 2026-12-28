@@ -141,7 +141,7 @@ function animCharC(a,o,dt,T){
  { const free=a.moving&&!a.seq&&k<.2, lane=(a.path&&a.path[0]&&a.path[0].length>2?0:1)*(((id*37)%7)-3)/3*.15*(o.mv||0), r0=a.rot||0;
   const tx=a.fx+Math.cos(r0)*lane, tz=a.fy-Math.sin(r0)*lane;
   if(o.vx===undefined||Math.hypot(tx-o.vx,tz-o.vz)>1.6){ o.vx=tx; o.vz=tz; o.ry=r0; }
-  const sqz=a.path&&a.path[0]&&a.path[0].length>2||Math.abs(a.fx-a.x)>.05||Math.abs(a.fy-a.y)>.05&&a.y<S; const f=1-Math.exp(-dt/(free?(sqz?.12:.3):.09)), ox=o.vx, oz=o.vz; o.vx+=(tx-o.vx)*f; o.vz+=(tz-o.vz)*f;
+  const sqz=a.path&&a.path[0]&&a.path[0].length>2||Math.abs(a.fx-a.x)>.05||Math.abs(a.fy-a.y)>.05&&a.y<S; const f=1-Math.exp(-dt/(free?(sqz?.12:.3):a.seq?.03:.09)), ox=o.vx, oz=o.vz; o.vx+=(tx-o.vx)*f; o.vz+=(tz-o.vz)*f;
   const sp=dt>0?Math.hypot(o.vx-ox,o.vz-oz)/dt:0; o.spd=(o.spd||0)+(sp-(o.spd||0))*Math.min(1,dt*10); o.wph=(o.wph||0)+(o.hd?o.spd*dt*6.2832/gsCycle(o.spd/o.root.scale.x*1.1,o.root.scale.x):o.spd*dt*6.4);      // (v0.99.52 : la cadence suit la longueur du pas, src/gestes.js)
   
   o.ry=lerpAng(o.ry,free&&sp>.15?Math.atan2(o.vx-ox,o.vz-oz):(a.rot===undefined?(a.rotT??0):a.rot),Math.min(1,dt*(free?7:9))); }
