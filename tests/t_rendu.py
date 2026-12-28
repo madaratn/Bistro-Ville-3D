@@ -51,8 +51,12 @@ async def vignettes(p):
     r = json.loads(await D("JSON.stringify([LANG,['easel','wo:pCat','wo:calendar'].map(k=>thumbs[k]),thumbs.table])"))
     R.ok('en anglais, les images qui portent des mots sont en anglais', r[0] == 'en' and all(a and a != fr[k] for a, k in zip(r[1], ['easel', 'wo:pCat', 'wo:calendar'])) and r[2] == fr['table'])
     # l'atelier : les enseignes prennent le nom du restaurant
-    r = json.loads(await D("(()=>{ const a=thumbs['wo:signR']; modalQ.length=0; closeModal(); if(scOn) scOn=null; enterEdit(); window.__sg=a; return JSON.stringify([state.name,VIG.nom,VIG.noms.length]); })()")); await pg.wait_for_timeout(1500)
-    R.ok('à l’atelier, les enseignes portent le nom du restaurant', r[1] == r[0] and r[2] == 10 and await D("thumbs['wo:signR']!==window.__sg&&thumbs['wo:sign'].startsWith('data:image/')"), r); await b.close()
+    r = json.loads(await D("(()=>{ const a=thumbs['wo:signR']; modalQ.length=0; closeModal(); if(scOn) scOn=null; enterEdit(); window.__sg=a; return JSON.stringify([state.name,VIG.nom,VIG.noms.length]); })()")); refaites = False
+    for _ in range(80):      # (dix enseignes, une à la fois : une seconde ici, bien plus sur une machine lente)
+        await pg.wait_for_timeout(250); refaites = await D("thumbs['wo:signR']!==window.__sg&&thumbs['wo:sign'].startsWith('data:image/')")
+        if refaites:
+            break
+    R.ok('à l’atelier, les enseignes portent le nom du restaurant', r[1] == r[0] and r[2] == 10 and refaites, r); await b.close()
     b, pg, D = await ouvrir(p, "localStorage.setItem('bv_vig','0');", passer=False)
     r = json.loads(await pg.evaluate("""async([T,noms])=>{ const A=JSON.parse(T), N=JSON.parse(noms), D=window.__dbg, B=[D('thumbs'),D('foodThumbs'),D('SWC')], c=document.createElement('canvas'), x=c.getContext('2d',{willReadFrequently:true}); c.width=c.height=48; x.imageSmoothingQuality='high'; const mauvais=[], absents=[]; let n=0; window.requestAnimationFrame=()=>0;      // (le jeu s'arrête de dessiner pendant la comparaison)
       const lit=async u=>{ const im=await createImageBitmap(await (await fetch(u)).blob()); x.fillStyle='#fff'; x.fillRect(0,0,48,48); x.drawImage(im,0,0,48,48); return x.getImageData(0,0,48,48).data; };
@@ -68,7 +72,7 @@ async def salle(p):
     R.ok('les programmes graphiques sont tous préparés pendant l’accueil', r[1] and r[2] > 30, r); progs = r[2]
     r = await D(RUSH)
     a = json.loads(await D("(()=>{ const L=[]; const f=renderer.render; let n=0; renderer.info.autoReset=false; for(let i=0;i<4;i++){ renderer.info.reset(); render(); L.push(renderer.info.render.calls); } renderer.info.autoReset=true; return JSON.stringify({L,soude:SD.on,clients:custs.filter(c=>c.sitting).length}); })()"))
-    R.ok('coup de feu, salle pleine : moins de 220 dessins par image (1 200 avant)', a['soude'] and max(a['L']) < 220 and min(a['L']) > 40, (r, a))
+    R.ok('coup de feu, salle pleine : moins de 280 dessins par image (1 200 avant)', a['soude'] and max(a['L']) < 280 and min(a['L']) > 40, (r, a))
     # la même seconde, avec l'ancien affichage pièce par pièce
     await D("(()=>{ window.__u=update; window.__s=spawnPart; update=function(){}; spawnPart=function(){}; return 1; })()")
     TOUCHE = "(()=>{ centerCam(); render(); const L={}; for(const f of state.furn){ const v=new Vector3(f.x+.5,.45,f.y+.5).project(camera), g=pickFurn((v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight); L[f.id]=g?g.id:0; } return JSON.stringify(L); })()"

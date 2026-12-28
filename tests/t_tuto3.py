@@ -319,8 +319,10 @@ async def passer(p):
     cx, cy = t['l'] + t['w'] / 2, t['t'] + t['h'] / 2
     for _ in range(9):
         await pg.mouse.click(cx, cy); await pg.wait_for_timeout(140)
-    await pg.wait_for_timeout(900)
-    e0 = await J.etat(); solo = await D("TG.solo")
+    for _ in range(40):      # (une machine lente met du temps à recevoir neuf touchers : jusqu'à dix secondes pour passer à la suite)
+        await pg.wait_for_timeout(250); e0 = await J.etat(); solo = await D("TG.solo")
+        if not e0['tut'] or e0['i'] != e['i']:
+            break
     R.ok('un cadre qui ne répond pas : après huit touchers, Odette passe à la suite et l’équipe reprend la main', e0['tut'] and e0['i'] != e['i'] and not solo, (e['i'], e0.get('i'), solo) if e0['tut'] else await pourquoi(D, J))
     if not e0['tut']:
         await b.close(); return
