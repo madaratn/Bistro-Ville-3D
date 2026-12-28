@@ -127,7 +127,17 @@ async def premier(p, nom, taille, locale, choix, sv=None):
         R.ok('%s : l’engrenage des réglages est grand et dans l’écran' % nom, g['dessin'] >= 25 and g['droite'], g)
         # changer de langue en cours de jeu : deux touchers, et on revient droit dans le bistrot
         autre = 'es' if choix != 'es' else 'en'
-        await pg.click('#pSet'); await pg.wait_for_selector('#modal .lgR button')
+        # le service tourne : sur une machine lente, une fenêtre du jeu (niveau, ardoise…) peut s'ouvrir juste avant le toucher. On la ferme, comme un joueur.
+        for essai in range(6):
+            f = await D("(()=>{ const p=ui.panel?ui.panel+' : '+document.querySelector('#modal').innerText.slice(0,60):''; modalQ.length=0; closeModal(); return p; })()")
+            if f:
+                print('    fenêtre fermée avant les réglages :', f.replace('\n', ' '))
+            try:
+                await pg.click('#pSet', timeout=5000); break
+            except Exception:
+                if essai == 5:
+                    raise
+        await pg.wait_for_selector('#modal .lgR button')
         async with pg.expect_navigation(wait_until='commit', timeout=120000):
             await pg.click('#modal .lgR [data-v="%s"]' % autre)
         await pg.wait_for_function(PRET, timeout=150000); await pg.wait_for_timeout(900)
