@@ -83,7 +83,7 @@ const MP_ACT={
 function mpFormRead(){ const F=MP.form||(MP.form={em:0,col:MP_COL[0],n:'',tag:''}), a=$('#gname'), b=$('#gtag'); if(a) F.n=a.value; if(b) F.tag=b.value; }
 // le bouton d'accès, sous « Jeux »
 function mpButton(){ let b=$('#sVille'); if(!b){ b=document.createElement('button'); b.id='sVille'; b.setAttribute('aria-label','La Ville'); b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l5-4 5 4v11M13 21V6l4-3 4 3v15M2 21h20M7 13h2M7 17h2M16 9h2M16 13h2M16 17h2"/></svg><b>Ville</b>'; document.body.appendChild(b); b.addEventListener('click',()=>{ audioInit(); sfx('pop'); openPanel('ville'); }); }
- const hide=mode!=='play'||!state.tuto||!!scOn; if(b._h!==hide){ b._h=hide; b.classList.toggle('hide',hide); } }
+ const hide=mode!=='play'||!(state.tuto||tutS)||!!scOn; if(b._h!==hide){ b._h=hide; b.classList.toggle('hide',hide); } }
 // ---------- raccord avec le jeu ----------
 try{ Object.assign(ACT,MP_ACT); PANELS.ville=()=>mpPanel(); TABS.ville=[['carte','Carte'],['rang','Classement'],['guilde','Confrérie'],['moi','Moi']]; PICON.ville=['team','#c9a6ff','#8a5cf0','#5b33c4']; MORE.push(['ville','La Ville','team','#c9a6ff','#8a5cf0','#5b33c4']); }catch(e){ console.warn('ville',e); }
 // la Ville démarre une fois la partie chargée (dans l'appli, une mise à jour peut retarder le démarrage du jeu)

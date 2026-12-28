@@ -202,7 +202,7 @@ ACT.achall=()=>achAll(document.querySelector('.acAll'));
 const achBestTab=()=>{ for(const [k] of ACH_CAT) if(achUnclaimed(k)) return k; return 'srv'; };
 function achBtn(){ let b=document.getElementById('sAch'); if(!b){ b=document.createElement('button'); b.id='sAch'; b.setAttribute('aria-label','Succès'); b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+ICONS.trophy+'</svg><b>Succès</b><i class="hide"></i>'; document.body.appendChild(b); b.addEventListener('click',()=>{ try{ audioInit(); }catch(e){} sfx('pop'); openPanel('succes',achBestTab()); }); }
  const n=achUnclaimed(), i=b.querySelector('i'); if(i._n!==n){ i._n=n; i.textContent=n>9?'9+':n; i.classList.toggle('hide',!n); b.classList.toggle('glow',n>0); }
- b.classList.toggle('hide',mode!=='play'||!state.tuto); }
+ b.classList.toggle('hide',mode!=='play'||!(state.tuto||tutS)); }
 try{ INC_HUD.push('#sAch'); }catch(e){}
 setInterval(()=>{ try{ if(state&&mode!=='play') achBtn(); }catch(e){} },1000);   // hors du service (mode déco…), le bouton s'efface aussi
 // un « +80 » qui s'envole du bouton touché

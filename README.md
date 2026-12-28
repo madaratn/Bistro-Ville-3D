@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.61
+# Chez Odette — prototype v0.99.62
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.62 : on voit mieux la salle
+
+- Demande du 28 décembre : plié, les boutons Jeux, Ville, Succès, Noël… cachaient une bonne partie de la salle.
+- **Un seul bouton à gauche** (quatre carrés de couleur) ouvre un tiroir où ils sont rangés, avec la fête du moment. La colonne de gauche passe de six boutons à trois : coup de feu, vitesse, tiroir. Pareil déplié.
+- Sa pastille rouge additionne les récompenses à prendre (succès, calendrier, fête). Quand l'énergie est presque vide, il remue, comme « Jeux » avant.
+- Le tiroir se ferme quand on choisit, quand on touche la salle ou avec le bouton retour. Téléphone couché, il s'ouvre vers la droite.
+- Le tutoriel fait ouvrir le tiroir et y montre les mini-jeux, les succès et la Ville (ces deux derniers étaient sautés). « Quoi de neuf ? » prévient ceux qui ont déjà une partie.
+- Code : `src/ecran.js` et `src/ecran.css`. **Règle : un nouveau bouton de côté qui ne sert pas en plein service s'ajoute à `ECR_B`.** Test : `tests/t_ecran.py`.
 
 ### v0.99.61 : les tests retrouvent leur rythme
 Rien ne change pour le joueur. Les bords lissés et la finesse du mode léger (v0.99.58) coûtent peu à une puce graphique, mais presque le double de temps aux machines de test, qui dessinent par logiciel : « menus plus fluides » échouait sur GitHub. Sous un robot de test (`LG_ROBOT` dans `src/render3d.js`), le mode léger garde le rendu simple, sauf si `bv_res_test=1`.

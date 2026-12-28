@@ -1,0 +1,17 @@
+/* v0.99.62 : l'écran de jeu dégagé (src/ecran.js). Un seul bouton à gauche ouvre le tiroir où sont rangés Jeux, Ville, Succès et la fête du moment. */
+body>#sMg,body>#sVille,body>#sAch,body>#sNoel,body>#sFete{display:none}      /* jamais à leur ancienne place, même un instant */
+#sTous{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 208px);z-index:5;display:flex;align-items:center;justify-content:center;width:46px;height:44px;padding:0;border-radius:999px;border:2.5px solid var(--wood2,#5e3719);background:linear-gradient(180deg,#fffdf4,#f3dfb8);box-shadow:inset 0 2px 0 #fff,0 4px 0 rgba(62,34,16,.3);cursor:pointer}
+#sTous svg{width:24px;height:24px;display:block}
+#sTous .ecX{display:none}#sTous.on .ecX{display:block}#sTous.on .ecQ{display:none}
+#sTous i{position:absolute;right:-7px;top:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:#d04146;color:#fff;border:2px solid #fff;font:800 11px/15px Fredoka,system-ui,sans-serif;font-style:normal;text-align:center}
+#sTous i.hide,#sTous.hide{display:none}
+#sTous.call{animation:mgCall 1.6s ease-in-out infinite}
+#sTous:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 rgba(62,34,16,.3)}
+#sTir{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 262px);z-index:8;display:none;flex-direction:column;gap:12px;padding:12px 14px 15px 11px;border-radius:22px;border:2.5px solid var(--woodD,#5e3719);background:linear-gradient(180deg,#a26a3c,#633a1c);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 5px 0 rgba(62,34,16,.3)}
+#sTir.on{display:flex;animation:ecOuvre .18s ease-out}
+@keyframes ecOuvre{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+#sTir>button{position:relative;left:auto;top:auto;width:100%;height:44px;justify-content:flex-start;gap:7px;padding:0 14px 0 11px;font-size:15px;white-space:nowrap}
+#sTir>button.glow,#sTir>button.call{animation:none}
+body.watch #sTous,body.visit #sTous,body.showroom #sTous,body.cine #sTous,body.scn #sTous,body.watch #sTir,body.visit #sTir,body.showroom #sTir,body.cine #sTir,body.scn #sTir{display:none}
+@media (max-height:520px){#sTir{left:62px;top:calc(env(safe-area-inset-top) + 200px);flex-direction:row}#sTir>button{width:auto}}      /* téléphone couché : le tiroir s'ouvre vers la droite */
+@media (prefers-reduced-motion:reduce){#sTir.on,#sTous.call{animation:none}}

@@ -4571,8 +4571,8 @@
 ],
 [
 "https://adresse-de-ton-serveur",
-"https://adresse-de-ton-serveur",
-"ville:moi@placeholder"
+"https://your-server-address",
+"src"
 ],
 [
 "Service",
@@ -23238,5 +23238,30 @@
 "Un magicien, une herboriste, un inventeur… Trois se gagnent en jouant, trois sont premium. Pour les voir : Équipe, puis Personnages.",
 "A magician, a herbalist, an inventor… Three are earned by playing, three are premium. To see them: Staff, then Characters.",
 "x:t34.txt"
+],
+[
+"Jeux, Ville, succès et fêtes",
+"Games, Town, achievements and festivals",
+"x:t35.txt"
+],
+[
+"Ce bouton range tout le reste : les mini-jeux, la Ville, tes succès et les fêtes. Un chiffre rouge ? Des récompenses t’attendent.",
+"This button holds everything else: mini-games, the Town, your achievements and the festivals. A red number? Rewards are waiting for you.",
+"x:t35.txt"
+],
+[
+"On voit mieux la salle",
+"A clearer view of your bistro",
+"x:t35.txt"
+],
+[
+"Jeux, Ville, Succès et les fêtes sont rangés sous un seul bouton, à gauche. Un chiffre rouge ? Des récompenses t’attendent.",
+"Games, Town, Achievements and the festivals now sit under a single button, on the left. A red number? Rewards are waiting for you.",
+"x:t35.txt"
+],
+[
+"Touche ce bouton",
+"Tap this button",
+"x:t35.txt"
 ]
 ]

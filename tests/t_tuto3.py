@@ -31,7 +31,7 @@ TRACE = """(()=>{ if(window.__tg) return 1; window.__tg=[]; const f=tgFin; tgFin
 SONDE = """JSON.stringify((()=>{ const el=document.getElementById('tut'); return {bulle:!!el,classe:el?el.className:'',on:TG.on,i:TG.i,tuto:!!state.tuto,tg3:state.tg3||0,tutS:!!tutS,ancien:!!(tutS&&!tutS.tg),ouvert:isOpen(),clients:custs.map(c=>c.st+(c.tg?'*':'')).join(','),trace:window.__tg||null}; })())"""
 JOURNAL = []
 # des boutons de l'interface qu'Odette ne montre pas : ils ne doivent pas répondre pendant une étape dans la salle
-BOUTONS = ('#bottom [data-open="menu"]', '#bEdit', '#bMore', '#sSpd', '#pSet', '#pWatch', '#sJour', '#goal', '#sMg', '#sRush')
+BOUTONS = ('#bottom [data-open="menu"]', '#bEdit', '#bMore', '#sSpd', '#pSet', '#pWatch', '#sJour', '#goal', '#sTous', '#sRush')
 CENTRE = "q=>{ const e=document.querySelector(q), r=e&&e.getBoundingClientRect(); return r&&r.width?[r.left+r.width/2,r.top+r.height/2]:null; }"
 
 

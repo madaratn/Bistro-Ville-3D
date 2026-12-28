@@ -72,6 +72,7 @@ function tgPourboire(){ const X=TG.x; if(X.tipFait) return; X.tipFait=1; try{ co
 function tgScript(){
  const C=n=>TG.c[n], X=TG.x, D0=incDiff()>0, vis=q=>()=>!!tgEl(q);
  const lire=(q,t)=>({q,t,btn:1,gel:1,si:vis(q)});      // un bouton de l'écran, montré et expliqué
+ const range=(q,t)=>({...lire(q,t),si:()=>ecrMontre(q.slice(1)),debut:()=>ecrOuvre(true,true)});      // un bouton rangé dans le tiroir (src/ecran.js) : le tiroir s'ouvre pour le montrer
  const P0=[
  {t:'Bienvenue chez toi ! On va servir nos trois premiers clients ensemble. Tu fais chaque geste toi-même : c’est comme ça que le métier rentre.',btn:1,gel:1},
  {q:'#bOpen',t:'D’abord, ouvre la porte : touche ce bouton. Les clients ne viennent que si c’est ouvert.',em:'Touche « Ouvrir »',ok:()=>isOpen(),si:()=>!isOpen(),gel:1},
@@ -141,10 +142,11 @@ function tgScript(){
  lire('#sMeteo','La météo du jour. Elle change le nombre de clients.'),
  lire('#sDay','Les missions du jour : de petits défis, avec des pièces à la clé.'),
  lire('#sSto','L’histoire du bistrot, chapitre par chapitre. Chaque étape réussie rapporte gros.'),
- lire('#sMg','Les mini-jeux. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.'),
- lire('#sAch','Tes succès : des paliers à franchir et des récompenses à récupérer.'),
- lire('#sVille','La Ville : installe ton bistrot près de ceux des autres joueurs, visite-les, rejoins une confrérie.'),
- lire('#pWatch','L’œil : regarde vivre ton restaurant, sans rien toucher.'),
+ {q:'#sTous',t:'Ce bouton range tout le reste : les mini-jeux, la Ville, tes succès et les fêtes. Un chiffre rouge ? Des récompenses t’attendent.',em:'Touche ce bouton',ok:()=>ECR.on,si:vis('#sTous'),gel:1},
+ range('#sMg','Les mini-jeux. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.'),
+ range('#sAch','Tes succès : des paliers à franchir et des récompenses à récupérer.'),
+ range('#sVille','La Ville : installe ton bistrot près de ceux des autres joueurs, visite-les, rejoins une confrérie.'),
+ {...lire('#pWatch','L’œil : regarde vivre ton restaurant, sans rien toucher.'),debut:()=>ecrOuvre(false)},
  lire('#pSet','Les réglages : le son, l’image, la langue, la difficulté et la sauvegarde.'),
  {q:'#bottom [data-open="menu"]',t:'Passons aux menus du bas. Touche « Menu ».',em:'Touche « Menu »',ok:()=>ui.panel==='menu',gel:1,ouvre:'menu'},
  {t:'Ta carte. Tu choisis ici les plats que tu sers. À force d’être servi, un plat gagne des étoiles de maîtrise et se vend plus cher.',btn:1,gel:1,panel:'menu',si:()=>ui.panel==='menu',apres:()=>closeModal()},

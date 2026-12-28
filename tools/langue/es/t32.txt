@@ -1,0 +1,5 @@
+4648|Juegos, Ciudad, logros y fiestas
+4649|Este botón guarda todo lo demás: los minijuegos, la Ciudad, tus logros y las fiestas. ¿Un número rojo? Te esperan recompensas.
+4650|La sala se ve mejor
+4651|Juegos, Ciudad, Logros y las fiestas están ahora en un solo botón, a la izquierda. ¿Un número rojo? Te esperan recompensas.
+4652|Toca este botón
