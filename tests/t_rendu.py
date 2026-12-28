@@ -73,11 +73,11 @@ async def salle(p):
     r = await D(RUSH)
     a = json.loads(await D("(()=>{ const L=[]; const f=renderer.render; let n=0; renderer.info.autoReset=false; for(let i=0;i<4;i++){ renderer.info.reset(); render(); L.push(renderer.info.render.calls); } renderer.info.autoReset=true; return JSON.stringify({L,soude:SD.on,clients:custs.filter(c=>c.sitting).length}); })()"))
     R.ok('coup de feu, salle pleine : moins de 280 dessins par image (1 200 avant)', a['soude'] and max(a['L']) < 280 and min(a['L']) > 40, (r, a))
-    # la même seconde, avec l'ancien affichage pièce par pièce
+    # la même seconde, avec l'ancien affichage pièce par pièce (l'horloge est arrêtée entre les deux images : sur une machine lente, un client en plein geste aurait bougé)
     await D("(()=>{ window.__u=update; window.__s=spawnPart; update=function(){}; spawnPart=function(){}; return 1; })()")
     TOUCHE = "(()=>{ centerCam(); render(); const L={}; for(const f of state.furn){ const v=new Vector3(f.x+.5,.45,f.y+.5).project(camera), g=pickFurn((v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight); L[f.id]=g?g.id:0; } return JSON.stringify(L); })()"
     t1 = json.loads(await D(TOUCHE))
-    e = json.loads(await D("(()=>{ const A=%s; sdArret(); const B=%s; return JSON.stringify([SD.on,...%s(A,B)]); })()" % (PHOTO, PHOTO, ECART))); t2 = json.loads(await D(TOUCHE))
+    e = json.loads(await D("(()=>{ const t=performance.now(), vrai=performance.now; performance.now=()=>t; try{ render(); const A=%s; sdArret(); const B=%s; return JSON.stringify([SD.on,...%s(A,B)]); } finally { performance.now=vrai; } })()" % (PHOTO, PHOTO, ECART))); t2 = json.loads(await D(TOUCHE))
     R.ok('la même image que pièce par pièce', e[0] is False and e[1] < 1.6 and e[2] < 1.0, e)
     n = await D("(()=>{ renderer.info.autoReset=false; renderer.info.reset(); render(); const n=renderer.info.render.calls; renderer.info.autoReset=true; return n; })()")
     R.ok('… et le secours dessine bien tout un par un', n > 500, n)
