@@ -58,6 +58,13 @@ async def main():
         await pg.tap('#modal .moreB[data-v=profil]'); await pg.wait_for_timeout(700)
         R.ok('Plus → Profil', await D("ui.panel") == 'profil')
 
+        # 4 bis) les réglages depuis le profil (v0.99.63) : visibles sans défiler, et le nom en cours de frappe est gardé
+        v = await pg.evaluate("()=>{ const r=document.querySelector('#modal .pfR').getBoundingClientRect(); return r.top>=0&&r.bottom<=innerHeight&&r.height>=48; }")
+        await pg.fill('#pfPseudo', 'Lou'); await pg.tap('#modal .pfR'); await pg.wait_for_timeout(700)
+        e = json.loads(await J("[ui.panel,state.me.n,!!document.querySelector('#modal .lgR')]"))
+        R.ok('profil → réglages, langue comprise ; la frappe est gardée', v and e == ['settings', 'Lou', True], (v, e))
+        await D("(()=>{ state.me.n='Sam'; closeModal(); return 1; })()")
+
         # 5) registre pas encore signé : on le propose, sans décider à la place du joueur
         await D("(()=>{ closeModal(); window.__me=state.me; state.me=null; openPanel('profil'); return 1; })()")
         R.ok('registre pas signé : le bouton pour le signer', await D("!!document.querySelector('#modal [data-a=meEdit]')&&!document.querySelector('#modal #pfPseudo')"))

@@ -64,7 +64,7 @@ const TIPS=[
  {k:'menu',q:'#bottom [data-open="menu"]',when:()=>gameHour()>=15||state.level>=2||dayOf().n>=2,t:'Le menu. Choisis les plats que tu sers. À force d’être servi, un plat gagne des étoiles de maîtrise et se vend plus cher.'},
  {k:'staff',q:'#bottom [data-open="staff"]',when:()=>gameHour()>=17||dayOf().n>=2,t:'L’équipe. Mes deux anciens ne resteront pas longtemps : c’est ici que tu recrutes. Un apprenti coûte peu, un expert travaille mieux mais son salaire tombe chaque soir.'},
  {k:'deco',q:'#bEdit',when:()=>gameHour()>=19||dayOf().n>=2,t:'La déco. Déplace les meubles, change les murs et le sol, choisis un style, même pendant le service. Une belle salle fait monter ta note.'},
- {k:'mg',q:'#sTous',when:()=>dayOf().n>=2||(state.en&&state.en.v<5&&state.served>=3),t:'Les mini-jeux. Cinq petits jeux, trois parties chacun par journée. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.'},
+ {k:'mg',q:'#sTous',tir:'#sMg',when:()=>dayOf().n>=2||(state.en&&state.en.v<5&&state.served>=3),t:'Les mini-jeux. Cinq petits jeux, trois parties chacun par journée. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.'},
  {k:'more',q:'#bMore',when:()=>dayOf().n>=2,t:'Ici : l’histoire, le jardin, la place du marché où tes voisins tiennent boutique, tes habitués, les projets du quartier et les comptes.'},
  {k:'place',when:()=>dayOf().n>=2&&gameHour()>=9.5,t:'En face du bistrot, il y a la place du marché. Fais glisser la vue pour te promener dans le quartier, et touche tes voisins pour les saluer.'},
  {k:'cam',q:'#sCam',when:()=>dayOf().n>=2&&gameHour()>=11,t:'La caméra. Ce bouton tourne la vue. Avec deux doigts, tu peux aussi pivoter, incliner et zoomer.'}];

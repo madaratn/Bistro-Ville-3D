@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.62
+# Chez Odette — prototype v0.99.63
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,13 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.63 : la colonne de droite aussi, et les réglages dans le profil
+
+- Demande du 29 décembre : regrouper aussi la partie droite. **Histoire et Missions rejoignent le tiroir** de gauche, avec leur nom en toutes lettres (avant : une icône seule). À droite, il reste l'énergie et la caméra, qui servent en plein service.
+- Le tiroir passe sur deux colonnes. Sa pastille compte aussi les missions et l'étape d'histoire à récupérer. L'objectif en bas de l'écran ne change pas.
+- **Réglages dans le profil** : un grand bouton avec l'engrenage, sous l'icône et les noms. L'engrenage en haut de l'écran reste en place.
+- Tutoriel : l'histoire et les missions se montrent maintenant tiroir ouvert. Tests : `tests/t_ecran.py`, `tests/t_profil.py`.
 
 ### v0.99.62 : on voit mieux la salle
 

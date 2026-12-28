@@ -1,5 +1,6 @@
-X|Jeux, Ville, succès et fêtes|Games, Town, achievements and festivals
-X|Ce bouton range tout le reste : les mini-jeux, la Ville, tes succès et les fêtes. Un chiffre rouge ? Des récompenses t’attendent.|This button holds everything else: mini-games, the Town, your achievements and the festivals. A red number? Rewards are waiting for you.
+X|Histoire, missions, jeux, Ville, succès et fêtes|Story, missions, games, Town, achievements and festivals
+X|Ce bouton range tout le reste : l’histoire, les missions, les mini-jeux, la Ville, tes succès et les fêtes. Un chiffre rouge ? Des récompenses t’attendent.|This button holds everything else: the story, missions, mini-games, the Town, your achievements and the festivals. A red number? Rewards are waiting for you.
 X|On voit mieux la salle|A clearer view of your bistro
-X|Jeux, Ville, Succès et les fêtes sont rangés sous un seul bouton, à gauche. Un chiffre rouge ? Des récompenses t’attendent.|Games, Town, Achievements and the festivals now sit under a single button, on the left. A red number? Rewards are waiting for you.
+X|Histoire, missions, jeux, Ville, succès et fêtes sont rangés sous un seul bouton, à gauche. Un chiffre rouge ? Des récompenses t’attendent. Et les réglages s’ouvrent aussi depuis ton profil.|Story, missions, games, Town, achievements and festivals now sit under a single button, on the left. A red number? Rewards are waiting for you. And you can also open the settings from your profile.
 X|Touche ce bouton|Tap this button
+X|Son, image, langue, sauvegarde|Sound, graphics, language, save

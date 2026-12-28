@@ -7,8 +7,8 @@ R = Resultats('écran dégagé : un seul bouton pour Jeux, Ville, Succès et les
 FAKE = """window.__capL={}; window.Capacitor={ getPlatform:()=>'android', addListener:(p,e,cb)=>{ window.__capL[p+'.'+e]=cb; return {remove(){}}; }, nativePromise:()=>Promise.resolve({}) }; """
 # les boutons visibles dans la moitié gauche, sous la barre du haut
 GAUCHE = "()=>[...document.querySelectorAll('body>button,#sideL button,#sTir button')].filter(b=>{ const r=b.getBoundingClientRect(); return r.width>4&&r.right<innerWidth*.45&&r.top>95; }).map(b=>b.id).sort()"
-TIROIR = "()=>[...document.querySelectorAll('#sTir>button')].filter(b=>b.getBoundingClientRect().width>4).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top).map(b=>{ const r=b.getBoundingClientRect(); return [b.id,(b.querySelector('b,span:not(:has(svg))')||b).innerText.trim(),r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&[...b.querySelectorAll('b,span')].every(e=>{ const k=e.getBoundingClientRect(); return k.left>=r.left&&k.right<=r.right-4; }),Math.round(r.height)]; })"
-MOTS = {'fr': ['Jeux', 'Ville', 'Succès', 'Noël'], 'en': ['Games', 'Town', 'Achievements', 'Christmas'], 'es': ['Juegos', 'Ciudad', 'Logros', 'Navidad']}
+TIROIR = "()=>[...document.querySelectorAll('#sTir>button')].filter(b=>b.getBoundingClientRect().width>4).sort((a,b)=>{ const p=a.getBoundingClientRect(), q=b.getBoundingClientRect(); return p.top-q.top||p.left-q.left; }).map(b=>{ const r=b.getBoundingClientRect(); return [b.id,(b.querySelector('b,span:not(:has(svg))')||b).innerText.trim(),r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&[...b.querySelectorAll('b,span')].every(e=>{ const k=e.getBoundingClientRect(); return k.left>=r.left&&k.right<=r.right-4; }),Math.round(r.height)]; })"
+MOTS = {'fr': ['Histoire', 'Missions', 'Jeux', 'Ville', 'Succès', 'Noël'], 'en': ['Story', 'Missions', 'Games', 'Town', 'Achievements', 'Christmas'], 'es': ['Historia', 'Misiones', 'Juegos', 'Ciudad', 'Logros', 'Navidad']}
 NOEL = next(d for k, c, d in dates_des_fetes() if k == 'noel')
 
 
@@ -24,12 +24,14 @@ async def cas(b, langue, w, h, complet):
     await D("(()=>{ update=function(){}; modalQ.length=0; closeModal(); return 1; })()"); await pg.wait_for_timeout(500)
     g = await pg.evaluate(GAUCHE)
     R.ok(nom + ' : trois boutons à gauche au lieu de six', g == ['sRush', 'sSpd', 'sTous'], g)
-    n = await D("(()=>{ const n=achUnclaimed()+noelTodo(), i=document.querySelector('#sTous i'); return i.textContent===(n>9?'9+':String(n))&&i.classList.contains('hide')===!n; })()")
+    d = await pg.evaluate("()=>[...document.querySelectorAll('#side button')].filter(b=>b.getBoundingClientRect().width>4).map(b=>b.id)")
+    R.ok(nom + ' : à droite, l’énergie et la caméra', d == ['sEn', 'sCam'], d)
+    n = await D("(()=>{ const n=achUnclaimed()+noelTodo()+dailyReady()+(storyReady()?1:0), i=document.querySelector('#sTous i'); return i.textContent===(n>9?'9+':String(n))&&i.classList.contains('hide')===!n; })()")
     R.ok(nom + ' : la pastille additionne les récompenses', n)
     await pg.tap('#sTous'); await pg.wait_for_timeout(350)
     t = await pg.evaluate(TIROIR)
-    R.ok(nom + ' : le tiroir montre les quatre boutons, entiers', [x[0] for x in t] == ['sMg', 'sVille', 'sAch', 'sNoel'] and all(x[2] and x[3] >= 44 for x in t), t)
-    if h > 520: R.ok(nom + ' : traduits', all(m.lower() in x[1].lower() for m, x in zip(MOTS[langue], t)), [x[1] for x in t])
+    R.ok(nom + ' : le tiroir montre les six boutons, entiers', [x[0] for x in t] == ['sSto', 'sDay', 'sMg', 'sVille', 'sAch', 'sNoel'] and all(x[2] and x[3] >= 44 for x in t), t)
+    R.ok(nom + ' : traduits', all(m.lower() in x[1].lower() for m, x in zip(MOTS[langue], t)), [x[1] for x in t])
     await pg.screenshot(path=os.path.join(SORTIE, 'ecran-%s-%d.png' % (langue, w)))
     if complet:
         ouvert = lambda: D("ECR.on&&document.getElementById('sTir').getBoundingClientRect().width>0")
@@ -39,7 +41,7 @@ async def cas(b, langue, w, h, complet):
         await pg.tap('#sTous'); await pg.wait_for_timeout(250); a = await ouvert()
         await pg.evaluate("()=>window.__capL['App.backButton']({canGoBack:false})"); await pg.wait_for_timeout(200)
         R.ok('le bouton retour ferme le tiroir, sans demander à quitter', a and not await ouvert() and not await D("!!appQuitT"))
-        for q, p in (('#sVille', 'ville'), ('#sAch', 'succes'), ('#sNoel', 'noel')):
+        for q, p in (('#sSto', 'story'), ('#sDay', 'daily'), ('#sVille', 'ville'), ('#sAch', 'succes'), ('#sNoel', 'noel')):
             await pg.tap('#sTous'); await pg.wait_for_timeout(250); await pg.tap(q); await pg.wait_for_timeout(500)
             e = [await D("ui.panel"), await ouvert()]
             R.ok('%s ouvre sa fenêtre et referme le tiroir' % q, e == [p, False], e)
@@ -57,7 +59,7 @@ async def cas(b, langue, w, h, complet):
         await D("enterEdit(); 1"); await pg.wait_for_timeout(500)
         R.ok('en mode déco, le bouton s’efface', await pg.evaluate("()=>document.getElementById('sTous').getBoundingClientRect().width===0"))
         await D("exitEdit(); 1"); await pg.wait_for_timeout(500)
-        R.ok('l’annonce ne revient pas', await D("state.ec62===1&&ecInit(true)===''"))
+        R.ok('l’annonce ne revient pas', await D("state.ec63===1&&ecInit(true)===''"))
     await ctx.close()
 
 

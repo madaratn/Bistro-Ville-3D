@@ -3,3 +3,7 @@
 4650|La sala se ve mejor
 4651|Juegos, Ciudad, Logros y las fiestas están ahora en un solo botón, a la izquierda. ¿Un número rojo? Te esperan recompensas.
 4652|Toca este botón
+4653|Historia, misiones, juegos, Ciudad, logros y fiestas
+4654|Este botón guarda todo lo demás: la historia, las misiones, los minijuegos, la Ciudad, tus logros y las fiestas. ¿Un número rojo? Te esperan recompensas.
+4655|Historia, misiones, juegos, Ciudad, logros y fiestas están ahora en un solo botón, a la izquierda. ¿Un número rojo? Te esperan recompensas. Y los ajustes también se abren desde tu perfil.
+4656|Sonido, imagen, idioma, partida guardada

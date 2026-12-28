@@ -65,6 +65,7 @@ function pfPanel(){ const ic=pfIc(), need=xpNeed(state.level), P=pfPlat(), st=st
  h+=state.me?`<label for="pfPseudo">Ton pseudo</label><input type="text" id="pfPseudo" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Ton pseudo" value="${mpEsc(meN())}">`:`<label>Ton pseudo</label><button class="b sm" data-a="meEdit">Signer le registre</button>`;
  h+='</div></div>';
  if(ui.pfic) h+=`<h3>Choisis ton icône</h3><div class="pfG">${PF_K.map((k,i)=>`<button class="${k===ic?'on':''}" data-a="pfset" data-v="${k}" aria-pressed="${k===ic}" aria-label="Icône ${i+1}">${pfImg(k)}</button>`).join('')}</div>`;
+ h+=`<button class="pfR" data-a="go" data-v="settings"><i>${svg('gear')}</i><span><b>Réglages</b><small>Son, image, langue, sauvegarde</small></span><u>›</u></button>`;
  h+=`<div class="pfN"><div class="lvb">${state.level}</div><div><div class="pfNt"><b>Niveau ${state.level}</b><span>${fmt(Math.floor(state.xp))} / ${fmt(need)} XP</span></div><div class="acBar big"><i style="width:${Math.min(100,100*state.xp/need).toFixed(1)}%;--tc:#4f9bf0"></i></div></div></div>`;
  h+='<h3>Le bistrot en chiffres</h3><div class="pfC">'+tu('star','#f2a81d',(Math.round(rating*10)/10).toFixed(1).replace('.',','),'Note')+tu('clock','#3fa56f',dayNow(),'Jour')+tu('hand','#e0457f',fmt(aT('served')),'Clients servis')
   +tu('plate','#e5674a',seatCount(),'Places assises')+tu('team','#3a82f0',state.staff.length,'Dans l’équipe')+tu('menu','#8a5cf0',st?Math.min(st.ch,SAGA.length)+' / '+SAGA.length:'0','Chapitres finis')+'</div>';
