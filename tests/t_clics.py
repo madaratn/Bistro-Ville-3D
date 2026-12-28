@@ -62,7 +62,8 @@ async def main():
         f = json.loads(await D("JSON.stringify({fait:dailyCheck().m.every(m=>m.done),coffre:dailyCheck().chest,gain:state.coins-%d,en:state.en.v,file:rwQ.length,cartes:[...document.querySelectorAll('#rw .rwC b')].map(b=>b.textContent),total:'+'+fmt(state.coins-%d)+' pièces',titre:document.querySelector('#rw .rwT b').textContent})" % (e['c0'], e['c0'])))
         bonus = f['gain'] - e['du']
         R.ok('missions : tout est pris d’un coup, coffre compris', f['fait'] and f['coffre'] and bonus >= 60 and f['en'] == 11, f)
-        R.ok('missions : une seule fenêtre, avec le total des pièces', f['file'] == 0 and f['titre'] == 'Coffre du jour' and f['total'] in f['cartes'] and '+9 énergie' in f['cartes'] and '+39 XP' in f['cartes'], f)
+        # (comme pour le calendrier plus bas : un client qui paie pendant l'affichage ajoute quelques pièces au total du joueur)
+        R.ok('missions : une seule fenêtre, avec le total des pièces', f['file'] == 0 and f['titre'] == 'Coffre du jour' and '+400 pièces' in f['cartes'] and 400 <= f['gain'] < 600 and '+9 énergie' in f['cartes'] and '+39 XP' in f['cartes'], f)
         await pg.wait_for_timeout(500); await pg.click('#rw'); await pg.wait_for_timeout(400)
         await D("(()=>{ modalQ.length=0; closeModal(); return 1; })()")
         # … et pas de bouton quand il n'y a qu'une chose à prendre
