@@ -1,7 +1,7 @@
 /* ===== Le Belmont : l'intérieur du palace rival, à visiter ===== */
 const BW=24, BD=17.5, BH=3.6, BCX=BW/2, BFZ=9.4;
 const belRoot=new THREE.Group(); belRoot.visible=false; scene.add(belRoot);
-const belLight=new THREE.PointLight(0xffd9a0,0,0,1.2); belLight.position.set(BW/2,4.2,BD/2+.5); scene.add(belLight);
+const belLight=new Lampe(0xffd9a0,0,0,1.2); belLight.position.set(BW/2,4.2,BD/2+.5); scene.add(belLight);
 const visit={on:false,built:false,cam:null,agents:[],objs:new Map(),spots:[],anim:[],sel:null,els:[],pass:[],tables:[],tasks:[],T:0};
 // objets que le joueur peut découvrir : [x,y,z, nom, description, famille]
 const BEL_INFO=[];
@@ -183,7 +183,7 @@ function belMerge(root){
  for(const o of gone) o.parent.remove(o);
  for(const {m,c,l} of by.values()){ const g=mergeGeometries(l,false); l.forEach(x=>x.dispose()); if(!g) continue; const me=new THREE.Mesh(g,m); me.castShadow=c; me.receiveShadow=true; me.userData.dyn=1; root.add(me); }
 }
-function belFit(){ const vf=FOV0*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*innerWidth/innerHeight); return Math.max((BW*1.25)/(2*Math.tan(hf/2)),(BD*1.3+2)/(2*Math.tan(vf/2)))*1.02; }
+function belFit(){ const vf=FOV0*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*VW/VH); return Math.max((BW*1.25)/(2*Math.tan(hf/2)),(BD*1.3+2)/(2*Math.tan(vf/2)))*1.02; }
 function belHot(){ // pastilles dorées cliquables au-dessus des objets
  const box=$('#vov'); if(!box) return;
  BEL_INFO.forEach((h,i)=>{ let el=visit.els[i]; if(!el){ el=document.createElement('button'); el.className='vhot'; el.textContent='✦'; el.dataset.i=i; box.appendChild(el); visit.els[i]=el; }

@@ -243,11 +243,14 @@ async def attendre(pg, cond, delai=40):
     return e
 
 
-async def reglages(pg):
-    """Le texte de Réglages → Partie, et ses boutons de mise à jour."""
+async def reglages(pg, voulu=None):
+    """Le texte de Réglages → Partie, et ses boutons de mise à jour. Avec `voulu`, on laisse à une machine lente le temps d'afficher cette phrase."""
     D = DD(pg)
-    await D("(()=>{ " + PASSER + "; openPanel('settings','partie'); return 1 })()"); await pg.wait_for_timeout(500)
-    return json.loads(await D("JSON.stringify({txt:document.getElementById('mc').innerText,verif:!!document.querySelector('#mc [data-a=\"majVerif\"]'),inst:!!document.querySelector('#mc [data-a=\"majInst\"]')})"))
+    for i in range(20):
+        await D("(()=>{ " + PASSER + "; openPanel('settings','partie'); return 1 })()"); await pg.wait_for_timeout(500)
+        r = json.loads(await D("JSON.stringify({txt:document.getElementById('mc').innerText,verif:!!document.querySelector('#mc [data-a=\"majVerif\"]'),inst:!!document.querySelector('#mc [data-a=\"majInst\"]')})"))
+        if not voulu or voulu in r['txt']: break
+    return r
 
 
 async def a_jour(p):
@@ -310,7 +313,7 @@ async def abimee(p):
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['res'] == 'err')
     R.ok('téléchargement abîmé : refusé, le jeu garde sa version', e['v'] == V0 and e['res'] == 'err' and 'pret' not in e['s'] and not TEL.fichiers and TEL.base == 'public', (e['res'], e['journal'], sorted(TEL.fichiers)))
-    r = await reglages(pg)
+    r = await reglages(pg, 'n’a pas abouti')
     R.ok('téléchargement abîmé : Réglages le dit', 'n’a pas abouti' in r['txt'], r['txt'][-300:])
     await b.close()
 

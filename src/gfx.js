@@ -53,9 +53,9 @@ function gfxAO(){ const P={enabled:true,needsSwap:true,clear:false,renderToScree
  P.dispose=()=>{ A.dispose(); B.dispose(); mA.dispose(); mB.dispose(); mM.dispose(); geo.dispose(); };
  return P; }
 function gfxResize(){ if(GFX.comp){ try{ GFX.comp.setPixelRatio(PXR()); GFX.comp.setSize(innerWidth,innerHeight); GFX.fin.uniforms.res.value.set(innerWidth*PXR(),innerHeight*PXR()); }catch(e){} } }
-function gfxRender(){ 
- // l'ombre du soleil suit la vue : nette partout, pas seulement dans la salle
- if(!LITE&&!visit.on&&!cine){ const X=Math.round(cam.tx*2)/2, Z=Math.round(cam.tz*2)/2, sc=sun.shadow.camera, R=Math.max(S+6,15); sun.position.set(X-7,18,Z+12); sun.target.position.set(X,0,Z+1); if(sc.right!==R){ sc.left=-R; sc.right=R; sc.top=R; sc.bottom=-R; sc.updateProjectionMatrix(); } }
+// l'ombre du soleil suit la vue : nette partout, pas seulement dans la salle
+function sunFollow(){ if(!LITE&&!visit.on&&!cine){ const X=Math.round(cam.tx*2)/2, Z=Math.round(cam.tz*2)/2, sc=sun.shadow.camera, R=Math.max(S+6,15); sun.position.set(X-7,18,Z+12); sun.target.position.set(X,0,Z+1); if(sc.right!==R){ sc.left=-R; sc.right=R; sc.top=R; sc.bottom=-R; sc.updateProjectionMatrix(); } } }
+function gfxRender(){ sunFollow();
  if(!GFX.on||LITE||!GFX.ok){ renderer.render(scene,camera); return; }
  if(!GFX.comp){ gfxInit(); if(!GFX.comp){ renderer.render(scene,camera); return; } gfxResize(); }
  const n=visit.on?.6:nightF(); GFX.bloom.threshold=visit.on?7:3.1-1.9*n; GFX.bloom.strength=visit.on?.22:.22+.4*n; /* au Belmont, les lustres ne doivent pas noyer la salle dans le blanc */ GFX.fin.uniforms.tilt.value=(cine?.5:(typeof scOn!=='undefined'&&scOn)?1.5:1)*(optG('dof',1)?1:0); GFX.fin.uniforms.vig.value=.22+.16*n;
@@ -68,10 +68,10 @@ function decorFree(x,z){ const c=S/2; if(x>-1&&x<S+1&&z>-1&&z<S+.6) return false
 function buildDecor(root,L){ const c=L.c, r=seeded(123), m4=new THREE.Matrix4(), q=new THREE.Quaternion(), up=new THREE.Vector3(0,1,0), col=new THREE.Color(), v=new THREE.Vector3(), sc=new THREE.Vector3();
  const put=(geo,mat,n,gen,cast)=>{ const im=new THREE.InstancedMesh(geo,mat,n); let k=0; for(let i=0;i<n*3&&k<n;i++){ const o=gen(); if(!o) continue; q.setFromAxisAngle(up,o.ry||0); m4.compose(v.set(o.x,o.y||0,o.z),q,sc.set(o.s||1,o.sy||o.s||1,o.s||1)); im.setMatrixAt(k,m4); if(o.c) im.setColorAt(k,col.set(o.c)); k++; } im.count=k; im.userData.own=1; im.userData.side='-'; im.castShadow=!!cast; im.receiveShadow=!cast; im.instanceMatrix.needsUpdate=true; if(im.instanceColor) im.instanceColor.needsUpdate=true; root.add(im); return im; };
  // touffes d'herbe
- { const g=mergeGeometries([0,1,2].map(i=>{ const k=new THREE.ConeGeometry(.035,.2,3).toNonIndexed(); k.rotateZ((i-1)*.35); k.translate((i-1)*.045,.1,(i%2)*.03); return k; }),false);
+ { const g=mergeGeometries([0,1,2].map(i=>{ const k=new THREE.ConeGeometry(.035,.2,3,1,true).toNonIndexed(); k.rotateZ((i-1)*.35); k.translate((i-1)*.045,.1,(i%2)*.03); return k; }),false);
   put(g,new THREE.MeshStandardMaterial({color:'#ffffff',roughness:1,flatShading:true}),LITE?500:2600,()=>{ const x=c-34+r()*72, z=-24+r()*(S+52); if(!decorFree(x,z)) return null; return {x,z,ry:r()*6,s:.7+r()*.9,c:['#8fb84a','#a3c455','#7fae48','#c2cf6a'][Math.floor(r()*4)]}; }); }
  // fleurs des champs et cailloux
- put(new THREE.SphereGeometry(.045,6,5),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.8}),LITE?150:700,()=>{ const x=c-32+r()*68, z=-22+r()*(S+48); if(!decorFree(x,z)) return null; return {x,z,y:.07,s:.7+r()*.8,c:['#ffffff','#ffd23f','#ff8fb6','#c58cff','#ff9a3d','#ffffff','#e5484d'][Math.floor(r()*7)]}; });
+ put(new THREE.SphereGeometry(.045,5,4),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.8}),LITE?150:700,()=>{ const x=c-32+r()*68, z=-22+r()*(S+48); if(!decorFree(x,z)) return null; return {x,z,y:.07,s:.7+r()*.8,c:['#ffffff','#ffd23f','#ff8fb6','#c58cff','#ff9a3d','#ffffff','#e5484d'][Math.floor(r()*7)]}; });
  put(new THREE.IcosahedronGeometry(.1,0),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.95,flatShading:true}),LITE?40:160,()=>{ const x=c-32+r()*68, z=-22+r()*(S+48); if(!decorFree(x,z)) return null; return {x,z,y:.03,ry:r()*6,s:.5+r()*1.6,sy:.4+r()*.5,c:['#cdb89c','#bfa888','#d8c6ac','#a89a86'][Math.floor(r()*4)]}; },true);
  // buissons bas
  put(new THREE.IcosahedronGeometry(.3,1),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.9,flatShading:true}),LITE?20:70,()=>{ const x=c-32+r()*68, z=-22+r()*(S+48); if(!decorFree(x,z)||!decorFree(x+.5,z)||!decorFree(x-.5,z+.5)) return null; return {x,z,y:.14,ry:r()*6,s:.6+r()*.9,sy:.5+r()*.4,c:['#6cc35a','#57b04f','#7fbf55','#4f9a54'][Math.floor(r()*4)]}; },true);

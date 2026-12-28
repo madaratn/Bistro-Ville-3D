@@ -48,7 +48,7 @@ const FOOD_BUILD={
  tarte:g=>{ fd(g,CY(.1,.088,.028,20),_fm('#d99a4e'),0,.014,0); fd(g,CY(.086,.086,.006,20),_fm('#f0c060',{roughness:.4}),0,.03,0); for(let i=0;i<10;i++){ const a=i*.63; const s=fd(g,SP(.02,8,6),_fm('#e8a84a',{roughness:.4}),Math.cos(a)*.052,.034,Math.sin(a)*.052); s.scale.set(1.3,.35,.7); s.rotation.y=-a; } fd(g,SP(.02,8,6),_fm('#e8a84a'),0,.035,0).scale.y=.4; },
  gateau:g=>{ fd(g,CY(.075,.075,.03,20),_fm('#f6dfa8'),0,.015,0); fd(g,CY(.076,.076,.014,20),_fm('#f6a5b8'),0,.037,0); fd(g,CY(.075,.075,.022,20),_fm('#f6dfa8'),0,.055,0); fd(g,CY(.077,.077,.008,20),_fm('#fff7f0',{roughness:.5}),0,.07,0);
   for(let i=0;i<6;i++){ const a=i*1.047; fd(g,SP(.014,8,6),_fm('#e5484d',{roughness:.4}),Math.cos(a)*.05,.082,Math.sin(a)*.05); } fd(g,SP(.016,8,6),_fm('#e5484d',{roughness:.4}),0,.084,0); },
- pot:g=>{ fd(g,CY(.085,.075,.09,18),_fm('#c8ccd2',{metalness:.7,roughness:.25}),0,.045,0); fd(g,CY(.078,.078,.004,18),_fm('#e58a3a'),0,.088,0); for(const s of [-1,1]) fd(g,RB(.03,.012,.02,.005),_fm('#33363c'),s*.095,.07,0); },
+ pot:g=>{ fd(g,CY(.085,.075,.09,18),_fm('#c8ccd2',{metalness:.7,roughness:.25}),0,.045,0); fd(g,CY(.078,.078,.004,18),_fm('#e58a3a'),0,.0895,0); for(const s of [-1,1]) fd(g,RB(.03,.012,.02,.005),_fm('#33363c'),s*.095,.07,0); },
  // boissons
  eau:g=>{ glass(g,.03,.085,'#bfe6ff',.75); },
  soda:g=>{ fd(g,CY(.034,.027,.09,14),_fm('#e5484d',{roughness:.4}),0,.045,0); fd(g,CY(.036,.036,.008,14),_fm('#ffffff'),0,.092,0); straw(g,.008,.11,'#ffffff'); },

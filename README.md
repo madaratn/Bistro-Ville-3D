@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.48
+# Chez Odette — prototype v0.99.49
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,38 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.49 : fluide sur tous les téléphones
+Demande d’un joueur : « optimise le jeu au maximum, n’hésite pas à faire grossir la taille du jeu si c’est mieux pour que ça soit fluide pour tous les téléphones ». L’image ne change pas ; tout ce qui la prépare, si.
+
+| Coup de feu de midi, salle pleine (`tools/mesure_perf.py`) | v0.99.48 | v0.99.49 |
+|---|---|---|
+| Dessins demandés à la puce graphique, par image | 1 204 | 158 |
+| Travail du processeur par image (ralenti 4×) | 71 ms | 30 ms |
+| Traversées de tout l’écran par image | 6 | 2 |
+| Programmes graphiques préparés en pleine partie, le premier jour | 26, dont 20 d’un coup | 0 |
+| Lancement du jeu, processeur ralenti 4× | 17 s | 9 s |
+
+**Le grand regroupement** (`src/soude.js`)
+- La ville et la salle sont soudées en quelques grands blocs ; tout ce qui bouge dedans (volets, moulin, girouettes) garde sa place dans une petite image de positions. Une surveillance libère toute pièce soudée qui se mettrait à bouger.
+- Les objets pareils (chaises, tables, assiettes, couverts, brins d’herbe) sont dessinés ensemble, les trente personnages en un seul dessin, les particules aussi. Les formes sont allégées là où cela ne se voit pas.
+
+**Les effets d’image en deux passages** (`src/image.js`)
+- Ombres de contact, lueurs, flou de maquette et couleurs se mélangent en un seul dernier passage ; l’ombre du soleil lit quatre points au lieu de seize ; la lumière d’ambiance tient dans une petite image.
+- **Finesse automatique** : si la puce graphique peine, la finesse de la 3D descend (jamais celle des textes) et remonte dès que possible. Les qualités que les versions d’avant avaient baissées toutes seules sont remises une fois ; celles choisies par le joueur ne bougent pas.
+- Après un passage par une autre appli, l’image revient à l’identique (la salle restait sombre quand le téléphone avait repris la puce graphique).
+
+**Rien ne se prépare en pleine partie** (`src/prepare.js`, lampes dans `src/render3d.js`)
+- Les programmes de la première image sont demandés tous ensemble derrière l’écran de chargement, les autres pendant l’écran d’accueil, sans bloquer. Avant, chacun gelait l’image au moment où le jeu en avait besoin.
+- Une lampe allumée, posée ou retirée obligeait à refaire une vingtaine de programmes d’un coup : c’était un gel, chaque jour vers 9 h. Le nombre de vraies lampes est maintenant fixe.
+
+**Images toutes prêtes** (`src/vignettes.json`, `src/vignettes.js`) : les 488 vignettes (meubles, plats, portraits, sols, murs, tapis) et la lumière d’ambiance, que chaque téléphone fabriquait à chaque lancement, sont dans le jeu. La page passe de 3,2 à 5,6 Mo. **Après avoir ajouté ou changé un meuble, un plat, un sol, un mur, un tapis ou un personnage de l’histoire : `python3 tools/vignettes.py`, puis reconstruire** (le test le rappelle).
+
+**Moins de calcul** (`src/optim_patch.py`) : en temps accéléré (×2, ×3) et pendant le film du début, un seul pas de simulation par image au lieu de deux à cinq.
+
+Pour comparer avec l’affichage d’avant, dans le stockage local de la page : `bv_nosoude=1` (pièce par pièce), `bv_image=0` (anciens effets), `bv_vig=0` (vignettes photographiées sur place). Corrigé au passage : fenêtres et volets qui flottaient en l’air quand leur maison se cache, eau de la fontaine et soupe de la marmite qui scintillaient.
+
+**Tests** : `tests/t_rendu.py` (vignettes à jour, même image, dessins comptés, une journée et onze situations sans rien préparer, lampes, retour dans l’appli, finesse automatique, mode léger).
 
 ### v0.99.48 : assis sur la chaise, et les cheveux sous le chapeau
 Retour d’un joueur, capture à l’appui : « les cheveux dépassent dans les chapeaux ; les personnages sont dans la chaise, pas sur la chaise, pareil pour le banc ».

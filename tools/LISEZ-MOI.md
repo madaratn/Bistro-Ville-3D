@@ -43,3 +43,12 @@ Depuis la v0.96, le robot joue aussi les scènes (il signe le registre, répond 
 - La sauvegarde est le contenu de la clé `bistroville_v2` d'une partie déjà commencée.
 - Les captures vont dans `/tmp/aud` (`OUT_DIR=…` pour changer).
 
+
+
+# Les vignettes toutes prêtes
+
+`vignettes.py` ouvre le jeu dans un navigateur sans écran, photographie une fois les 488 vignettes (meubles, objets de mur, plats, ingrédients, portraits, sols, murs, tapis) en français, anglais et espagnol, relit la lumière d'ambiance, et range le tout dans `src/vignettes.json` (images WebP). `src/build3d.py` met ce fichier dans la page. Il faut Pillow (`pip install pillow`) ; une minute et demie.
+
+    python3 tools/vignettes.py && python3 src/build3d.py
+
+À relancer après avoir ajouté ou changé un meuble, un plat, un sol, un mur, un tapis ou un personnage de l'histoire ; `tests/t_rendu.py` le rappelle. Une image oubliée n'est pas grave : le téléphone la photographie lui-même, comme avant la v0.99.49.

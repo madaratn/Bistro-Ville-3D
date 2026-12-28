@@ -173,3 +173,9 @@ BUTTON
 // Découpe du voile du tutoriel (forme CSS), v0.99.40
 polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0
 polygon(nonzero,0 0
+// Noms internes des passages d'image (tools/mesure_perf.py) et message de journal : jamais affichés au joueur (src/image.js)
+images à virgule absentes
+Salle
+Ombres de contact ½
+Lueurs ¼
+Mélange final

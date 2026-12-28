@@ -134,7 +134,7 @@ function noelSnowInit(){ const tex=noelFlakeTex();
 function noelWhiten(){ let ground=null;
  scene.traverse(o=>{ const P=o.geometry&&o.geometry.parameters;
   if(o.isMesh&&!o.isInstancedMesh&&P&&P.width===260&&P.height===260) ground=o;
-  else if(o.isInstancedMesh&&o.instanceColor&&!o.userData.nlW&&(o.geometry.type==='IcosahedronGeometry'||(P&&P.radius===.045)||o.count===(LITE?500:2600))){ o.userData.nlW=1; const a=o.instanceColor.array; for(let i=0;i<a.length;i++) a[i]+=(.96-a[i])*.66; o.instanceColor.needsUpdate=true; } });
+  else if(o.isInstancedMesh&&o.instanceColor&&!o.userData.nlW&&(o.geometry.type==='IcosahedronGeometry'||(P&&P.radius===.045)||(o.userData.nb||o.count)===(LITE?500:2600))){ o.userData.nlW=1; const a=o.instanceColor.array; for(let i=0;i<a.length;i++) a[i]+=(.96-a[i])*.66; o.instanceColor.needsUpdate=true; } });
  if(ground&&ground.material.map!==nlSnowTex){ const old=ground.material.map;
   if(!nlSnowTex) nlSnowTex=canvasTex(256,256,x=>{ x.fillStyle='#f3f6fa'; x.fillRect(0,0,256,256); const r=seeded(9); for(let i=0;i<240;i++){ const X=r()*256, Y=r()*256, s=6+r()*24; x.fillStyle=['rgba(205,218,236,.4)','rgba(255,255,255,.7)','rgba(188,204,228,.28)'][i%3]; for(const [ox,oy] of [[0,0],[256,0],[-256,0],[0,256],[0,-256]]){ x.beginPath(); x.ellipse(X+ox,Y+oy,s,s*.6,r()*3,0,6.283); x.fill(); } } },true);
   if(old&&old.repeat) nlSnowTex.repeat.copy(old.repeat); ground.material.map=nlSnowTex; ground.material.needsUpdate=true; } }

@@ -128,7 +128,7 @@ function ovniSaucer(){ const g=new THREE.Group(), body=evM('#c9d2dc',{metalness:
  const L=[]; for(let i=0;i<10;i++){ const a=i/10*Math.PI*2, l=mesh(SP(.07,8,6),new THREE.MeshStandardMaterial({color:'#ffe27a',emissive:'#ffcc33',emissiveIntensity:2}),Math.cos(a)*1.02,-.03,Math.sin(a)*1.02,false); g.add(l); L.push(l); }
  g.add(mesh(CY(.36,.5,.08,24),new THREE.MeshStandardMaterial({color:'#9ff7b0',emissive:'#5dff8a',emissiveIntensity:1.6}),0,-.21,0,false));
  g.userData.L=L; return g; }
-function ovniBeam(){ const m=new THREE.MeshBasicMaterial({color:'#8dffb0',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+function ovniBeam(){ const m=new THREE.MeshBasicMaterial({color:'#8dffb0',transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,blending:THREE.AdditiveBlending});
  const b=mesh(new THREE.CylinderGeometry(.34,.85,1,28,1,true),m,0,0,0,false); b.renderOrder=3; return b; }
 function ovniAntennae(){ const g=new THREE.Group(), st=evM('#7bd66c'), bl=new THREE.MeshStandardMaterial({color:'#fff59d',emissive:'#ffeb3b',emissiveIntensity:1.4});
  for(const x of [-.07,.07]){ const s=mesh(CY(.012,.012,.2,6),st,x,1.08,0,false); s.rotation.z=x>0?-.25:.25; g.add(s); g.add(mesh(SP(.035,8,6),bl,x*1.9,1.19,0,false)); } return g; }

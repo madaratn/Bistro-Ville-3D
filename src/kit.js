@@ -39,6 +39,7 @@ function aqFrame(ts){ requestAnimationFrame(aqFrame); if(!AQ.on) return;
  AQ.fr++; const el=ts-AQ.t0;
  if(el>=6000){ const fps=AQ.fr*1000/el; AQ.t0=ts; AQ.fr=0;
   if(fps<(optG('fps',0)===1?22:AQ_MIN)){      // en mode « 30 images par seconde », l'ancien seuil : le plafond lui-même ne doit pas passer pour une lenteur
+    if(typeof resFini==='function'&&!resFini()){ AQ.low=0; return; }      // d'abord la finesse de la 3D, qui se voit moins (src/image.js)
     if(++AQ.low>=2){ AQ.low=0; try{ aqStep(); }catch(e){ console.warn(e); } AQ.hold=ts+4000; AQ.t0=0; } } else AQ.low=0; } }
 requestAnimationFrame(aqFrame);
 

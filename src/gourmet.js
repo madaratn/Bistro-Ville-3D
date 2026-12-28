@@ -84,9 +84,10 @@ const belImg=i=>foodThumbs['bel:'+i]?`<img class="belI" src="${foodThumbs['bel:'
 function gourmetThumbs(r,sc,cm,c){
  const box=new THREE.Box3(), cen=new THREE.Vector3(), sz=new THREE.Vector3(); sc.traverse(o=>{ if(o.isLight) o.intensity*=.66; }); sc.environmentIntensity=.45;
  const shot=(g,key,k,ax,ay,az)=>{ sc.add(g); box.setFromObject(g); box.getCenter(cen); box.getSize(sz); const rad=sz.length()/2, dist=rad/Math.sin(13*Math.PI/180)*k; cm.position.set(cen.x+dist*ax,cen.y+dist*ay,cen.z+dist*az); cm.lookAt(cen); r.render(sc,cm); foodThumbs[key]=c.toDataURL(); sc.remove(g); };
- for(const k in ING_BUILD){ if(!ING[k]) continue; const g=new THREE.Group(); try{ ING_BUILD[k](g); }catch(e){ continue; } shot(g,ING[k].e,.9,.3,.62,.72); }
- BEL_BUILD.forEach((f,i)=>{ const g=new THREE.Group(); try{ f(g); }catch(e){ return; } shot(g,'bel:'+i,i===9?.84:i===6?.74:.7,.22,i===9||i===7?.5:.7,.66); });
- for(const k in WHO_LOOK){ try{ const L=WHO_LOOK[k], o=makeCharC({id:L.id,s:{id:L.id,role:'story',outfit:L.outfit}}); const g=new THREE.Group(); g.add(o.root); o.root.rotation.y=.35; sc.add(g); box.setFromObject(g);
+ for(const k in ING_BUILD){ if(!ING[k]||!vigA(foodThumbs,ING[k].e)) continue; const g=new THREE.Group(); try{ ING_BUILD[k](g); }catch(e){ continue; } shot(g,ING[k].e,.9,.3,.62,.72); }
+ BEL_BUILD.forEach((f,i)=>{ if(!vigA(foodThumbs,'bel:'+i)) return; const g=new THREE.Group(); try{ f(g); }catch(e){ return; } shot(g,'bel:'+i,i===9?.84:i===6?.74:.7,.22,i===9||i===7?.5:.7,.66); });
+ for(const k in WHO_LOOK){ if(PORTRAIT[k]) continue;      // (le portrait dessiné prend toujours sa place, juste après)
+  try{ const L=WHO_LOOK[k], o=makeCharC({id:L.id,s:{id:L.id,role:'story',outfit:L.outfit}}); const g=new THREE.Group(); g.add(o.root); o.root.rotation.y=.35; sc.add(g); box.setFromObject(g);
    const top=box.max.y, hy=top-.2*o.root.scale.y; cm.position.set(.5,hy+.1,1.75); cm.lookAt(0,hy-.09,0); r.render(sc,cm); foodThumbs['who:'+k]=c.toDataURL(); sc.remove(g); }catch(e){} }
  try{ portraitsInit(); }catch(e){}
 }

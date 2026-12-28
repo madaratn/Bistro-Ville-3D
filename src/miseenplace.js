@@ -179,7 +179,7 @@ function mepDraw(){
  if(P&&performance.now()-mepVT>500){ mepVT=performance.now(); mepValid(P); }
  mepBarDraw(P,vis);
  const used=new Set();
- if(vis){ const W=innerWidth, H=innerHeight, HU=incHudRects(), L=Math.min(W*.4,Math.max(30,HU.l+28)), R=Math.max(W*.6,Math.min(W-30,HU.r-28)), T=Math.min(H*.4,Math.max(110,HU.t+34)), B=Math.max(H*.55,Math.min(H-150,HU.b-34)), PS=[], AS=[];
+ if(vis){ const W=VW, H=VH, HU=incHudRects(), L=Math.min(W*.4,Math.max(30,HU.l+28)), R=Math.max(W*.6,Math.min(W-30,HU.r-28)), T=Math.min(H*.4,Math.max(110,HU.t+34)), B=Math.max(H*.55,Math.min(H-150,HU.b-34)), PS=[], AS=[];
   // une flèche seulement pour les tâches dont aucune bulle n'est à l'écran (la plus proche)
   const ord=P.L.filter(s=>!s.done).map(s=>{ const a=mepAnchor(s), q=toScreen(a[0],a[1],a[2]); return {s,a,q,d:Math.hypot(a[0]-cam.tx,a[2]-cam.tz),off:q[2]>1||q[0]<16||q[0]>W-16||q[1]<24||q[1]>H-24||incUnder(HU,q[0],q[1])}; }).sort((A,B)=>A.d-B.d);
   const arK=new Set(ord.filter(o=>!o.off).map(o=>o.s.k));

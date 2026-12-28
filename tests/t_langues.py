@@ -30,7 +30,8 @@ async def jeu(p, nom, init, attendu, avant='', locale=None, decor=False):
     locale : la langue du navigateur ; decor : vérifier aussi les écrits du décor 3D."""
     b = await navigateur(p)
     pg = await b.new_page(viewport={'width': 360, 'height': 720}, **({'locale': locale} if locale else {}))
-    await pg.add_init_script(init_partie(partie(), init) + '\n' + avant + ('\n' + ESPION if decor else ''))
+    # (décor : sans les vignettes toutes prêtes, le jeu fabrique tous ses objets au lancement, et donc écrit tous leurs mots)
+    await pg.add_init_script(init_partie(partie(), init + (" localStorage.setItem('bv_vig','0');" if decor else '')) + '\n' + avant + ('\n' + ESPION if decor else ''))
     R.suivre(pg, nom)
     D = DD(pg)
     await charger(pg, jeu_debug())

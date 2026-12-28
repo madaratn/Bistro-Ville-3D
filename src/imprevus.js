@@ -168,7 +168,7 @@ function incSpawn(){
 let incCone=null;
 function incFlame(I){ if(!incCone) incCone=new THREE.ConeGeometry(.5,1,10,1,true); const g=new THREE.Group();
  for(const [c,sx,sy,x,z,o] of [['#ff5a1f',.34,.62,0,0,.92],['#ff9a1f',.24,.5,.09,.05,.95],['#ffd23f',.15,.36,-.04,.03,1],['#ff6a1f',.2,.42,-.12,-.06,.9]]){
-  const m=new THREE.Mesh(incCone,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide})); m.scale.set(sx,sy,sx); m.position.set(x,sy/2,z); m.userData.b=[sx,sy]; m.renderOrder=4; g.add(m); }
+  const m=new THREE.Mesh(incCone,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true})); m.scale.set(sx,sy,sx); m.position.set(x,sy/2,z); m.userData.b=[sx,sy]; m.renderOrder=4; g.add(m); }
  const v=incTop(I.f); g.position.set(v.x,v.y-.04,v.z); fxRoot.add(g); I.fl=g; }
 function incAdd(k,o){ const first=incTeach(k); const I=Object.assign({id:uid++,k,n:0,need:incDiff()===2?INC_TAPS[k]:1 /* un seul geste par imprévu, sauf en chef */},o); if(first&&k!=='dash') I.T*=1.7; I.t=I.T; incs.push(I); incLastK=k; incSfx('alarm'); vib(18); return I; }
 function incTeach(k){ const S2=incS(); if(S2.seen[k]) return false; S2.seen[k]=1; toast((incDiff()===2&&INC_TEACH_C[k])||INC_TEACH[k]); return true; }
@@ -353,11 +353,11 @@ function incIntroEv(){ queueModal(()=>({title:'La salle a besoin de toi',html:`<
 const incEls=new Map(); let incBox=null, incHud=null, incHudT=0;
 // les boutons de l'interface (colonnes de côté, barre du haut, objectif…) : une bulle cachée dessous devient une flèche
 const INC_HUD=['#top','#bottom','#side','#sideL','#goal','#dx','#sJour','#sMg','#sSpd','#sVille','#el','#rushbar','#evb'];
-function incHudRects(){ const now=performance.now(); if(incHud&&now-incHudT<500) return incHud; incHudT=now; const R=[]; let l=0, r=innerWidth, t=0, b=innerHeight;
+function incHudRects(utile){ const now=performance.now(); if(incHud&&(utile===false||now-incHudT<900)) return incHud; incHudT=now; const R=[]; let l=0, r=VW, t=0, b=VH;
  for(const q of INC_HUD){ const e=document.querySelector(q); if(!e) continue; const cs=getComputedStyle(e); if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.1||e.classList.contains('hide')) continue;
   for(const el of (q==='#top'||q==='#bottom'||q==='#side'||q==='#sideL')?[...e.children]:[e]){ const k=el.getBoundingClientRect(); if(k.width<4||k.height<4) continue; R.push(k);
-   if(k.right<innerWidth*.34&&k.top>60&&k.bottom<innerHeight-120) l=Math.max(l,k.right); else if(k.left>innerWidth*.66&&k.top>60&&k.bottom<innerHeight-120) r=Math.min(r,k.left);
-   const mx=(k.left+k.right)/2; if(k.top<innerHeight*.3&&mx>innerWidth*.3&&mx<innerWidth*.7&&k.width<innerWidth*.8) t=Math.max(t,k.bottom); if(k.bottom>innerHeight*.6&&k.width>innerWidth*.4) b=Math.min(b,k.top); } }
+   if(k.right<VW*.34&&k.top>60&&k.bottom<VH-120) l=Math.max(l,k.right); else if(k.left>VW*.66&&k.top>60&&k.bottom<VH-120) r=Math.min(r,k.left);
+   const mx=(k.left+k.right)/2; if(k.top<VH*.3&&mx>VW*.3&&mx<VW*.7&&k.width<VW*.8) t=Math.max(t,k.bottom); if(k.bottom>VH*.6&&k.width>VW*.4) b=Math.min(b,k.top); } }
  incHud={R,l,r,t,b}; return incHud; }
 const incUnder=(H,x,y)=>H.R.some(k=>x>k.left-20&&x<k.right+20&&y>k.top-20&&y<k.bottom+20);
 function incAnchor(I){ switch(I.k){ case 'fire': case 'broke': return [I.f.x+.5,1.32,I.f.y+.5]; case 'spill': return [I.x+.5,.32,I.y+.5]; case 'complain': return [I.c.fx+.5,1.62,I.c.fy+.5]; default: return [I.c.fx+.5,1.5,I.c.fy+.5]; } }
@@ -368,7 +368,8 @@ function incDraw(){
   incBox.addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); e.stopPropagation(); try{ audioInit(); }catch(_){} if(b.dataset.go) incGo(+b.dataset.go); else if(b.dataset.goc){ const c=custs.find(c=>c.id===+b.dataset.goc); if(c){ incPan=[c.fx+.5,c.fy+.5]; sfx('pop'); } } else if(b.dataset.cash){ const id=+b.dataset.cash; incCashTap(custs.find(c=>c.id===id)); } else incTap(+b.dataset.id); }); }
  if(incReport&&!incReport.shown&&mode==='play'&&!scOn&&!cine&&!ui.panel) incRepShow();
  const vis=mode==='play'&&!ui.panel&&!(typeof visit!=='undefined'&&visit.on)&&!document.body.classList.contains('watch')&&!cine&&!scOn&&!titleOn;
- const used=new Set(), W=innerWidth, H=innerHeight, HU=incHudRects(), L=Math.min(W*.4,Math.max(30,HU.l+28)), R=Math.max(W*.6,Math.min(W-30,HU.r-28)), T=Math.min(H*.4,Math.max(110,HU.t+34)), B=Math.max(H*.55,Math.min(H-150,HU.b-34));
+ // (mesurer les boutons oblige le navigateur à refaire sa mise en page : seulement s'il y a une bulle à placer)
+ const used=new Set(), W=VW, H=VH, HU=incHudRects(vis&&(incs.some(i=>!i.done)||custs.some(c=>c.st==='bill'&&c.cashT!==undefined))), L=Math.min(W*.4,Math.max(30,HU.l+28)), R=Math.max(W*.6,Math.min(W-30,HU.r-28)), T=Math.min(H*.4,Math.max(110,HU.t+34)), B=Math.max(H*.55,Math.min(H-150,HU.b-34));
  const PS=[], AS=[];
  if(vis){
   for(const I of incs){ if(I.done) continue; const a=incAnchor(I); const [sx,sy,sz]=toScreen(a[0],a[1],a[2]);

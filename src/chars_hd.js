@@ -209,7 +209,10 @@ function hdBuildGeo(items){ let nv=0, ni=0; for(const it of items){ nv+=it.t.n; 
   v+=t.n; k+=t.I.length; }
  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3)); g.setAttribute('normal',new THREE.BufferAttribute(N,3)); g.setAttribute('color',new THREE.BufferAttribute(C,4));
  g.setAttribute('skinIndex',new THREE.BufferAttribute(SI,4)); g.setAttribute('skinWeight',new THREE.BufferAttribute(SW,4)); g.setIndex(new THREE.BufferAttribute(I,1)); return g; }
-function hdRig(S){ const R=hdRest(S), bones=HDN.map(n=>{ const b=new THREE.Bone(); b.name=n; b.position.fromArray(R[n]); return b; }); HDN.forEach((n,i)=>{ const p=HDPAR[n]; if(p) bones[HDI[p]].add(bones[i]); });
+// Un os reçoit plusieurs angles par image, un par un : sa rotation n'est convertie qu'une fois, au moment de calculer sa position (v0.99.49).
+const _hdUM=THREE.Object3D.prototype.updateMatrix, hdOsUM=function(){ if(this.hdT){ this.hdT=false; this.quaternion.setFromEuler(this.rotation,false); } _hdUM.call(this); };
+function hdOs(b){ b.rotation._onChange(()=>{ b.hdT=true; }); b.updateMatrix=hdOsUM; }
+function hdRig(S){ const R=hdRest(S), bones=HDN.map(n=>{ const b=new THREE.Bone(); b.name=n; b.position.fromArray(R[n]); hdOs(b); return b; }); HDN.forEach((n,i)=>{ const p=HDPAR[n]; if(p) bones[HDI[p]].add(bones[i]); });
  const E=.385; bones[HDI.eyeL].rotation.y=E; bones[HDI.eyeR].rotation.y=-E; bones[HDI.browL].rotation.y=E; bones[HDI.browR].rotation.y=-E; if(S.kid) bones[HDI.head].scale.setScalar(1.1);
  const wp={}; for(const n of HDN){ const p=HDPAR[n], q=R[n]; wp[n]=p?[wp[p][0]+q[0],wp[p][1]+q[1],wp[p][2]+q[2]]:q.slice(); } return {bones,wp,E}; }
 // matière unique : la « sorte » de surface (tissu, peau, cheveux, brillant, lumineux, métal) voyage dans le canal alpha des couleurs
