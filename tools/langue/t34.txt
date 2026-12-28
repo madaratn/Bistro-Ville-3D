@@ -1,0 +1,72 @@
+X|Perrine|Perrine
+X|Honoré|Honoré
+X|Toussaint|Toussaint
+X|Célestine|Célestine
+X|Paloma|Paloma
+X|Éloi|Éloi
+X|Herboriste|Herbalist
+X|Cuisinier de paquebot|Ocean-liner cook
+X|Serveur magicien|Magician waiter
+X|Cheffe pâtissière|Pastry chef
+X|Danseuse de tango|Tango dancer
+X|Inventeur|Inventor
+X|@ · Herboriste|@ · Herbalist
+X|@ · Cuisinier de paquebot|@ · Ocean-liner cook
+X|@ · Serveur magicien|@ · Magician waiter
+X|@ · Cheffe pâtissière|@ · Pastry chef
+X|@ · Danseuse de tango|@ · Tango dancer
+X|@ · Inventeur|@ · Inventor
+X|@, cheffe pâtissière|@, pastry chef
+X|@, danseuse de tango|@, tango dancer
+X|@, inventeur|@, inventor
+X|Elle cueille à l’aube et fait ses sirops elle-même. Son tilleul endormirait un accordéon.|She picks at dawn and makes her own syrups. Her linden tea could put an accordion to sleep.
+X|Sirops maison|Homemade syrups
+X|Ses boissons rapportent moitié plus, et le client laisse 10 % de pourboire en plus.|Her drinks earn half as much again, and the customer tips 10% more.
+X|Sers 400 boissons|Serve 400 drinks
+X|Sers # boissons|Serve # drinks
+X|Trente ans de cuisine en haute mer. Huit cents couverts par soir, même par gros temps.|Thirty years of cooking on the high seas. Eight hundred covers a night, even in rough weather.
+X|Tous sur le pont !|All hands on deck!
+X|Dès que quatre plats sont en commande, toute la cuisine travaille 25 % plus vite.|As soon as four dishes are on order, the whole kitchen works 25% faster.
+X|Lance 10 coups de feu|Start 10 rushes
+X|Lance # coups de feu|Start # rushes
+X|Il faisait disparaître des colombes. Maintenant, il fait disparaître l’attente.|He used to make doves vanish. Now he makes waiting vanish.
+X|Tour de cartes|Card trick
+X|Il prend la commande avec un tour de cartes : le client retrouve toute sa patience et laisse 15 % de pourboire en plus.|He takes the order with a card trick: the customer gets all their patience back and tips 15% more.
+X|Apaise 15 réclamations|Settle 15 complaints
+X|Apaise # réclamations|Settle # complaints
+X|Ses macarons ont fait pleurer un ministre. Elle garde la recette dans sa toque.|Her macarons once made a minister cry. She keeps the recipe in her hat.
+X|Double fournée|Double batch
+X|Double fournée !|Double batch!
+X|Ses plats rapportent 18 % de plus, et elle en sort deux à la fois quand un autre client attend le même.|Her dishes earn 18% more, and she makes two at once when another customer is waiting for the same one.
+X|Championne de tango. Avec un plateau dans chaque main, elle n’a jamais manqué un pas.|Tango champion. With a tray in each hand, she has never missed a step.
+X|Pas de tango|Tango steps
+X|Elle marche 20 % plus vite, et chaque plat qu’elle sert redonne de la patience aux tables voisines.|She walks 20% faster, and every dish she serves gives nearby tables some patience back.
+X|Olé !|Olé!
+X|Il a inventé le balai à musique et la serpillière à ressort. Seule la deuxième fonctionne.|He invented the musical broom and the spring-loaded mop. Only the second one works.
+X|Machine à tout faire|Do-it-all machine
+X|Il règle seul les flaques et les pannes, et ses tables brillent : 20 % de pourboire en plus.|He handles puddles and breakdowns on his own, and his tables shine: 20% more in tips.
+X|Bonjour. Perrine. On m’a dit qu’ici, les verres se vident plus vite qu’ils ne se remplissent.|Hello. I’m Perrine. I hear that here, glasses empty faster than they fill.
+X|Ses sirops ! Le quartier traversait trois rues pour une menthe à l’eau.|Her syrups! The whole neighbourhood would cross three streets for a mint cordial.
+X|Sureau, verveine, tilleul. Je cueille à l’aube, je sers à midi. Vous permettez que je pousse les bouteilles ?|Elderflower, verbena, linden. I pick at dawn, I serve at noon. Mind if I move the bottles over?
+X|Permission de monter à bord ? Honoré, trente ans de cuisine en haute mer. On dit que chez toi, le coup de feu ne fait peur à personne.|Permission to come aboard? Honoré, thirty years of cooking on the high seas. They say nobody here is afraid of a rush.
+X|Huit cents couverts par soir, et le bateau penchait.|Eight hundred covers a night, and the ship was tilting.
+X|Une cuisine, c’est un équipage. Quand les bons s’empilent, je crie, et tout le monde rame ensemble. Tous sur le pont !|A kitchen is a crew. When the tickets pile up, I shout, and everyone rows together. All hands on deck!
+X|Mesdames, messieurs… Toussaint. Pensez à un plat. Non, ne dites rien. L’omelette ?|Ladies and gentlemen… Toussaint. Think of a dish. No, don’t say a word. The omelette?
+X|Je pensais à l’omelette !|I was thinking of the omelette!
+X|Un client fâché, c’est un spectateur qui s’ennuie. Une carte, un sourire, et il a oublié l’heure.|An angry customer is just a bored audience. One card, one smile, and they’ve forgotten the time.
+X|Coucou ! Célestine. J’ai apporté mes moules, mes poches et trois kilos de sucre. Je m’installe où ?|Hi there! Célestine. I’ve brought my moulds, my piping bags and three kilos of sugar. Where do I set up?
+X|Trois kilos ? Pour une seule journée ?|Three kilos? For a single day?
+X|« Il ne reste plus un gramme de sucre. C’était une très bonne journée. »|“There isn’t a gram of sugar left. It was a very good day.”
+X|Paloma. Écartez un peu les chaises : je ne marche pas, je danse.|Paloma. Move the chairs back a little: I don’t walk, I dance.
+X|Championne de tango ! Regarde bien ses pieds. Enfin, si tu arrives à les suivre.|A tango champion! Watch her feet closely. If you can keep up with them, that is.
+X|« Belle piste. La table du fond est un peu près, mais elle danse bien. »|“Nice dance floor. The back table is a little close, but it dances well.”
+X|Bonjour ! Éloi, inventeur. Ne touchez pas à la valise, elle n’est pas encore stable.|Hello! Éloi, inventor. Don’t touch the suitcase, it isn’t stable yet.
+X|La dernière fois, il a fallu décrocher le balai du plafond.|Last time, we had to get the broom down from the ceiling.
+X|« Rien n’a explosé ! J’ai aussi réglé votre horloge. Enfin, je crois. »|“Nothing exploded! I also fixed your clock. Well, I think so.”
+X|# coups de propre|# clean-ups
+X|# coup de propre|# clean-up
+X|# plats sortis en double|# double-batch dishes
+X|# plat sorti en double|# double-batch dish
+X|Certains se gagnent en jouant, d’autres sont premium. Chacun a son talent. Pour les voir : Équipe, puis Personnages.|Some are earned by playing, others are premium. Each one has a talent. To see them: Staff, then Characters.
+X|Six nouveaux personnages|Six new characters
+X|Un magicien, une herboriste, un inventeur… Trois se gagnent en jouant, trois sont premium. Pour les voir : Équipe, puis Personnages.|A magician, a herbalist, an inventor… Three are earned by playing, three are premium. To see them: Staff, then Characters.

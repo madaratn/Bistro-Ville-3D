@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.55
+# Chez Odette — prototype v0.99.56
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,27 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.56 : six nouveaux personnages
+La deuxième série annoncée : trois se gagnent en jouant, trois sont premium. La collection compte maintenant douze visages. Les fiches, talents et répliques sont dans `src/persos.js`, l’apparence et les pièces de costume dans `src/persos2.js`.
+
+| Personnage | Métier | Comment | Talent |
+|---|---|---|---|
+| Perrine | bar | servir 400 boissons | ses boissons rapportent moitié plus, 10 % de pourboire en plus |
+| Honoré | cuisine | lancer 10 coups de feu | dès quatre plats en commande, toute la cuisine va 25 % plus vite |
+| Toussaint | service | apaiser 15 réclamations | un tour de cartes à la commande : le client retrouve toute sa patience, 15 % de pourboire en plus |
+| Célestine | cuisine | premium | ses plats rapportent 18 % de plus, et elle en sort deux à la fois quand un autre client attend le même |
+| Paloma | service | premium | 20 % plus rapide, et chaque plat servi redonne de la patience aux tables voisines |
+| Éloi | entretien | premium | règle seul les flaques et les pannes, nettoie deux fois plus vite, 20 % de pourboire en plus à ses tables |
+
+- **Ils se montrent plus tard** que les premiers : au niveau 6 pour ceux qui se gagnent, au niveau 8 pour les premium (`nv` dans la fiche). Les objectifs déjà atteints dans une ancienne partie comptent : les personnages se présentent un par un.
+- **Toujours aucun paiement** : les premium viennent en invités, gratuitement, un tous les trois jours, comme la première série. La fiche le dit en toutes lettres.
+- **La fenêtre Personnages** montre deux rangées de trois visages de chaque côté ; la fiche et son bouton tiennent toujours à l’écran, plié et déplié, dans les trois langues.
+- **Pièces de costume réutilisables** : couronne de fleurs, fleur à l’oreille, marinière, bonnet à pompon, haut-de-forme, cape, carte en poche, macaron, jupe à volants, lunettes d’atelier, sacoche à outils.
+
+**Équilibre** (à la place d’un Expert du même métier, équipe de six, une journée simulée sans imprévu, 20 parties par personnage, à 2 points près) : Perrine + 6 %, Paloma + 3 %, Célestine et Éloi + 2 % (leur talent seul ajoute environ 6 % et 4 % à la recette). Honoré et Toussaint ne changent rien de mesurable un jour calme : leur talent sert quand la salle déborde. Avec la même mesure sur 8 parties, Victoire et Dorian donnent environ + 9 à + 11 %.
+
+**Tests** : `tests/t_persos.py` couvre les douze (talents un par un, objectifs et niveaux, fiches à l’écran, quinze minutes de service tous ensemble, partie de la première série).
 
 ### v0.99.55 : des serveurs plus réactifs
 Demande d’un joueur : « un petit peu plus fluide niveau déplacement des serveurs, qu’ils n’aient pas trop de temps à réfléchir pour aller voir un client ; pas trop rapide, mais pas aussi lent ». Tout est dans `src/reactif_patch.py`.

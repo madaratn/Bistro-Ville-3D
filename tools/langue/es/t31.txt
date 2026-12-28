@@ -1,0 +1,72 @@
+4576|=
+4577|=
+4578|=
+4579|=
+4580|=
+4581|=
+4582|Herbolaria
+4583|Cocinero de transatlántico
+4584|Camarero mago
+4585|Chef pastelera
+4586|Bailarina de tango
+4587|Inventor
+4588|@ · Herbolaria
+4589|@ · Cocinero de transatlántico
+4590|@ · Camarero mago
+4591|@ · Chef pastelera
+4592|@ · Bailarina de tango
+4593|@ · Inventor
+4594|@, chef pastelera
+4595|@, bailarina de tango
+4596|@, inventor
+4597|Recolecta al amanecer y hace ella misma sus siropes. Su tila dormiría a un acordeón.
+4598|Siropes caseros
+4599|Sus bebidas dan la mitad más, y el cliente deja un 10 % más de propina.
+4600|Sirve 400 bebidas
+4601|Sirve # bebidas
+4602|Treinta años cocinando en alta mar. Ochocientos cubiertos por noche, incluso con temporal.
+4603|¡Todos a cubierta!
+4604|En cuanto hay cuatro platos pedidos, toda la cocina trabaja un 25 % más rápido.
+4605|Lanza 10 avalanchas
+4606|Lanza # avalanchas
+4607|Antes hacía desaparecer palomas. Ahora hace desaparecer la espera.
+4608|Truco de cartas
+4609|Toma el pedido con un truco de cartas: el cliente recupera toda la paciencia y deja un 15 % más de propina.
+4610|Calma 15 quejas
+4611|Calma # quejas
+4612|Sus macarons hicieron llorar a un ministro. Guarda la receta en su gorro.
+4613|Doble hornada
+4614|¡Doble hornada!
+4615|Sus platos dan un 18 % más, y saca dos a la vez cuando otro cliente espera el mismo.
+4616|Campeona de tango. Con una bandeja en cada mano, nunca ha perdido el paso.
+4617|Paso de tango
+4618|Camina un 20 % más rápido, y cada plato que sirve devuelve paciencia a las mesas vecinas.
+4619|¡Olé!
+4620|Inventó la escoba musical y la fregona de muelle. Solo funciona la segunda.
+4621|Máquina para todo
+4622|Resuelve solo los charcos y las averías, y sus mesas brillan: un 20 % más de propina.
+4623|Hola. Soy Perrine. Me han dicho que aquí los vasos se vacían más rápido de lo que se llenan.
+4624|¡Sus siropes! El barrio entero cruzaba tres calles por un refresco de menta.
+4625|Saúco, verbena, tila. Recojo al amanecer, sirvo a mediodía. ¿Me permite apartar las botellas?
+4626|¿Permiso para subir a bordo? Honoré, treinta años cocinando en alta mar. Dicen que aquí nadie teme la avalancha.
+4627|Ochocientos cubiertos por noche, y el barco se inclinaba.
+4628|Una cocina es una tripulación. Cuando se amontonan los pedidos, grito, y todos remamos juntos. ¡Todos a cubierta!
+4629|Damas y caballeros… Toussaint. Piense en un plato. No, no diga nada. ¿La tortilla?
+4630|¡Estaba pensando en la tortilla!
+4631|Un cliente enfadado es un espectador que se aburre. Una carta, una sonrisa, y se olvida de la hora.
+4632|¡Hola, hola! Célestine. He traído mis moldes, mis mangas y tres kilos de azúcar. ¿Dónde me pongo?
+4633|¿Tres kilos? ¿Para un solo día?
+4634|«No queda ni un gramo de azúcar. Ha sido un día muy bueno.»
+4635|Paloma. Aparten un poco las sillas: yo no camino, yo bailo.
+4636|¡Campeona de tango! Fíjate bien en sus pies. Bueno, si consigues seguirlos.
+4637|«Buena pista. La mesa del fondo está un poco cerca, pero baila bien.»
+4638|¡Hola! Éloi, inventor. No toquen la maleta, todavía no es estable.
+4639|La última vez hubo que descolgar la escoba del techo.
+4640|«¡No ha explotado nada! También he ajustado su reloj. Bueno, creo.»
+4641|# limpiezas
+4642|# limpieza
+4643|# platos de doble hornada
+4644|# plato de doble hornada
+4645|Unos se ganan jugando y otros son premium. Cada uno tiene su talento. Para verlos: Equipo, y luego Personajes.
+4646|Seis personajes nuevos
+4647|Un mago, una herbolaria, un inventor… Tres se ganan jugando y tres son premium. Para verlos: Equipo, y luego Personajes.

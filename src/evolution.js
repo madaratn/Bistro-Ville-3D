@@ -57,7 +57,7 @@ function evBack(s){ if(s&&s.le){ state.lec=(state.lec||0)+s.le; s.le=0; } }
 const evWalk=a=>(evUse(a,'waiter','v1')||evUse(a,'barman','v2')||evUse(a,'cleaner','v1')?1.1:1)*pkPas(a);
 const evCook=(a,k)=>(k==='prep'?(evUse(a,'chef','v1')?.85:1):(evUse(a,'chef','v2')?.85:1))/(evUse(a,'chef','v3')&&orders.filter(o=>o.st==='wait'&&!o.cancel).length>=3?1.3:1)*pkHop(a);
 const evMix=a=>(evUse(a,'barman','v1')?.8:1)/(evUse(a,'barman','v3')&&drinkOrders.filter(d=>d.st==='wait'&&!d.cancel).length>=2?1.3:1);
-const evTab=a=>evUse(a,'waiter','v2')?.7:1, evWipe=a=>evUse(a,'cleaner','v2')?.65:1;
+const evTab=a=>evUse(a,'waiter','v2')?.7:1, evWipe=a=>(evUse(a,'cleaner','v2')?.65:1)*pkPropre(a);
 const evFood=()=>.015*Math.min(3,state.staff.filter(s=>s.role==='chef'&&evHas(s,'s2')).length);
 const evQueue=()=>(evCrew('cleaner','g2')?.8:1)*pkCalm(), evSpill=()=>evCrew('cleaner','s1')?15:crew.some(a=>a.s.role==='cleaner')?30:90;
 const evChef=c=>c&&c.order?c.order.chef:null, evBar=c=>c&&c.drink&&c.drink.st==='served'?c.drink.by:null;
