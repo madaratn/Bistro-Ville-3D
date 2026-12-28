@@ -1,0 +1,15 @@
+X|Profil|Profile
+X|Ton profil|Your profile
+X|Ton pseudo|Your nickname
+X|Signer le registre|Sign the register
+X|Choisis ton icône|Choose your icon
+X|Icône #|Icon #
+X|Le bistrot en chiffres|The bistro in numbers
+X|Note|Rating
+X|Places assises|Seats
+X|Chapitres finis|Chapters finished
+X|Plat le plus servi|Most served dish
+X|Ton profil reste sur ton appareil. Si tu rejoins une Ville en ligne, les autres joueurs voient ton pseudo et le nom de ton restaurant, pas ton icône.|Your profile stays on your device. If you join an online town, other players see your nickname and your restaurant’s name, not your icon.
+X|Profil enregistré|Profile saved
+X|Choisis ton icône, ton pseudo et le nom du restaurant. Pour l’ouvrir, touche ton icône en haut de l’écran.|Choose your icon, your nickname and the restaurant’s name. To open it, tap your icon at the top of the screen.
+X|# / # XP|# / # XP

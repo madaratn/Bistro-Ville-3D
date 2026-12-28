@@ -19,6 +19,7 @@ ECRANS = [
     ('succès', "openPanel('succes')"), ('la Ville', "openPanel('ville','carte')"), ('réglages · jeu', "openPanel('settings','jeu')"),
     ('réglages · image', "openPanel('settings','image')"), ('réglages · partie', "openPanel('settings','partie')"), ('note', "openPanel('rating')"),
     ('mini-jeux', "openPanel('daily')"), ('potager', "openPanel('garden','potager')"), ('marché', "openPanel('garden','marche')"),
+    ('profil', "(()=>{ state.me=state.me||{n:'Alex',g:'m'}; ui.pfic=true; openPanel('profil'); })()"),
     ('comptes', "openPanel('gestion')"), ('souvenirs', "openPanel('souvenirs')"),
     ('déco', "closeModal(); enterEdit()"), ('déco, table choisie', "(()=>{ const f=state.furn.find(f=>kindOf(f)==='table'); sel=f; editUI(); })()"),
     ('scène et choix', "(()=>{ exitEdit(); sceneQ({lines:[['o','Te revoilà, mon grand ! On reprend ?'],['?','x',[['Oui',{}],['Non',{}]]]]}); })()"),
@@ -29,7 +30,7 @@ CALME = """async()=>{ const fin=document.getAnimations().filter(a=>a.playState==
  window.__boucles=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getComputedTiming().iterations===Infinity);
  window.__boucles.forEach(a=>{ a.pause(); a.currentTime=0; }); return window.__boucles.length; }"""
 REPRISE = "()=>{ (window.__boucles||[]).forEach(a=>{ try{ a.play(); }catch(e){} }); window.__boucles=[]; }"
-AUSSI = ('menu', 'équipe', 'personnages · premium', 'histoire', 'la Ville', 'réglages · jeu', 'comptes', 'déco')   # en anglais et en espagnol
+AUSSI = ('menu', 'équipe', 'personnages · premium', 'profil', 'histoire', 'la Ville', 'réglages · jeu', 'comptes', 'déco')   # en anglais et en espagnol
 
 ZONES = r"""(()=>{ const out=[]; const sel='button,a[href],[role=button],input,select,textarea';
  // les animations en boucle (bouton qui se dandine pour attirer l'œil) sont mises au repos le temps de la mesure

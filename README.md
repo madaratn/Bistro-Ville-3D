@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.53
+# Chez Odette — prototype v0.99.54
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.54 : le profil du restaurant
+Demande d’un joueur : « une partie où on peut voir mes données, mon nom, le pseudo, une icône que je peux choisir, où je peux mettre le nom du restaurant, avec des informations basiques sur le restaurant ».
+- **Une fenêtre Profil** (`src/profil.js`), ouverte en touchant l’icône à côté du niveau, en haut de l’écran, ou par Plus → Profil. En haut, ce qui se change : l’icône, le nom du restaurant, le pseudo. Dessous, le bistrot en chiffres : niveau et XP, note, jour, clients servis, places, équipe, chapitres, rang de chef, plat le plus servi.
+- **Seize icônes** dessinées pour le jeu : huit visages, quatre animaux en toque, quatre plats. Toutes sont libres dès le début.
+- **Rien n’est demandé deux fois** : le pseudo est le nom signé dans le registre d’Odette (`state.me.n`), le nom est celui de l’enseigne (`state.name`). Tout s’enregistre pendant la frappe ; un champ vidé garde l’ancien nom.
+- **Vie privée** : l’icône (`state.prof.ic`) reste dans la partie, elle n’est pas envoyée à la Ville. `privacy.html` ne change pas.
+
+**Tests** : `tests/t_profil.py` (ancienne partie, choix de l’icône, noms, chiffres, plié et déplié, sauvegarde relue) ; la fenêtre est ajoutée au contrôle d’accessibilité.
 
 ### v0.99.53 : un vrai coffre
 Retour d’un joueur, capture à l’appui : le coffre des récompenses était laid, son couvercle décroché de la caisse.
