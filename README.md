@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.60
+# Chez Odette — prototype v0.99.61
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,9 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.61 : les tests retrouvent leur rythme
+Rien ne change pour le joueur. Les bords lissés et la finesse du mode léger (v0.99.58) coûtent peu à une puce graphique, mais presque le double de temps aux machines de test, qui dessinent par logiciel : « menus plus fluides » échouait sur GitHub. Sous un robot de test (`LG_ROBOT` dans `src/render3d.js`), le mode léger garde le rendu simple, sauf si `bv_res_test=1`.
 
 ### v0.99.60 : mini-jeux et visites relus en anglais et en espagnol
 
