@@ -6,6 +6,8 @@
 1. construit le jeu en mode debug ;
 2. extrait les textes du code (textes.py) et vérifie, dans le jeu, que chacun a sa traduction
    (dictionnaire exact, gabarits # et @, textes composés) ;
+   puis assemble toutes les phrases recollées par morceaux ('Encore '+n+' bonjours…', phrases.js), remplit leurs trous
+   comme le jeu, et vérifie qu'aucun mot français ne reste dans la traduction (src/langue_phrases.js) ;
 3. ouvre toutes les fenêtres sur une partie de test et relève ce qui s'affiche encore en français ;
 4. parcourt toute l'histoire (chapitres, choix, épilogues).
 5. rejoue chaque fête de l'année (et Noël) en aperçu : bouton, accueil, fenêtre et réglages ;
@@ -39,12 +41,16 @@ def main():
         print(r.stdout[-2000:], r.stderr[-2000:]); sys.exit(2)
     # le script du jeu tel qu'il est assemblé (correctifs compris), sans le dictionnaire lui-même
     main = open(os.path.join(RACINE, 'build', 'main.js'), encoding='utf-8').read()
-    for f in ('langue_en.js', 'langue_es.js', 'langue.js'):
+    for f in ('langue_en.js', 'langue_es.js', 'langue_phrases.js', 'langue.js'):
         main = main.replace(open(os.path.join(RACINE, 'src', f), encoding='utf-8').read(), '')
     tmp = os.path.join('/tmp', 'verif_langue_main.js')
     open(tmp, 'w', encoding='utf-8').write(main)
     out = subprocess.run([sys.executable, os.path.join(ICI, 'textes.py'), tmp], capture_output=True, text=True, encoding='utf-8', errors='replace')
     statiques = json.loads(out.stdout)
+    out = subprocess.run(['node', os.path.join(ICI, 'phrases.js'), tmp], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if out.returncode != 0:
+        print(out.stderr[-2000:]); sys.exit(2)
+    recollees = json.loads(out.stdout)
     ignore = set()
     p_ign = os.path.join(ICI, 'ignore.txt')
     if os.path.exists(p_ign):
@@ -52,7 +58,7 @@ def main():
             ln = ln.rstrip('\n')
             if ln.strip() and not ln.startswith('//'):
                 ignore.add(norm(ln))
-    res = asyncio.run(dans_le_jeu(statiques))
+    res = asyncio.run(dans_le_jeu(statiques, recollees))
     manques = {}
     for cle, L in res.items():
         L2 = [x for x in L if norm(x[0]) not in ignore and norm(x[0]).replace('#', '') != '']
@@ -60,7 +66,7 @@ def main():
     json.dump(manques, open(os.path.join(ICI, 'manquants.json' if LANGUE == 'en' else 'manquants-%s.json' % LANGUE), 'w'), ensure_ascii=False, indent=1)
     print('langue contrôlée :', {'en': 'anglais', 'es': 'espagnol'}[LANGUE])
     total = sum(len(v) for v in manques.values())
-    noms = {'code': 'textes du code', 'fenetres': 'fenêtres ouvertes', 'histoire': 'histoire', 'fetes': 'fêtes en aperçu', 'partie': 'partie jouée'}
+    noms = {'code': 'textes du code', 'recollees': 'phrases recollées', 'fenetres': 'fenêtres ouvertes', 'histoire': 'histoire', 'fetes': 'fêtes en aperçu', 'partie': 'partie jouée'}
     for cle, L in manques.items():
         print(f'{noms.get(cle, cle)} : {len(L)} sans traduction')
         for t, src in L[:400]:
@@ -78,6 +84,23 @@ JS_STATIQUE = r"""(L)=>{ const miss=[];
   const v=[k.replace(/^[^A-Za-zÀ-ÿ0-9«“"(¿¡#]+\s/,''), k.replace(/^#+(?=[A-Za-zÀ-ÿ])/,'').replace(/(?<=[^\s#])#+$/,'').replace(/(?<=[A-Za-zÀ-ÿ.)])#+(?=[.,;:!?]| )/g,'')].map(x=>x.trim()).filter(x=>x&&x!==k);
   if(v.some(ok)) continue;
   miss.push([t,f]); } return miss; }"""
+
+JS_RECOLLEES = r"""(L)=>{ const mots=s=>(String(s).toLowerCase().match(/[a-zà-ÿœ]{2,}/g)||[]);
+ // les mots qui trahissent le français : présents dans les textes d'origine, jamais dans les traductions
+ const trad=new Set(); for(const v of EN.values()) for(const w of mots(v)) trad.add(w);
+ const FR=new Set(); for(const k of EN.keys()) for(const w of mots(k)) if(!trad.has(w)) FR.add(w);
+ // du code, pas du texte : nuanceurs, polices, sélecteurs, noms de classes ou de fichiers
+ const code=/^\/\/|[;=]|void |\bvec\d|px |sans-serif|sampler|uniform|^[#.][a-z]|^\[|^image\/|^[a-zA-Z0-9_|.,:{}?-]+$|^[a-z][a-zA-Z0-9]*( [a-zA-Z0-9{}?-]+){1,3}$/;
+ const T=k=>{ const r=lgLook(k); return r===undefined?lgComp(k,0):r; };
+ const plat=DISHM[Object.keys(DISHM)[0]].n, F=['12','Rosa',plat,'','Équipe','une averse','12 journées','est','un passe-plat','quelques nuages'], out=[];
+ LG_STRICT=true;
+ try{ for(const [t,l] of L){ if(code.test(t)) continue; const fr=mots(t.replace(/\{\{[^}]*\}\}/g,'')).filter(w=>FR.has(w)); if(!fr.length) continue;
+  // chaque trou « {?} » reçoit tour à tour un nombre, un prénom, un plat… : il suffit qu'un remplissage plausible soit bien traduit
+  const h=Math.min((t.match(/\{\?\}/g)||[]).length,4), tot=Math.pow(F.length,h), N=Math.min(150,tot), pas=tot>N?Math.floor(tot/N)|1:1; let ok=false;
+  for(const n of ['12','1']){ for(let i=0;i<N&&!ok;i++){ let c=i*pas,q=0; const k=lgN(t.replace(/\{n\}/g,n).replace(/\{\?\}/g,()=>{ if(q++>=h) return '12'; const v=F[c%F.length]; c=Math.floor(c/F.length); return v; }));
+    const m=LG_MONDE[LG_T]; if(EN.get(k)!==undefined||m&&m[t]!==undefined){ ok=true; break; } const r=T(k); if(r!==undefined&&!mots(r).some(w=>fr.includes(w))) ok=true; } if(ok) break; }
+  if(!ok) out.push([t.replace(/\{[n?]\}/g,'#'),'ligne '+l]); } }finally{ LG_STRICT=false; }
+ return out; }"""
 
 JS_FENETRES = r"""()=>{ storyRecap.done=1; state.rap=0; state.n96=1; state.n97=1; state.n99=1; state.saga5=1; state.saga6=1; achBanner=function(){}; achNudge=function(){}; rewardShow=function(){};
  { let g=0; while(scOn&&g++<300){ if(scOn.wait==='ask'){ scPick(0); continue; } if(scOn.wait==='me'){ scSign('m'); continue; } if(scOn.typing) scTap(); scTap(); } } modalQ.length=0; closeModal();
@@ -159,7 +182,7 @@ async def fetes_dans_le_jeu(p, sv):
         await b.close()
     return [[t, src] for t, src in vus.items()]
 
-async def dans_le_jeu(statiques):
+async def dans_le_jeu(statiques, recollees):
     from playwright.async_api import async_playwright
     sv = open(os.path.join(ICI, 'partie_test.json')).read()
     async with async_playwright() as p:
@@ -169,7 +192,7 @@ async def dans_le_jeu(statiques):
         await pg.add_init_script("if(window.name!=='bv_test'){ window.name='bv_test'; localStorage.clear(); localStorage.setItem('bv_lite','1'); localStorage.setItem('bv_ovni_off','1'); localStorage.setItem('bistroville_v2',%s); %s }" % (json.dumps(sv), LS_LANGUE))
         await pg.goto(url(DBG), wait_until='commit', timeout=120000); await pg.wait_for_function(PRET, timeout=150000); await pg.wait_for_timeout(500)
         D = lambda js, arg=None: pg.evaluate("([c,a])=>window.__dbg('('+c+')('+JSON.stringify(a)+')')", [js, arg])
-        res = {'code': await D(JS_STATIQUE, statiques), 'fenetres': await D(JS_FENETRES), 'histoire': await D(JS_HISTOIRE)}
+        res = {'code': await D(JS_STATIQUE, statiques), 'recollees': await D(JS_RECOLLEES, recollees), 'fenetres': await D(JS_FENETRES), 'histoire': await D(JS_HISTOIRE)}
         # une partie jouée en accéléré : bulles, messages, scènes, choix, tout ce qui passe à l'écran
         await D(JS_PARTIE)
         t0 = time.time()

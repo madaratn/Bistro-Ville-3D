@@ -3,6 +3,7 @@
   "private": true,
   "description": "Outils des tests de Chez Odette (axe-core pour l'accessibilité)",
   "devDependencies": {
+    "acorn": "^8.19.2",
     "axe-core": "4.14.1"
   }
 }

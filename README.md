@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.56
+# Chez Odette — prototype v0.99.57
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.57 : une seule langue, choisie dès le début
+Retour de plusieurs joueurs : « il y a des choses qui commencent en français, qui se finissent en anglais » et « le choix de la langue n’est pas intuitif ».
+- **La langue se choisit en premier** : au premier lancement, avant le menu, trois grands boutons (Français, English, Español), celle du téléphone en vert. Ceux qui ont déjà une partie sans avoir jamais choisi voient la question une fois ; leur partie ne change pas.
+- **Elle se change en un geste** : sous l’écran titre, et tout en haut des réglages, quel que soit l’onglet. Depuis les réglages, on revient tout droit dans le bistrot.
+- **Les réglages ont un vrai engrenage** (l’ancien dessin ressemblait à un réglage de luminosité).
+- **Les phrases recollées par morceaux** (« Encore 3 bonjours pour devenir ami », « Bronze gagné : 40 petits gestes », la liste des chapitres, les répliques des marchands…) restaient en français, ou à moitié. Elles sont dans `src/langue_phrases.js` : une ligne par phrase, `[français, anglais, espagnol]`, avec des trous `{1}`. **Règle : une phrase fabriquée avec `+` ou `${…}` s’ajoute là.**
+- **Le garde-fou les voit enfin** : `tools/langue/phrases.js` lit le code, fabrique toutes les phrases que le jeu peut assembler, et `tools/langue/verif.py` refuse celles où il reste un mot français. L’ancien contrôle laissait ces morceaux de côté.
+- En anglais et en espagnol, le jeu n’essaie plus de traduire les images rangées dans la page (plusieurs Mo de texte).
+
+**Tests** : `tests/t_langues.py` (premier lancement et partie sans choix, plié et déplié, changement en cours de jeu, engrenage), `python3 tests/lancer.py --langues traduction`.
 
 ### v0.99.56 : six nouveaux personnages
 La deuxième série annoncée : trois se gagnent en jouant, trois sont premium. La collection compte maintenant douze visages. Les fiches, talents et répliques sont dans `src/persos.js`, l’apparence et les pièces de costume dans `src/persos2.js`.

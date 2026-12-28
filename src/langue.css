@@ -1,0 +1,18 @@
+/* --- la langue : premier lancement, écran titre, réglages (src/langue.js) --- */
+.lgT{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 4px}
+.lgT svg{width:44px;height:44px;flex:none;fill:none;stroke:#c9772e;stroke-width:1.7}
+.tiBox .lgT h3{display:flex;flex-direction:column;margin:0;text-align:left;font-size:17px;line-height:1.25}
+.lgT h3 span+span{color:#7a5a3a}
+.tiLang .tiB{font-size:21px;padding:13px 12px}
+.lgP,.lgR{display:flex;align-items:center;gap:8px}
+.lgP{width:min(320px,100%);margin-top:-6px}
+.lgP button,.lgR button{flex:1 1 0;min-width:0;min-height:40px;border-radius:999px;font:700 14.5px Fredoka,system-ui,sans-serif;cursor:pointer;padding:6px 4px}
+.lgP button{border:2.5px solid rgba(255,226,168,.55);background:rgba(30,18,10,.55);color:#ffe2a8}
+.lgR{margin:0 0 12px}
+.lgR svg{width:26px;height:26px;flex:none;fill:none;stroke:#8a5730;stroke-width:1.9}
+.lgR button{border:2.5px solid #c9a877;background:#fffdf6;color:#5e3719}
+.lgP button.on,.lgR button.on{background:linear-gradient(180deg,#2f9e63,#1f7d4b);border-color:#17603a;color:#fff}
+/* le bouton des réglages : un engrenage plein, plus grand que les autres dessins */
+#pSet svg{width:27px;height:27px}
+#pSet svg path{fill:var(--wood2);stroke:var(--wood2);stroke-width:1;stroke-linejoin:round}
+#pSet svg circle{fill:#fff6e0;stroke:none}

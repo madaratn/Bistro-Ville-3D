@@ -1,5 +1,5 @@
 # Les trois langues : choix du joueur, langue du téléphone (appli Android) ou du navigateur (web), écran de chargement,
-# le réglage « Langue » avec ses trois boutons, le choix gardé dans la partie (il survit à un stockage vidé),
+# le choix de la langue au tout premier lancement (avant l'écran titre), les trois langues en haut des réglages, le choix gardé dans la partie (il survit à un stockage vidé),
 # et les écrits du décor 3D (ardoises, panneaux, enseignes), dessinés dans la langue du joueur.
 import asyncio, json
 from playwright.async_api import async_playwright
@@ -96,6 +96,51 @@ async def garde(p):
     await b.close()
 
 
+async def premier(p, nom, taille, locale, choix, sv=None):
+    """Aucun choix gardé : le jeu demande la langue avant tout, puis tout s'affiche dans cette langue. Une partie déjà commencée est intacte."""
+    b = await navigateur(p)
+    pg = await b.new_page(viewport={'width': taille[0], 'height': taille[1]}, locale=locale)
+    await pg.add_init_script(init_partie(sv, AUTO + "localStorage.setItem('bv_title_test','1');"))
+    R.suivre(pg, nom)
+    D = DD(pg)
+    await charger(pg, jeu_debug(), 900)
+    v = await pg.evaluate("""(()=>{ const B=[...document.querySelectorAll('#title.v-lang .tiB')], r=B.map(b=>b.getBoundingClientRect());
+      return {t:B.map(b=>b.textContent), vert:(document.querySelector('#title .tiB.go')||{}).textContent, dedans:r.length===3&&r.every(q=>q.top>=0&&q.left>=0&&q.right<=innerWidth&&q.bottom<=innerHeight), autres:!!document.querySelector('#title [data-t="new"]')}; })()""")
+    att = {'fr-FR': 'Français', 'en-US': 'English', 'es-MX': 'Español'}[locale]
+    R.ok('%s : la langue se choisit avant le menu, celle du téléphone en vert' % nom, sorted(v['t']) == ['English', 'Español', 'Français'] and v['vert'] == att and v['dedans'] and not v['autres'], v)
+    avant = await D("state.coins+'/'+state.level+'/'+state.staff.length")
+    sel = '#title .tiB[data-v="%s"]' % choix
+    if att == {'fr': 'Français', 'en': 'English', 'es': 'Español'}[choix]:
+        await pg.click(sel); await pg.wait_for_timeout(500)
+    else:
+        async with pg.expect_navigation(wait_until='commit', timeout=120000):
+            await pg.click(sel)
+        await pg.wait_for_function(PRET, timeout=150000); await pg.wait_for_timeout(900)
+    MOT = {'fr': ('Nouvelle partie', 'Continuer'), 'en': ('New game', 'Continue'), 'es': ('Nueva partida', 'Continuar')}[choix]
+    t = await pg.evaluate("(document.querySelector('#title.v-main')||{}).innerText||''")
+    R.ok('%s : le menu s’affiche en « %s »' % (nom, choix), MOT[0] in t and (sv is None or MOT[1] in t), t.replace('\n', ' | '))
+    if sv is not None:
+        R.ok('%s : la partie commencée est intacte' % nom, await D("state.coins+'/'+state.level+'/'+state.staff.length") == avant, avant)
+        await pg.click('#title [data-t="cont"]'); await pg.wait_for_timeout(700)
+        await D("(()=>{ " + PASSER + "; return 1 })()"); await pg.wait_for_timeout(300)
+        g = await pg.evaluate("(()=>{ const s=document.querySelector('#pSet svg').getBoundingClientRect(), b=document.querySelector('#pSet').getBoundingClientRect(); return {dessin:s.width,droite:b.right<=innerWidth}; })()")
+        R.ok('%s : l’engrenage des réglages est grand et dans l’écran' % nom, g['dessin'] >= 25 and g['droite'], g)
+        # changer de langue en cours de jeu : deux touchers, et on revient droit dans le bistrot
+        autre = 'es' if choix != 'es' else 'en'
+        await pg.click('#pSet'); await pg.wait_for_selector('#modal .lgR button')
+        async with pg.expect_navigation(wait_until='commit', timeout=120000):
+            await pg.click('#modal .lgR [data-v="%s"]' % autre)
+        await pg.wait_for_function(PRET, timeout=150000); await pg.wait_for_timeout(900)
+        r = json.loads(await D("JSON.stringify({L:LANG,titre:!!document.querySelector('#title'),c:state.coins>0,st:state.lang})"))
+        R.ok('%s : changée dans les réglages, on revient dans le bistrot en « %s »' % (nom, autre), r == {'L': autre, 'titre': False, 'c': True, 'st': autre}, r)
+    # la fois suivante, le jeu ne redemande rien
+    async with pg.expect_navigation(wait_until='commit', timeout=120000):
+        await D("(()=>{ setTimeout(()=>location.reload(),50); return 1; })()")
+    await pg.wait_for_function(PRET, timeout=150000); await pg.wait_for_timeout(700)
+    R.ok('%s : au lancement suivant, la langue n’est plus demandée' % nom, await pg.evaluate("!!document.querySelector('#title.v-main')&&!document.querySelector('#title.v-lang')"))
+    await b.close()
+
+
 async def main():
     async with async_playwright() as p:
         await jeu(p, 'web sans réglage', '', 'fr')
@@ -110,6 +155,10 @@ async def main():
         await jeu(p, 'web, navigateur en français', AUTO, 'fr', locale='fr-FR')
         await jeu(p, 'web, anglais choisi, navigateur en français', AUTO + "localStorage.setItem('bv_lang','en');", 'en', locale='fr-FR')
         await garde(p)
+        await premier(p, 'premier lancement, plié', (360, 840), 'fr-FR', 'en')
+        await premier(p, 'premier lancement, déplié', (690, 800), 'es-MX', 'es')
+        await premier(p, 'partie sans choix, plié', (360, 840), 'fr-FR', 'es', partie())
+        await premier(p, 'partie sans choix, déplié', (690, 800), 'en-US', 'en', partie())
         await chargement(p, 'web sans réglage', '', 'fr')
         await chargement(p, 'joueur en espagnol', "localStorage.setItem('bv_lang','es');", 'es')
         await chargement(p, 'téléphone en anglais', TEL('en-US') + ANDROID, 'en')

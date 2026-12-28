@@ -184,3 +184,33 @@ niveau #/10 · #
 // Ordre de calcul des angles (src/gestes.js, src/render3d.js) : du code, jamais affiché
 YXZ
 XYZ
+// Phrases recollées (phrases.js), v0.99.57 : morceaux qui ne s'affichent jamais seuls, texte dessiné avec lgW, journal ou code
+#9a5ce0
+entrée
+Adore : (pas à la carte)
+Adore :
+l’équipage
++# déco Pose 3 plats
+# objets qui bloquaient le passage ont été rangés dans ta réserve (Déco → Réserve). J'ai installé
+# objet qui bloquait le passage a été rangé dans ta réserve (Déco → Réserve). J'ai installé
+. Tu peux de nouveau poser tes meubles.
+J'ai installé
+lumière prête
+lumière
+images prêtes
+# en cours
+# journées
+# journée
+# étoiles
+pages du carnet · # clients servis · # de service
+Mangez c# !
+Mangez chez # !
+Mangez chez Chez Odette !
+Et voici la poêle d’or (Déco → Murs → Déco murale) !
+de Pâques
+if(lis<.5||r
+image : format refusé #
+image # : #
+image # : ?
+employé
+# points · # à #

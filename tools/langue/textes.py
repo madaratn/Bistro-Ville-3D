@@ -8,6 +8,8 @@ REGEX_PREV = set('(,=:[!&|?{};+-*%~^<>')
 
 TERN = re.compile(r"""^[^?'"`]+\?\s*(['"])([^'"]{0,5})\1\s*:\s*(['"])([^'"]{0,5})\3\s*$""")
 
+IDENT = re.compile(r'[A-Za-z_$][\w$]*')
+
 def scan(s):
     """Renvoie la liste des littéraux : (texte_avec_\\x00_pour_les_${}, est_un_gabarit)."""
     out = []
@@ -78,7 +80,7 @@ def scan(s):
                 prev = c
                 # « return /re/ »
                 if c.isalpha():
-                    m = re.match(r'[A-Za-z_$][\w$]*', s[j:])
+                    m = IDENT.match(s, j)
                     if m:
                         w = m.group(0); j += len(w)
                         prev = '(' if w in ('return', 'typeof', 'case', 'in', 'of') else 'x'

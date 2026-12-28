@@ -114,7 +114,7 @@ function kitchenResized(oR){
  const c=state.kz.c;
  for(const f of state.furn) if(inRect(oR,f.x,f.y)){ const [u,v]=kUV(f.x,f.y,oR,c), p=kXY(u,v,KR,c); f.x=p[0]; f.y=p[1]; }
  rebuildOcc();
- if(state.kz.auto&&kitDefW(S)!==state.kz.w){ const r=applyKitchen({c,w:kitDefW(S),d:state.kz.d,auto:1}); if(r.stored&&r.stored.length) toast('📦 '+r.stored.length+' objet(s) rangé(s) dans la réserve'); }
+ if(state.kz.auto&&kitDefW(S)!==state.kz.w){ const r=applyKitchen({c,w:kitDefW(S),d:state.kz.d,auto:1}); if(r.stored&&r.stored.length) toast('📦 '+r.stored.length+(r.stored.length>1?' objets rangés':' objet rangé')+' dans la réserve'); }
  undoS=[];
  if(mode==='edit') editUI();
 }
