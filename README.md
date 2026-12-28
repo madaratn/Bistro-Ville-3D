@@ -44,6 +44,15 @@ Ce qui les ralentissait n’était pas surtout leur vitesse : ils passaient un c
 
 **Tests** : `tests/t_reactif.py` (allure par rang, choix de la tâche, accueil dès la porte, dix minutes de service sans saut ni serveur planté).
 
+### v0.99.54 : le profil du restaurant
+Demande d’un joueur : « une partie où on peut voir mes données, mon nom, le pseudo, une icône que je peux choisir, où je peux mettre le nom du restaurant, avec des informations basiques sur le restaurant ».
+- **Une fenêtre Profil** (`src/profil.js`), ouverte en touchant l’icône à côté du niveau, en haut de l’écran, ou par Plus → Profil. En haut, ce qui se change : l’icône, le nom du restaurant, le pseudo. Dessous, le bistrot en chiffres : niveau et XP, note, jour, clients servis, places, équipe, chapitres, rang de chef, plat le plus servi.
+- **Seize icônes** dessinées pour le jeu : huit visages, quatre animaux en toque, quatre plats. Toutes sont libres dès le début.
+- **Rien n’est demandé deux fois** : le pseudo est le nom signé dans le registre d’Odette (`state.me.n`), le nom est celui de l’enseigne (`state.name`). Tout s’enregistre pendant la frappe ; un champ vidé garde l’ancien nom.
+- **Vie privée** : l’icône (`state.prof.ic`) reste dans la partie, elle n’est pas envoyée à la Ville. `privacy.html` ne change pas.
+
+**Tests** : `tests/t_profil.py` (ancienne partie, choix de l’icône, noms, chiffres, plié et déplié, sauvegarde relue) ; la fenêtre est ajoutée au contrôle d’accessibilité.
+
 ### v0.99.53 : un vrai coffre
 Retour d’un joueur, capture à l’appui : le coffre des récompenses était laid, son couvercle décroché de la caisse.
 - **Le coffre est redessiné** (`src/coffre.js`, `src/coffre.css`) : une malle en noyer cerclée de laiton, une toque sur la serrure, du velours bordeaux capitonné et un tas de pièces à l’intérieur. Il sautille avant de s’ouvrir, le couvercle bascule sur ses charnières et des pièces jaillissent. C’est le même partout : rang, coffre du jour, ingrédients d’exception, calendrier de l’Avent.

@@ -1,0 +1,15 @@
+4561|Perfil
+4562|Tu perfil
+4563|Tu apodo
+4564|Firmar el registro
+4565|Elige tu icono
+4566|Icono #
+4567|El bistró en cifras
+4568|Nota
+4569|Asientos
+4570|Capítulos terminados
+4571|Plato más servido
+4572|Tu perfil se queda en tu dispositivo. Si te unes a una ciudad en línea, los demás jugadores ven tu apodo y el nombre de tu restaurante, no tu icono.
+4573|Perfil guardado
+4574|Elige tu icono, tu apodo y el nombre del restaurante. Para abrirlo, toca tu icono en la parte superior de la pantalla.
+4575|# / # XP

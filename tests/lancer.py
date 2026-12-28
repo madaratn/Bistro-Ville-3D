@@ -47,6 +47,7 @@ TESTS = [
     ('mouvements', [PY, 't_gestes.py'], False),      # pieds qui ne glissent pas, mains sur les objets, et le même visage à chaque visite
     ('serveurs réactifs', [PY, 't_reactif.py'], False),      # accueil dès la porte, choix de la tâche, allure, un vrai service
     ('coffre des récompenses', [PY, 't_coffre.py'], False),      # couvercle aligné, rang sur une ligne, fond opaque, icônes de même taille, trois langues, plié et déplié
+    ('profil', [PY, 't_profil.py'], False),      # icône, pseudo, nom du restaurant, chiffres, sauvegarde
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

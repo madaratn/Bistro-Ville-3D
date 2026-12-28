@@ -1,0 +1,35 @@
+/* ===================== v0.99.54 : le profil du restaurant ===================== */
+.pfI{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg,#fff3d6)}
+.pfI img{display:block;width:100%;height:100%;object-fit:cover}
+.pfI.plat img{object-fit:contain;transform:scale(1.45)}
+#pAva{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 0 rgba(40,20,5,.45);overflow:hidden;box-sizing:border-box}
+#pLvl{cursor:pointer}
+#top #pLvl .lvb{width:22px;height:22px;font-size:12px;margin-left:-13px;align-self:flex-end;margin-bottom:1px;position:relative;z-index:1}
+.pfH{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(180deg,#fff3d6,#ffe4ad);border:2px solid #f0c66e;margin:10px 0}
+.pfA{flex:none;position:relative;width:104px;height:116px;padding:0;border:0;background:none;font-family:inherit;cursor:pointer}
+.pfA .pfI{width:104px;height:104px;box-sizing:border-box;border:4px solid #fff;box-shadow:0 3px 0 #d9a94e,0 0 0 2px #d9a94e}
+.pfA em{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:700;color:#fff;background:#8a4b20;border:2px solid #fff;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.pfA:active{transform:translateY(2px)}
+.pfF{flex:1;min-width:0;display:grid;gap:3px}
+.pfF label{font-size:12.5px;font-weight:700;color:#7a4a1c}
+.pfF label:not(:first-child){margin-top:6px}
+.pfF input{width:100%;min-height:48px;min-width:0;box-sizing:border-box;font-family:inherit;font-size:17px;font-weight:700;color:#3a2a1f;background:#fff;border:2px solid #d9a94e;border-radius:12px;padding:8px 10px;outline:none;user-select:text;-webkit-user-select:text}
+.pfF input:focus{border-color:#c9772e;box-shadow:0 0 0 3px rgba(201,119,46,.2)}
+.pfG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pfG button{padding:0;border:3px solid #fff;border-radius:50%;background:none;aspect-ratio:1;max-width:84px;width:100%;justify-self:center;box-shadow:0 0 0 2px #e6cfa6,0 3px 0 #d9bf94;cursor:pointer}
+.pfG button.on{box-shadow:0 0 0 4px #3f9f6a}
+.pfG button:active{transform:scale(.94)}
+.pfN{display:flex;align-items:center;gap:10px;margin:0 2px 4px}
+.pfN>.lvb{flex:none;width:38px;height:38px;font-size:17px}.pfN>div:last-child{flex:1;min-width:0}
+.pfNt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:#7a5a3a;margin-bottom:3px}.pfNt b{font-size:15px;color:#4a2e16}
+.pfC{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pfS{display:flex;flex-direction:column;align-items:center;text-align:center;padding:9px 4px 8px;border-radius:14px;background:#fffaf0;border:2px solid #ecd6ae}
+.pfS i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:var(--c)}
+.pfS svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.pfS b{font-size:18px;color:#4a2e16;line-height:1.2;margin-top:4px}.pfS span{font-size:12.5px;color:#7a5a3a;line-height:1.15}
+.pfL{display:grid;gap:6px;margin-top:10px}
+.pfL>div{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;box-sizing:border-box;padding:5px 12px;border-radius:14px;background:#fffaf0;border:2px solid #ecd6ae;font-size:14px;color:#7a5a3a}
+.pfL b{color:#4a2e16;font-size:15px;text-align:right}.pfP{display:flex;align-items:center;gap:6px}.pfP u{text-decoration:none}.pfP img{width:30px;height:30px}
+.pfV{margin:12px 6px 2px}
+@media (max-width:370px){.pfH{gap:11px;padding:10px}.pfA{width:92px;height:104px}.pfA .pfI{width:92px;height:92px}}
+@media (min-width:560px){.pfG{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}}
