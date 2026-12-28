@@ -84,6 +84,7 @@ const EN_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici dema
  [/^Le jeu fait comme si on était le (\d+)(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\.$/,(m,n,mo)=>`The game pretends it’s ${LG_MOIS[mo]} ${n}.`],
  // « Précédemment… » : le résumé de la partie, assemblé à la volée
  [/^« (.+?) » · saison (\d+), « (.+?) »\. Chapitre (\d+) : (.+?)\. (.+?)(?: Là où tu en étais : (.+)\.)?$/,(m,nm,sa,se,ch,t,sub,g)=>`“${nm}” · season ${sa}, “${lgAny(se)}”. Chapter ${ch}: ${lgAny(t)}. ${lgAny(sub)}${g?' Where you left off: '+lgLow(lgAny(lgCap(g)))+'.':''}`],
+ [/^(.+) est venu (\d+) fois\.$/,(m,nm,n)=>`${nm} has come ${n} times.`],
  [/^(.+?) a pris sa retraite\.(?: (.+))?$/,(m,nm,r)=>`${nm} has retired.${r?' '+lgAny(r):''}`],
  [/^Ligue (.+?) : \+([\d  .]+) pièces, \+(\d+) énergie\.$/,(m,l,n,e)=>`${lgAny(l)} league: +${lgNum(n)} coins, +${e} energy.`],
  [/^([Tt])enu par ([^·]+)$/,(m,t,nm)=>(t==='T'?'Run by ':'run by ')+nm],
@@ -98,6 +99,7 @@ const ES_RX=[[/^(?:Dis|Dites)-moi… Il me faudrait (\d+) « (.+?) » d'ici dema
  [/^Météo du jour : (grand soleil|quelques nuages|pluie)\. (.+)$/,(m,a,b)=>'El tiempo de hoy: '+({'grand soleil':'sol radiante','quelques nuages':'algunas nubes','pluie':'lluvia'})[a]+'. '+(EN.get(lgN(b))||b)],
  [/^Le jeu fait comme si on était le (\d+)(?:er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\.$/,(m,n,mo)=>`El juego hace como si fuera el ${n} de ${LG_MOIS[mo]}.`],
  [/^« (.+?) » · saison (\d+), « (.+?) »\. Chapitre (\d+) : (.+?)\. (.+?)(?: Là où tu en étais : (.+)\.)?$/,(m,nm,sa,se,ch,t,sub,g)=>`«${nm}» · temporada ${sa}, «${lgAny(se)}». Capítulo ${ch}: ${lgAny(t)}. ${lgAny(sub)}${g?' Donde lo dejaste: '+lgLow(lgAny(lgCap(g)))+'.':''}`],
+ [/^(.+) est venu (\d+) fois\.$/,(m,nm,n)=>`${nm} ha venido ${n} veces.`],
  [/^(.+?) a pris sa retraite\.(?: (.+))?$/,(m,nm,r)=>`${nm} se ha jubilado.${r?' '+lgAny(r):''}`],
  [/^Ligue (.+?) : \+([\d  .]+) pièces, \+(\d+) énergie\.$/,(m,l,n,e)=>`Liga ${lgAny(l)}: +${lgNum(n)} monedas, +${e} de energía.`],
  [/^([Tt])enu par ([^·]+)$/,(m,t,nm)=>(t==='T'?'Llevado por ':'llevado por ')+nm],

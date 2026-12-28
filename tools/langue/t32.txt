@@ -1,0 +1,20 @@
+X|Nouveau rang|New rank
+X|Déco exclusive|Exclusive decor
+X|@ × #|@ × #
+X|Série de # jour · encore # pour le caviar doré|#-day streak · # more for the golden caviar
+X|Série de # jours · encore # pour le caviar doré|#-day streak · # more for the golden caviar
+X|Série de # jours · caviar doré débloqué !|#-day streak · golden caviar unlocked!
+X|Tes succès te font grimper. Une déco exclusive t’attend dans l’atelier : Murs → Déco murale.|Your achievements move you up. An exclusive decoration awaits you in Decor: Walls → Wall decor.
+X|Tes succès te font grimper. Une déco exclusive t’attend dans l’atelier : Sols → Tapis.|Your achievements move you up. An exclusive decoration awaits you in Decor: Floors → Rugs.
+X|Tes succès te font grimper. Tu es tout en haut !|Your achievements move you up. You’re right at the top!
+X|@ se vend maintenant # pièces|@ now sells for # coins
+X|@ est venu # fois.|@ has come # times.
+X|Une déco de Noël t’attend : Déco → Murs → Déco murale.|A Christmas decoration awaits you: Decor → Walls → Wall decor.
+X|Une déco de Noël t’attend : Déco → Sols → Tapis.|A Christmas decoration awaits you: Decor → Floors → Rugs.
+X|Une déco de Noël t’attend : Déco → Déco (dans ta réserve).|A Christmas decoration awaits you: Decor → Decor (in your storage).
+X|déco de Noël|Christmas decoration
+X|Commun !|Common!
+X|Peu commun !|Uncommon!
+X|Rare !|Rare!
+X|Épique !|Epic!
+X|Légendaire !|Legendary!

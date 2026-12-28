@@ -44,6 +44,15 @@ Ce qui les ralentissait n’était pas surtout leur vitesse : ils passaient un c
 
 **Tests** : `tests/t_reactif.py` (allure par rang, choix de la tâche, accueil dès la porte, dix minutes de service sans saut ni serveur planté).
 
+### v0.99.53 : un vrai coffre
+Retour d’un joueur, capture à l’appui : le coffre des récompenses était laid, son couvercle décroché de la caisse.
+- **Le coffre est redessiné** (`src/coffre.js`, `src/coffre.css`) : une malle en noyer cerclée de laiton, une toque sur la serrure, du velours bordeaux capitonné et un tas de pièces à l’intérieur. Il sautille avant de s’ouvrir, le couvercle bascule sur ses charnières et des pièces jaillissent. C’est le même partout : rang, coffre du jour, ingrédients d’exception, calendrier de l’Avent.
+- **L’écran de récompense se lit mieux** : fond opaque (la fenêtre d’en dessous se voyait à travers les textes), rayons centrés sur le coffre, « Nouveau rang » au-dessus du nom du rang, qui n’est plus coupé au tiret. Quatre lots se rangent deux par deux sur un téléphone plié, en une ligne sur un écran déplié.
+- **Pièce, XP et énergie** ont chacune une vraie icône, toutes de la même taille ; la rareté est écrite plus foncé.
+- **Traductions** : plusieurs phrases de cet écran restaient en français en anglais et en espagnol (série du coffre du jour, explication du rang, « Laitue × 2 », décos de Noël, visites des habitués).
+
+**Tests** : `tests/t_coffre.py` (couvercle posé sur la caisse, rang sur une ligne, fond opaque, icônes de même taille, rien hors de l’écran, en trois langues, plié et déplié).
+
 ### v0.99.52 : des personnages qui bougent mieux
 Demande d’un joueur : « une upgrade des personnages, quelque chose de plus travaillé niveau mouvement, squelette, les gestes simples bien exécutés ». Tout est dans `src/gestes.js` ; le squelette est dans `src/chars_hd.js`.
 

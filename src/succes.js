@@ -120,8 +120,8 @@ function achClaim(k,el,quiet){ const A=achS(), a=ACHM[k]; if(!a) return false;
  if(k.startsWith('s_')){ if(!A.s[k]||A.cs[k]) return false; A.cs[k]=1; achGrant(ACH_SCOIN,ACH_SXP,ACH_SPTS); if(el) achFly(el,quiet?2:6); if(!quiet) achFan(-1); return true; }
  const c=A.c[k]||0; if(c>=(A.u[k]||0)) return false; A.c[k]=c+1; achGrant(ACH_COIN[c],ACH_XP[c],ACH_PTS[c]); if(el) achFly(el,quiet?2:[3,4,6,8][c]); if(!quiet){ sfx('coin'); vib(12); } return true; }
 function achRankUp(r){ const R=ACH_RK[r], G=ACH_GIFT[r], co=300*r, xp=60*r; earn(co); dailyAdd('earned',co); addXP(xp); try{ energyTick(); state.en.v=Math.min(EN_MAX,state.en.v+10); }catch(e){}
- const its=[{coin:1,n:'+'+fmt(co)+' pièces'},{xp:1,n:'+'+xp+' XP'},{en:1,n:'+10 énergie'}]; if(G) its.push({img:G.img(),n:G.n+' (déco exclusive)',r:4});
- rewardShow({title:'Nouveau rang : '+R[0],sub:'Tes succès te font grimper. '+(G?'Une déco exclusive t’attend dans l’atelier : '+G.w+'.':'Tu es tout en haut !'),items:its}); }
+ const its=[{coin:1,n:'+'+fmt(co)+' pièces'},{xp:1,n:'+'+xp+' XP'},{en:1,n:'+10 énergie'}]; if(G) its.push({img:G.img(),n:G.n,tag:'Déco exclusive',r:4});
+ rewardShow({kick:'Nouveau rang',title:R[0],sub:'Tes succès te font grimper. '+(G?'Une déco exclusive t’attend dans l’atelier : '+G.w+'.':'Tu es tout en haut !'),items:its}); }
 
 // ---------- le panneau ----------
 const achPct=(a,v)=>{ const u=achS().u[a.k]||0; if(u>=4) return 100; const lo=u?a.t[u-1]:0, hi=a.t[u]; return Math.max(0,Math.min(100,100*(v-lo)/(hi-lo))); };

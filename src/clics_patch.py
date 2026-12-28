@@ -22,7 +22,7 @@ _a=js.index("function rewardShow(o){ if(!o._now&&"); _b=js.index("const rwIng=(k
 _old=js[_a:_b]
 assert _old.count("sfx('pop'); if(o.chest===false) setTimeout(rewardNext,250); }")==1 and _old.count("function rewardNext(){ const S2=rwS, el=$('#rw'); if(!S2||!el) return; const its=S2.o.items;")==1 and len(_old)<3200, len(_old)
 js=js[:_a]+r"""function rewardShow(o){ if(!o._now&&(rwS||mode!=='play'||scBusy()||(typeof mgOn!=='undefined'&&mgOn))){ rwQ.push(o); return; } let el=$('#rw'); if(!el){ el=document.createElement('div'); el.id='rw'; document.body.appendChild(el); el.addEventListener('click',rewardNext); }
- const S2=rwS={o,i:-1,open:false}; el.className='on'+(o.chest===false?' nochest':'')+((o.items||[]).length>6?' many':''); el.innerHTML=`<div class="rwRays"></div><div class="rwT"><b>${o.title}</b>${o.sub?`<span>${o.sub}</span>`:''}</div><div class="rwChest"><div class="chL"><i></i></div><div class="chB"><i></i><u></u></div><div class="chG"></div></div><div class="rwCards"></div><div class="rwHint">Touche pour ouvrir</div>`;
+ const S2=rwS={o,i:-1,open:false}; el.className='on'+(o.chest===false?' nochest':'')+((o.items||[]).length>6?' many':''); el.innerHTML=`${o.chest===false?'<div class="rwRays"></div>':''}<div class="rwT">${o.kick?`<em>${o.kick}</em>`:''}<b${/-/.test(o.title)&&o.title.length<16?' class="nw"':''}>${o.title}</b>${o.sub?`<span>${o.sub}</span>`:''}</div>${o.chest===false?'':rkHtml()}<div class="rwCards n${(o.items||[]).length}"></div><div class="rwHint">Touche pour ouvrir</div>`;
  sfx('pop'); S2.au=setTimeout(()=>{ if(rwS===S2&&!S2.open) rewardStep(false); },o.chest===false?250:1400); }   // sans toucher, le coffre s'ouvre tout seul
 function rewardNext(){ rewardStep(true); }                // un toucher (ou le bouton retour d'Android)
 function rewardStep(tap){ const S2=rwS, el=$('#rw'); if(!S2||!el) return; const its=S2.o.items||[], hint=el.querySelector('.rwHint');
@@ -30,7 +30,7 @@ function rewardStep(tap){ const S2=rwS, el=$('#rw'); if(!S2||!el) return; const 
  if(tap&&performance.now()<(S2.lock||0)) return;
  if(S2.done){ if(!tap) return; clearTimeout(S2.au); el.className=''; el.innerHTML=''; rwS=null; hud(); if(ui.panel) renderPanel(); setTimeout(rwFlush,300); return; }
  const one=quiet=>{ S2.i++; const it=its[S2.i], r=it.r||0, c=document.createElement('div'); c.className='rwC r'+r; c.style.setProperty('--rc',it.coin?'#f2b33d':it.xp?'#3f8fe0':it.en?'#f2a81d':RAR[r][1]);
-  c.innerHTML=`<div class="rwI">${it.coin?'<i class="coin big"></i>':it.xp?'<strong class="rwX">XP</strong>':it.en?'<strong class="rwX">⚡</strong>':it.tx?`<strong class="rwX">${it.tx}</strong>`:`<img src="${it.img||''}" alt="">`}</div><b>${it.n}</b><span>${it.coin||it.xp||it.en||it.tx?'':RAR[r][0]}</span>`;
+  c.innerHTML=`<div class="rwI">${it.coin?rkIcon('coin'):it.xp?rkIcon('xp'):it.en?rkIcon('en'):it.tx?`<strong class="rwX">${it.tx}</strong>`:`<img src="${it.img||''}" alt="">`}</div><b>${it.n}</b><span>${it.coin||it.xp||it.en||it.tx?'':it.tag||RAR[r][0]}</span>`;
   el.querySelector('.rwCards').appendChild(c); el.style.setProperty('--rc',c.style.getPropertyValue('--rc')); if(!quiet){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); sfx(r>=3?'level':'coin'); } };
  clearTimeout(S2.au);
  if(S2.i<its.length-1){ if(tap){ let n=0; while(S2.i<its.length-1) one(n++>0); }    // un toucher pendant le défilé : tout s'affiche d'un coup
