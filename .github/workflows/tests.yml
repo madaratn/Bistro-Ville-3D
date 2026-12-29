@@ -30,46 +30,46 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nom: verrou-1
+          - nom: seule-1
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-2
+          - nom: seule-2
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-3
+          - nom: seule-3
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-4
+          - nom: seule-4
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-5
+          - nom: seule-5
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-6
+          - nom: seule-6
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-7
+          - nom: seule-7
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-8
+          - nom: seule-8
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-9
+          - nom: seule-9
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-10
+          - nom: seule-10
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-11
+          - nom: seule-11
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-12
+          - nom: seule-12
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-13
+          - nom: seule-13
             args: 'bandeau'
             fixe: ''
-          - nom: verrou-14
+          - nom: seule-14
             args: 'bandeau'
             fixe: ''
     steps:

@@ -9,18 +9,13 @@ BOITES = """()=>{ const b=i=>{ const r=document.getElementById(i).getBoundingCli
 X = "()=>-document.querySelector('.bdW').scrollLeft"
 
 
-UN_DOIGT = asyncio.Lock()      # un geste à la fois : sur GitHub, quatre pages glissées ensemble arrêtaient parfois tout le dessin de Chrome, et le test attendait sans fin
-
-
 async def doigt(pg, x, d, y):
     """Un vrai glissement du doigt, de x à x+d."""
-    async with UN_DOIGT:
-        await pg.bring_to_front(); c = await pg.context.new_cdp_session(pg)
-        async def t(k, X=None): await asyncio.wait_for(c.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [] if X is None else [{'x': X, 'y': y}]}), 60)
-        await t('touchStart', x)
-        for i in range(1, 13): await t('touchMove', x + d * i / 12); await pg.wait_for_timeout(16)
-        await t('touchEnd')
-    await pg.wait_for_timeout(700)
+    c = await pg.context.new_cdp_session(pg)
+    async def t(k, X=None): await asyncio.wait_for(c.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [] if X is None else [{'x': X, 'y': y}]}), 60)      # jamais d'attente sans fin
+    await t('touchStart', x)
+    for i in range(1, 13): await t('touchMove', x + d * i / 12); await pg.wait_for_timeout(16)
+    await t('touchEnd'); await pg.wait_for_timeout(700)
 
 MOTS = {'fr': ('Classement · voisins du jeu', 'Entrer au classement', 'Niv.', 'Faire défiler le classement'), 'en': ('Leaderboard · computer neighbours', 'Join the leaderboard', 'Lv.', 'Scroll the leaderboard'),
         'es': ('Clasificación · vecinos del juego', 'Entrar en la clasificación', 'Nv.', 'Hacer avanzar la clasificación')}
@@ -109,7 +104,8 @@ async def reduit(b):
 async def main():
     async with async_playwright() as p:
         b = await navigateur(p)
-        await asyncio.gather(cas(b, 'fr', 360, 840), cas(b, 'en', 360, 840), cas(b, 'es', 690, 800), cas(b, 'fr', 690, 800))
+        # une page à la fois : sur GitHub, quatre pages glissées au doigt en même temps arrêtaient parfois tout le dessin de Chrome, et le test attendait sans fin
+        for a in (('fr', 360, 840), ('en', 360, 840), ('es', 690, 800), ('fr', 690, 800)): await cas(b, *a)
         await reduit(b); await b.close()
     R.fin()
 
