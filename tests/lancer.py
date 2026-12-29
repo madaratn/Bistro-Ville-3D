@@ -46,6 +46,7 @@ TESTS = [
     ('la rue et la place', [PY, 't_rue.py'], False),      # les passants contournent la fontaine, les bancs et les étals ; le peintre devant sa toile
     ('personnages', [PY, 't_persos.py'], False),      # objectifs, place d'honneur, invités premium d'un jour, talents, fiche en 3D
     ('récompenses de niveau', [PY, 't_paliers.py'], False),      # de 15 à 30 : une par niveau, les anciennes parties servies d'un coup, trois langues, plié et déplié
+    ('personnages premium', [PY, 't_premium.py'], False),      # tenues, démarches, gestes et tissus des six, en qualité normale et en mode léger
     ('mouvements', [PY, 't_gestes.py'], False),      # pieds qui ne glissent pas, mains sur les objets, et le même visage à chaque visite
     ('serveurs réactifs', [PY, 't_reactif.py'], False),      # accueil dès la porte, choix de la tâche, allure, un vrai service
     ('coffre des récompenses', [PY, 't_coffre.py'], False),      # couvercle aligné, rang sur une ligne, fond opaque, icônes de même taille, trois langues, plié et déplié

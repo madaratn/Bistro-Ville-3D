@@ -254,7 +254,7 @@ function animCharC(a,o,dt,T){
  o.head.rotation.set(o.pit,o.yaw+(o.hd?sw*.07*mv:0),Math.sin(T*.9+id)*.03+sw*.03*mv); }
  // visage
  o.blinkT-=dt; if(o.blinkT<=0) o.blinkT=rnd(2,5.5);
- const happy=a.mood==='happy'||laughing||a.thankT>0||(a.s&&(a.wave>0||a.pkN>0))||eating;
+ const happy=a.mood==='happy'||laughing||a.thankT>0||(a.s&&(a.wave>0||a.pkN>0||o.pxH))||eating;
  const sad=a.mood==='angry'||(!a.s&&a.pat<35&&(a.st==='wait'||a.st==='order'||a.st==='queue'));
  const op=laughing||(talking&&Math.sin(T*13+id)>.1)||(a.st==='look'&&a.t>.6)||(a.pkCh>0&&Math.sin(T*9+id)>.1);
  if(o.hd) hdFace(a,o,dt,T,{happy,sad,op,laughing,eating,talking,hT,chew:a.st==='eat'&&a.sitting&&!talking}); else {
