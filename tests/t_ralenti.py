@@ -27,8 +27,11 @@ async def une(p, w, h, lg):
     await D(PASSER); await D("IM_VEILLE=-1; update(.1); 1"); await pg.wait_for_timeout(900)
     r = json.loads(await D("(()=>{ closeModal(); modalQ.length=0; scOn=null; queueModal(()=>({title:'Essai',html:'x'})); nextModal(); const a=!!ui.panel, n=modalQ.length, inc=incs.length; return JSON.stringify({a,n,inc}); })()"))
     await photo('equipe'); R.ok(T + 'une fenêtre attend le retour du joueur, et aucun imprévu', r == {'a': False, 'n': 1, 'inc': 0}, r)
-    await D("IM_VEILLE=60000; imS0={t:performance.now()-300000,e:state.earned-250}; 1"); await pg.mouse.click(w / 2, h * .44); await pg.wait_for_timeout(300)
-    t = await pg.evaluate("document.querySelector('#toast').innerText"); R.ok(T + 'au retour : ce que l’équipe a gagné', '250' in t and '5' in t and (lg == 'fr') == ('équipe' in t), t)
+    # (une autre annonce, comme un employé qui gagne un niveau, peut remplacer la nôtre à l'écran : on garde tout ce qui est annoncé)
+    await D("window.__dit=[]; { const f=toast; toast=function(s){ f(s); const n=()=>__dit.push(document.querySelector('#toast').innerText); requestAnimationFrame(n); setTimeout(n,60); }; } 1")
+    await D("IM_VEILLE=60000; imS0={t:performance.now()-300000,e:state.earned-250}; 1"); await pg.mouse.click(w / 2, h * .44); await pg.wait_for_function("()=>__dit.some(t=>t.includes('250'))", timeout=20000); await pg.wait_for_timeout(150)
+    L = await pg.evaluate("__dit"); mot = {'fr': 'Ton équipe', 'en': 'Your team', 'es': 'Tu equipo'}[lg]
+    R.ok(T + 'au retour : ce que l’équipe a gagné', any('250' in t and '5 min' in t and mot in t for t in L), L)
     await pg.wait_for_timeout(1000); R.ok(T + '… et la fenêtre qui attendait s’ouvre', await D("ui.panel==='custom'"))
     # l'appli en arrière-plan : 15 minutes au plus
     r = json.loads(await D("""(()=>{ closeModal(); modalQ.length=0; ev=null; const d=dayOf(); d.t=300; d.inc={food:600}; const L=[]; for(const s of [30,300,900,9000]){ d.t=300; d.inc={food:600}; const c=state.coins; imAbsence(s); L.push([state.coins-c,Math.round(d.t-300)]); } return JSON.stringify(L); })()"""))
@@ -50,7 +53,8 @@ async def une(p, w, h, lg):
     R.ok(T + 'jamais pendant un coup de feu', not await D("(()=>{ update(.1); const r=imRal; rush=null; return r; })()"))
     # moins de touchers : un encaissement, puis 30 secondes tenues par l'équipe
     r = json.loads(await D("""(()=>{ IM_VEILLE=1e12; imReveil(); update(.1); const bill=()=>custs.find(c=>c.st==='bill'&&!c.dead&&c.cashT!==undefined&&!c.cashOff&&!c.nb&&!c.dash); const pas=()=>{ if(ui.panel) closeModal(); if(scOn) scOn=null; modalQ.length=0; update(.1); };
-      let i=0; while(!bill()&&i++<9000) pas(); const c=bill(); if(!c) return '{}'; incS().pot=0; incCashTap(c); const vus=new Set(); let n=0; for(i=0;i<280;i++){ pas(); if(bill()) n++; } const pot=incS().pot||0; i=0; while(!bill()&&i++<9000) pas(); const k=bill(), t0=dayOf().inc.tip||0; incCashTap(k); return JSON.stringify({pendant:n,pot,apres:incS().pot,tip:(dayOf().inc.tip||0)-t0}); })()"""))
+      let i=0; while(!bill()&&i++<9000) pas(); const c=bill(); if(!c) return '{}'; incS().pot=0; incCashTap(c); const vus=new Set(); let n=0; for(i=0;i<280;i++){ pas(); if(bill()) n++; } i=0; while(!(incS().pot>0)&&i++<9000){ imCz=5; pas(); } imCz=0;      /* on attend qu'un client ait payé à l'équipe */
+      const pot=incS().pot||0; i=0; while(!bill()&&i++<9000) pas(); const k=bill(), t0=dayOf().inc.tip||0; incCashTap(k); return JSON.stringify({pendant:n,pot,apres:incS().pot,tip:(dayOf().inc.tip||0)-t0}); })()"""))
     R.ok(T + 'après un encaissement, aucune bulle de caisse pendant 28 secondes ; le pourboire mis de côté arrive au toucher suivant', r.get('pendant') == 0 and r['pot'] > 0 and r['apres'] == 0 and r['tip'] >= r['pot'], r)
     await b.close()
 

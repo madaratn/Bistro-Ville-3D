@@ -65,3 +65,7 @@ X|Sûr ? Ta fiche sera effacée|Sure? Your entry will be deleted
 X|Tu as quitté le classement : ta fiche est effacée.|You’ve left the leaderboard: your entry is deleted.
 X|Signaler ce nom|Report this name
 X|Merci, ce nom est signalé.|Thanks, this name has been reported.
+X|Classement de la semaine|This week’s leaderboard
+X|Classement · voisins du jeu|Leaderboard · computer neighbours
+X|Toi|You
+X|Entrer au classement|Join the leaderboard

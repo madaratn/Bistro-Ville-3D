@@ -1,7 +1,7 @@
 /* =========================================================
    LES FÊTES DE L'ANNÉE (v0.99.23)
-   Après Noël, la galette et la Chandeleur : la Saint-Valentin, Pâques, la fête de la musique, le 14 juillet
-   et Halloween. Chaque fête a son plat, sa petite chasse (des bulles à attraper pendant le service)
+   Après Noël, la galette et la Chandeleur : la Saint-Valentin, Pâques, la fête de la musique, le 14 juillet,
+   Halloween et le Nouvel An (v0.99.68, du 26 décembre au 1er janvier). Chaque fête a son plat, sa petite chasse (des bulles à attraper pendant le service)
    et une déco murale à gagner, à toi pour toujours. Les dates sont dans feteK (fetes.js).
    ========================================================= */
 const F2_SVG={
@@ -9,7 +9,8 @@ const F2_SVG={
  egg:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="8.8" fill="#8a4a24"/><path d="M5.4 11.4c2.1 1.4 4.2-1 6.6 0s4.5-1.4 6.6 0" stroke="#f2c94c" stroke-width="1.7" fill="none"/><path d="M5.3 15c2.1 1.3 4.3-1 6.7 0s4.6-1.3 6.7 0" stroke="#e5484d" stroke-width="1.5" fill="none"/></svg>',
  note:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.6l10-2.1v12" stroke="#2a8fb0" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="17.6" r="3" fill="#2a8fb0"/><circle cx="16.5" cy="15.5" r="3" fill="#2a8fb0"/></svg>',
  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6 6.4.6-4.9 4.2 1.5 6.3L12 16.2l-5.6 3.4 1.5-6.3L3 9.1l6.4-.6z" fill="#2f5fb8"/><circle cx="12" cy="11.6" r="2.6" fill="#fff"/><circle cx="12" cy="11.6" r="1.3" fill="#e5484d"/></svg>',
- candy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 8.6l4 3.4-4 3.4zM21.4 8.6l-4 3.4 4 3.4z" fill="#ff9a3d"/><circle cx="12" cy="12" r="5.4" fill="#ff9a3d"/><path d="M9 9.4l6 5.2" stroke="#fff3dc" stroke-width="1.7" stroke-linecap="round"/><path d="M8.2 12.6l3.4 3" stroke="#fff3dc" stroke-width="1.4" stroke-linecap="round"/></svg>' };
+ candy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 8.6l4 3.4-4 3.4zM21.4 8.6l-4 3.4 4 3.4z" fill="#ff9a3d"/><circle cx="12" cy="12" r="5.4" fill="#ff9a3d"/><path d="M9 9.4l6 5.2" stroke="#fff3dc" stroke-width="1.7" stroke-linecap="round"/><path d="M8.2 12.6l3.4 3" stroke="#fff3dc" stroke-width="1.4" stroke-linecap="round"/></svg>',
+ voeu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l2 6.200 6.200 2-6.200 2-2 6.200-2-6.200-6.200-2 6.200-2z" fill="#f2b33d" stroke="#b9772e" stroke-width="1.100" stroke-linejoin="round"/><path d="M19 2.500l.900 2.600 2.600.900-2.600.900-.900 2.600-.900-2.600-2.600-.900 2.600-.900z" fill="#7b5cf0"/><path d="M18.500 16l.800 2.200 2.200.800-2.200.800-.800 2.200-.800-2.200-2.200-.800 2.200-.800z" fill="#e5487a"/></svg>' };
 const FT2={
  valentin:{n:'La Saint-Valentin',lbl:'Cœurs',ic:'heart',col:'#e5487a',when:'Du 10 au 16 février',dish:'coeur',goal:14,deco:'valCoeurs',decoN:'La guirlande de cœurs',
   say:'« La Saint-Valentin, {{N}} ! Ce bistrot a vu passer plus de demandes en mariage que la mairie. Cette semaine, on met une bougie sur chaque table pour deux. »',
@@ -35,7 +36,12 @@ const FT2={
   say:'« Halloween, {{N}} ! Les enfants du quartier passent en costume, et Zoé a promis de leur faire peur. Elle s’est déguisée en Belmont. Ça marche très bien. »',
   dishT:'La soupe de potiron.',dishS:'Au menu jusqu’au 1er novembre. Servie dans sa citrouille, bien chaude.',
   howT:'Des bonbons ou un sort !',how:'Des petits monstres réclament des bonbons aux tables : touche leur bulle pour les servir.',
-  decoT:'La citrouille sculptée.',decoS:'Trente et un bonbons, et elle est à toi, en déco murale.',goalT:'Bonbons donnés',addT:'La soupe de potiron est au menu.',btn:'Voir les bonbons'} };
+  decoT:'La citrouille sculptée.',decoS:'Trente et un bonbons, et elle est à toi, en déco murale.',goalT:'Bonbons donnés',addT:'La soupe de potiron est au menu.',btn:'Voir les bonbons'},
+ nouvelan:{n:'Le Nouvel An',lbl:'Nouvel An',ic:'voeu',col:'#4a3aa8',when:'Du 26 décembre au 1er janvier',dish:'jacques',goal:12,deco:'nanHorloge',decoN:'L’horloge de minuit',
+  say:'« Le Nouvel An, {{N}} ! Ici, à minuit, on tape sur les casseroles et on embrasse tout le monde, même Pinson. Et chacun fait un vœu. Le mien s’est déjà réalisé : le bistrot est ouvert. »',
+  dishT:'Le gratin de Saint-Jacques.',dishS:'Au menu jusqu’au 1er janvier. Servi dans sa coquille, bien doré.',
+  howT:'Les vœux.',how:'Des vœux s’envolent des tables : attrape-les, et les clients laissent un pourboire de plus. Le soir, le feu d’artifice éclaire le quartier.',
+  decoT:'L’horloge de minuit.',decoS:'Douze vœux, comme les douze coups de minuit, et elle est à toi, en déco murale.',goalT:'Vœux attrapés',addT:'Le gratin de Saint-Jacques est au menu.',btn:'Voir les vœux'} };
 const f2Svg=k=>F2_SVG[k]||'';
 
 // ---------- les plats de fête ----------
@@ -43,7 +49,8 @@ const f2Svg=k=>F2_SVG[k]||'';
    {id:'nid',n:'Nid de Pâques',e:'🪺',c:'Dessert',ing:['chocolat','oeuf','lait'],p:30,t:6,u:1,fete:1},
    {id:'hotdog',n:'Hot-dog de la fête',e:'🌭',c:'Plat',ing:['viande','ble','oignon'],p:28,t:5,u:1,fete:1},
    {id:'tricolore',n:'Coupe tricolore',e:'🍧',c:'Dessert',ing:['fraise','lait','miel'],p:26,t:4,u:1,fete:1},
-   {id:'potiron',n:'Soupe de potiron',e:'🎃',c:'Entrée',ing:['carotte','oignon','lait'],p:24,t:5,u:1,fete:1}];
+   {id:'potiron',n:'Soupe de potiron',e:'🎃',c:'Entrée',ing:['carotte','oignon','lait'],p:24,t:5,u:1,fete:1},
+   {id:'jacques',n:'Gratin de Saint-Jacques',e:'🐚',c:'Entrée',ing:['poisson','lait','beurre'],p:32,t:5,u:1,fete:1}];
   for(const G of D){ DISHM[G.id]=G; STEPS[G.id]=G.id==='tricolore'?[['prep',3]]:[['prep',2.2],['stove',3.2]]; if(FT2[FETE]&&FT2[FETE].dish===G.id) DISH.push(G); } }
 Object.assign(FOOD_BUILD,{
  coeur:g=>{ const ch=_fm('#5a2a18',{roughness:.45}), dk=_fm('#3e1a0e',{roughness:.5}), rs=_fm('#d42a4a',{roughness:.35});
@@ -64,7 +71,14 @@ Object.assign(FOOD_BUILD,{
  potiron:g=>{ const or=_fm('#e8822a',{roughness:.55}), so=_fm('#f0a23a',{roughness:.4}), st=_fm('#5a6a2a',{roughness:.7}), cr=_fm('#fff3dc',{roughness:.3});
   const p=fd(g,SP(.06,18,12),or,0,.045,0); p.scale.set(1,.72,1);
   for(let i=0;i<8;i++){ const a=i/8*6.283, r=fd(g,SP(.014,6,8),or,Math.cos(a)*.054,.045,Math.sin(a)*.054); r.scale.set(.6,2.2,.6); }
-  fd(g,CY(.045,.045,.006,20),so,0,.088,0); fd(g,SP(.012,8,6),cr,.012,.092,-.01); fd(g,CY(.006,.008,.024,6),st,-.045,.1,.03); } });
+  fd(g,CY(.045,.045,.006,20),so,0,.088,0); fd(g,SP(.012,8,6),cr,.012,.092,-.01); fd(g,CY(.006,.008,.024,6),st,-.045,.1,.03); },
+ jacques:g=>{ const sh=_fm('#d98a6a',{roughness:.6}), rib=_fm('#b8603f',{roughness:.6}), cr=_fm('#e8b04a',{roughness:.5}), go=_fm('#a8621c',{roughness:.5}), gr=_fm('#3d8a4a',{roughness:.7});
+  const c=fd(g,CY(.085,.05,.022,24),sh,0,.014,0); c.scale.set(1,1,.9);
+  for(let i=0;i<9;i++){ const a=(i-4)*.3, r=fd(g,SP(.012,8,6),rib,Math.sin(a)*.082,.026,-Math.cos(a)*.074); r.scale.set(.8,.7,1.5); r.rotation.y=-a; }
+  fd(g,BX(.05,.018,.022),rib,0,.018,.076);
+  fd(g,CY(.066,.066,.012,22),cr,0,.03,-.002).scale.z=.88;
+  for(const [x,z] of [[-.026,-.016],[.026,-.018],[0,.024]]){ fd(g,CY(.02,.022,.018,14),cr,x,.042,z); fd(g,CY(.015,.018,.005,14),go,x,.053,z); }
+  for(const [x,z] of [[0,-.008],[-.03,.02],[.034,.012],[.004,-.044]]) fd(g,BX(.008,.003,.005),gr,x,.057,z).rotation.y=x*40; } });
 
 // ---------- les décos à gagner ----------
 Object.assign(WALL3D,{
@@ -91,10 +105,17 @@ Object.assign(WALL3D,{
   for(let i=0;i<8;i++){ const a=i/8*6.283, r=W3(g,SP(.03,8,10),or,Math.cos(a)*.12,-.04,.1+Math.sin(a)*.09); r.scale.set(.7,2.6,.7); }
   W3(g,CY(.012,.018,.06,8),st,0,.07,.1);
   for(const x of [-.045,.045]){ const e=W3(g,CY(.022,.022,.01,3),gl,x,-.01,.185); e.rotation.x=Math.PI/2; }
-  const m=W3(g,BX(.11,.022,.01),gl,0,-.075,.188); m.rotation.z=0; return g; } });
+  const m=W3(g,BX(.11,.022,.01),gl,0,-.075,.188); m.rotation.z=0; return g; },
+ nanHorloge(g){ const gd=mt('#e8c25a',.25), nv=M('#2a2a5a',{roughness:.5}), iv=M('#fbf3e0',{roughness:.7}), st=M('#ffe9a0',{emissive:'#ffc94a',emissiveIntensity:.9,roughness:.3});
+  const d=(r,h,m,z)=>{ const c=W3(g,CY(r,r,h,32),m,0,.03,z); c.rotation.x=Math.PI/2; return c; };
+  d(.25,.05,gd,.03); d(.225,.056,nv,.032); d(.165,.06,iv,.034);
+  for(let i=0;i<12;i++){ const a=i/12*6.283; W3(g,SP(i%3?.011:.018,8,6),st,Math.sin(a)*.195,.03+Math.cos(a)*.195,.064); }
+  W3(g,BX(.02,.1,.01),nv,-.004,.075,.07,.04); W3(g,BX(.013,.14,.01),nv,.004,.095,.076,-.04); W3(g,SP(.018,10,8),gd,0,.03,.078);   // minuit tapant
+  W3(g,SP(.03,10,8),gd,0,.3,.05); for(const s of [-1,1]) W3(g,SP(.02,8,6),gd,s*.055,.285,.05);
+  return g; } });
 WOBJ.valCoeurs={n:'Guirlande de cœurs',p:0,noel:1,fete:'Saint-Valentin'}; WOBJ.paqPanier={n:'Panier d’œufs',p:0,noel:1,fete:'Pâques'};
 WOBJ.musAffiche={n:'Affiche de la fête de la musique',p:0,noel:1,fete:'Fête de la musique'}; WOBJ.julFanions={n:'Fanions tricolores',p:0,noel:1,fete:'14 juillet'};
-WOBJ.halCitrouille={n:'Citrouille sculptée',p:0,noel:1,fete:'Halloween'};
+WOBJ.halCitrouille={n:'Citrouille sculptée',p:0,noel:1,fete:'Halloween'}; WOBJ.nanHorloge={n:'Horloge de minuit',p:0,noel:1,fete:'Nouvel An'};
 
 // ---------- la chasse : des bulles à attraper pendant le service ----------
 const F2={b:[],t:12,fw:4};
@@ -118,12 +139,20 @@ function ft2Ov(){ const F=FT2[FETE]; if(!F||!F2.b.length) return; const now=perf
  F2.b=F2.b.filter(b=>!b.dead); }
 { const f=terrOv; terrOv=function(){ f(); try{ ft2Ov(); ft2Fw(); }catch(e){ console.warn(e); } }; }
 { const f=tap; tap=function(sx,sy){ try{ if(FT2[FETE]&&ft2Live()){ for(const b of F2.b){ const x=b.c?b.c.fx+.5:b.x, y=b.c?1.78:b.y, z=b.c?b.c.fy+.5:b.z; if(near(sx,sy,x,y,z,Math.max(34,innerHeight*.05))){ ft2Catch(b); return; } } } }catch(e){ console.warn(e); } return f(sx,sy); }; }
-// le 14 juillet, le feu d'artifice tire tous les soirs
+// le 14 juillet et au Nouvel An, le feu d'artifice tire tous les soirs
 let f2FwT=0;
-function ft2Fw(){ if(FETE!=='juillet'||mode!=='play'||typeof lifeFirework!=='function'||typeof life==='undefined'||!life) return; const h=gameHour(); if(h<21.3&&h>5.5) return;
+function ft2Fw(){ if((FETE!=='juillet'&&FETE!=='nouvelan')||mode!=='play'||typeof lifeFirework!=='function'||typeof life==='undefined'||!life) return; const h=gameHour(); if(h<21.3&&h>5.5) return;
  const now=performance.now(); if(now<f2FwT) return; f2FwT=now+rnd(2600,6500); const L=life;
  try{ lifeFirework(L.c+rnd(-9,9),rnd(5.5,8.5),S+rnd(18,21)); if(Math.random()<.4) setTimeout(()=>{ try{ lifeFirework(L.c+rnd(-9,9),rnd(5.5,8.5),S+rnd(18,21)); }catch(e){} },350); }catch(e){} }
-setInterval(()=>{ try{ if(!state||!state.menu) return;
+// ---------- le passage à la nouvelle année : un compte à rebours dans la fenêtre, puis le cadeau de minuit (une fois par an, jusqu'au 6 janvier) ----------
+function nanMinuit(){ const d=feteNow(); if(d.getMonth()!==11) return ''; const m=Math.max(1,Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/6e4)), j=Math.floor(m/1440), h=Math.floor(m%1440/60);
+ return j?`Minuit dans ${j} j ${h} h`:`Minuit dans ${h} h ${m%60} min`; }
+function nanCadeau(){ const d=feteNow(), y=d.getFullYear(); if(d.getMonth()!==0||d.getDate()>6||state.nan===y) return;
+ if(!ft2Live()||tutS||modalQ.length||rwOn()||!(state.served>=5||dayOf().n>=2)) return;
+ state.nan=y; const c=noelCo(600); earn(c); dailyAdd('earned',c); energyTick(); const v0=state.en.v; state.en.v=Math.min(EN_MAX,v0+20); save();
+ rewardShow({title:`Bonne année ${y} !`,sub:'Le cadeau de minuit de Mamie Odette',items:[{coin:1,n:'+'+fmt(c)+' pièces'},toutEn(v0)]});
+ for(let i=0;i<6;i++) setTimeout(()=>{ try{ lifeFirework(life.c+rnd(-9,9),rnd(5.5,8.5),S+rnd(18,21)); }catch(e){} },i*450); }
+setInterval(()=>{ try{ if(!state||!state.menu) return; nanCadeau();
  for(const k in FT2){ const id=FT2[k].dish; if(FETE!==k&&state.menu.includes(id)){ state.menu=state.menu.filter(x=>x!==id); if(!state.menu.length) state.menu=['salade']; if(state.pdj&&state.pdj.id===id) state.pdj=null; } }
  if(!FT2[FETE]||!ft2Live()||!isOpen()||dayOf().night) return;
  F2.t-=1; if(F2.t<=0&&F2.b.length<2){ ft2Spawn(); F2.t=rnd(18,34); }
@@ -136,13 +165,15 @@ function ft2Panel(k){ const F=FT2[k], P=ft2P(k), own=noelHas(F.deco), D=DISHM[F.
  <p>${F.how}</p>
  <div class="row col"><div class="info"><div class="t">${F.goalT} : ${Math.min(P,F.goal)} / ${F.goal}</div><div class="sub">${own?F.decoN+' '+(F.est||'est')+' à toi. Les suivants rapportent toujours des pièces.':F.decoS}</div></div><div class="f2Bar" style="--fc:${F.col}"><i style="width:${own?100:pc}%"></i></div></div>
  <div class="row"><span class="f2Pic">${pic}</span><div class="info"><div class="t">${F.dishT}</div><div class="sub">${F.dishS}</div></div>${inM?'<span class="b sm green">Au menu</span>':`<button class="b sm" data-a="feteAdd" data-v="${F.dish}">Mettre au menu</button>`}</div>`;
+ const mn=k==='nouvelan'?nanMinuit():''; if(mn) h+=`<div class="row"><span class="f2Pic">${f2Svg(F.ic)}</span><div class="info"><div class="t">${mn}</div><div class="sub">Un cadeau de Mamie Odette t’attend à la nouvelle année. Passe le prendre jusqu’au 6 janvier.</div></div></div>`;
  return {title:F.n,html:h}; }
-for(const k in FT2){ PANELS[k]=()=>ft2Panel(k); PICON[k]=[FT2[k].ic==='heart'?'f2heart':FT2[k].ic==='egg'?'f2egg':FT2[k].ic==='note'?'f2note':FT2[k].ic==='star'?'f2star':'f2candy','#ffe0c8',FT2[k].col,'#7a3a1a']; }
+for(const k in FT2){ PANELS[k]=()=>ft2Panel(k); PICON[k]=['f2'+FT2[k].ic,'#ffe0c8',FT2[k].col,'#7a3a1a']; }
 Object.assign(ICONS,{ f2heart:'<path d="M12 20s-7-4.3-8.8-8.6C2 8.4 3.9 5.2 7.1 5.2c1.9 0 3.3 1 4.1 2.4h1.6c.8-1.4 2.2-2.4 4.1-2.4 3.2 0 5.1 3.2 3.9 6.2C19 15.7 12 20 12 20z"/>',
  f2egg:'<path d="M12 3.5c3.6 0 6.5 5.3 6.5 9.6S15.6 20.5 12 20.5 5.5 17.4 5.5 13.1 8.4 3.5 12 3.5z"/><path d="M6 12.2c2 1.2 4-.8 6 0s4-1.2 6 0"/>',
  f2note:'<path d="M9 17.5V5.6l10-2.1v12"/><circle cx="6.5" cy="17.6" r="2.6"/><circle cx="16.5" cy="15.5" r="2.6"/>',
  f2star:'<path d="M12 3l2.5 5.6 6.1.6-4.6 4 1.4 6L12 16l-5.4 3.2 1.4-6-4.6-4 6.1-.6z"/>',
- f2candy:'<circle cx="12" cy="12" r="4.8"/><path d="M7.2 12L3 8.6v6.8zM16.8 12L21 8.6v6.8z"/>' });
+ f2candy:'<circle cx="12" cy="12" r="4.8"/><path d="M7.2 12L3 8.6v6.8zM16.8 12L21 8.6v6.8z"/>',
+ f2voeu:'<path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/>' });
 { const f=ACT.feteAdd; ACT.feteAdd=id=>{ const k=Object.keys(FT2).find(x=>FT2[x].dish===id); if(!k) return f(id);
   if(!DISHM[id]||state.menu.includes(id)) return; if(state.menu.length>=menuSlots()){ toast('Ton menu est plein : retire un plat depuis le Menu, puis reviens.'); return; }
   state.menu.push(id); sfx('coin'); toast(FT2[k].addT); save(); try{ renderPanel(); }catch(e){} }; }
@@ -162,5 +193,5 @@ Object.assign(ICONS,{ f2heart:'<path d="M12 20s-7-4.3-8.8-8.6C2 8.4 3.9 5.2 7.1 
   b.classList.toggle('hide',mode!=='play'||!state.tuto); }; }
 
 // ---------- un succès pour toute l'année ----------
-const FT_DECOS=['galVitrine','crepePoele','valCoeurs','paqPanier','musAffiche','julFanions','halCitrouille'];
+const FT_DECOS=['galVitrine','crepePoele','valCoeurs','paqPanier','musAffiche','julFanions','halCitrouille','nanHorloge'];
 try{ ACH.push({k:'fetes',c:'qrt',i:'🎉',n:'Toute l’année',d:'décos de fête gagnées',t:[1,3,5,7],v:()=>FT_DECOS.filter(k=>noelHas(k)).length}); ACHM.fetes=ACH[ACH.length-1]; }catch(e){ console.warn(e); }

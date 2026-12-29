@@ -65,3 +65,7 @@ X|Sûr ? Ta fiche sera effacée|¿Seguro? Tu ficha se borrará
 X|Tu as quitté le classement : ta fiche est effacée.|Has salido de la clasificación: tu ficha está borrada.
 X|Signaler ce nom|Denunciar este nombre
 X|Merci, ce nom est signalé.|Gracias, este nombre está denunciado.
+X|Classement de la semaine|Clasificación semanal
+X|Classement · voisins du jeu|Clasificación · vecinos del juego
+X|Toi|Tú
+X|Entrer au classement|Entrar en la clasificación

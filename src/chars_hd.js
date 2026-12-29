@@ -189,6 +189,8 @@ const HDP={
  toque:k=>hdT('toque'+k,()=>{ const H=k?.3:.2, band=hgLoft(hgY([[.262,.16,.156],[.35,.16,.156]]),24,{flip:1}), top=hgLoft(hgY(hgArc(8,t=>{ const y=.345+t*H; return [y,.158+.05*Math.sin(Math.min(1,t*1.15)*Math.PI*.78)-t*t*.03]; })),24,{flip:1,capB:.012,mod:(a,i)=>1+.035*Math.cos(a*9)*Math.sin(i/8*Math.PI)}); return hgJoin(band,top); }),
  bcap:()=>hdT('bcap',()=>hgJoin(hgLoft(hgY([[.258,.161,.157],[.305,.16,.156]]),22,{flip:1}),hgLoft(hgY([[.3,.158],[.335,.178],[.37,.16],[.385,.095]]),22,{flip:1,capB:.006}))),
  santa:()=>hdT('santa',()=>{ const L=hgLoft(hgArc(9,t=>{ const r=.176*(1-t*.9)+.012*Math.sin(t*Math.PI); return [0,.25+t*.29-t*t*.02,-.012-.135*t*t,r,r*.98]; }),20,{flip:1,capB:.01}); return L; }),      // bonnet de Noël : il épouse le crâne, la pointe part en arrière
+ nan:()=>hdT('nan',()=>hgLoft(hgY([[.25,.172,.169],[.32,.142,.139],[.40,.098,.096],[.48,.052,.051],[.545,.012,.012]]),20,{flip:1,capB:.01})),      // chapeau pointu du Nouvel An
+ nanB:()=>hdT('nanB',()=>hgJoin(hgMove(hgTorus(.170,.167,.016,24,8,{ry:.018}),0,.255,0),hgSph(10,8,(x,y,z)=>[x*.034,.555+y*.034,z*.034]))),
  santaW:()=>hdT('santaW',()=>hgJoin(hgMove(hgRot(hgTorus(.166,.163,.036,24,8,{ry:.04}),-.1,0,0),0,.245,-.002),hgSph(12,9,(x,y,z)=>[x*.05,.53+y*.05,-.15+z*.05]))),
  cap:()=>hdT('cap',()=>hgJoin(hgCap(24,7,hdHL(.38,.3,.24,.2),()=>1.125,{rim:.93}),hgSph(14,6,(x,y,z)=>[x*.125,.222+y*.01-Math.max(0,z)*.03,.2+z*.1]),hgEll(7,5,0,.351,0,.018,.01,.018))),
  beret:()=>hdT('beret',()=>hgMove(hgJoin(hgRot(hgSph(18,9,(x,y,z)=>[x*.2,y*.06,z*.19]),0,0,-.16),hgEll(6,5,0,.07,0,.01,.02,.01)),.02,.312,-.01)),
@@ -360,7 +362,7 @@ function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.b
  else if(hat==='straw'){ hd(T.straw(),'#e8c98a'); hd(T.strawBand(),S.accent==='#e8d49a'?'#c8553d':S.accent); } else if(hat==='captain'){ hd(T.captain(),'#f6f4ee'); hd(T.captVisor(),'#1b2230',K.hair); hd(T.captBand(),'#27496b'); hd(T.badge(),'#d9b24a',K.metal); }
  else if(hat==='kepi'){ hd(T.captain(),ac); hd(T.captVisor(),'#15161c',K.hair); hd(T.captBand(),S.hatB||'#d9b24a'); hd(T.badge(),'#f3cf6a',K.metal); }
  else if(hat==='foulard'){ hd(T.foulard(),ac); if(S.pois) hd(T.pois(),S.pois); } else if(hat==='turban'){ hd(T.turban(0),ac); hd(T.turban(1),S.hatB||'#ffd24a'); } else if(hat==='fedora'){ hd(T.fedora(0),ac); hd(T.fedora(1),S.hatB||'#f3e2b8'); }
- else if(hat==='bow') hd(T.bow(),ac); else if(hat==='santa'){ hd(T.santa(),'#d42a2a'); hd(T.santaW(),'#ffffff'); }
+ else if(hat==='bow') hd(T.bow(),ac); else if(hat==='santa'){ hd(T.santa(),'#d42a2a'); hd(T.santaW(),'#ffffff'); } else if(hat==='nan'){ hd(T.nan(),S.nanC||'#4a3aa8'); hd(T.nanB(),'#f2c94c'); }
  return it; }
 
 // ---------- création ----------

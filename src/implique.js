@@ -100,7 +100,8 @@ function imRalenti(o){ const av=imRal; imRal=o; let el=document.getElementById('
  if(!av&&o) imS0={t:performance.now(),e:state.earned};
  if(o===1) for(const I of incs) if(!I.done) incEnd(I);      // l'équipe s'en occupe : ni récompense, ni punition
  if(!o){ spawnT=Math.min(spawnT,1.5); const S=imS0; imS0=null; if(S&&performance.now()-S.t>60000) imRetour((performance.now()-S.t)/60000,state.earned-S.e); if(modalQ.length) setTimeout(nextModal,700); } }
-const imRetour=(mn,g)=>{ if(g>=1) toast('Ton équipe a tenu la salle : +'+fmt(Math.floor(g))+' pièces en '+Math.max(1,Math.round(mn))+' min.'); };
+// un peu après : le toucher du retour peut lui-même annoncer quelque chose (un client, un employé), qui effacerait ce message
+const imRetour=(mn,g)=>{ if(g>=1) setTimeout(()=>toast('Ton équipe a tenu la salle : +'+fmt(Math.floor(g))+' pièces en '+Math.max(1,Math.round(mn))+' min.'),600); };
 { const f=update; update=function(){ if(imVeillePas()){ imVu=performance.now(); if(imRal) imRalenti(0); } else { const t=performance.now()-imVu, n=t<IM_VEILLE?0:t<IM_VEILLE+IM_SEUL?1:2; if(n>imRal) imRalenti(n); } return f.apply(this,arguments); }; }
 // sans le joueur : pas de nouvel événement ni de défi, et les fenêtres attendent son retour
 { const f=evTick; evTick=function(){ if(imEquipe()&&!ev) return; return f.apply(this,arguments); }; }

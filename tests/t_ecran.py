@@ -16,7 +16,7 @@ async def cas(b, langue, w, h, complet):
     nom = '%s %d×%d' % (langue, w, h)
     ctx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
     pg = await ctx.new_page(); R.suivre(pg, nom); D = DD(pg)
-    await pg.add_init_script(FAKE + init_partie(partie(), "localStorage.setItem('bv_lang','%s'); localStorage.setItem('bv_noel','%s');" % (langue, NOEL), calme=False))
+    await pg.add_init_script(FAKE + init_partie(partie(), "localStorage.setItem('bv_lang','%s'); localStorage.setItem('bv_noel','%s'); localStorage.setItem('bv_fete','%s');" % (langue, NOEL, NOEL), calme=False))
     await charger(pg, jeu_debug(), 1200)
     if complet:
         R.ok('« Quoi de neuf ? » l’annonce', 'On voit mieux la salle' in await pg.evaluate("document.getElementById('mc').innerText"))

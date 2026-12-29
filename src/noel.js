@@ -1,20 +1,22 @@
 // ===================== NOËL CHEZ ODETTE (v0.99.9) =====================
-// Du 1er décembre au 6 janvier : un calendrier de l'Avent (une case par jour jusqu'au 24), des décos de Noël
-// introuvables le reste de l'année, la neige dans le quartier, la bûche et le chocolat chaud à la carte, des bonnets rouges.
+// Du 1er au 25 décembre : un calendrier de l'Avent (une case par jour jusqu'au 24), des décos de Noël introuvables le reste de
+// l'année, des bonnets rouges. La neige, la bûche et le chocolat chaud restent jusqu'au 6 janvier (HIVER_ON).
+// v0.99.68 : le 26, le calendrier laisse la place au Nouvel An (fetes2.js) ; les cases oubliées sont données d'un coup (noelSolde).
 // Pour tester une date : localStorage.bv_noel = '2026-12-05'.
 
 function noelNow(){ const now=new Date(); try{ const o=localStorage.getItem('bv_noel')||localStorage.getItem('bv_fete'); if(o){ const d=new Date(o+'T12:00:00'); if(!isNaN(d)&&d>now) return d; } }catch(e){} return now; }   // l'aperçu s'efface tout seul quand la vraie date le rattrape
-function noelOn(){ const d=noelNow(), m=d.getMonth(); return m===11||(m===0&&d.getDate()<=6); }
+function noelOn(){ const d=noelNow(); return d.getMonth()===11&&d.getDate()<=25; }                                  // le calendrier, les bonnets, le bouton
+function hiverOn(){ const d=noelNow(), m=d.getMonth(); return m===11||(m===0&&d.getDate()<=6); }                    // la neige et la carte de fête
 const noelYear=()=>{ const d=noelNow(); return d.getMonth()===0?d.getFullYear()-1:d.getFullYear(); };
 const noelDay=()=>{ const d=noelNow(); return d.getMonth()===11?Math.min(24,d.getDate()):(d.getMonth()===0&&d.getDate()<=6?24:0); };   // dernière case ouvrable
 function noelS(){ const s=state.noel||(state.noel={}); if(!s.items) s.items={}; if(s.y!==noelYear()){ s.y=noelYear(); s.got={}; } if(!s.got) s.got={}; return s; }
 const noelHas=k=>!!(state&&state.noel&&state.noel.items&&state.noel.items[k]);
-const NOEL_ON=noelOn();
+const NOEL_ON=noelOn(), HIVER_ON=hiverOn();
 
 // ---------- la carte de fête : bûche et chocolat chaud ----------
 { const B={id:'buche',n:'Bûche de Noël',e:'🪵',c:'Dessert',ing:['ble','oeuf','lait'],p:28,t:5,u:1,noel:1}, C={id:'choco',n:'Chocolat chaud',e:'🧋',p:6,u:1,src:'fridge',noel:1};
   DISHM.buche=B; DRINKM.choco=C; STEPS.buche=[['prep',4]]; FOOD_KEEP.choco=9;
-  if(NOEL_ON){ DISH.push(B); DRINKS.push(C); } }
+  if(HIVER_ON){ DISH.push(B); DRINKS.push(C); } }
 Object.assign(FOOD_BUILD,{
  buche:g=>{ const bark=_fm('#5e3520',{roughness:.85}), cut=_fm('#8a5a36',{roughness:.7}), cream=_fm('#f3e2c4',{roughness:.6});
   const L=fd(g,CY(.042,.042,.17,16),bark,0,.044,0); L.rotation.z=Math.PI/2;
@@ -86,8 +88,8 @@ function noelOpen(d){ const S2=noelS(); d=+d; if(!noelOn()||!(d>=1&&d<=noelDay()
  try{ stAdd('noel'); }catch(e){} save(); renderPanel(); noelBtnT=0;
  rewardShow({title:d===24?'La grande case du 24 !':'Case du '+(d===1?'1er':d)+' décembre',sub:R.it?'Une déco de Noël t’attend : '+NOEL_IT[R.it].w+'.':(d<24?'Reviens demain pour la case suivante !':'Joyeux Noël !'),items:its}); }
 function noelIc(R){ if(R.it){ const im=NOEL_IT[R.it].img(); return im?`<img src="${im}" alt="">`:deEmo('🎁'); } if(R.ing) return deEmo(ING[R.ing[0][0]].e); if(R.co) return '<i class="coin sm"></i>'; return deEmo('⚡'); }
-function noelPanel(){ const S2=noelS(), D=noelDay(), now=noelNow(), dec=now.getMonth()===11, left=noelTodo();
- let h=`<div class="nlHd"><div class="nlTr">${deEmo('🎄')}</div><div class="nlT"><b>Noël chez Odette</b><span>${dec&&now.getDate()<=24?'Une case par jour jusqu’au 24 décembre.':'Les cases oubliées s’ouvrent encore jusqu’au 6 janvier.'}${left?' '+left+' à ouvrir !':''}</span></div></div>${toutNoelBtn()}<div class="nlG">`;
+function noelPanel(){ const S2=noelS(), D=noelDay(), now=noelNow(), left=noelTodo();
+ let h=`<div class="nlHd"><div class="nlTr">${deEmo('🎄')}</div><div class="nlT"><b>Noël chez Odette</b><span>${now.getDate()<=24?'Une case par jour jusqu’au 24 décembre.':'Dernier jour pour ouvrir les cases oubliées.'}${left?' '+left+' à ouvrir !':''}</span></div></div>${toutNoelBtn()}<div class="nlG">`;
  for(let d=1;d<=24;d++){ const got=S2.got[d], can=!got&&d<=D, R=NOEL_R[d];
   h+=`<button class="nlC${got?' got':''}${can?' can':''}${R.it?' big':''}${d===D&&!got?' today':''}" data-a="noelopen" data-v="${d}"${can?'':' disabled'} aria-label="Case du ${d===1?'1er':d} décembre"><b>${d}</b>${got?`<i>${noelIc(R)}</i>`:can?'<em>Ouvrir</em>':'<u></u>'}</button>`; }
  h+=`</div><div class="nlM"><div><span>${foodThumbs['🪵']?`<img src="${foodThumbs['🪵']}" alt="">`:''}</span><p><b>Bûche de Noël</b>dessert, à mettre au menu</p></div><div><span>${foodThumbs['🧋']?`<img src="${foodThumbs['🧋']}" alt="">`:''}</span><p><b>Chocolat chaud</b>au frigo à boissons</p></div></div>
@@ -150,22 +152,32 @@ function noelHatGeo(){ if(nlHatGeo) return nlHatGeo; const col=(g,c)=>{ g=g.toNo
  const brim=new THREE.TorusGeometry(.17,.045,7,18); brim.rotateX(Math.PI/2-.12); brim.translate(0,.27,0);
  const pom=new THREE.SphereGeometry(.05,9,7); pom.translate(0,.53,-.1);
  nlHatGeo=mergeGeometries([col(cone,'#d42a2a'),col(brim,'#ffffff'),col(pom,'#ffffff')],false); nlHatMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide}); return nlHatGeo; }
-function noelWears(a,S){ if(!NOEL_ON||!a||(a.s&&a.s.role==='story')||(a.look&&a.look.no)||S.hatK||S.hat||S.who) return false; const id=a.id||(a.s?a.s.id*7:0); return !!a.s||((id*7919)%100)<(a.kidF?55:35); }
+const NAN_C=['#4a3aa8','#c8323a','#1f8a7a','#d4577a'];      // du 26 décembre au 1er janvier, les bonnets rouges deviennent des chapeaux pointus
+function noelWears(a,S){ if(!(NOEL_ON||feteK()==='nouvelan')||!a||(a.s&&a.s.role==='story')||(a.look&&a.look.no)||S.hatK||S.hat||S.who) return false; const id=a.id||(a.s?a.s.id*7:0); return !!a.s||((id*7919)%100)<(a.kidF?55:35); }
 // v0.99.48 : le bonnet fait partie du personnage (comme les autres chapeaux), et la coiffure s'arrange dessous. Posé après coup, il
 // laissait passer les boucles, les chignons et les mèches.
-if(typeof hdSpec==='function'){ const f=hdSpec; hdSpec=function(a){ const S=f(a); if(noelWears(a,S)) S.hatK='santa'; return S; }; }
+if(typeof hdSpec==='function'){ const f=hdSpec; hdSpec=function(a){ const S=f(a); if(noelWears(a,S)){ S.hatK=NOEL_ON?'santa':'nan'; if(!NOEL_ON) S.nanC=NAN_C[(a.id||(a.s?a.s.id*7:0))%NAN_C.length]; } return S; }; }
 function noelHat(a,o){ if(o&&o.hd) return; if(!NOEL_ON||!o||!a||(a.s&&a.s.role==='story')) return; const h=(o.B&&o.B.head)||o.head; if(!h) return; let S=o.S; if(!S){ try{ S=charSpec(a); }catch(e){ S={}; } }
  if(S.hatK||S.hat||S.who) return; try{ if(typeof hdWho==='function'&&hdWho(a)) return; }catch(e){}
  const id=a.id||(a.s?a.s.id*7:0); if(!a.s&&((id*7919)%100)>=(a.kidF?55:35)) return;
  const m=new THREE.Mesh(noelHatGeo(),nlHatMat); m.castShadow=false; m.userData.nlHat=1; h.add(m); }
 { const _mk=makeCharC; makeCharC=function(a){ const o=_mk(a); try{ noelHat(a,o); }catch(e){} return o; }; }
 
+// ---------- après le 25 : les cases oubliées, données une seule fois à ceux qui avaient commencé le calendrier ----------
+const rwOn=()=>{ const e=document.getElementById('rw'); return !!e&&e.className!==''; };      // une récompense est à l'écran (la fenêtre n'existe qu'à la première)
+let noelSoldeT=0;
+function noelSolde(){ const now=performance.now(); if(now<noelSoldeT) return; noelSoldeT=now+1000;
+ if(!state.tuto||tutS||mode!=='play'||ui.panel||modalQ.length||rwOn()||scOn||cine||titleOn||(typeof visit!=='undefined'&&visit.on)) return;
+ const S2=noelS(); if(S2.fin===S2.y) return; if(S2.intro!==S2.y&&!Object.keys(S2.got).length) return;
+ S2.fin=S2.y; ACT.noelall('solde'); save(); }
+
 // ---------- chaque image ----------
 let noelCln=false;
 function noelFx(dt){
- if(!NOEL_ON){ if(!noelCln&&state&&state.menu){ noelCln=true; if(state.menu.includes('buche')){ state.menu=state.menu.filter(id=>id!=='buche'); if(!state.menu.length) state.menu=['salade']; } if(state.pdj&&state.pdj.id==='buche') state.pdj=null; } return; }
+ if(!HIVER_ON){ if(!noelCln&&state&&state.menu){ noelCln=true; if(state.menu.includes('buche')){ state.menu=state.menu.filter(id=>id!=='buche'); if(!state.menu.length) state.menu=['salade']; } if(state.pdj&&state.pdj.id==='buche') state.pdj=null; } return; }
  const now=performance.now(); if(now>nlWT&&typeof scene!=='undefined'&&scene&&city&&city.ready){ nlWT=now+2500; try{ noelWhiten(); }catch(e){ console.warn(e); } }   // en vraies secondes
  try{ noelSnowFx(dt); }catch(e){}
+ if(!NOEL_ON){ noelSolde(); return; }
  noelBtnT-=dt; if(noelBtnT<=0){ noelBtnT=.5; try{ noelBtn(); }catch(e){} }
  if(state.tuto&&!tutS&&mode==='play'&&!ui.panel&&!scOn&&!cine&&!titleOn&&!(typeof visit!=='undefined'&&visit.on)&&(state.served>=5||dayOf().n>=2)&&noelS().intro!==noelYear()) noelIntro(); }   // (un nouveau joueur sert d'abord ses premiers clients)
 
