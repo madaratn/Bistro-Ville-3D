@@ -35,7 +35,7 @@ ACT.xclaimall=()=>{ const X=xq(), got={}; let n=0;
 
 // ---------- calendrier de l'Avent : toutes les cases qu'on peut ouvrir ----------
 const toutNoelBtn=()=>toutBtn('noelall','Tout ouvrir',noelTodo());
-ACT.noelall=()=>{ if(!noelOn()) return; const S2=noelS(), D=noelDay(), ing={}, decos=[]; let co=0, en=0, n=0; try{ energyTick(); }catch(e){} const v0=state.en.v;
+ACT.noelall=v=>{ const solde=v==='solde'; if(!noelOn()&&!(solde&&hiverOn())) return; const S2=noelS(), D=noelDay(), ing={}, decos=[]; let co=0, en=0, n=0; try{ energyTick(); }catch(e){} const v0=state.en.v;
  for(let d=1;d<=D;d++){ if(S2.got[d]) continue; S2.got[d]=1; n++; const R=NOEL_R[d];
   if(R.co){ const c=noelCo(R.co); earn(c); dailyAdd('earned',c); co+=c; }
   if(R.en) en+=R.en;
@@ -47,7 +47,7 @@ ACT.noelall=()=>{ if(!noelOn()) return; const S2=noelS(), D=noelDay(), ing={}, d
  // neuf cartes au plus : les décos d'abord, puis les ingrédients ; ceux qui ne tiennent pas à l'écran sont comptés sur une dernière carte
  const ks=Object.keys(ing).sort((a,b)=>ING[b].r-ING[a].r||ing[b]-ing[a]), place=9-decos.length-(co?1:0)-(en?1:0);
  const vus=ks.length>place?ks.slice(0,Math.max(0,place-1)):ks, reste=ks.length-vus.length;
- rewardShow({title:'Calendrier de l’Avent',sub:n+' cases ouvertes',items:[...decos,...vus.map(k=>rwIng(k,ing[k]))].concat(reste?[{tx:'+'+reste,n:'autres ingrédients'}]:[],co?[{coin:1,n:'+'+fmt(co)+' pièces'}]:[],en?[toutEn(v0)]:[])}); };
+ rewardShow({title:'Calendrier de l’Avent',sub:solde?'Le calendrier est fini : voici tes cases oubliées.':n+' cases ouvertes',items:[...decos,...vus.map(k=>rwIng(k,ing[k]))].concat(reste?[{tx:'+'+reste,n:'autres ingrédients'}]:[],co?[{coin:1,n:'+'+fmt(co)+' pièces'}]:[],en?[toutEn(v0)]:[])}); };
 
 // ---------- un toucher n'est plus perdu quand la fenêtre se redessine sous le doigt ----------
 // Certaines fenêtres se redessinent toutes seules (le potager, chaque seconde, pour ses comptes à rebours). Si cela tombe entre l'appui

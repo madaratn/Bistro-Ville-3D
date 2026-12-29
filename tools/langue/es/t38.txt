@@ -1,0 +1,27 @@
+X|Le Nouvel An|Año Nuevo
+X|Nouvel An|Año Nuevo
+X|Du 26 décembre au 1er janvier|Del 26 de diciembre al 1 de enero
+X|L’horloge de minuit|El reloj de medianoche
+X|L’horloge de minuit.|El reloj de medianoche.
+X|Horloge de minuit|Reloj de medianoche
+X|« Le Nouvel An, {{N}} ! Ici, à minuit, on tape sur les casseroles et on embrasse tout le monde, même Pinson. Et chacun fait un vœu. Le mien s’est déjà réalisé : le bistrot est ouvert. »|«¡Año Nuevo, {{N}}! Aquí, a medianoche, golpeamos las cacerolas y abrazamos a todo el mundo, hasta a Pinson. Y cada uno pide un deseo. El mío ya se ha cumplido: el bistró está abierto.»
+X|Le gratin de Saint-Jacques.|El gratinado de vieiras.
+X|Gratin de Saint-Jacques|Gratinado de vieiras
+X|Au menu jusqu’au 1er janvier. Servi dans sa coquille, bien doré.|En el menú hasta el 1 de enero. Servido en su concha, bien dorado.
+X|Les vœux.|Los deseos.
+X|Des vœux s’envolent des tables : attrape-les, et les clients laissent un pourboire de plus. Le soir, le feu d’artifice éclaire le quartier.|De las mesas salen volando deseos: atrápalos y los clientes dejarán más propina. Por la noche, los fuegos artificiales iluminan el barrio.
+X|Douze vœux, comme les douze coups de minuit, et elle est à toi, en déco murale.|Doce deseos, como las doce campanadas, y es tuyo, como decoración de pared.
+X|Vœux attrapés|Deseos atrapados
+X|Le gratin de Saint-Jacques est au menu.|El gratinado de vieiras está en el menú.
+X|Voir les vœux|Ver los deseos
+X|du Nouvel An|de Año Nuevo
+X|Aperçu du Nouvel An activé|Vista previa de Año Nuevo activada
+X|La galette, la Chandeleur, la Saint-Valentin, Pâques, la fête de la musique, le 14 juillet, Halloween et le Nouvel An|La galette, la Candelaria, San Valentín, Pascua, la fiesta de la música, el 14 de julio, Halloween y Año Nuevo
+X|Minuit dans # j # h|Medianoche en # d # h
+X|Minuit dans # h # min|Medianoche en # h # min
+X|Un cadeau de Mamie Odette t’attend à la nouvelle année. Passe le prendre jusqu’au 6 janvier.|Un regalo de la abuela Odette te espera en el año nuevo. Ven a buscarlo hasta el 6 de enero.
+X|Bonne année # !|¡Feliz año #!
+X|Le cadeau de minuit de Mamie Odette|El regalo de medianoche de la abuela Odette
+X|Dernier jour pour ouvrir les cases oubliées.|Último día para abrir las casillas olvidadas.
+X|Le calendrier est fini : voici tes cases oubliées.|El calendario ha terminado: aquí tienes tus casillas olvidadas.
+X|Dernier jour pour ouvrir les cases oubliées. # à ouvrir !|Último día para abrir las casillas olvidadas. ¡# por abrir!

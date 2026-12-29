@@ -1194,6 +1194,7 @@ body.showroom #mepBar,body.visit #mepBar,body.scn #mepBar,body.cine #mepBar,body
 #sFete.musique{border-color:#1d6b85;background:linear-gradient(180deg,#a8e2f2,#2a8fb0);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 #sFete.juillet{border-color:#1d3f85;background:linear-gradient(90deg,#5a82e0 0 33%,#fbf6e8 33% 66%,#ef6a6a 66%);color:#1d2f5a}
 #sFete.halloween{border-color:#8a3a10;background:linear-gradient(180deg,#ffbe7a,#e0702a);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+#sFete.nouvelan{border-color:#2a1f6a;background:linear-gradient(180deg,#8a78f0,#4a3aa8);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3)}
 #sFete span svg{width:20px;height:20px;display:block}
 .bb.f2b span svg{width:21px;height:21px;display:block}
 .f2Hd{display:flex;align-items:center;gap:12px;margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--fc) 14%,#fffaf0);border:2px solid color-mix(in srgb,var(--fc) 45%,#fffaf0)}

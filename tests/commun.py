@@ -99,7 +99,7 @@ def dates_des_fetes():
         return datetime.date(y, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
     quand = {'galette': lambda y: datetime.date(y, 1, 10), 'chandeleur': lambda y: datetime.date(y, 2, 2), 'valentin': lambda y: datetime.date(y, 2, 14),
              'paques': paques, 'musique': lambda y: datetime.date(y, 6, 21), 'juillet': lambda y: datetime.date(y, 7, 14),
-             'halloween': lambda y: datetime.date(y, 10, 31), 'noel': lambda y: datetime.date(y, 12, 10)}
+             'halloween': lambda y: datetime.date(y, 10, 31), 'nouvelan': lambda y: datetime.date(y, 12, 31), 'noel': lambda y: datetime.date(y, 12, 10)}
     res = []
     for k, f in quand.items():
         d = f(auj.year)

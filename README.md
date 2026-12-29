@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.67
+# Chez Odette — prototype v0.99.68
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,16 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.68 : le Nouvel An remplace le calendrier de l’Avent
+Demande de Sally (29 décembre) : enlever l’événement d’avant Noël et travailler le Nouvel An.
+
+- **Le calendrier de l’Avent s’arrête le 25 décembre** (`noelOn`, `src/noel.js`) : plus de bouton, de fenêtre ni de bonnets rouges après. Il revient le 1er décembre suivant. Les décos gagnées restent. Les cases oubliées, promises jusqu’au 6 janvier, sont données d’un coup, une seule fois, à ceux qui avaient commencé le calendrier (`noelSolde`, `state.noel.fin`). La neige, la bûche et le chocolat chaud restent jusqu’au 6 janvier (`hiverOn`).
+- **Le Nouvel An, du 26 décembre au 1er janvier** (`nouvelan` dans `FT2`, `src/fetes2.js`) : des vœux à attraper aux tables, le gratin de Saint-Jacques, l’horloge de minuit à gagner au bout de douze vœux, le feu d’artifice tous les soirs, des chapeaux pointus. La fenêtre compte les heures jusqu’à minuit.
+- **Le cadeau de minuit** (`nanCadeau`, `state.nan`) : des pièces et de l’énergie, une fois par an, du 1er au 6 janvier.
+- Le 1er janvier compte encore dans l’année commencée en décembre (`feteS`) : les vœux attrapés ne repartent pas de zéro à minuit.
+
+Aperçu : Réglages → Jeu → Fêtes de l’année, le reste de l’année. Test : `tests/t_fetes.py`.
 
 ### v0.99.67 : le classement défile sous le menu
 Demande de Sally (29 décembre) : « comment je vais me comparer avec les autres joueurs », avec un classement sous le menu qui défile de droite à gauche.
