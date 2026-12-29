@@ -58,6 +58,15 @@ async def tailles(b):
     await pg.close()
 
 
+async def immobile(pg, D):
+    """La vue glisse à l'ouverture de la déco, longtemps sur une machine lente : on attend qu'elle s'arrête avant de viser."""
+    avant, calme = None, 0
+    for _ in range(80):
+        v = await D("JSON.stringify([toScreen(0,0,0),toScreen(S,0,S)].flat().map(Math.round))"); calme = calme + 1 if v == avant else 0; avant = v
+        if calme >= 4: return
+        await pg.wait_for_timeout(250)
+
+
 async def poser(b):
     pg, D = await page(b, partie())
     await D(PASSER)
@@ -71,10 +80,11 @@ async def poser(b):
     R.ok('devant la porte, le jeu dit pourquoi', 'passage de la porte' in (e['porte'] or ''), e['porte'])
 
     # le doigt, pour de vrai : un peu à côté d'une case libre, sur le bord d'une case prise
-    await pg.wait_for_timeout(1200)
+    await immobile(pg, D)
     pt = json.loads(await D("""JSON.stringify((()=>{ for(const f of state.furn){ if(kindOf(f)!=='table') continue; for(const [dx,dy] of D4){ const x=f.x+dx,y=f.y+dy; if(!canPlace(x,y,null,'chair')||caseRefusee(x,y,null,'chair')) continue;
-        const [a,b]=toScreen(f.x+.5+dx*.36,0,f.y+.5+dy*.36); if(document.elementFromPoint(a,b)!==cv) continue; pickItem('chair'); editUI(); return {a,b,x,y,n:seatCount()}; } } })())"""))
+        const [a,b]=toScreen(f.x+.5+dx*.36,0,f.y+.5+dy*.36); if(document.elementFromPoint(a,b)!==cv) continue; pickItem('chair'); editUI(); return {a,b,x,y,n:seatCount(),g:[f.x+.5+dx*.36,f.y+.5+dy*.36]}; } } })())"""))
     await pg.wait_for_timeout(300); await pg.screenshot(path=os.path.join(SORTIE, 'grand_cases.png'))
+    await immobile(pg, D); pt['a'], pt['b'] = json.loads(await D("JSON.stringify(toScreen(%f,0,%f).slice(0,2))" % tuple(pt['g'])))
     await pg.mouse.click(pt['a'], pt['b']); await pg.wait_for_timeout(200)
     R.ok('toucher juste à côté pose la chaise sur la case libre voisine', await D("(()=>{ const f=fAt(%d,%d); return !!f&&kindOf(f)==='chair'&&seatCount()===%d; })()" % (pt['x'], pt['y'], pt['n'] + 1)), pt)
     R.ok('pas d’ombres de passage dans la salle vide du mode déco', await D("(()=>{ render(); return !LITE||LG.n<=state.furn.length; })()"), await D("LG.n+' ombres, '+state.furn.length+' meubles'"))
