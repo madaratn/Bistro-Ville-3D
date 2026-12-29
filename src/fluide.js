@@ -27,6 +27,14 @@ function flSkip(){ try{ if(!ui.panel||ui.panel==='scene'||mode!=='play'||cine||s
       const m2=g.querySelector('#mc'); if(m2) m2.scrollTop=g._st; setTimeout(()=>{ try{ g.remove(); }catch(e){} },240); }catch(e){} }
     return r; }; }
 
+// ---------- le toucher qui ouvre une fenêtre ne la touche pas (v0.99.80) ----------
+// Toucher la salle ou la place ouvre la fenêtre dès que le doigt se lève ; le navigateur envoie ensuite le « clic » du même toucher, qui tombe
+// sur la fenêtre à peine ouverte. Sur le fond, il la refermait aussitôt (les étals d'Albert et de Zoé, dont la fenêtre est courte) ; sur un
+// bouton, il l'aurait pressé. Un clic dont le doigt s'est posé hors de la fenêtre est donc ignoré.
+{ const M=$('#modal'); let hors=0;
+  addEventListener('pointerdown',e=>{ hors=M.contains(e.target)?0:performance.now(); },true);
+  addEventListener('click',e=>{ const h=hors; hors=0; if(h&&e.isTrusted&&performance.now()-h<1500&&M.contains(e.target)){ e.stopImmediatePropagation(); e.preventDefault(); } },true); }
+
 // ---------- les onglets : le contenu arrive du côté où l'on va ----------
 { const f=ACT.tab;
   ACT.tab=function(v){ let d=0; try{ const L=TABS[ui.panel]||[], i0=L.findIndex(t=>t[0]===ui.tab), i1=L.findIndex(t=>t[0]===v); d=i1>i0?1:i1<i0?-1:0; }catch(e){}

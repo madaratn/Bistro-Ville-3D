@@ -13,7 +13,7 @@
 .bdH .pfI{flex:none;width:30px;height:30px;border:1.5px solid #fff;box-sizing:border-box}
 .bdH em{flex:none;font-style:normal;font-weight:800;font-size:12px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;line-height:20px;text-align:center;background:#5e3719;color:#fff}
 .bdN{display:flex;gap:7px;font-size:12px}.bdN i{font-style:normal}.bdN u{text-decoration:none}
-.bdM .bdN i{color:#ffd873}.bdM .bdN u{white-space:normal;line-height:1.1}
+.bdM .bdN{flex-direction:column;gap:2px}.bdM .bdN i,.bdM .bdN i+u{white-space:nowrap!important}.bdM .bdN i{color:#ffd873}.bdM .bdN u{white-space:normal;line-height:1.1}
 .bdI{position:relative;display:inline-flex;flex-direction:column;gap:2px;height:51px;box-sizing:border-box;justify-content:center;margin:0 4px;padding:0 10px 0 6px;border-radius:11px;border:2px solid #c99a66;background:#fff3dc;color:#4a2e16}
 .bdI .bdN{padding-left:2px}
 .bdI s{position:absolute;right:8px;bottom:-1px;text-decoration:none;font-size:9px}

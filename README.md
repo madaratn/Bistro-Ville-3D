@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.79
+# Chez Odette — prototype v0.99.80
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,16 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.80 : l'étal d'Albert s'ouvre et reste ouvert
+Demande de Sally (29 décembre) : « L'étal d'Albert bug, il se ferme automatiquement, j'arrive pas à l'ouvrir ».
+
+- **La cause** : la fenêtre s'ouvre quand le doigt se lève, puis le navigateur envoie le « clic » du même toucher. La fenêtre d'Albert est courte (un seul livre) : ce clic tombait sur le fond, qui la refermait. Même défaut chez Zoé.
+- **La règle** (`src/fluide.js`) : un clic dont le doigt s'est posé hors de la fenêtre est ignoré. Cela vaut pour toutes les fenêtres ouvertes en touchant la salle ou la place, boutons compris (un achat involontaire était possible).
+- **Les enseignes** (`signBoard`, `src/city.js`) : un nom trop long rapetisse pour tenir dans son cadre.
+- **La case verte du classement** (`src/bandeau.css`) : le niveau sur une ligne, les points sur la suivante.
+
+Test : `tests/t_etals.py`.
 
 ### v0.99.79 : une récompense à chaque niveau, de 15 à 30
 Choix de Sally (29 décembre) : après le niveau 14, il ne restait rien à débloquer. Tout ce qui suit est gratuit.

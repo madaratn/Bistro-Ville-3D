@@ -54,6 +54,7 @@ TESTS = [
     ('le joueur d’abord', [PY, 't_implique.py'], False),      # nouvelle partie : prologue en trois pages, accueil, pause, conseil, M. Pinson ; ancienne partie inchangée
     ('sans joueur, presque rien', [PY, 't_ralenti.py'], False),      # le service au ralenti quand personne ne touche l'écran
     ('bandeau du classement', [PY, 't_bandeau.py'], False),      # le classement qui défile sous le menu : trois langues, plié, déplié
+    ('étals de la place', [PY, 't_etals.py'], False),      # chaque étal s'ouvre d'un toucher et le reste ; enseignes et case verte du classement entières
     ('tapis et sols', [PY, 't_tapis.py'], False),      # un tapis se choisit et s'enlève d'un toucher ; un sol choisi remplace les carreaux posés un par un
     ('déco par appui long', [PY, 't_appui.py'], False),      # 3 secondes sur un meuble, un mur ou le sol ; ni un toucher, ni un glissement, ni le tutoriel
     ('salle plus grande', [PY, 't_grand.py'], False),      # anciennes salles agrandies sans rien bouger, cases vertes et orange, table serrée servie, trois langues
