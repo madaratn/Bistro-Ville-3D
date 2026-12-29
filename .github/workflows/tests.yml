@@ -30,42 +30,51 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nom: B80-1
+          - nom: neuf-1
             args: ''
             fixe: ''
-          - nom: B80-2
+          - nom: neuf-2
             args: ''
             fixe: ''
-          - nom: B80-3
+          - nom: neuf-3
             args: ''
             fixe: ''
-          - nom: Bgarde-1
+          - nom: neuf-4
             args: ''
-            fixe: 'fluide'
-          - nom: Bgarde-2
+            fixe: ''
+          - nom: neuf-5
             args: ''
-            fixe: 'fluide'
-          - nom: Bgarde-3
+            fixe: ''
+          - nom: neuf-6
             args: ''
-            fixe: 'fluide'
-          - nom: Bcss-1
+            fixe: ''
+          - nom: neuf-7
             args: ''
-            fixe: 'css'
-          - nom: Bcss-2
+            fixe: ''
+          - nom: neuf-8
             args: ''
-            fixe: 'css'
-          - nom: Bcss-3
+            fixe: ''
+          - nom: vieux-1
             args: ''
-            fixe: 'css'
-          - nom: B79-1
+            fixe: 'vieux'
+          - nom: vieux-2
             args: ''
-            fixe: 'tout'
-          - nom: B79-2
+            fixe: 'vieux'
+          - nom: vieux-3
             args: ''
-            fixe: 'tout'
-          - nom: B79-3
+            fixe: 'vieux'
+          - nom: vieux-4
             args: ''
-            fixe: 'tout'
+            fixe: 'vieux'
+          - nom: vieux-5
+            args: ''
+            fixe: 'vieux'
+          - nom: vieux-6
+            args: ''
+            fixe: 'vieux'
+          - nom: Etals
+            args: 'etals t_clics t_retour'
+            fixe: ''
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
@@ -87,7 +96,7 @@ jobs:
           TESTS_SORTIE: ${{ runner.temp }}/captures
           VERIF_PARTIE: '60'
         run: |
-          if [ "${{ matrix.fixe }}" = fluide ]; then git show 135e9dc:src/fluide.js > src/fluide.js; fi
+          if [ "${{ matrix.fixe }}" = vieux ]; then git show 62363fa:src/fluide.js > src/fluide.js; fi
           if [ "${{ matrix.fixe }}" = tout ]; then git checkout 135e9dc -- src; fi
           if [ "${{ matrix.fixe }}" = css ]; then git show 135e9dc:src/bandeau.css > src/bandeau.css; fi
           if [ -n "${{ matrix.args }}" ]; then python3 tests/lancer.py ${{ matrix.args }}; else python3 tests/diag.py; fi

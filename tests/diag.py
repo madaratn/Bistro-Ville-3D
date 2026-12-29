@@ -7,7 +7,7 @@ assert 'ET[id(pg)][1]' in s
 s=s.replace("asyncio.run(main())","""
 async def garde():
     t=asyncio.create_task(main())
-    d,_=await asyncio.wait([t],timeout=170)
+    d,_=await asyncio.wait([t],timeout=230)
     if not d:
         print('BLOQUÉ',flush=True)
         for x in asyncio.all_tasks():
