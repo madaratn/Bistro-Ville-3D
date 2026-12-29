@@ -29,7 +29,7 @@ export function planPropre(d) {
   const paires = (o, cle, ok, max) => Object.fromEntries((o && typeof o === 'object' ? Object.entries(o) : []).filter(([k, v]) => cle.test(k) && ok(v)).slice(0, max));
   const k = d.kz && typeof d.kz === 'object' && mot(d.kz.c) && nb(d.kz.w) && nb(d.kz.d) ? { c: d.kz.c, w: d.kz.w, d: d.kz.d } : null, murs = d.wallObj && typeof d.wallObj === 'object' ? d.wallObj : {};
   const mur = o => paires(o, /^\d{1,2}$/, v => v === null || mot(v), 20);
-  return { v: 1, size: entier(d.size, 8, 14), floor: entier(d.floor, 0, 499), wall: entier(d.wall, 0, 499), kz: k, tiles: paires(d.tiles, /^\d{1,2},\d{1,2}$/, nb, 220), wallObj: { N: mur(murs.N), W: mur(murs.W) }, rugs: objets(d.rugs, 40), furn: objets(d.furn, 400) };
+  return { v: 1, size: entier(d.size, 8, 16), floor: entier(d.floor, 0, 499), wall: entier(d.wall, 0, 499), kz: k, tiles: paires(d.tiles, /^\d{1,2},\d{1,2}$/, nb, 256), wallObj: { N: mur(murs.N), W: mur(murs.W) }, rugs: objets(d.rugs, 40), furn: objets(d.furn, 400) };
 }
 let pret = null;
 const prepare = db => pret || (pret = db.batch([

@@ -43,7 +43,7 @@ def serveur():
     ia = next(x['id'] for x in api('top', {'s': k('a')})['top'] if x.get('me')); d = {'size': 99, 'floor': 1, 'wall': 2, 'n': 'texte', 'kz': {'c': 'nw', 'w': 3, 'd': 3, 'x': 'texte'}, 'tiles': {'1,2': 3, 'un texte': 4}, 'wallObj': {'N': {'2': 'tableau', '3': 'du texte libre'}}, 'rugs': [], 'furn': [['table', 1, 2, 0], ['du texte libre', 1, 1, 0], ['chaise', -1, 2, 0]]}
     R.ok('serveur : aménagement refusé sans fiche, ou s’il est tordu', [api('plan', {'s': k('9'), 'd': d}), api('plan', {'s': k('a'), 'd': 'x'}), api('visite', {'s': k('a'), 'id': ia}), api('plan', {'s': k('a'), 'd': {'furn': [], 'x': 'x' * 30000}})] == [403, 400, 404, 413])
     api('plan', {'s': k('a'), 'd': d}); v = api('visite', {'s': k('c'), 'id': ia})['d']
-    R.ok('serveur : aménagement rendu, débarrassé de tout texte', v['furn'] == [['table', 1, 2, 0]] and v['size'] == 14 and v['wallObj']['N'] == {'2': 'tableau'} and v['tiles'] == {'1,2': 3} and 'texte' not in json.dumps(v), v)
+    R.ok('serveur : aménagement rendu, débarrassé de tout texte', v['furn'] == [['table', 1, 2, 0]] and v['size'] == 16 and v['wallObj']['N'] == {'2': 'tableau'} and v['tiles'] == {'1,2': 3} and 'texte' not in json.dumps(v), v)
     R.ok('serveur : le classement dit qui se visite, et pas deux envois de suite', [x.get('v') for x in api('top', {})['top'] if x['id'] == ia] == [1] and api('plan', {'s': k('a'), 'd': d}) == 429)
     for c in 'abcdef01': api('retrait', {'s': k(c)})
     R.ok('serveur : retrait, plus aucune fiche ni aménagement', api('top', {})['top'] == [] and api('visite', {'s': k('c'), 'id': ia}) == 404)
