@@ -7,8 +7,8 @@ R = Resultats('bandeau du classement')
 BOITES = """()=>{ const b=i=>{ const r=document.getElementById(i).getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom].map(Math.round); };
  return {b:b('bdR'),m:b('bottom'),g:b('goal'),w:innerWidth,h:innerHeight,x:document.documentElement.scrollWidth}; }"""
 X = "()=>document.querySelector('.bdT').getBoundingClientRect().left"
-MOTS = {'fr': ('Voisins du jeu', 'Touche ici pour entrer au classement', 'Niv.'), 'en': ('Computer neighbours', 'Tap here to join the leaderboard', 'Lv.'),
-        'es': ('Vecinos del juego', 'Toca aquí para entrar en la clasificación', 'Nv.')}
+MOTS = {'fr': ('Classement · voisins du jeu', 'Entrer au classement', 'Niv.'), 'en': ('Leaderboard · computer neighbours', 'Join the leaderboard', 'Lv.'),
+        'es': ('Clasificación · vecinos del juego', 'Entrar en la clasificación', 'Nv.')}
 VIDE = "(()=>{ update=function(){}; modalQ.length=0; closeModal(); return 1; })()"
 
 
@@ -31,22 +31,24 @@ async def cas(b, langue, w, h):
     R.ok(nom + ' : sous le menu, sans le toucher, et l’objectif au-dessus du menu', p['m'][3] < p['b'][1] and p['g'][3] <= p['m'][1] + 6 and p['x'] <= w, p)
     x0 = await pg.evaluate(X); await pg.wait_for_timeout(1200); x1 = await pg.evaluate(X)
     R.ok(nom + ' : il défile de droite à gauche', x1 < x0 - 10, (x0, x1))
-    t = await pg.evaluate("()=>({e:document.querySelector('.bdE').textContent,t:document.querySelector('.bdT').textContent})")
-    R.ok(nom + ' : traduit, voisins du jeu annoncés, invitation à entrer', t['e'] == MOTS[langue][0] and all(m in t['t'] for m in MOTS[langue][1:]), (t['e'], t['t'][:160]))
+    t = await pg.evaluate("()=>({e:document.querySelector('.bdE').textContent,t:document.querySelector('.bdT').textContent,m:document.querySelector('.bdM').textContent,c:document.querySelector('.bdE').scrollWidth<=document.querySelector('.bdE').clientWidth})")
+    R.ok(nom + ' : traduit, voisins du jeu annoncés, invitation à entrer', t['e'] == MOTS[langue][0] and MOTS[langue][1] in t['m'] and MOTS[langue][2] in t['t'] and t['c'], (t['e'], t['m'], t['c'], t['t'][:160]))
+    await pg.evaluate("()=>{ const a=document.querySelector('.bdT').getAnimations()[0]; a.currentTime=0; }")      # la capture montre le podium
     await pg.screenshot(path=os.path.join(SORTIE, 'bandeau-%s-%d.png' % (langue, w)))
     if langue == 'fr' and w == 360:
-        n = await D("state.name"); R.ok('mon bistrot en premier, sans rang', await pg.evaluate("n=>{ const i=document.querySelector('.bdI'); return i.classList.contains('me')&&i.querySelector('b').textContent===n&&!i.querySelector('em'); }", n))
+        e = json.loads(await D("(()=>{ const I=[...document.querySelectorAll('.bdI')].slice(0,document.querySelectorAll('.bdI').length/2); return JSON.stringify([I.length===mpRank().length,I.map(x=>+x.querySelector('em').textContent).every((n,k)=>n===k+1),I.slice(0,4).map(x=>getComputedStyle(x).backgroundImage.slice(0,6)+x.className),I.every(x=>x.querySelector('.pfI img')&&x.querySelector('.bdN').getBoundingClientRect().top>=x.querySelector('.pfI').getBoundingClientRect().bottom)]); })()"))
+        R.ok('tous les bistrots dans l’ordre, visage au-dessus du niveau et des points ; or, argent, bronze', e == [True, True, ['linearbdI r0', 'linearbdI r1', 'linearbdI r2', 'nonebdI r3'], True], e)
         await pg.tap('#bdR'); await pg.wait_for_timeout(500)
         R.ok('toucher : la Ville, pour s’installer', await D("ui.panel==='ville'&&ui.tab==='carte'"))
-        await D("(()=>{ mpJoin(1); modalQ.length=0; closeModal(); BDR.key=''; return 1; })()"); await pg.wait_for_timeout(1500)
-        e = json.loads(await D("JSON.stringify([mpRank().findIndex(p=>p.me)+1,document.querySelector('.bdI.me em')?.textContent])"))
+        await D("(()=>{ mpJoin(1); modalQ.length=0; closeModal(); BDR.key=''; return 1; })()"); await pg.wait_for_timeout(1500); await pg.screenshot(path=os.path.join(SORTIE, 'bandeau-inscrit.png'))
+        e = json.loads(await D("JSON.stringify([mpRank().findIndex(p=>p.me)+1,document.querySelector('.bdM em')?.textContent])"))
         R.ok('installé : mon rang, le même que dans la Ville', str(e[0]) == e[1], e)
         await pg.tap('#bdR'); await pg.wait_for_timeout(500)
         R.ok('toucher : le classement', await D("ui.panel==='ville'&&ui.tab==='rang'"))
         # de vrais joueurs : l'étiquette change, les voisins inventés restent signalés un par un, un nom piégé reste du texte
         await D("(()=>{ closeModal(); NET.kind='http'; MP.real=[mpClean({id:'u1',n:'<img src=x>Menu',lv:7,p:99999,wk:mpWk(),d:0,sl:1,on:Date.now()})]; mpBuild(); return 1; })()"); await pg.wait_for_timeout(1500)
-        e = json.loads(await D("(()=>{ const I=[...document.querySelectorAll('.bdI')], r=I.find(i=>i.querySelector('b').textContent.includes('Menu')); return JSON.stringify([document.querySelector('.bdE').textContent,!!r&&!r.querySelector('s,img'),I.filter(i=>i.querySelector('s')).length>0,I.every(i=>i===r||i.classList.contains('me')||i.querySelector('b').textContent.includes('Menu')||!!i.querySelector('s'))]); })()"))
-        R.ok('en ligne : vrai joueur sans mention, voisins du jeu signalés', e == ['Classement', True, True, True], e)
+        e = json.loads(await D("(()=>{ const I=[...document.querySelectorAll('.bdI')], r=I.find(i=>i.querySelector('b').textContent.includes('Menu')); return JSON.stringify([document.querySelector('.bdE').textContent,!!r&&!r.querySelector('s,b img'),I.filter(i=>i.querySelector('s')).length>0,I.every(i=>i===r||i.classList.contains('me')||i.querySelector('b').textContent.includes('Menu')||!!i.querySelector('s'))]); })()"))
+        R.ok('en ligne : vrai joueur sans mention, voisins du jeu signalés', e == ['Classement de la semaine', True, True, True], e)
         await D("(()=>{ NET.kind='local'; enterEdit(); return 1; })()"); await pg.wait_for_timeout(1300)
         R.ok('en mode déco, il s’efface', not await pg.evaluate("document.body.classList.contains('bd')"))
         await D("(()=>{ exitEdit(); state.level=1; return 1; })()"); await pg.wait_for_timeout(1300)

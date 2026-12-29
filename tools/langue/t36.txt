@@ -52,3 +52,7 @@ X|Classement des bistrots|Bistro leaderboard
 X|Touche ici pour entrer au classement|Tap here to join the leaderboard
 X|Le classement défile sous le menu|The leaderboard scrolls below the menu
 X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Touche le bandeau pour ouvrir la Ville et y installer le tien.|The Town’s bistros, their levels and their points for the week. Tap the banner to open the Town and set up yours there.
+X|Classement de la semaine|This week’s leaderboard
+X|Classement · voisins du jeu|Leaderboard · computer neighbours
+X|Toi|You
+X|Entrer au classement|Join the leaderboard

@@ -52,3 +52,7 @@ X|Classement des bistrots|Clasificación de los bistrós
 X|Touche ici pour entrer au classement|Toca aquí para entrar en la clasificación
 X|Le classement défile sous le menu|La clasificación pasa por debajo del menú
 X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Touche le bandeau pour ouvrir la Ville et y installer le tien.|Los bistrós de la Ciudad, su nivel y sus puntos de la semana. Toca la franja para abrir la Ciudad e instalar allí el tuyo.
+X|Classement de la semaine|Clasificación semanal
+X|Classement · voisins du jeu|Clasificación · vecinos del juego
+X|Toi|Tú
+X|Entrer au classement|Entrar en la clasificación
