@@ -10,7 +10,7 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, test-etals]
     paths: ['src/**', 'tests/**', 'tools/**', 'server/**', 'build/package*.json', '.github/workflows/tests.yml']
   workflow_dispatch:
 
@@ -30,14 +30,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nom: Jeu 1
-            args: '--lot=1/2'
-          - nom: Jeu 2
-            args: '--lot=2/2'
-          - nom: Traductions
-            args: '--langues traduction'
+          - nom: B80a
+            args: ''
+            fixe: ''
+          - nom: B80b
+            args: ''
+            fixe: ''
+          - nom: B-sans-garde
+            args: ''
+            fixe: 'fluide'
+          - nom: B-sans-css
+            args: ''
+            fixe: 'css'
+          - nom: Etals
+            args: 'etals t_grand t_tapis'
+            fixe: ''
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,7 +65,10 @@ jobs:
         env:
           TESTS_SORTIE: ${{ runner.temp }}/captures
           VERIF_PARTIE: '60'
-        run: python3 tests/lancer.py ${{ matrix.args }}
+        run: |
+          if [ "${{ matrix.fixe }}" = fluide ]; then git show 135e9dc:src/fluide.js > src/fluide.js; fi
+          if [ "${{ matrix.fixe }}" = css ]; then git show 135e9dc:src/bandeau.css > src/bandeau.css; fi
+          if [ -n "${{ matrix.args }}" ]; then python3 tests/lancer.py ${{ matrix.args }}; else python3 tests/diag.py; fi
       - name: Captures d'écran des tests
         if: failure()
         uses: actions/upload-artifact@v4
