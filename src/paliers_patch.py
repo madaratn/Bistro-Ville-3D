@@ -1,4 +1,4 @@
-# Une récompense par niveau, de 15 à 30 (v0.99.78) : les points d'accroche de src/paliers.js.
+# Une récompense par niveau, de 15 à 30 (v0.99.79) : les points d'accroche de src/paliers.js.
 # -- l'expérience demandée : inchangée jusqu'au niveau 14, puis nettement plus légère (6 000 au niveau 14, 150 de plus par niveau ;
 #    du niveau 14 au niveau 30 : 114 000 au lieu de 325 000 environ)
 RX("const xpNeed=l=>Math.round(150*Math.pow(l,1.6)/10)*10;","const xpNeed=l=>l<14?Math.round(150*Math.pow(l,1.6)/10)*10:6000+150*(l-14);")

@@ -897,6 +897,7 @@ function updEditVis(T){
  if(kitTint){ kitTint.visible=ed; kitTint.material.opacity=zt?.32:.16; }
  if(ed&&!edWas){ try{ centerCam(); cam.dist*=1.3; clampCam(); }catch(e){} } if(!ed&&edWas&&edPlan){ edPlan=false; cam.pitchT=edPitch0; } edWas=ed; edPlanBtn(ed);
  selMesh.visible=ed&&!!sel; selArrow.visible=ed&&!!sel&&!odrag; if(sel){ const k=.5+.5*Math.sin(T*5); selMesh.position.set(sel.x+.5,.012,sel.y+.5); selMesh.material.opacity=.38+.3*k; selMesh.scale.setScalar(1+.06*k); const o=fObjs.get(sel.id); let top=1.1; if(o){ try{ _selBox.setFromObject(o.g); top=_selBox.max.y+.42; }catch(e){} } selArrow.position.set(sel.x+.5,top+.08*Math.sin(T*4),sel.y+.5); selArrow.rotation.y=T*1.5; }
+ { const r=ed&&!sel&&rugCur(); selMesh.material.color.set(r&&rugDrag&&!rugFits(r.t,r.r?1:0,rugDrag[0],rugDrag[1],r)?'#ff4d4d':'#ffd23f'); if(r){ const [w,h]=rugDim(r), [x,y]=rugDrag||[r.x,r.y], k=.5+.5*Math.sin(T*5); selMesh.visible=true; selMesh.position.set(x+w/2,.012,y+h/2); selMesh.material.opacity=.3+.3*k; selMesh.scale.set(w,h,1); } }
  const gt=ed&&ghost?(placing||(sel&&sel.t)):null;
  if(gt!==ghostType){ if(ghostObj){ scene.remove(ghostObj); ghostObj=null; } ghostType=gt; if(gt){ ghostObj=buildFurn(gt,null); ghostObj.traverse(o=>{ if(o.isMesh){ o.material=ghostMat; o.castShadow=false; } if(o.isSprite) o.visible=false; }); scene.add(ghostObj); } }
  ghostTile.visible=!!gt;
@@ -1131,8 +1132,9 @@ cv.addEventListener('pointerdown',e=>{
  holdStop(); if(ptrs.size===1&&mode==='play'&&!visit.on&&near(e.clientX,e.clientY,(DX+DXO+1)/2,1.02,S+.08,42)) holdStart(e.clientX,e.clientY);
  else if(ptrs.size===1&&e.button===0&&!e.shiftKey) holdDeco(e.clientX,e.clientY);
  if(ptrs.size===1){ drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,orbit:e.button===2||e.shiftKey}; moved=false;
-  if(mode==='edit'&&!placing&&sel){ const g=screenToGrid(e.clientX,e.clientY), f=pickFurn(e.clientX,e.clientY)||fAt(g[0],g[1]); if(f&&f===sel) drag.f=f; } }
- else if(ptrs.size===2){ pinch={d:pd(),dist:cam.dist,a:pa(),yaw:cam.yawT,cy:pcy(),pitch:cam.pitchT,rot:false,tilt:false}; moved=true; drag=null; if(odrag){ odrag=null; dragPt=null; ghost=null; editUI(); } }
+  if(mode==='edit'&&!placing&&sel){ const g=screenToGrid(e.clientX,e.clientY), f=pickFurn(e.clientX,e.clientY)||fAt(g[0],g[1]); if(f&&f===sel) drag.f=f; }
+  else if(mode==='edit'&&!placing&&rugCur()){ const g=screenToGrid(e.clientX,e.clientY); if(rugAt(g[0],g[1])===rugPick&&!pickFurn(e.clientX,e.clientY)) drag.rg=[g[0]-rugPick.x,g[1]-rugPick.y]; } }
+ else if(ptrs.size===2){ pinch={d:pd(),dist:cam.dist,a:pa(),yaw:cam.yawT,cy:pcy(),pitch:cam.pitchT,rot:false,tilt:false}; moved=true; drag=null; rugDrag=null; if(odrag){ odrag=null; dragPt=null; ghost=null; editUI(); } }
 });
 cv.addEventListener('pointermove',e=>{
  if(!ptrs.has(e.pointerId)){ if(mode==='edit'&&(placing||sel)&&e.pointerType==='mouse'){ const g=screenToGrid(e.clientX,e.clientY); if(inRest(g[0],g[1])) ghost={x:g[0],y:g[1]}; } return; }
@@ -1145,13 +1147,15 @@ cv.addEventListener('pointermove',e=>{
  else if(drag&&drag.orbit){ cam.yaw=cam.yawT=cam.yawT-(e.clientX-drag.lx)*.007; cam.pitch=cam.pitchT=clamp(cam.pitchT+(e.clientY-drag.ly)*.005,CAM_PMIN,CAM_PMAX); drag.lx=e.clientX; drag.ly=e.clientY; moved=true; }
  else if(drag){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>(holdOn()?16:9)){ moved=true; holdStop(); }      // l'anneau tourne : un doigt posé longtemps bouge toujours un peu
   if(moved&&drag.f){ if(!odrag){ odrag=drag.f; drag.f0=[drag.f.x,drag.f.y]; odrag0=drag.f0; sel=drag.f; const c=FURN[sel.t].cat; if(['Tables','Chaises','Cuisine','Déco','Bar'].includes(c)) etab=c; editUI(); } dragPt={x:e.clientX,y:e.clientY,t:e.pointerType}; dragGhost(); }
+  else if(moved&&drag.rg&&rugCur()){ const g=screenToGrid(e.clientX,e.clientY); rugDrag=rugCoin(rugPick,g[0]-drag.rg[0],g[1]-drag.rg[1]); }
   else if(moved){ const a=groundAt(drag.lx,drag.ly), b=groundAt(e.clientX,e.clientY); if(a&&b){ cam.tx+=a.x-b.x; cam.tz+=a.z-b.z; clampCam(); updCam(); try{ incPan=null; }catch(_){} } drag.lx=e.clientX; drag.ly=e.clientY; } }      // v0.99.44 : le doigt passe avant un recadrage automatique en cours (sinon la vue revenait toute seule pendant qu'on la faisait glisser)
 });
-let odrag0=null;
+let odrag0=null, rugDrag=null;      // rugDrag : le coin où irait le tapis que le doigt fait glisser
 function endPtr(e){
  if(!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); const held=holdDone; holdStop(); if(held){ holdDone=false; moved=true; }
  if(ptrs.size===0){
   if(odrag){ const f=odrag; odrag=null; dragPt=null; if(e.type==='pointerup'&&ghost){ if(moveFurn(f,ghost.x,ghost.y)&&odrag0&&(f.x!==odrag0[0]||f.y!==odrag0[1])) sel=null; } ghost=null; editUI(); }
+  else if(rugDrag){ const g=rugDrag; rugDrag=null; if(e.type==='pointerup'&&rugCur()) rugDeplacer(rugPick,g[0],g[1]); editUI(); }
   else if(!moved&&drag&&e.type==='pointerup') tap(e.clientX,e.clientY);
   drag=null; pinch=null; }
  else if(ptrs.size<2) pinch=null;
@@ -1438,14 +1442,14 @@ addEventListener('pointerdown',e=>{ if(!e.isPrimary) holdStop(); },true);      /
    L'anneau n'apparaît qu'après un tiers de seconde : un toucher normal ne le montre pas, et la recherche de l'objet ne coûte rien. */
 const HOLD_DECO=3000, HOLD_VU=350;
 const holdLibre=()=>mode==='play'&&!!state.tuto&&(!tutS||!!tutS.tip)&&!TG.on&&!ui.panel&&!scOn&&!cine&&!titleOn&&!warming&&!mgOn&&!visit.on&&!VZ.on;
-function holdCible(x,y){ const f=pickFurn(x,y); if(f) return {f}; const [gx,gy]=screenToGrid(x,y), g=inRest(gx,gy)&&fAt(gx,gy); if(g) return {f:g}; const m=wallHit(x,y); if(m) return {m}; return inRest(gx,gy)?{sol:1}:null; }
+function holdCible(x,y){ const f=pickFurn(x,y); if(f) return {f}; const [gx,gy]=screenToGrid(x,y), g=inRest(gx,gy)&&fAt(gx,gy); if(g) return {f:g}; const m=wallHit(x,y); if(m) return {m}; return inRest(gx,gy)?{sol:1,rg:rugAt(gx,gy)}:null; }
 function holdDeco(x,y){ if(!holdLibre()) return;
  holdTm=setTimeout(()=>{ holdTm=null; const c=holdLibre()&&holdCible(x,y); if(c) holdStart(x,y,HOLD_DECO-HOLD_VU,()=>decoSur(c)); },HOLD_VU); }
 function decoSur(c){ if(!holdLibre()) return; drag=null;      // le doigt encore posé ne déplace ni la vue ni le meuble
  enterEdit(); if(mode!=='edit') return;      // coup de feu en cours : enterEdit l'a dit
  ecol=false; tileMode=false; rugMode=false; sfx('pop');
  if(c.m) return wallPick(c.m.sd,c.m.i);
- if(c.f&&state.furn.includes(c.f)){ sel=c.f; const k=FURN[sel.t].cat; if(['Tables','Chaises','Cuisine','Bar','Déco'].includes(k)) etab=k; } else etab='sols';
+ if(c.f&&state.furn.includes(c.f)){ sel=c.f; const k=FURN[sel.t].cat; if(['Tables','Chaises','Cuisine','Bar','Déco'].includes(k)) etab=k; } else { etab='sols'; if(c.rg) rugChoisir(c.rg); }
  editUI(); }
 // ceux qui avaient déjà une partie : une ligne dans « Quoi de neuf ? »
 function holdInit(vieux){ if(state.hd71) return ''; state.hd71=1; return vieux?'<div class="row"><div class="emo">👆</div><div class="info"><div class="t">La déco au bout du doigt</div><div class="sub">Garde le doigt 3 secondes sur une table, un tableau ou le sol : la déco s’ouvre dessus.</div></div></div>':''; }

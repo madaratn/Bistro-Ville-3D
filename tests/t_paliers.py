@@ -1,4 +1,4 @@
-# Une récompense par niveau, de 15 à 30 (v0.99.78) : la liste complète, l'expérience allégée, la fenêtre de niveau, les verrous, les projets offerts,
+# Une récompense par niveau, de 15 à 30 (v0.99.79) : la liste complète, l'expérience allégée, la fenêtre de niveau, les verrous, les projets offerts,
 # Ondine au niveau 20, la fête du niveau 25, les anciennes parties servies d'un coup, et la liste du profil en trois langues, pliée et dépliée.
 import asyncio, json, os
 from playwright.async_api import async_playwright

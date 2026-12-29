@@ -1,2 +1,9 @@
 X|C’est offert : elle passe de #×# à #×# cases. Tes meubles n’ont pas bougé, la place en plus est à droite et devant.|It’s a gift: it goes from #×# to #×# tiles. Your furniture hasn’t moved; the extra space is on the right and at the front.
 X|🔒 Bistrot niveau #|🔒 Bistro level #
+X|Tapis enlevé|Rug removed
+X|Enlever|Remove
+X|Enlever +#|Remove +#
+X|Ce tapis marque la porte du bistrot : il reste là.|This mat marks the bistro’s door: it stays there.
+X|Choisis un tapis, ou touche celui à enlever.|Pick a rug, or tap one to remove it.
+X|Tapis et sols plus simples|Easier rugs and floors
+X|En déco, touche un tapis pour le déplacer ou l’enlever. Et un sol choisi couvre toute la salle, même les carreaux posés un par un.|In decor mode, tap a rug to move or remove it. And the floor you choose covers the whole room, even tiles laid one by one.

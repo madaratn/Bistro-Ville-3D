@@ -1,2 +1,9 @@
 X|C’est offert : elle passe de #×# à #×# cases. Tes meubles n’ont pas bougé, la place en plus est à droite et devant.|Es un regalo: pasa de #×# a #×# casillas. Tus muebles no se han movido; el espacio nuevo está a la derecha y delante.
 X|🔒 Bistrot niveau #|🔒 Bistró nivel #
+X|Tapis enlevé|Alfombra quitada
+X|Enlever|Quitar
+X|Enlever +#|Quitar +#
+X|Ce tapis marque la porte du bistrot : il reste là.|Este felpudo marca la puerta del bistró: se queda ahí.
+X|Choisis un tapis, ou touche celui à enlever.|Elige una alfombra, o toca la que quieras quitar.
+X|Tapis et sols plus simples|Alfombras y suelos más fáciles
+X|En déco, touche un tapis pour le déplacer ou l’enlever. Et un sol choisi couvre toute la salle, même les carreaux posés un par un.|En la decoración, toca una alfombra para moverla o quitarla. Y el suelo que elijas cubre toda la sala, incluso las baldosas puestas una a una.
