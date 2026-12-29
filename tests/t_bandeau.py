@@ -29,7 +29,10 @@ async def cas(b, langue, w, h):
     p = await pg.evaluate(BOITES)
     R.ok(nom + ' : tout en bas, sur toute la largeur', p['b'][0] == 0 and p['b'][2] == w and p['b'][3] == h, p)
     R.ok(nom + ' : sous le menu, sans le toucher, et l’objectif au-dessus du menu', p['m'][3] < p['b'][1] and p['g'][3] <= p['m'][1] + 6 and p['x'] <= w, p)
-    x0 = await pg.evaluate(X); await pg.wait_for_timeout(1200); x1 = await pg.evaluate(X)
+    x0 = await pg.evaluate(X)      # une machine lente peut rester une seconde sans dessiner : on attend l'image suivante (moins que les 12 secondes d'un tour)
+    try: await pg.wait_for_function("x=>document.querySelector('.bdT').getBoundingClientRect().left<x-10", arg=x0, timeout=10000)
+    except Exception: pass
+    x1 = await pg.evaluate(X)
     R.ok(nom + ' : il défile de droite à gauche', x1 < x0 - 10, (x0, x1))
     t = await pg.evaluate("()=>({e:document.querySelector('.bdE').textContent,t:document.querySelector('.bdT').textContent,m:document.querySelector('.bdM').textContent,c:document.querySelector('.bdE').scrollWidth<=document.querySelector('.bdE').clientWidth})")
     R.ok(nom + ' : traduit, voisins du jeu annoncés, invitation à entrer', t['e'] == MOTS[langue][0] and MOTS[langue][1] in t['m'] and MOTS[langue][2] in t['t'] and t['c'], (t['e'], t['m'], t['c'], t['t'][:160]))
