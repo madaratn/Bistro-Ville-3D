@@ -5,6 +5,16 @@ from playwright.async_api import async_playwright
 from commun import Resultats, PASSER, SORTIE, jeu_debug, navigateur, partie, init_partie, D as DD, charger
 
 R = Resultats('notifications')
+# le message arrive en glissant de 8 px : sur une machine lente, on attend qu'il soit posé et mesuré avant de regarder
+POSE = "()=>{ const t=document.getElementById('toast'), m=new DOMMatrix(getComputedStyle(t).transform); return t.classList.contains('on')&&m.m42===0&&t.querySelector('.ntT').scrollTop===0; }"
+
+
+async def pose(pg):
+    await pg.wait_for_timeout(200)
+    try: await pg.wait_for_function(POSE, timeout=5000)
+    except Exception: pass
+    await pg.wait_for_timeout(100)
+
 COURT = "toast('Cuisine fermée.'); 1"
 LONG = "toast('Nouveau : la place du marché, en face du bistrot. Fais glisser la vue pour te promener dans le quartier, et touche tes voisins pour les saluer.'); 1"
 BUT = {'fr': 'Histoire : Récolte le potager trois fois (1/3)', 'en': 'Story: Harvest the vegetable garden three times', 'es': 'Historia: Cosecha el huerto tres veces esta semana'}
@@ -21,10 +31,10 @@ async def cas(b, langue, w, h):
     await charger(pg, jeu_debug(), 800)
     await D(PASSER); await pg.wait_for_timeout(700); await D(PASSER)
     await D("update=function(){}; modalQ.length=0; closeModal(); window.__t=toast; 1"); await pg.wait_for_timeout(300)
-    await D(COURT); await pg.wait_for_timeout(400); c = await pg.evaluate(VU)
+    await D(COURT); await pose(pg); c = await pg.evaluate(VU)
     R.ok(nom + ' : un message court tient sur une ligne', c['on'] and not c['sui'] and c['tout'] <= 17 and c['h'] < 34, c)
     # le jeu ne dit plus rien d'autre pendant qu'on suit le long message
-    await D(LONG); await D("toast=function(){}; 1"); await pg.wait_for_timeout(400); e = await pg.evaluate(VU)
+    await D(LONG); await D("toast=function(){}; 1"); await pose(pg); e = await pg.evaluate(VU)
     await pg.screenshot(path=os.path.join(SORTIE, 'notif_%s_%d.png' % (langue, w)))
     R.ok(nom + ' : un long message ne dépasse pas deux lignes', e['on'] and e['h'] <= 50 and e['b'] < 150, e)
     R.ok(nom + ' : il reste dans l’écran, sans toucher un bouton', e['l'] >= 0 and e['r'] <= w and not e['touche'], e)
@@ -46,9 +56,9 @@ async def cas(b, langue, w, h):
     R.ok(nom + ' : un défi express se pose au-dessus de l’objectif, et l’objectif au-dessus du menu', p[0] <= p[1] and p[2] <= p[3] + 6, p)
     if langue == 'fr' and w == 360:
         await D("document.getElementById('rushbar').className=''; document.getElementById('rushbar').innerHTML='<b>1:30</b><span>série ×3</span>'; rushHud=function(){}; toast=window.__t; 1")
-        await D(LONG); await pg.wait_for_timeout(400); e = await pg.evaluate(VU)
+        await D(LONG); await pose(pg); e = await pg.evaluate(VU)
         R.ok('pendant un coup de feu, le message passe sous le chrono', not e['touche'] and e['t'] > 130, e)
-        await D("document.getElementById('rushbar').className='hide'; document.body.classList.add('fs2'); 1"); await D(LONG); await pg.wait_for_timeout(400); e = await pg.evaluate(VU)
+        await D("document.getElementById('rushbar').className='hide'; document.body.classList.add('fs2'); 1"); await D(LONG); await pose(pg); e = await pg.evaluate(VU)
         R.ok('en très grand texte, le message reste entre les boutons', not e['touche'] and e['h'] <= 62, e)
     await ctx.close()
 
