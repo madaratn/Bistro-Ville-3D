@@ -15,6 +15,13 @@ def api(ou, o):
     except urllib.error.HTTPError as e: return e.code
 
 
+async def cases(pg, n):
+    """Le bandeau se remet en place une fois par seconde, plus tard sur une machine lente : on attend le bon nombre de cases."""
+    try: await pg.wait_for_function("n=>document.querySelectorAll('.bdI').length===n", arg=n, timeout=15000)
+    except Exception: pass
+    return await pg.evaluate("()=>document.querySelectorAll('.bdI').length")
+
+
 async def joueur(b, langue, w, h, nom, url=URL):
     ctx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
     pg = await ctx.new_page(); R.suivre(pg, nom); D = DD(pg); envois = []
@@ -85,7 +92,8 @@ async def main():
             except Exception: pass
             await D2(VIDE); await p2.wait_for_timeout(1500); t = await p2.evaluate("()=>[document.querySelectorAll('.bdI').length,document.getElementById('bdR').className]"); u = await p1.evaluate("()=>[document.querySelectorAll('.bdI').length,document.getElementById('bdR').className]")
             R.ok('à deux : tout tient déplié, le défilé revient plié', t[0] in (1, 2) and t[1] == 'peu' and u == [4, ''], (t, u)); await p2.screenshot(path=os.path.join(SORTIE, 'rang-deux.png'))
-            await p1.set_viewport_size({'width': 690, 'height': 800}); await p1.wait_for_timeout(1500); R.ok('déplier le téléphone : plus de double', await p1.evaluate("()=>document.querySelectorAll('.bdI').length") == 2); await p1.set_viewport_size({'width': 360, 'height': 840}); await p1.wait_for_timeout(1500)
+            await p1.set_viewport_size({'width': 690, 'height': 800}); u = await cases(p1, 2); R.ok('déplier le téléphone : plus de double', u == 2, u)
+            await p1.set_viewport_size({'width': 360, 'height': 840}); u = await cases(p1, 4); R.ok('replier le téléphone : le défilé reprend', u == 4, u)
             t = await p1.evaluate("()=>document.querySelector('.bdT').textContent"); R.ok('le bandeau ne montre plus que de vrais joueurs', 'Menu' in t and 'Le Zinc' in t and 'Cocotte' not in t, t[:200])
             # visiter le bistrot d'un vrai joueur, depuis le bandeau : c'est bien son aménagement
             pl = json.loads(next(x[1] for x in e2 if x[0].endswith('/api/plan'))); R.ok('l’aménagement part sans le nom ni le prénom', sorted(pl) == ['d', 's'] and sorted(pl['d']) == ['floor', 'furn', 'kz', 'rugs', 'size', 'tiles', 'v', 'wall', 'wallObj'], sorted(pl['d']))
