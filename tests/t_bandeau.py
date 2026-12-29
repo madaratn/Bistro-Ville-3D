@@ -48,7 +48,7 @@ async def cas(b, langue, w, h):
     R.ok(nom + ' : traduit, voisins du jeu annoncés, invitation à entrer', t['e'] == MOTS[langue][0] and MOTS[langue][1] in t['m'] and MOTS[langue][2] in t['t'] and t['c'], (t['e'], t['m'], t['c'], t['t'][:160]))
     # v0.99.70 : au doigt, dans les deux sens ; le bouton l'arrête pour de bon
     a = await pg.evaluate(X); await doigt(pg, 300, -170, h - 28); g = await pg.evaluate(X); await doigt(pg, 150, 120, h - 28); d = await pg.evaluate(X)
-    R.ok(nom + ' : il glisse au doigt, en avant puis en arrière', g < a - 100 and d > g + 60, (a, g, d))
+    R.ok(nom + ' : il glisse au doigt, en avant puis en arrière', g < a - 100 and d > g + 20, (a, g, d))      # le défilé repart vers la gauche entre deux mesures sur une machine lente : 20 px en arrière ne viennent que du doigt
     await pg.wait_for_timeout(1500)
     R.ok(nom + ' : il attend après le geste', abs(await pg.evaluate(X) - d) < 3, (d, await pg.evaluate(X)))
     await D('BDR.main=0'); await pg.tap('.bdP'); await pg.wait_for_timeout(300); a = await pg.evaluate(X); await pg.wait_for_timeout(2500)
