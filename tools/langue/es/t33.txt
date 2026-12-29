@@ -56,7 +56,7 @@ X|Vrais joueurs|Jugadores reales
 X|Compare-toi à de vrais joueurs|Compárate con jugadores reales
 X|Si tu participes, le jeu envoie le nom de ton bistrot, ton icône, ton niveau, tes points de la semaine et l’aménagement de ta salle. Les autres joueurs les voient et peuvent visiter ton bistrot. Rien d’autre ne part, et tu peux te retirer quand tu veux.|Si participas, el juego envía el nombre de tu bistró, tu icono, tu nivel, tus puntos de la semana y la decoración de tu sala. Los demás jugadores los ven y pueden visitar tu bistró. No se envía nada más, y puedes retirarte cuando quieras.
 X|Participer|Participar
-X|Un client servi vaut un point. Le classement repart de zéro chaque lundi.|Cada cliente servido vale un punto. La clasificación vuelve a cero cada lunes.
+X|Un client servi vaut un point, à partir du moment où tu participes. Le classement repart de zéro chaque lundi.|Cada cliente servido vale un punto, desde el momento en que participas. La clasificación vuelve a cero cada lunes.
 X|Le classement ne répond pas pour l’instant.|La clasificación no responde por ahora.
 X|Réessayer|Reintentar
 X|Le classement arrive…|La clasificación está llegando…

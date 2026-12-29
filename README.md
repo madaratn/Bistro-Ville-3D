@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.74
+# Chez Odette — prototype v0.99.75
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,16 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.75 : le classement avec peu de joueurs
+Capture de Sally (29 décembre), qui participe seule : sa case apparaît en double dans le bandeau, et ses points restent à zéro.
+
+- **Chaque bistrot une seule fois** tant que tout tient à l'écran : pas de défilé, et pas de bouton pause (`BDR.peu`). Le défilé revient dès que la liste dépasse, plié comme déplié.
+- **Les points montent tout de suite** quand un client est servi (`rgVif`) ; avant, ils attendaient le prochain envoi. Le rang suit.
+- **Ouvrir « Vrais joueurs » met la liste à jour.** Sinon, elle se rafraîchit toutes les cinq minutes au lieu de dix.
+- L'explication dit que les points comptent à partir de l'inscription.
+
+Code : `src/bandeau.js`, `src/rang.js`. Test : `tests/t_rang.py`.
 
 ### v0.99.74 : le classement des vrais joueurs, et la visite de leur bistrot
 Choix de Sally (29 décembre) : de vrais joueurs, volontaires, sans messages, et l'aménagement de leur salle pour pouvoir leur rendre visite.

@@ -64,6 +64,11 @@ async def main():
             await p1.screenshot(path=os.path.join(SORTIE, 'rang-accord.png'))
             await D1("(()=>{ rgS().on=0; return 1; })()"); await p1.tap('#modal [data-a=rgon]'); await p1.wait_for_selector('.rgR.me', timeout=15000)
             o = json.loads(e1[0][1]); R.ok('ce qui part : clé, nom, niveau, points, semaine, rien d’autre', sorted(o) == ['ic', 'lv', 'n', 'p', 's', 'wk'] and o['n'] == 'Le Zinc' and o['p'] == 0, o)
+            # v0.99.75 : seul au classement, une seule case, sans défilé ni bouton pause ; mes points montent sans attendre l'envoi suivant
+            await D1(VIDE); await p1.wait_for_function("()=>document.getElementById('bdR').classList.contains('peu')", timeout=10000); await D1("state.served+=3; 1"); await p1.wait_for_timeout(2300); n1 = len(e1)
+            t = await p1.evaluate("()=>[document.querySelectorAll('.bdI').length,document.querySelector('.bdW').scrollLeft,getComputedStyle(document.querySelector('.bdP')).visibility,document.querySelector('.bdM').innerText.includes('3 points'),document.querySelector('.bdI').innerText.includes('3 points')]")
+            R.ok('seul au classement : une seule case, immobile, et trois points tout de suite', t == [1, 0, 'hidden', True, True] and n1 == 2, (t, n1)); await p1.screenshot(path=os.path.join(SORTIE, 'rang-seul.png'))
+            await D1("(()=>{ openPanel('ville','rang'); return 1; })()")
             # le serveur garde le dernier score 20 secondes : le deuxième joueur a déjà servi 120 clients quand il s'inscrit (un seul envoi)
             await D2("(()=>{ const r=rgS(); r.wk=mpWk(); r.p=120; ACT.rgon(); openPanel('ville','rang'); return 1; })()")
             await p2.wait_for_function("()=>window.__dbg('!!RG.moi&&RG.moi.p===120&&!RG.vol')", timeout=15000)
@@ -78,6 +83,9 @@ async def main():
             # la liste ne change qu'à la fin d'un tour de défilé (12 secondes au moins)
             try: await p1.wait_for_function("()=>document.querySelector('.bdT').textContent.includes('Menu')", timeout=40000)
             except Exception: pass
+            await D2(VIDE); await p2.wait_for_timeout(1500); t = await p2.evaluate("()=>[document.querySelectorAll('.bdI').length,document.getElementById('bdR').className]"); u = await p1.evaluate("()=>[document.querySelectorAll('.bdI').length,document.getElementById('bdR').className]")
+            R.ok('à deux : tout tient déplié, le défilé revient plié', t[0] in (1, 2) and t[1] == 'peu' and u == [4, ''], (t, u)); await p2.screenshot(path=os.path.join(SORTIE, 'rang-deux.png'))
+            await p1.set_viewport_size({'width': 690, 'height': 800}); await p1.wait_for_timeout(1500); R.ok('déplier le téléphone : plus de double', await p1.evaluate("()=>document.querySelectorAll('.bdI').length") == 2); await p1.set_viewport_size({'width': 360, 'height': 840}); await p1.wait_for_timeout(1500)
             t = await p1.evaluate("()=>document.querySelector('.bdT').textContent"); R.ok('le bandeau ne montre plus que de vrais joueurs', 'Menu' in t and 'Le Zinc' in t and 'Cocotte' not in t, t[:200])
             # visiter le bistrot d'un vrai joueur, depuis le bandeau : c'est bien son aménagement
             pl = json.loads(next(x[1] for x in e2 if x[0].endswith('/api/plan'))); R.ok('l’aménagement part sans le nom ni le prénom', sorted(pl) == ['d', 's'] and sorted(pl['d']) == ['floor', 'furn', 'kz', 'rugs', 'size', 'tiles', 'v', 'wall', 'wallObj'], sorted(pl['d']))
