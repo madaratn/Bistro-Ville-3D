@@ -54,7 +54,7 @@ X|Le classement défile sous le menu|The leaderboard scrolls below the menu
 X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Touche le bandeau pour ouvrir la Ville et y installer le tien.|The Town’s bistros, their levels and their points for the week. Tap the banner to open the Town and set up yours there.
 X|Vrais joueurs|Real players
 X|Compare-toi à de vrais joueurs|Compare yourself with real players
-X|Si tu participes, le jeu envoie le nom de ton bistrot, ton niveau et tes points de la semaine. Les autres joueurs les voient. Rien d’autre ne part, et tu peux te retirer quand tu veux.|If you take part, the game sends your bistro’s name, your level and your points for the week. Other players can see them. Nothing else is sent, and you can leave whenever you like.
+X|Si tu participes, le jeu envoie le nom de ton bistrot, ton icône, ton niveau et tes points de la semaine. Les autres joueurs les voient. Rien d’autre ne part, et tu peux te retirer quand tu veux.|If you take part, the game sends your bistro’s name, your icon, your level and your points for the week. Other players can see them. Nothing else is sent, and you can leave whenever you like.
 X|Participer|Take part
 X|Un client servi vaut un point. Le classement repart de zéro chaque lundi.|Each customer served is worth one point. The leaderboard starts over every Monday.
 X|Le classement ne répond pas pour l’instant.|The leaderboard isn’t responding right now.

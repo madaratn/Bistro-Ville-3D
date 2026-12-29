@@ -57,7 +57,7 @@ async def main():
             R.ok('sans accord : le serveur n’est jamais contacté', e1 == [] and e2 == [], (e1, e2))
             await p1.screenshot(path=os.path.join(SORTIE, 'rang-accord.png'))
             await D1("(()=>{ rgS().on=0; return 1; })()"); await p1.tap('#modal [data-a=rgon]'); await p1.wait_for_selector('.rgR.me', timeout=15000)
-            o = json.loads(e1[0][1]); R.ok('ce qui part : clé, nom, niveau, points, semaine, rien d’autre', sorted(o) == ['lv', 'n', 'p', 's', 'wk'] and o['n'] == 'Le Zinc' and o['p'] == 0, o)
+            o = json.loads(e1[0][1]); R.ok('ce qui part : clé, nom, niveau, points, semaine, rien d’autre', sorted(o) == ['ic', 'lv', 'n', 'p', 's', 'wk'] and o['n'] == 'Le Zinc' and o['p'] == 0, o)
             await D2("(()=>{ ACT.rgon(); state.served+=120; RG.t=0; return 1; })()"); await p2.wait_for_function("()=>window.__dbg('!!RG.L&&!RG.vol')", timeout=15000)
             await p2.wait_for_timeout(3300); await D2("(()=>{ state.name='Menu '; return rgEnvoie(); })()")
             # l'attente entre deux envois (20 s) garde l'ancien score : on repart d'une fiche neuve pour ne pas l'attendre

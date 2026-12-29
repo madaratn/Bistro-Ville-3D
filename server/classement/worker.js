@@ -1,5 +1,5 @@
 // Chez Odette : le serveur du classement (Cloudflare Workers et base D1). Noms de bistrots et scores seulement : pas de compte, pas de messages.
-//   POST   /api/score   {s,n,lv,p,wk}   ma fiche de la semaine ; rend le classement
+//   POST   /api/score   {s,n,lv,p,wk,ic}   ma fiche de la semaine ; rend le classement
 //   POST   /api/top     {s?}            le classement seul
 //   POST   /api/retrait {s}             efface ma fiche
 //   POST   /api/signale {s,id}          signale un nom ; à trois signalements de joueurs différents, il est remplacé par « Bistrot »
@@ -21,16 +21,16 @@ async function empreinte(s) { const h = await crypto.subtle.digest('SHA-256', ne
 const entier = (v, a, b) => typeof v === 'number' && isFinite(v) ? Math.min(b, Math.max(a, Math.floor(v))) : a;
 let pret = null;
 const prepare = db => pret || (pret = db.batch([
-  db.prepare('CREATE TABLE IF NOT EXISTS joueurs (id TEXT PRIMARY KEY, n TEXT NOT NULL, lv INTEGER NOT NULL, p INTEGER NOT NULL, wk TEXT NOT NULL, vu INTEGER NOT NULL, cache INTEGER NOT NULL DEFAULT 0)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS joueurs (id TEXT PRIMARY KEY, n TEXT NOT NULL, ic TEXT NOT NULL DEFAULT 't1', lv INTEGER NOT NULL, p INTEGER NOT NULL, wk TEXT NOT NULL, vu INTEGER NOT NULL, cache INTEGER NOT NULL DEFAULT 0)'),
   db.prepare('CREATE INDEX IF NOT EXISTS rang ON joueurs (wk, p DESC, id)'),
   db.prepare('CREATE TABLE IF NOT EXISTS signalements (id TEXT NOT NULL, par TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (id, par))'),
 ]).catch(e => { pret = null; throw e; }));
 async function classement(db, wk, moi) {
-  const L = (await db.prepare('SELECT id,n,lv,p,cache FROM joueurs WHERE wk=? ORDER BY p DESC, id LIMIT ?').bind(wk, TOP).all()).results;
-  const o = { wk, top: L.map(x => ({ id: x.id, n: x.cache ? 'Bistrot' : x.n, lv: x.lv, p: x.p, ...(x.id === moi ? { me: 1 } : {}) })) };
+  const L = (await db.prepare('SELECT id,n,ic,lv,p,cache FROM joueurs WHERE wk=? ORDER BY p DESC, id LIMIT ?').bind(wk, TOP).all()).results;
+  const o = { wk, top: L.map(x => ({ id: x.id, n: x.cache ? 'Bistrot' : x.n, ic: x.ic, lv: x.lv, p: x.p, ...(x.id === moi ? { me: 1 } : {}) })) };
   if (moi) {
-    const m = await db.prepare('SELECT id,n,lv,p,cache FROM joueurs WHERE id=? AND wk=?').bind(moi, wk).first();
-    if (m) { const i = L.findIndex(x => x.id === moi), r = i >= 0 ? i + 1 : (await db.prepare('SELECT COUNT(*) AS c FROM joueurs WHERE wk=? AND (p>? OR (p=? AND id<?))').bind(wk, m.p, m.p, moi).first()).c + 1; o.moi = { rang: r, n: m.cache ? 'Bistrot' : m.n, lv: m.lv, p: m.p }; }
+    const m = await db.prepare('SELECT id,n,ic,lv,p,cache FROM joueurs WHERE id=? AND wk=?').bind(moi, wk).first();
+    if (m) { const i = L.findIndex(x => x.id === moi), r = i >= 0 ? i + 1 : (await db.prepare('SELECT COUNT(*) AS c FROM joueurs WHERE wk=? AND (p>? OR (p=? AND id<?))').bind(wk, m.p, m.p, moi).first()).c + 1; o.moi = { rang: r, n: m.cache ? 'Bistrot' : m.n, ic: m.ic, lv: m.lv, p: m.p }; }
   }
   return o;
 }
@@ -57,11 +57,11 @@ export default {
         return rend({ ok: true });
       }
       if (ou === '/api/score') {
-        const v = await db.prepare('SELECT p,wk,vu,n,lv FROM joueurs WHERE id=?').bind(moi).first(), n = nomPropre(b.n), lv = entier(b.lv, 1, 99);
+        const v = await db.prepare('SELECT p,wk,vu,n,lv FROM joueurs WHERE id=?').bind(moi).first(), n = nomPropre(b.n), lv = entier(b.lv, 1, 99), ic = /^[tbp][1-9]$/.test(b.ic) ? b.ic : 't1';      // ic : une des icônes du jeu, jamais une image
         let p = b.wk === wk ? entier(b.p, 0, 60000) : 0;      // l'horloge du serveur fait foi : une autre semaine repart de zéro
         // pas de bond : un point par client servi, donc au plus un par seconde écoulée (et 600 d'avance pour les premiers envois)
         const base = v && v.wk === wk ? v.p : 0, dt = v ? (t - v.vu) / 1000 : 0; p = Math.min(p, base + 600 + Math.floor(Math.min(dt, 6 * 864e2)));
-        if (!v || v.wk !== wk || t - v.vu >= (v.n !== n ? 3e3 : PAUSE)) await db.prepare('INSERT INTO joueurs (id,n,lv,p,wk,vu) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET cache=CASE WHEN n=excluded.n THEN cache ELSE 0 END, n=excluded.n, lv=excluded.lv, p=excluded.p, wk=excluded.wk, vu=excluded.vu').bind(moi, n, lv, p, wk, t).run();
+        if (!v || v.wk !== wk || t - v.vu >= (v.n !== n ? 3e3 : PAUSE)) await db.prepare('INSERT INTO joueurs (id,n,ic,lv,p,wk,vu) VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET cache=CASE WHEN n=excluded.n THEN cache ELSE 0 END, n=excluded.n, ic=excluded.ic, lv=excluded.lv, p=excluded.p, wk=excluded.wk, vu=excluded.vu').bind(moi, n, ic, lv, p, wk, t).run();
         return rend(await classement(db, wk, moi));
       }
       return rend({ error: 'inconnu' }, 404);
