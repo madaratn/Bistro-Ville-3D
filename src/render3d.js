@@ -810,7 +810,7 @@ function syncFurn(T,n){
  const seen=new Set(), kv=occVer+'|'+Math.floor(performance.now()/400);      // la forme d'un meuble dépend de ses voisins : on ne la redemande que si la salle a changé, ou deux fois par seconde (v0.99.49)
  for(const f of state.furn){
   let o=fObjs.get(f.id);
-  const key=o&&o.kv===kv&&o.kt===f.t?o.key:f.t+(f.t==='odette'?'|'+souvN():'')+(kindOf(f)==='chair'?chairBackDir(f).join():kindOf(f)==='table'?tableJoin(f).join('')+'|'+tableSeats(f):'');
+  const key=o&&o.kv===kv&&o.kt===f.t?o.key:f.t+(f.t==='odette'?'|'+souvN():'')+(kindOf(f)==='chair'?chairBackDir(f).join():kindOf(f)==='table'?tableJoin(f).join('')+'|'+tableSeats(f):'')+(matAllure(kindOf(f))||'');
   if(o&&o.key!==key){ furnRoot.remove(o.g); disposeTree(o.g); o=null; }
   if(!o){ o={g:buildFurn(f.t,f),key}; try{ furnBake(o.g,key); }catch(e){ console.warn('bake',f.t,e); } furnRoot.add(o.g); fObjs.set(f.id,o); }
   if(o.kv!==kv){ o.kv=kv; o.kt=f.t; o.st=o.g.userData.kind==='chair'?seatTable(f):null; }
@@ -1198,6 +1198,7 @@ function tap(sx,sy){
  for(const t of trash){ if(near(sx,sy,t.x+.5,.13,t.y+.5,32)){ trash=trash.filter(x=>x!==t); if(t.tg&&t.tg.job&&t.tg.job.t===t) t.tg.job=null; floatAt(t.x,t.y,'Propre ! +1 XP','#2f9e63'); addXP(1); sfx('pop'); return; } }
  for(const a of crew){ if(near(sx,sy,a.fx+.5,.55,a.fy+.5,30)){ toast(ROLES[a.s.role].e+' '+a.s.name+' — '+ROLES[a.s.role].n+' niv. '+evLv(a.s)); return; } }
  for(const c of custs){ if(c.st==='wait'&&near(sx,sy,c.fx+.5,.55,c.fy+.5,30)){ toast('Ce client attend : '+DISHM[c.order.dish].e+' '+DISHM[c.order.dish].n); return; } }
+ if(matTouche(sx,sy)) return;
 }
 
 /* --- vignettes boutique --- */
