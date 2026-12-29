@@ -69,6 +69,9 @@ async def main():
             t = await p2.evaluate("()=>document.getElementById('mc').innerText"); R.ok('en anglais, et le nom « Menu » reste un nom', 'Real players' in t and 'Leave the leaderboard' in t and 'Menu' in t, t[:300])
             await p2.screenshot(path=os.path.join(SORTIE, 'rang-en-690.png'))
             await D1(VIDE); await p1.wait_for_function("()=>document.querySelector('.bdE').textContent==='Classement de la semaine'", timeout=10000)
+            # la liste ne change qu'à la fin d'un tour de défilé (12 secondes au moins)
+            try: await p1.wait_for_function("()=>document.querySelector('.bdT').textContent.includes('Menu')", timeout=40000)
+            except Exception: pass
             t = await p1.evaluate("()=>document.querySelector('.bdT').textContent"); R.ok('le bandeau ne montre plus que de vrais joueurs', 'Menu' in t and 'Le Zinc' in t and 'Cocotte' not in t, t[:200])
             await D1("save(); 1"); await D1("(()=>{ openPanel('ville','rang'); return 1; })()"); await p1.tap('#modal [data-a=rgoff]'); await p1.wait_for_timeout(300)
             R.ok('se retirer : une confirmation d’abord', await D1("rgOn()")); await p1.tap('#modal [data-a=rgoff]')
