@@ -71,7 +71,11 @@ async def ecrans(p, langue, taille):
     e = json.loads(await J("(()=>{ const mc=document.getElementById('mc'), L=[...mc.querySelectorAll('.plR')]; return {n:L.length,ok:mc.querySelectorAll('.plR.ok').length,nx:mc.querySelectorAll('.plR.nx').length,larg:mc.scrollWidth-mc.clientWidth,coupe:L.filter(r=>[...r.querySelectorAll('b,small')].some(x=>x.scrollWidth>x.clientWidth+1)).length,img:L.filter(r=>{ const i=r.querySelector('.plI img'); return i&&!(i.complete&&i.naturalWidth>40); }).length,t:mc.innerText}; })()"))
     R.ok('%s %d : seize lignes, cinq gagnées, la suivante mise en avant, rien de coupé' % (langue, taille[0]), (e['n'], e['ok'], e['nx'], e['larg'] <= 0, e['coupe'], e['img']) == (16, 5, 1, True, 0, 0) and mots[1] in e['t'], e)
     await pg.screenshot(path=os.path.join(SORTIE, 'paliers_%s_%d.png' % (langue, taille[0])))
-    await D("(()=>{ closeModal(); state.xp=0; addXP(xpNeed(19)); return 1; })()"); await pg.wait_for_timeout(900)
+    await D("(()=>{ closeModal(); state.xp=0; addXP(xpNeed(19)); return 1; })()"); await pg.wait_for_timeout(300)
+    # la fenêtre monte du bas de l'écran : on la mesure une fois posée (sur une machine lente, l'arrivée dure plus d'une seconde)
+    for _ in range(60):
+        if await J("(()=>{ const m=document.getElementById('mc'); return !!m.querySelector('.b[data-a=close]')&&!document.getAnimations().some(a=>a.playState==='running'&&a.effect.target&&a.effect.target.contains(m)); })()") in (True, 'true'): break
+        await pg.wait_for_timeout(250)
     e = json.loads(await J("(()=>{ const mc=document.getElementById('mc'), b=mc.querySelector('.b[data-a=close]').getBoundingClientRect(); return [mc.innerText,b.bottom<=innerHeight,mc.scrollWidth<=mc.clientWidth]; })()"))
     R.ok('%s %d : la fenêtre de niveau tient à l’écran, bouton compris' % (langue, taille[0]), mots[2] in e[0] and 'Ondine' in e[0] and e[1] and e[2], e)
     await b.close()
