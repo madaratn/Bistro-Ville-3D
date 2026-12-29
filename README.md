@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.77
+# Chez Odette — prototype v0.99.78
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,7 +24,7 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
-### v0.99.77 : une récompense à chaque niveau, de 15 à 30
+### v0.99.78 : une récompense à chaque niveau, de 15 à 30
 Choix de Sally (29 décembre) : après le niveau 14, il ne restait rien à débloquer. Tout ce qui suit est gratuit.
 
 - **Seize récompenses** (`src/paliers.js`, liste `PAL`) : quatre plats (fondue au fromage, crème brûlée, vol-au-vent, pièce montée), sept décos exclusives (casseroles de cuivre, tapis aux agrumes, néon croissant de lune, tapis du bel étang, coucou, tapis du paon, et le vitrail de Mamie Odette au niveau 30), trois projets offerts par le quartier (kiosque à musique, lanternes du quai, montgolfière), un personnage au niveau 20 et une fête au niveau 25.
@@ -35,6 +35,17 @@ Choix de Sally (29 décembre) : après le niveau 14, il ne restait rien à débl
 - **Parties déjà au-dessus du niveau 14** : tout ce qui est mérité est donné au premier lancement, et « Quoi de neuf ? » le dit.
 - **Test** : `tests/t_paliers.py` ; `tests/t_persos.py` suit le nouvel étalement.
 
+### v0.99.77 : le matériel de cuisine évolue
+Demandes de Sally (29 décembre) : « une évolution du matériel qui se fait avec le temps, et plus le niveau est haut plus il est performant », « on peut accélérer avec les coins du jeu », « l'amélioration coûte déjà l'argent du jeu et n'est disponible qu'après un certain niveau ».
+
+- **Quatre familles, dix niveaux** (`src/materiel.js`) : gazinières, fours, plans de travail, éviers. Chaque niveau donne 5 % de vitesse en plus (45 % au niveau 10), multipliés par la vitesse propre du meuble. Le niveau est celui de la famille : vendre, ranger ou racheter un appareil ne perd rien.
+- **Prix, niveau du bistrot, attente** (`MATN`) : de 150 pièces, niveau 2 et 5 minutes, à 13 000 pièces, niveau 22 et 48 heures. L'attente suit l'horloge, jeu fermé compris, et la cuisine continue de servir.
+- **« Finir »** : au plus le prix de l'amélioration, et de moins en moins à mesure que l'attente avance. Uniquement des pièces gagnées en jouant.
+- **L'allure change** : cuivre au niveau 4, crédence ou montants au 7, doré au 10.
+- **Où** : toucher un appareil en cuisine, ou Plus, « Matériel de cuisine ». Un rappel sur le téléphone quand c'est prêt, si les rappels sont activés.
+- **Anciennes parties** : niveau 1 partout, exactement la vitesse d'avant (`state.mat` absent).
+
+Test : `tests/t_materiel.py`.
 ### v0.99.75 : le classement avec peu de joueurs
 Capture de Sally (29 décembre), qui participe seule : sa case apparaît en double dans le bandeau, et ses points restent à zéro.
 

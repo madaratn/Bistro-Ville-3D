@@ -1,0 +1,10 @@
+/* ===================== v0.99.77 : le matériel de cuisine ===================== */
+.matL{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 0 9px;border-radius:16px;background:#fff;border:2px solid #e3cfae}
+.matL.al1,.matL.al2{border-color:#c9713a}.matL.al3{border-color:#d9a520;background:#fff8e0}
+.matI{position:relative;flex:0 0 58px;height:58px}.matI img{width:100%;height:100%;object-fit:contain}
+.matI em{position:absolute;right:-4px;bottom:-3px;min-width:23px;height:23px;padding:0 3px;box-sizing:border-box;border-radius:12px;background:#8a4b20;border:2px solid #fff;color:#fff;font-style:normal;font-weight:700;font-size:13px;line-height:19px;text-align:center}
+.matX{flex:1;min-width:0;display:grid;gap:2px;text-align:left}.matX>b{font-size:15.5px;line-height:1.2;color:#3e2412}
+#mc .matX>span{font-size:13px;line-height:1.25;color:#6b4a2a}#mc .matX>.matS{color:#1f7a48;font-weight:700}
+.matX>.matB{display:block;height:8px;margin:4px 0 2px;background:#eee3d0}.matX>.matB i{background:#e5773d}
+.matP{flex:0 0 auto;min-width:92px;min-height:48px;display:grid;justify-items:center;line-height:1.15}.matP small{font-size:12.5px;font-weight:600}.matP b{font-size:14.5px;white-space:nowrap}
+.matK{flex:0 0 auto;min-width:86px;text-align:center;font-size:13px;font-weight:700;color:#6b5a4a}

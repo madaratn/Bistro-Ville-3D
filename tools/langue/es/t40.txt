@@ -1,1 +1,2 @@
 X|C’est offert : elle passe de #×# à #×# cases. Tes meubles n’ont pas bougé, la place en plus est à droite et devant.|Es un regalo: pasa de #×# a #×# casillas. Tus muebles no se han movido; el espacio nuevo está a la derecha y delante.
+X|🔒 Bistrot niveau #|🔒 Bistró nivel #

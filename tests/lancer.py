@@ -58,6 +58,7 @@ TESTS = [
     ('salle plus grande', [PY, 't_grand.py'], False),      # anciennes salles agrandies sans rien bouger, cases vertes et orange, table serrée servie, trois langues
     ('classement des vrais joueurs', [PY, 't_rang.py'], False),      # accord avant tout envoi, deux joueurs, retrait, serveur
     ('notifications', [PY, 't_notif.py'], False),      # deux lignes au plus, un long texte tourne ses lignes, rien de recouvert, l'objectif entier : trois langues, plié, déplié
+    ('matériel de cuisine', [PY, 't_materiel.py'], False),      # prix, niveau du bistrot, attente, fin payée, vitesse, allure, trois langues, plié et déplié
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

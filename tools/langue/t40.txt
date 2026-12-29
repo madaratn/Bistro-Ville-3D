@@ -1,1 +1,2 @@
 X|C’est offert : elle passe de #×# à #×# cases. Tes meubles n’ont pas bougé, la place en plus est à droite et devant.|It’s a gift: it goes from #×# to #×# tiles. Your furniture hasn’t moved; the extra space is on the right and at the front.
+X|🔒 Bistrot niveau #|🔒 Bistro level #

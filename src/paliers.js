@@ -1,5 +1,5 @@
 /* =========================================================
-   UNE RÉCOMPENSE PAR NIVEAU, DE 15 À 30 (v0.99.77)
+   UNE RÉCOMPENSE PAR NIVEAU, DE 15 À 30 (v0.99.78)
    ---------------------------------------------------------
    Demande de Sally : après le niveau 14, il n'y avait plus rien à débloquer. Chaque niveau donne maintenant quelque chose, gratuitement :
    4 plats, 7 décos exclusives, 3 projets de quartier, un personnage (Ondine, src/persos.js) et une surprise.
