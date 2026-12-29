@@ -12,9 +12,11 @@ try{ if(localStorage.getItem('bv_hd')==='0') HD.on=false; }catch(e){}
 try{ if(LITE) HD.q=.56; }catch(e){}
 const HDN=['root','body','chest','head','armR','foreR','handR','armL','foreL','handL','legR','shinR','footR','legL','shinL','footL','eyeR','eyeL','irisR','irisL','browR','browL','arcs','mSmile','mOpen','hair1','hair2',
  // v0.99.52 : le bas du dos, le cou, les épaules, les doigts, les pouces et les orteils (à la fin : les numéros des autres os ne changent pas)
- 'spine','neck','epR','epL','doiR','doiL','pouR','pouL','ortR','ortL'];
+ 'spine','neck','epR','epL','doiR','doiL','pouR','pouL','ortR','ortL',
+ // les tissus qui suivent le mouvement (src/premium.js) : la jupe, le tablier ou la basque, et ce qui flotte derrière
+ 'jupe','traine'];
 const HDI={}; HDN.forEach((n,i)=>HDI[n]=i);
-const HDPAR={root:null,body:'root',spine:'body',chest:'spine',neck:'chest',head:'neck',epR:'chest',epL:'chest',armR:'epR',foreR:'armR',handR:'foreR',doiR:'handR',pouR:'handR',armL:'epL',doiL:'handL',pouL:'handL',ortR:'footR',ortL:'footL',foreL:'armL',handL:'foreL',legR:'body',shinR:'legR',footR:'shinR',legL:'body',shinL:'legL',footL:'shinL',eyeR:'head',eyeL:'head',irisR:'eyeR',irisL:'eyeL',browR:'head',browL:'head',arcs:'head',mSmile:'head',mOpen:'head',hair1:'head',hair2:'head'};
+const HDPAR={root:null,body:'root',spine:'body',chest:'spine',neck:'chest',head:'neck',epR:'chest',epL:'chest',armR:'epR',foreR:'armR',handR:'foreR',doiR:'handR',pouR:'handR',armL:'epL',doiL:'handL',pouL:'handL',ortR:'footR',ortL:'footL',foreL:'armL',handL:'foreL',legR:'body',shinR:'legR',footR:'shinR',legL:'body',shinL:'legL',footL:'shinL',eyeR:'head',eyeL:'head',irisR:'eyeR',irisL:'eyeL',browR:'head',browL:'head',arcs:'head',mSmile:'head',mOpen:'head',hair1:'head',hair2:'head',jupe:'spine',traine:'jupe'};
 // position de repos de chaque os, dans le repère de son parent (w = carrure, h = taille du buste)
 // les membres (v0.99.52) : bras et avant-bras, cuisse et mollet, cheville et hanche. Un peu plus longs qu'avant : les mains arrivent aux objets et les pas se voient.
 const HDL={ua:.1,fa:.094,th:.095,sh:.085,an:.02,hy:.2}, HDAK=(HDL.ua+HDL.fa)/.163, HDLK=(HDL.th+HDL.sh)/.13;
@@ -22,7 +24,7 @@ function hdRest(S){ const w=S.w,h=S.h,L=HDL; return {root:[0,0,0],body:[0,L.hy,0
  epR:[-.06*w,.17*h,0],armR:[-.09*w,-.005*h,0],foreR:[0,-L.ua,0],handR:[0,-L.fa,0],epL:[.06*w,.17*h,0],armL:[.09*w,-.005*h,0],foreL:[0,-L.ua,0],handL:[0,-L.fa,0],
  doiR:[.002,-.044,.003],doiL:[-.002,-.044,.003],pouR:[.008,-.018,.024],pouL:[-.008,-.018,.024],
  legR:[-.068,0,0],shinR:[0,-L.th,0],footR:[0,-L.sh,0],ortR:[0,-.008,.055],legL:[.068,0,0],shinL:[0,-L.th,0],footL:[0,-L.sh,0],ortL:[0,-.008,.055],
- eyeR:[-.072,.152,.168],eyeL:[.072,.152,.168],irisR:[0,0,0],irisL:[0,0,0],browR:[-.072,.209,.172],browL:[.072,.209,.172],arcs:[0,.146,.176],mSmile:[0,.086,.182],mOpen:[0,.074,.18],hair1:[0,.27,-.15],hair2:[0,.27,-.15]}; }
+ eyeR:[-.072,.152,.168],eyeL:[.072,.152,.168],irisR:[0,0,0],irisL:[0,0,0],browR:[-.072,.209,.172],browL:[.072,.209,.172],arcs:[0,.146,.176],mSmile:[0,.086,.182],mOpen:[0,.074,.18],hair1:[0,.27,-.15],hair2:[0,.27,-.15],jupe:[0,.065*h,0],traine:S.pxTr||[0,.015,-.1]}; }
 
 // ---------- géométrie : petites fabriques sans couture (les normales sont recalculées, bien lisses) ----------
 const hgSeg=n=>Math.max(6,Math.round(n*HD.q));
@@ -302,7 +304,7 @@ function hdSpec(a){
 
 // ---------- la liste des pièces d'un personnage ----------
 const HD_BM={};
-function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.body,I.chest,I.head,I.legL,I.legR,I.spine,I.neck],aR:[I.armR,I.foreR],aL:[I.armL,I.foreL],hR:[I.handR],hL:[I.handL],lR:[I.legR,I.shinR],lL:[I.legL,I.shinL],fR:[I.footR,I.ortR],fL:[I.footL,I.ortL],dR:[I.doiR],dL:[I.doiL],pR:[I.pouR],pL:[I.pouL],H:[I.head],H1:[I.head,I.hair1],H2:[I.head,I.hair2],eR:[I.eyeR],eL:[I.eyeL],iR:[I.irisR],iL:[I.irisL],bR:[I.browR],bL:[I.browL],arcs:[I.arcs],mS:[I.mSmile],mO:[I.mOpen]}); }
+function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.body,I.chest,I.head,I.legL,I.legR,I.spine,I.neck,I.jupe,I.traine],eaR:[I.chest,I.epR],eaL:[I.chest,I.epL],aR:[I.armR,I.foreR],aL:[I.armL,I.foreL],hR:[I.handR],hL:[I.handL],lR:[I.legR,I.shinR],lL:[I.legL,I.shinL],fR:[I.footR,I.ortR],fL:[I.footL,I.ortL],dR:[I.doiR],dL:[I.doiL],pR:[I.pouR],pL:[I.pouL],H:[I.head],H1:[I.head,I.hair1],H2:[I.head,I.hair2],eR:[I.eyeR],eL:[I.eyeL],iR:[I.irisR],iL:[I.irisL],bR:[I.browR],bL:[I.browL],arcs:[I.arcs],mS:[I.mSmile],mO:[I.mOpen]}); }
  const it=[], T=HDP, K=HDK, bt=S.bt, w=S.w, h=S.h, M=HD_BM;
  const add=(t,at,c,k,bm,o)=>{ if(!t||!t.n) return null; const e=Object.assign({t,at,c:typeof c==='string'?hdC(c):c,k:k===undefined?1:k,bm},o||{}); if(typeof e.c2==='string') e.c2=hdC(e.c2); it.push(e); return e; };
  const tor=(t,c,k,o)=>add(t,wp.body,c,k,M.T,Object.assign({sx:w,sy:h},o||{})), hd=(t,c,k,bm,o)=>add(t,wp.head,c,k,bm||M.H,o);

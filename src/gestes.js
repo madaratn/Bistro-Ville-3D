@@ -91,7 +91,7 @@ const GS_PETITS={
 const GS_QUI={waiter:['col','talons','lisse','montre','souffle','essuie'],chef:['essuie','hanches','nuque','etire','souffle','lisse'],barman:['essuie','col','hanches','talons'],cleaner:['etire','hanches','nuque','souffle'],client:['montre','hanche','menton','talons','nuque','souffle'],rue:['hanche','menton','montre','etire','souffle']};
 function gsPetit(a,o,G,D,dt,T,liste,rythme){
  if(!G.pg){ G.pgT-=dt; if(G.pgT>0) return; const L=liste.filter(k=>k!==G.pgd); G.pg=G.pgd=L[Math.floor(Math.random()*L.length)]||liste[0]; G.pgu=0; }
- const p=GS_PETITS[G.pg]; G.pgu+=dt/p.d; if(G.pgu>=1){ G.pg=null; G.pgT=rnd(2.2,6)*(rythme||1); return; } p.f(D,G.pgu,T,a); }
+ const p=GS_PETITS[G.pg]; G.pgu+=dt/p.d; if(G.pgu>=1){ G.pg=null; G.pgT=rnd(2.2,6)*(rythme||1); return; } p.f(D,G.pgu,T,a,o); }
 
 // ---------- où sont les choses : du monde au repère du personnage ----------
 const _gw=gsV(), _go=gsV();
@@ -229,6 +229,7 @@ function gsPose(a,o,G,D,dt,T,k,C){ const mv=C.mv, v=C.v, ph=C.ph, c1=Math.cos(ph
  // la marche : le bassin tourne avec la jambe qui avance, passe d'un appui à l'autre ; les épaules répondent à l'envers
  D.tw=-.24*Math.cos(ph*6.2832-.35)*mv; D.wb=.16*c1*mv; D.wr=-.055*c2*mv; D.bx=-.015*(1-.4*v1)*c2*mv; D.by=(-.012-.011*Math.cos(12.566*(ph-.03-.12*v1)))*mv-.004; D.rl=.04*c2*mv; D.lean=(.03+.07*v1)*mv+clamp(G.acc*.035,-.12,.14);
  D.rl+=clamp(G.om*v*.022,-.1,.1)*mv;                                      // il se penche dans le virage
+ if(o.S.px) pxMarche(a,o,G,D,T,C);                                          // les premium ont leur démarche (src/premium.js)
  const debout=!C.seated&&k<.35; let pris=false;
  if(C.seated) { pris=gsPorte(a,o,G,D,dt,T,C)||gsAssis(a,o,G,D,dt,T,C); G.pgT=Math.max(G.pgT,1.5); }
  else if(debout||a.reachW>0){ if(gsPorte(a,o,G,D,dt,T,C)) pris=true; else if(a.s&&gsTravail(a,o,G,D,dt,T,C)) pris=true; else if(gsDebout(a,o,G,D,dt,T,C)) pris=true; }
@@ -238,7 +239,7 @@ function gsPose(a,o,G,D,dt,T,k,C){ const mv=C.mv, v=C.v, ph=C.ph, c1=Math.cos(ph
   if(C.still){ // il attend : son poids passe d'une jambe à l'autre
    if(a.s&&!a.job&&a.s.role==='waiter'){ D.serv=true; gL(.03,.375,.16,[-1,.05,.3],VERS,.55,0,[.8,-.75,-.1]); }
    if(!a.s&&a.pat<35&&(a.st==='queue'||a.st==='wait')){ D.pied=1; GS_PETITS.hanches.f(D,.2,T); D.yaw=null; }
-   else if(!(a.hop>0)&&!C.calme){ gsPetit(a,o,G,D,dt,T,a.s?GS_QUI[a.s.role]||GS_QUI.barman:a.st==='queue'||a.st==='enter'||a.st==='host'?GS_QUI.client:GS_QUI.rue); if(D.outil) D.serv=false; } }
+   else if(!(a.hop>0)&&!C.calme){ gsPetit(a,o,G,D,dt,T,o.S.px?GS_QUI[o.S.px]:a.s?GS_QUI[a.s.role]||GS_QUI.barman:a.st==='queue'||a.st==='enter'||a.st==='host'?GS_QUI.client:GS_QUI.rue,o.S.px?.55:1); if(D.outil||D.outil2) D.serv=false; } }
   else G.pg=null; }
  if(!C.still||pris) G.pgT=Math.max(G.pgT,1.2); }
 
@@ -276,6 +277,7 @@ function gsJambe(o,G,D,k,s,F,T,tape){ const B=o.B, n=s<0?'R':'L', leg=B['leg'+n]
 const _F1={y:0,z:0,p:0,o:0}, _F2={y:0,z:0,p:0,o:0};
 // C : ce que animCharC sait déjà (assis, immobile, bavarde…) ; sans C (les acteurs des scènes, src/bust.js), seuls les bras et la respiration jouent
 function hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe,C){ const B=o.B, G=gsEtat(o), D=GSD, id=a.id||0; if(o.epY===undefined) o.epY=B.epR.position.y; gsAngles=!C;
+ if(C&&o.S.px) pxVrille(a,o,dt);
  const v=(o.spd||0)/o.root.scale.x*1.1, ph=gsFrac((o.wph||0)/6.2832);
  if(C){ // vitesse, virage : le corps les accompagne
   if(dt>0){ const ac=clamp(((o.spd||0)-G.v0)/dt,-6,6); G.v0=o.spd||0; G.acc+=(ac-G.acc)*Math.min(1,dt*7); const ry=o.root.rotation.y, om=G.ry0===null?0:clamp(angDiff(G.ry0,ry)/dt,-8,8); G.ry0=ry; G.om+=(om-G.om)*Math.min(1,dt*9); }
@@ -294,6 +296,7 @@ function hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe,C){ const B=o.B, G=gsEtat(o), D=GSD
  _e.set(le*.28-br*1.2,(G.tw[0]-wb)*.55,(G.rl[0]-wr)*.5); _q1.setFromEuler(_e); gsPq(B.chest,_q1); _pc.copy(B.chest.position).applyQuaternion(_qs).add(_ps); _qc.copy(_qs).multiply(_q1); B.chest.scale.set(1+br*1.2,1+br*.6,1+br*2);
  G.sh[0]+=0; const sh0=G.sh[0]; G.sh[0]=sh0+br*.28;
  const sR=-Math.cos(ph*6.2832-.25), sL=-sR; gsBras(a,o,G,D,dt,-1,C?sR:0,k); gsBras(a,o,G,D,dt,1,C?sL:0,k); G.sh[0]=sh0;
+ if(o.S.px) pxTissu(a,o,G,D,dt,T,mv,ph,v);
  // jambes
  const tape=C&&D.pied?Math.max(0,Math.sin(T*10+id)):0; Object.assign(_F1,gsPied(ph,v,mv,G.tour)); Object.assign(_F2,gsPied(gsFrac(ph+.5),v,mv,G.tour)); gsJambe(o,G,D,k,-1,_F1,T,G.app<0?0:tape); gsJambe(o,G,D,k,1,_F2,T,G.app<0?tape:0);
  if(C){ gsOutil(o,D.outil,'outil',B.handR,1); gsOutil(o,D.outil2,'outil2',B.handL,-1); gsServ(o,D.serv); } }
