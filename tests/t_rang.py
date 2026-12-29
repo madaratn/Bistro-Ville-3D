@@ -39,8 +39,14 @@ def serveur():
     for c in 'aacd': api('signale', {'s': k(c), 'id': ib})
     R.ok('serveur : trois signalements cachent le nom', next(x['n'] for x in api('top', {})['top'] if x['id'] == ib) == 'Bistrot')
     R.ok('serveur : demandes tordues refusées', [api('score', {'s': 'x'}), api('score', []), api('rien', {'s': k('a')}), api('score', {'s': k('a'), 'n': 'x' * 2000})] == [400, 400, 404, 413])
+    # l'aménagement : des meubles et des nombres, jamais de texte libre ; il part avec la fiche
+    ia = next(x['id'] for x in api('top', {'s': k('a')})['top'] if x.get('me')); d = {'size': 99, 'floor': 1, 'wall': 2, 'n': 'texte', 'kz': {'c': 'nw', 'w': 3, 'd': 3, 'x': 'texte'}, 'tiles': {'1,2': 3, 'un texte': 4}, 'wallObj': {'N': {'2': 'tableau', '3': 'du texte libre'}}, 'rugs': [], 'furn': [['table', 1, 2, 0], ['du texte libre', 1, 1, 0], ['chaise', -1, 2, 0]]}
+    R.ok('serveur : aménagement refusé sans fiche, ou s’il est tordu', [api('plan', {'s': k('9'), 'd': d}), api('plan', {'s': k('a'), 'd': 'x'}), api('visite', {'s': k('a'), 'id': ia}), api('plan', {'s': k('a'), 'd': {'furn': [], 'x': 'x' * 30000}})] == [403, 400, 404, 413])
+    api('plan', {'s': k('a'), 'd': d}); v = api('visite', {'s': k('c'), 'id': ia})['d']
+    R.ok('serveur : aménagement rendu, débarrassé de tout texte', v['furn'] == [['table', 1, 2, 0]] and v['size'] == 14 and v['wallObj']['N'] == {'2': 'tableau'} and v['tiles'] == {'1,2': 3} and 'texte' not in json.dumps(v), v)
+    R.ok('serveur : le classement dit qui se visite, et pas deux envois de suite', [x.get('v') for x in api('top', {})['top'] if x['id'] == ia] == [1] and api('plan', {'s': k('a'), 'd': d}) == 429)
     for c in 'abcdef01': api('retrait', {'s': k(c)})
-    R.ok('serveur : retrait, plus aucune fiche', api('top', {})['top'] == [])
+    R.ok('serveur : retrait, plus aucune fiche ni aménagement', api('top', {})['top'] == [] and api('visite', {'s': k('c'), 'id': ia}) == 404)
 
 
 async def main():
@@ -52,7 +58,7 @@ async def main():
         async with async_playwright() as p:
             b = await navigateur(p)
             (c1, p1, D1, e1), (c2, p2, D2, e2), (c3, p3, D3, e3) = await asyncio.gather(joueur(b, 'fr', 360, 840, 'Le Zinc'), joueur(b, 'en', 690, 800, 'Menu'), joueur(b, 'es', 360, 840, 'Casa', ''))
-            await p1.tap('#bdR'); await p1.wait_for_timeout(600)
+            await p1.tap('.bdM'); await p1.wait_for_timeout(600)
             R.ok('le bandeau ouvre « Vrais joueurs », avec l’explication', await p1.evaluate("!!document.querySelector('#modal [data-a=rgon]')&&document.querySelector('#modal .vSeg .on').textContent==='Vrais joueurs'"))
             R.ok('sans accord : le serveur n’est jamais contacté', e1 == [] and e2 == [], (e1, e2))
             await p1.screenshot(path=os.path.join(SORTIE, 'rang-accord.png'))
@@ -73,7 +79,18 @@ async def main():
             try: await p1.wait_for_function("()=>document.querySelector('.bdT').textContent.includes('Menu')", timeout=40000)
             except Exception: pass
             t = await p1.evaluate("()=>document.querySelector('.bdT').textContent"); R.ok('le bandeau ne montre plus que de vrais joueurs', 'Menu' in t and 'Le Zinc' in t and 'Cocotte' not in t, t[:200])
-            await D1("save(); 1"); await D1("(()=>{ openPanel('ville','rang'); return 1; })()"); await p1.tap('#modal [data-a=rgoff]'); await p1.wait_for_timeout(300)
+            # visiter le bistrot d'un vrai joueur, depuis le bandeau : c'est bien son aménagement
+            pl = json.loads(next(x[1] for x in e2 if x[0].endswith('/api/plan'))); R.ok('l’aménagement part sans le nom ni le prénom', sorted(pl) == ['d', 's'] and sorted(pl['d']) == ['floor', 'furn', 'kz', 'rugs', 'size', 'tiles', 'v', 'wall', 'wallObj'], sorted(pl['d']))
+            await D1("(()=>{ window.__m=JSON.stringify([state.furn,state.floor,state.size]); optS('bd',1); document.querySelector('.bdW').scrollLeft=0; return 1; })()"); await p1.wait_for_timeout(300)
+            await p1.touchscreen.tap(200, 812); await p1.wait_for_timeout(500); await p1.screenshot(path=os.path.join(SORTIE, 'rang-fiche.png'))
+            R.ok('la fiche du premier : « Menu », avec Visiter', await p1.evaluate("()=>{ const m=document.getElementById('mc'); return m.innerText.includes('Menu')&&!!m.querySelector('[data-a=vvisit]'); }"))
+            await p1.tap('#mc [data-a=vvisit]'); await p1.wait_for_function("()=>__dbg('!!MP.vis&&!VZ.carte')", timeout=60000)
+            vu = json.loads(await D1("JSON.stringify([state.name,state.furn.map(f=>[f.t,f.x,f.y,f.r||0]),state.size,Object.keys(state.tiles).length])"))
+            R.ok('chez lui : son nom, ses meubles à leur place', vu[0] == 'Menu' and vu[1] == pl['d']['furn'] and vu[2] == pl['d']['size'] and vu[3] == len(pl['d']['tiles']), (vu[0], len(vu[1]), len(pl['d']['furn'])))
+            R.ok('pas de coup de cœur qui n’arriverait nulle part', await p1.evaluate("!document.querySelector('#vbar [data-vb=like]')&&document.getElementById('vbar').innerText.includes('Menu')")); await p1.screenshot(path=os.path.join(SORTIE, 'rang-visite.png'))
+            await D1('mpVisExit()'); await p1.wait_for_function("()=>__dbg(\"!MP.vis&&!VZ.carte&&mode==='play'\")", timeout=60000)
+            R.ok('de retour : ma salle est intacte', await D1("window.__m===JSON.stringify([state.furn,state.floor,state.size])&&state.name==='Le Zinc'"))
+            await D1(VIDE); await D1("save(); 1"); await D1("(()=>{ openPanel('ville','rang'); return 1; })()"); await p1.tap('#modal [data-a=rgoff]'); await p1.wait_for_timeout(300)
             R.ok('se retirer : une confirmation d’abord', await D1("rgOn()")); await p1.tap('#modal [data-a=rgoff]')
             await p1.wait_for_function("()=>window.__dbg('!state.rg.s')", timeout=15000)
             R.ok('retiré : fiche effacée sur le serveur, clé oubliée', [x['n'] for x in api('top', {})['top']] == ['Menu'], api('top', {}))

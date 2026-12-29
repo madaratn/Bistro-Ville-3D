@@ -1,6 +1,6 @@
 # Le serveur du classement des vrais joueurs
 
-Noms de bistrots, niveaux et points de la semaine, rien d'autre : pas de compte, pas de messages, pas d'adresse IP enregistrée.
+Noms de bistrots, icônes, niveaux, points de la semaine et aménagement des salles (pour les visiter), rien d'autre : pas de compte, pas de messages, pas d'adresse IP enregistrée.
 Il tourne sur Cloudflare Workers avec une base D1.
 
 - **Le mettre en ligne** : le bouton https://deploy.workers.cloudflare.com/?url=https://github.com/madaratn/Bistro-Ville-3D/tree/classement-en-ligne/server/classement

@@ -30,7 +30,7 @@ function vzPret(fin){ let n=0, bons=0, der=0, t=performance.now(); const t1=t, m
 // laisse la carte s'afficher (deux images) avant un travail qui fige l'écran
 function vzApres(f){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ try{ f(); }catch(e){ console.warn('voisins',e); vzCarteFin(); } })); }
 // les données d'un bistrot de joueur, demandées une seule fois (gardées une minute)
-function vzDonnees(id){ const c=VZ.cache.get(id), now=Date.now(); if(c&&now-c.t<60000) return c.p; const p=NET.drv.get('bistros/'+id); VZ.cache.set(id,{t:now,p}); p.catch(()=>{ VZ.cache.delete(id); });
+function vzDonnees(id){ const c=VZ.cache.get(id), now=Date.now(); if(c&&now-c.t<60000) return c.p; const p=String(id).startsWith('rg')&&rgFiche(id)?rgVisite(id):NET.drv.get('bistros/'+id); VZ.cache.set(id,{t:now,p}); p.catch(()=>{ VZ.cache.delete(id); });
  if(VZ.cache.size>12){ const vieux=[...VZ.cache].sort((a,b)=>a[1].t-b[1].t)[0]; VZ.cache.delete(vieux[0]); } return p; }
 function vzPrecharge(id){ try{ const p=MP.byId.get(id); if(!p||p.npc||p.me||MP.vis) return; vzDonnees(id).catch(()=>{}); }catch(e){} }
 

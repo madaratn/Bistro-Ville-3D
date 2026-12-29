@@ -54,7 +54,7 @@ X|Le classement défile sous le menu|La clasificación pasa por debajo del menú
 X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Touche le bandeau pour ouvrir la Ville et y installer le tien.|Los bistrós de la Ciudad, su nivel y sus puntos de la semana. Toca la franja para abrir la Ciudad e instalar allí el tuyo.
 X|Vrais joueurs|Jugadores reales
 X|Compare-toi à de vrais joueurs|Compárate con jugadores reales
-X|Si tu participes, le jeu envoie le nom de ton bistrot, ton icône, ton niveau et tes points de la semaine. Les autres joueurs les voient. Rien d’autre ne part, et tu peux te retirer quand tu veux.|Si participas, el juego envía el nombre de tu bistró, tu icono, tu nivel y tus puntos de la semana. Los demás jugadores los ven. No se envía nada más, y puedes retirarte cuando quieras.
+X|Si tu participes, le jeu envoie le nom de ton bistrot, ton icône, ton niveau, tes points de la semaine et l’aménagement de ta salle. Les autres joueurs les voient et peuvent visiter ton bistrot. Rien d’autre ne part, et tu peux te retirer quand tu veux.|Si participas, el juego envía el nombre de tu bistró, tu icono, tu nivel, tus puntos de la semana y la decoración de tu sala. Los demás jugadores los ven y pueden visitar tu bistró. No se envía nada más, y puedes retirarte cuando quieras.
 X|Participer|Participar
 X|Un client servi vaut un point. Le classement repart de zéro chaque lundi.|Cada cliente servido vale un punto. La clasificación vuelve a cero cada lunes.
 X|Le classement ne répond pas pour l’instant.|La clasificación no responde por ahora.
@@ -69,3 +69,8 @@ X|Classement de la semaine|Clasificación semanal
 X|Classement · voisins du jeu|Clasificación · vecinos del juego
 X|Toi|Tú
 X|Entrer au classement|Entrar en la clasificación
+X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Fais-le glisser au doigt, et touche un bistrot pour le visiter.|Los bistrós de la Ciudad, su nivel y sus puntos de la semana. Deslízala con el dedo y toca un bistró para visitarlo.
+X|Faire défiler le classement|Hacer avanzar la clasificación
+X|Arrêter le classement|Detener la clasificación
+X|Ce bistrot a quitté la ville.|Este bistró ha dejado la ciudad.
+X|Voir tout le classement|Ver toda la clasificación
