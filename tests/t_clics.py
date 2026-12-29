@@ -115,10 +115,11 @@ async def main():
           return {avant:L.length, reste:custs.filter(c=>c.st==='bill'&&!c.dead&&c.cashT!==undefined).length, gain:state.coins-c0, servis:state.day.served-s0}; })())"""))
         R.ok('caisse : un geste encaisse toutes les tablées qui attendent', n >= 2 and e['avant'] >= 2 and e['reste'] == 0 and e['servis'] >= e['avant'] and e['gain'] > 0, (n, e))
         # … et si le patron n'a pas le temps, l'équipe encaisse : personne ne part sans payer
+        # (sans l'imprévu « resto basket », tiré au hasard : ce client-là s'enfuit exprès, et c'est au joueur de le rattraper)
         e = json.loads(await D("""JSON.stringify((()=>{ let c=null; for(let i=0;i<24000&&!c;i++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } c=custs.find(k=>k.st==='bill'&&!k.dead&&k.cashT!==undefined&&!k.nb&&!k.dash); }
           if(!c) return {c:0}; const u0=incDay().unp||0, G=(c.grp?c.grp.m:[c]).filter(m=>!m.dead&&m.st==='bill'&&m.cashT!==undefined); G.forEach(m=>m.cashT=.01);
-          const F=new Set(), fm=finishMeal; finishMeal=function(x){ F.add(x); return fm.apply(this,arguments); }; let k=0;
-          try{ for(;k<1200&&G.some(m=>custs.includes(m)&&m.st==='bill');k++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } for(const m of custs) if(m.st==='bill'&&!G.includes(m)&&m.cashT!==undefined) m.cashT=Math.max(m.cashT,6); } }finally{ finishMeal=fm; }
+          const F=new Set(), fm=finishMeal; finishMeal=function(x){ F.add(x); return fm.apply(this,arguments); }; const dc=incDashCand; incDashCand=()=>[]; let k=0;
+          try{ for(;k<1200&&G.some(m=>custs.includes(m)&&m.st==='bill');k++){ update(.05); __midi(); if(ui.panel){ modalQ.length=0; closeModal(); } for(const m of custs) if(m.st==='bill'&&!G.includes(m)&&m.cashT!==undefined) m.cashT=Math.max(m.cashT,6); } }finally{ finishMeal=fm; incDashCand=dc; }
           return {c:1, n:G.length, relais:G.every(m=>m.cashOff===1), s:+(k*.05).toFixed(1), servis:G.every(m=>F.has(m)), impayes:(incDay().unp||0)-u0, fache:G.some(m=>m.mood==='angry')}; })())"""))
         R.ok('caisse : le cercle vidé, l’équipe encaisse (personne ne part sans payer)', e.get('c') == 1 and e['n'] >= 1 and e['relais'] and e['servis'] and e['impayes'] == 0 and not e['fache'] and e['s'] <= 31, e)
 
