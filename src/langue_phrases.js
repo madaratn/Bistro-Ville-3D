@@ -29,6 +29,7 @@ const LG_PHRASES=[
  ['Temps accéléré ×{#1}','Time sped up ×{1}','Tiempo acelerado ×{1}'],
  ['Réserve ×{#1} · touche une case pour le poser','Storage ×{1} · tap a tile to place it','Reserva ×{1} · toca una casilla para colocarlo'],
  ['Déco exclusive : elle se débloque au rang « {1} ». Va voir tes succès !','Exclusive decor: it unlocks at the rank “{1}”. Check your achievements!','Decoración exclusiva: se desbloquea en el rango «{1}». ¡Mira tus logros!'],
+ ['Au niveau {#1} : {2}','At level {1}: {2}','En el nivel {1}: {2}'],
  ['La cuisine attend son tour : il manque un four. Déco → Cuisine.','The kitchen is waiting its turn: an oven is missing. Decor → Kitchen.','La cocina espera su turno: falta un horno. Deco → Cocina.'],
  ['La cuisine attend son tour : il manque un poste. Déco → Cuisine.','The kitchen is waiting its turn: a station is missing. Decor → Kitchen.','La cocina espera su turno: falta un puesto. Deco → Cocina.'],
  ['Électricité : +{#1} pièces par jour','Electricity: +{1} coins a day','Electricidad: +{1} monedas al día'],

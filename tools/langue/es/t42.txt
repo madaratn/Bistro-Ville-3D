@@ -1,0 +1,65 @@
+X|Fondue au fromage|Fondue de queso
+X|Crème brûlée|Crema quemada
+X|Vol-au-vent|Volován
+X|Pièce montée|Torre de profiteroles
+X|Casseroles de cuivre|Cazuelas de cobre
+X|Néon croissant de lune|Neón de luna creciente
+X|Coucou de la poule en toque|Cuco de la gallina chef
+X|Vitrail de Mamie Odette|Vidriera de la abuela Odette
+X|Tapis aux agrumes|Alfombra de cítricos
+X|Tapis du bel étang|Alfombra del estanque
+X|Grand tapis du paon|Gran alfombra del pavo real
+X|Un kiosque à musique sur la place|Un quiosco de música en la plaza
+X|Contrebasse, grosse caisse et pupitres : la place a enfin sa scène.|Contrabajo, bombo y atriles: la plaza por fin tiene su escenario.
+X|Des lanternes le long du quai|Farolillos a lo largo del muelle
+X|Le soir, toutes les couleurs se reflètent dans la rivière.|Por la noche, todos los colores se reflejan en el río.
+X|Une montgolfière au-dessus des toits|Un globo aerostático sobre los tejados
+X|De là-haut, on voit surtout ton enseigne.|Desde allí arriba, lo que más se ve es tu letrero.
+X|Gardienne de phare|Farera
+X|Vingt ans seule en haut d’un phare breton. Elle note tout dans son carnet, même la soupe du mardi.|Veinte años sola en lo alto de un faro bretón. Lo apunta todo en su cuaderno, hasta la sopa del martes.
+X|Carnet de bord|Cuaderno de bitácora
+X|Elle note les bonnes idées de toute l’équipe : tu gagnes 10 % d’expérience en plus.|Apunta las buenas ideas de todo el equipo: ganas un 10 % más de experiencia.
+X|Atteins le niveau 20|Llega al nivel 20
+X|Un personnage à gagner : ouvre Équipe|Un personaje por ganar: abre Equipo
+X|Un autre personnage se montre au niveau #.|Otro personaje aparece en el nivel #.
+X|Bonsoir. Ou bonjour. Là-haut, on finit par confondre. Ondine, vingt ans de phare.|Buenas noches. O buenos días. Allí arriba, una acaba confundiéndolos. Ondine, veinte años de faro.
+X|Ondine ! Le phare s’est arrêté ?|¡Ondine! ¿Se ha parado el faro?
+X|Il tourne tout seul, maintenant. Alors je cherche une autre lumière à garder. La tienne se voit de loin.|Ahora funciona solo. Así que busco otra luz que cuidar. La tuya se ve de lejos.
+X|J’ai mon seau, ma lanterne et mon carnet. Je note tout ce qui marche, et je vous le relis le soir.|Tengo mi cubo, mi farol y mi cuaderno. Apunto todo lo que funciona y os lo leo por la noche.
+X|Nouveau plat|Plato nuevo
+X|Déco murale exclusive|Decoración de pared exclusiva
+X|Tapis exclusif|Alfombra exclusiva
+X|Offert par le quartier|Un regalo del barrio
+X|Personnage à rencontrer|Un personaje por conocer
+X|Une surprise|Una sorpresa
+X|À mettre à la carte|Para añadir al menú
+X|Déco, puis Murs|Deco, luego Paredes
+X|Déco, puis Sols|Deco, luego Suelos
+X|Sur la place|En la plaza
+X|Équipe, puis Personnages|Equipo, luego Personajes
+X|Odette prépare quelque chose|Odette prepara algo
+X|Une surprise d’Odette|Una sorpresa de Odette
+X|La fête du quartier|La fiesta del barrio
+X|Ta récompense|Tu recompensa
+X|Arrive dans un moment calme|Llega en un momento tranquilo
+X|Au niveau #|En el nivel #
+X|Aller voir|Ir a ver
+X|Ferme les yeux. Non, pas toi, les clients. Toi, regarde dehors.|Cerrad los ojos. No, tú no, los clientes. Tú, mira afuera.
+X|Tout le quartier s’est cotisé. Même Monsieur Albert. Surtout Monsieur Albert.|Todo el barrio ha puesto dinero. Hasta Monsieur Albert. Sobre todo Monsieur Albert.
+X|Vingt-cinq niveaux. Quand j’ai ouvert, je n’avais que trois tables et une casserole. Ce soir, la fête est pour toi.|Veinticinco niveles. Cuando abrí, solo tenía tres mesas y una cazuela. Esta noche, la fiesta es para ti.
+X|★ Tout le quartier est là|★ Está todo el barrio
+X|Un cadeau de toute la rue|Un regalo de toda la calle
+X|Énergie au maximum|Energía al máximo
+X|Récompenses de niveau|Recompensas de nivel
+X|Récompenses|Recompensas
+X|Tu les as toutes|Ya las tienes todas
+X|Retour au profil|Volver al perfil
+X|De 15 à 30, chaque niveau donne une récompense, gratuitement.|Del 15 al 30, cada nivel da una recompensa, gratis.
+X|# / # récompenses|# / # recompensas
+X|Gagné|Ganado
+X|Une récompense à chaque niveau|Una recompensa en cada nivel
+X|Déco exclusive : elle se gagne au niveau #.|Decoración exclusiva: se gana en el nivel #.
+X|Ondine|Ondine
+X|De 15 à 30, chaque niveau donne un plat, une déco, un projet de quartier ou un personnage, et l’expérience demandée est plus légère.|Del 15 al 30, cada nivel da un plato, una decoración, un proyecto del barrio o un personaje, y hace falta menos experiencia.
+X|Tu en as déjà gagné # : elles t’attendent.|Ya has ganado #: te esperan.
+X|Pour les voir : touche ton icône en haut de l’écran.|Para verlas: toca tu icono arriba en la pantalla.

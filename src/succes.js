@@ -162,8 +162,8 @@ const ACH_GIFT=[null,
  {k:'achNeon',n:'Néon « Légende »',w:'Murs → Déco murale',img:()=>thumbs['wo:achNeon']||''},
  {k:'achCup',n:'Coupe de Paris',w:'Murs → Déco murale',img:()=>thumbs['wo:achCup']||''},
  {k:'achRugD',n:'Tapis de diamant',w:'Sols → Tapis',img:()=>swR('achRugD'),rug:1}];
-const achLocked=o=>!!(o&&o.ach&&achRk()<o.ach);
-const achLockTx=o=>'🔒 '+ACH_RK[o.ach][0];
+let achLocked=o=>!!(o&&o.ach&&achRk()<o.ach);
+let achLockTx=o=>'🔒 '+ACH_RK[o.ach][0];
 { const GD=()=>mt('#e8c25a',.22), GOLD='#d9b24a';
  Object.assign(WALL3D,{
   achDip(g){ return framed(g,'achDip',.56,.44,'#c79a52',(x,w,h)=>{ x.fillStyle='#fbf5e6'; x.fillRect(0,0,w,h); x.strokeStyle='#b8892e'; x.lineWidth=4; x.strokeRect(7,7,w-14,h-14); x.lineWidth=1.2; x.strokeRect(13,13,w-26,h-26); tx(x,'DIPLÔME',w/2,h*.24,18,'#3a2a1f',800); tx(x,'d’apprenti cuisinier',w/2,h*.42,11,'#6b4a2e',600); x.strokeStyle='#8a6a44'; x.lineWidth=1; for(const Y of [h*.58,h*.68]){ x.beginPath(); x.moveTo(w*.24,Y); x.lineTo(w*.76,Y); x.stroke(); } dot(x,w*.78,h*.78,15,'#c8322a'); dot(x,w*.78,h*.78,10,'#e5484d'); x.fillStyle='#c8322a'; x.beginPath(); x.moveTo(w*.74,h*.86); x.lineTo(w*.7,h*.98); x.lineTo(w*.77,h*.92); x.fill(); x.beginPath(); x.moveTo(w*.82,h*.86); x.lineTo(w*.86,h*.98); x.lineTo(w*.79,h*.92); x.fill(); },{metal:1}); },

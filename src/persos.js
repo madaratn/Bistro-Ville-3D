@@ -36,13 +36,14 @@ Object.assign(PORTRAIT,{
 EV_IC.mus='M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z';
 
 // ---------- les fiches ----------
+// Ceux qui se gagnent arrivent un par un (3, 5, 7, 9, 11, 13, puis 14 pour Ondine) : au début, il y en a peu.
 // nv niveau où il se montre (3 par défaut, 5 pour un premium), r métier, m titre, b histoire, ic/tn/td talent (icône, nom, effet), gl/n/v objectif (texte, combien, où on en est), pr premium
 const PK={
  mado:{nom:'Mado',r:'cleaner',m:'Agente d’entretien',b:'Trente ans ouvreuse au music-hall. Elle connaît tous les refrains, et aucune tache ne lui résiste.',
   ic:'mus',tn:'Refrain',td:'Elle chante en travaillant : toute la salle patiente 15 % plus longtemps.',gl:'Éponge 30 flaques',n:30,v:()=>aI('spill')},
- amina:{nom:'Aminata',r:'chef',m:'Cuisinière de rue',b:'Son camion bleu a nourri tous les marchés de Paris. Elle cuisine vite, fort, et avec le sourire.',
+ amina:{nv:5,nom:'Aminata',r:'chef',m:'Cuisinière de rue',b:'Son camion bleu a nourri tous les marchés de Paris. Elle cuisine vite, fort, et avec le sourire.',
   ic:'flame',tn:'Et hop !',td:'Un plat sur quatre est prêt deux fois plus vite.',gl:'Vends 120 plats du jour',n:120,v:()=>aT('pdj')},
- basile:{nom:'Basile',r:'waiter',m:'Serveur',b:'Vingt-cinq ans serveur au wagon-restaurant. Il n’a jamais eu une minute de retard.',
+ basile:{nv:7,nom:'Basile',r:'waiter',m:'Serveur',b:'Vingt-cinq ans serveur au wagon-restaurant. Il n’a jamais eu une minute de retard.',
   ic:'clock',tn:'Toujours à l’heure',td:'Dès qu’un client attend un peu, il presse le pas : 40 % plus vite.',gl:'Sers 1 200 clients',n:1200,v:()=>aT('served')},
  victo:{pr:1,nom:'Victoire',r:'chef',m:'Cheffe étoilée',b:'Trois étoiles, un palais redoutable, et une veste noire que personne n’a jamais vue tachée.',
   ic:'star',tn:'Plat de maître',td:'Ses plats rapportent 20 % de plus, et les clients repartent plus contents.'},
@@ -51,12 +52,15 @@ const PK={
  nino:{pr:1,nom:'Nino',r:'barman',m:'Barman jongleur',b:'Champion de jonglage de bouteilles. Il n’en a cassé qu’une, et il en parle encore.',
   ic:'glass',tn:'Le grand numéro',td:'Plusieurs fois par service, il jongle au comptoir : toute la salle retrouve la patience.'},
  // deuxième série
- perri:{nv:6,nom:'Perrine',r:'barman',m:'Herboriste',b:'Elle cueille à l’aube et fait ses sirops elle-même. Son tilleul endormirait un accordéon.',
+ perri:{nv:9,nom:'Perrine',r:'barman',m:'Herboriste',b:'Elle cueille à l’aube et fait ses sirops elle-même. Son tilleul endormirait un accordéon.',
   ic:'leaf',tn:'Sirops maison',td:'Ses boissons rapportent moitié plus, et le client laisse 10 % de pourboire en plus.',gl:'Sers 400 boissons',n:400,v:()=>aT('drinks')},
- honor:{nv:6,nom:'Honoré',r:'chef',m:'Cuisinier de paquebot',b:'Trente ans de cuisine en haute mer. Huit cents couverts par soir, même par gros temps.',
+ honor:{nv:11,nom:'Honoré',r:'chef',m:'Cuisinier de paquebot',b:'Trente ans de cuisine en haute mer. Huit cents couverts par soir, même par gros temps.',
   ic:'ancre',tn:'Tous sur le pont !',td:'Dès que quatre plats sont en commande, toute la cuisine travaille 25 % plus vite.',gl:'Lance 10 coups de feu',n:10,v:()=>aT('rushes')},
- touss:{nv:6,nom:'Toussaint',r:'waiter',m:'Serveur magicien',b:'Il faisait disparaître des colombes. Maintenant, il fait disparaître l’attente.',
+ touss:{nv:13,nom:'Toussaint',r:'waiter',m:'Serveur magicien',b:'Il faisait disparaître des colombes. Maintenant, il fait disparaître l’attente.',
   ic:'carte',tn:'Tour de cartes',td:'Il prend la commande avec un tour de cartes : le client retrouve toute sa patience et laisse 15 % de pourboire en plus.',gl:'Apaise 15 réclamations',n:15,v:()=>aI('complain')},
+ // celle du niveau 20 (v0.99.77, src/paliers.js) : elle se montre dès le niveau 14, pour donner envie
+ ondin:{nv:14,nom:'Ondine',r:'cleaner',m:'Gardienne de phare',b:'Vingt ans seule en haut d’un phare breton. Elle note tout dans son carnet, même la soupe du mardi.',
+  ic:'phare',tn:'Carnet de bord',td:'Elle note les bonnes idées de toute l’équipe : tu gagnes 10 % d’expérience en plus.',gl:'Atteins le niveau 20',n:20,v:()=>state.level},
  celes:{nv:8,pr:1,nom:'Célestine',r:'chef',m:'Cheffe pâtissière',b:'Ses macarons ont fait pleurer un ministre. Elle garde la recette dans sa toque.',
   ic:'macaron',tn:'Double fournée',td:'Ses plats rapportent 18 % de plus, et elle en sort deux à la fois quand un autre client attend le même.'},
  palom:{nv:8,pr:1,nom:'Paloma',r:'waiter',m:'Danseuse de tango',b:'Championne de tango. Avec un plateau dans chaque main, elle n’a jamais manqué un pas.',
@@ -70,13 +74,15 @@ const pkDe=s=>s&&s.pk&&PK[s.pk]||null, pkTier=s=>PK_T[pkDe(s).pr?1:0], pkMet=s=>
 // o : gagnés (jour), r : au repos (leur fiche d'employé les attend), vu : déjà présentés, gd : jour du dernier invité, inv : invité attendu demain
 const pkS=()=>{ const P=state.pk&&typeof state.pk==='object'?state.pk:(state.pk={}); for(const k of ['o','r','vu']) if(!P[k]||typeof P[k]!=='object') P[k]={}; return P; };
 const pkAt=k=>state.staff.find(s=>s.pk===k)||null, pkA=k=>crew.some(a=>a.s.pk===k);
+// se montre-t-il ? son niveau est atteint, ou la partie le voyait déjà avant que les arrivées soient étalées (P.vis)
+const PK_AVANT={mado:3,amina:3,basile:3,perri:6,honor:6,touss:6}, pkMontre=k=>state.level>=pkNv(k)||(Array.isArray(pkS().vis)&&pkS().vis.includes(k))||!!pkS().o[k];
 const pkGagnes=()=>PK_K.filter(k=>!PK[k].pr&&pkS().o[k]).length;
 // la place d'honneur : le premier personnage ne compte pas dans la limite de l'équipe, un invité d'un jour non plus
 function pkPlace(){ let n=0, h=0; for(const s of state.staff) if(pkDe(s)){ if(s.inv) n++; else h=1; } return n+h; }
 const pkLibre=()=>!state.staff.some(s=>pkDe(s)&&!s.inv)||state.staff.length<maxStaff();
 
 // la fenêtre de passage de niveau dit que la collection s'ouvre
-const pkNiveau=L=>[...PK_K.some(k=>!PK[k].pr&&pkNv(k)===L)?['👥 Des personnages à gagner : ouvre Équipe']:[],...PK_K.some(k=>PK[k].pr&&pkNv(k)===L)?['👥 Des personnages premium, en invités gratuits : ouvre Équipe']:[]];
+const pkNiveau=L=>[...PK_K.some(k=>!PK[k].pr&&pkNv(k)===L)?['👥 Un personnage à gagner : ouvre Équipe']:[],...PK_K.some(k=>PK[k].pr&&pkNv(k)===L)?['👥 Des personnages premium, en invités gratuits : ouvre Équipe']:[]];
 
 // ---------- entrer dans l'équipe, en sortir ----------
 function pkFiche(k){ const P=pkS(), p=PK[k], o=WHO_LOOK[k].outfit; let s=P.r[k]; delete P.r[k];
@@ -104,6 +110,7 @@ const PK_DIT={
  perri:{in:[['perri/warm','Bonjour. Perrine. On m’a dit qu’ici, les verres se vident plus vite qu’ils ne se remplissent.'],['o/smile','Ses sirops ! Le quartier traversait trois rues pour une menthe à l’eau.'],['perri','Sureau, verveine, tilleul. Je cueille à l’aube, je sers à midi. Vous permettez que je pousse les bouteilles ?']]},
  honor:{in:[['honor/grin','Permission de monter à bord ? Honoré, trente ans de cuisine en haute mer. On dit que chez toi, le coup de feu ne fait peur à personne.'],['o/warm','Huit cents couverts par soir, et le bateau penchait.'],['honor','Une cuisine, c’est un équipage. Quand les bons s’empilent, je crie, et tout le monde rame ensemble. Tous sur le pont !']]},
  touss:{in:[['touss/grin','Mesdames, messieurs… Toussaint. Pensez à un plat. Non, ne dites rien. L’omelette ?'],['o/oh','Je pensais à l’omelette !'],['touss','Un client fâché, c’est un spectateur qui s’ennuie. Une carte, un sourire, et il a oublié l’heure.']]},
+ ondin:{in:[['ondin/smile','Bonsoir. Ou bonjour. Là-haut, on finit par confondre. Ondine, vingt ans de phare.'],['o/oh','Ondine ! Le phare s’est arrêté ?'],['ondin/warm','Il tourne tout seul, maintenant. Alors je cherche une autre lumière à garder. La tienne se voit de loin.'],['ondin','J’ai mon seau, ma lanterne et mon carnet. Je note tout ce qui marche, et je vous le relis le soir.']]},
  celes:{in:[['celes/smile','Coucou ! Célestine. J’ai apporté mes moules, mes poches et trois kilos de sucre. Je m’installe où ?'],['o/oh','Trois kilos ? Pour une seule journée ?']],
   out:'« Il ne reste plus un gramme de sucre. C’était une très bonne journée. »'},
  palom:{in:[['palom/smirk','Paloma. Écartez un peu les chaises : je ne marche pas, je danse.'],['o/smile','Championne de tango ! Regarde bien ses pieds. Enfin, si tu arrives à les suivre.']],
@@ -118,11 +125,12 @@ let pkT=0, pkCalmeT=0, pkAtt=0, pkAuto=!navigator.webdriver;      // pkAuto : le
 // (au bout de trois quarts de minute d'attente, un imprévu en cours ne compte plus : dans une salle pleine, il y en a toujours un)
 function pkCalmeOk(){ return mode==='play'&&!warming&&!cine&&!titleOn&&!ui.panel&&!modalQ.length&&!scBusy()&&!rush&&!visit.on&&!(typeof mgOn!=='undefined'&&mgOn)&&!mepOn()&&state.tuto&&!(typeof ev!=='undefined'&&ev)&&(pkAtt>45||!incs.some(I=>!I.done)); }
 function pkTic(){ const t=performance.now(); if(t-pkT<800||!pkAuto) return; const dt=Math.min(2,(t-pkT)/1000); pkT=t; if(!state||!state.tuto||visit.on||VZ.on||VZ.bag||warming||cine||titleOn) return; const P=pkS();
- for(const k of PK_K){ const p=PK[k]; if(!p.pr&&!P.o[k]&&state.level>=pkNv(k)&&p.v()>=p.n){ P.o[k]=dayNow(); save(); } }
+ for(const k of PK_K){ const p=PK[k]; if(!p.pr&&!P.o[k]&&pkMontre(k)&&p.v()>=p.n){ P.o[k]=dayNow(); save(); } }
  // qui attend à la porte ? l'invité prévu hier, un personnage gagné, ou la toute première visite d'un premium (une surprise d'Odette)
  const d=dayOf(), k=PK_K.find(k=>P.o[k]&&!P.vu[k]); let f=null;
  if(P.inv&&!d.night&&!d.closing&&gameHour()<15) f=()=>{ const q=P.inv; delete P.inv; pkInvite(q); };
  else if(k) f=()=>pkArrive(k);
+ else if(palSurp()) f=palFete;
  else if(state.level>=PK_NIVP&&P.gd===undefined&&!P.inv&&!P.sur&&dayNow()>=6&&!pkTard()&&gameHour()<13&&!state.staff.some(s=>s.inv)) f=()=>{ P.sur=1; pkInvite('victo',[['o/smile','Une vieille connaissance passe la journée à Paris. Elle cherche une cuisine où s’occuper les mains. J’ai pensé à la tienne.']]); };
  if(!f){ pkAtt=0; pkCalmeT=0; return; } pkAtt+=dt; if(!pkCalmeOk()){ pkCalmeT=0; return; } pkCalmeT+=dt; if(pkCalmeT<6) return;
  pkCalmeT=-60; pkAtt=0; f(); }      // (une minute au moins avant l'arrivée suivante)
@@ -167,6 +175,8 @@ const pkPont=()=>pkA('honor')&&orders.filter(o=>!o.cancel&&(o.st==='wait'||o.st=
 // Paloma : les tables à moins de trois cases de l'assiette qu'elle pose retrouvent de la patience
 { const f=pkPas; pkPas=function(a){ return f(a)*(pkIs(a.s,'palom')?1.2:1); }; }
 { const f=serve; serve=function(o){ const r=f.apply(this,arguments), a=o.waiter; if(a&&pkIs(a.s,'palom')){ const c=o.c; for(const m of custs) if(m!==c&&!m.dead&&m.pat!==undefined&&m.seat&&(m.st==='wait'||m.st==='order')&&Math.hypot(m.fx-c.fx,m.fy-c.fy)<3){ m.pat=Math.min(100,m.pat+20); m.hop=.3; } if(!warming){ floatAt(a.fx,a.fy-.5,'Olé !','#c2303a'); sparkle(a.fx,a.fy,8,'#ff9a8a'); } } return r; }; }
+// Ondine : 10 % d'expérience en plus (les dixièmes s'ajoutent d'une fois sur l'autre)
+{ const f=addXP; let r=0; addXP=function(n){ if(n>0&&!warming&&pkA('ondin')){ r+=n*.1; const p=Math.floor(r+1e-9); r-=p; n+=p; } return f(n); }; }
 // Éloi : deux fois plus vite, 20 % de pourboire aux tables qu'il a nettoyées, et les flaques comme les pannes se règlent seules
 const pkPropre=a=>pkIs(a.s,'eloi')?.5:1;
 { const f=evTip; evTip=function(c){ return f(c)+(pkIs(c.evC,'eloi')?.2:0); }; }
@@ -206,9 +216,9 @@ function pkJongle(a,o,T){ const on=a.pkN>0; if(!on){ if(o.jg) o.jg.visible=false
 { const f=ACT.role; ACT.role=function(id){ if(pkDe(state.staff.find(s=>s.id==id))) return; return f.apply(this,arguments); }; }
 { const f=ACT.fire; ACT.fire=function(id){ if(pkDe(state.staff.find(s=>s.id==id))) return; return f.apply(this,arguments); }; }
 // Équipe : le bandeau des personnages
-const pkVus=()=>PK_K.filter(k=>state.level>=pkNv(k));
+const pkVus=()=>PK_K.filter(pkMontre);
 function pkTop(){ if(state.level<PK_NIV) return ''; const P=pkS(), next=pkVus().filter(k=>!PK[k].pr&&!P.o[k]).sort((a,b)=>PK[b].v()/PK[b].n-PK[a].v()/PK[a].n)[0], prem=state.level>=PK_NIVP&&!pkInvJ()&&!P.inv&&!state.staff.some(s=>s.inv);
- const L=(state.level>=8?['celes','perri','eloi','touss']:state.level>=6?['victo','perri','nino','touss']:state.level>=PK_NIVP?['victo','mado','nino','amina']:['mado','amina','basile']);
+ const V=pkVus(), L=[...V.filter(k=>PK[k].pr).slice(-2),...V.filter(k=>!PK[k].pr).slice(-2)];
  return `<button class="pkB" data-a="pkopen"><span class="pkBf">${L.map(k=>`<img class="${PK[k].pr||P.o[k]?'':'no'}" src="${foodThumbs['who:'+k]||''}" alt="">`).join('')}</span><span class="pkBt"><b>Personnages</b><small>${prem?pkTard()?'Invite un personnage premium pour demain':'Invite un personnage premium aujourd’hui':next?PK[next].nom+' : '+pkOu(next):'Ta collection'}</small></span><i>›</i></button>`; }
 const pkOu=k=>fmt(Math.min(PK[k].n,PK[k].v()))+' sur '+fmt(PK[k].n);
 function pkRow(s){ const p=pkDe(s), L=evLv(s); return `<div class="row tm pk ${p.pr?'pr':''}"><div class="tmF" style="border-color:${SAGA_WHO[s.pk][1]}"><img src="${staffImg(s)}" alt=""></div><div class="info"><div class="t">${p.nom} · ${p.m}</div><div class="sub"><span class="tier ${p.pr?'pr':'pk'}">${p.pr?'Premium':'Personnage'}</span> niveau ${L}/10 · ${s.inv?'invité, gratuit jusqu’à ce soir':wageOf(s)+' par jour'}</div><div class="pkRt">${evIc(p.ic)}<span>${p.tn}</span></div>${s.inv?'':evBtn(s)}</div><button class="b sm alt" data-a="pkvoir" data-v="${s.pk}">Fiche</button></div>`; }
@@ -227,11 +237,11 @@ function pkGeste(k){ const p=PK[k], P=pkS(), s=pkAt(k), own=!!P.o[k];
 const pkEtat=k=>{ const p=PK[k], P=pkS(), s=pkAt(k); return s?[s.inv?'Jusqu’à ce soir':'Dans l’équipe','la']:P.o[k]?['Au repos','']:P.inv===k?['Demain matin','la']:null; };
 PANELS.perso=function(){ const P=pkS(), K=pkVus(); if(!K.includes(ui.pk)) ui.pk=K.find(k=>pkAt(k))||K.filter(k=>!PK[k].pr&&!P.o[k]).sort((a,b)=>PK[b].v()/PK[b].n-PK[a].v()/PK[a].n)[0]||K[0]; const k=ui.pk, p=PK[k], c=SAGA_WHO[k][1], e=pkEtat(k), haut=state.level>=PK_NIVP;
  let h=`<p class="ergoR"><button class="b alt sm" data-a="evback">Toute l’équipe</button></p>
- <div class="pkG ${haut?'':'un'}"><div><h4>À gagner en jouant</h4><div>${K.filter(x=>!PK[x].pr).map(pkCarte).join('')}</div></div>${haut?`<div class="pr"><h4>Premium</h4><div>${K.filter(x=>PK[x].pr).map(pkCarte).join('')}</div></div>`:''}</div>
+ <div class="pkG ${haut?K.filter(x=>!PK[x].pr).length>6?'g4':'':'un'}"><div><h4>À gagner en jouant</h4><div>${K.filter(x=>!PK[x].pr).map(pkCarte).join('')}</div></div>${haut?`<div class="pr"><h4>Premium</h4><div>${K.filter(x=>PK[x].pr).map(pkCarte).join('')}</div></div>`:''}</div>
  <div class="pkD ${p.pr?'pr':''}" style="--c:${c}"><div class="pkV"><img src="${foodThumbs['who:'+k]||''}" alt=""><canvas id="pkCv" aria-hidden="true"></canvas></div><div class="pkI"><b>${p.nom}</b><small>${p.m}</small><div class="pkEt">${p.pr?'<em class="pr">Premium</em>':''}${e?`<em class="${e[1]}">${e[0]}</em>`:''}</div><p>${p.b}</p></div>
  <div class="pkTal"><i>${evIc(p.ic)}</i><div><b>${p.tn}</b><span>${p.td}</span></div></div><div class="pkGe">${pkGeste(k)}</div></div>`;
  h+=haut?(p.pr?`<p class="sub">Les personnages premium sont les meilleurs de leur métier. Pour l’instant, ils viennent en invités : un tous les trois jours, gratuitement. Plus tard, tu pourras les acheter pour les garder. Rien n’est à payer aujourd’hui.</p>`:''):'';
- const nx=Math.min(...PK_K.map(pkNv).filter(n=>n>state.level)); if(nx<99) h+=`<p class="sub">D’autres personnages se montrent au niveau ${nx}.</p>`;
+ const nx=Math.min(99,...PK_K.filter(k=>!pkMontre(k)).map(pkNv)); if(nx<99) h+=`<p class="sub">Un autre personnage se montre au niveau ${nx}.</p>`;
  return {title:'Personnages',html:h}; };
 ACT.pkopen=()=>{ ui.pk=null; openPanel('perso'); };
 ACT.pkvoir=k=>{ ui.pk=k; openPanel('perso'); };
@@ -257,6 +267,7 @@ function pkImage(cv,dt){ const k=ui.pk; if(!bustWant(k)){ cv.remove(); return; }
 
 // ---------- anciennes parties ----------
 // un invité ne reste jamais plus d'un jour, même si le jeu a été fermé entre-temps
-function pkInit(vieux){ const P=pkS(); for(const s of state.staff.slice()) if(s.pk&&(!PK[s.pk]||s.inv&&s.inv<dayNow())){ state.staff=state.staff.filter(x=>x!==s); if(PK[s.pk]&&P.o[s.pk]){ delete s.inv; P.r[s.pk]=s; } }
+function pkInit(vieux){ const P=pkS(); if(!Array.isArray(P.vis)) P.vis=vieux?Object.keys(PK_AVANT).filter(k=>state.level>=PK_AVANT[k]):[];      // les arrivées sont étalées (v0.99.77) : une partie d'avant garde ceux qu'elle voyait
+ for(const s of state.staff.slice()) if(s.pk&&(!PK[s.pk]||s.inv&&s.inv<dayNow())){ state.staff=state.staff.filter(x=>x!==s); if(PK[s.pk]&&P.o[s.pk]){ delete s.inv; P.r[s.pk]=s; } }
  const n1=!state.pk51, n2=!state.pk2; state.pk51=state.pk2=1; if(vieux&&!n1&&n2&&state.level>=6) return `<div class="row"><div class="emo">🎩</div><div class="info"><div class="t">Six nouveaux personnages</div><div class="sub">Un magicien, une herboriste, un inventeur… Trois se gagnent en jouant, trois sont premium. Pour les voir : Équipe, puis Personnages.</div></div></div>`;
  return vieux&&n1&&state.level>=PK_NIV?`<div class="row"><div class="emo">🤵</div><div class="info"><div class="t">Des personnages à rencontrer</div><div class="sub">Certains se gagnent en jouant, d’autres sont premium. Chacun a son talent. Pour les voir : Équipe, puis Personnages.</div></div></div>`:''; }

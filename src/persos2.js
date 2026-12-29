@@ -5,7 +5,7 @@
    mots sont dans src/persos.js, avec la première série. Les pièces de costume sont des gabarits comme les autres (hdT, voir
    src/chars_hd.js), posées par une enveloppe de hdItems : une nouvelle pièce = une fonction dans HDP et une ligne plus bas.
    ========================================================= */
-Object.assign(SAGA_WHO,{ perri:['Perrine','#4f8a4c'], honor:['Honoré','#2f5f9a'], touss:['Toussaint','#6a3f9a'], celes:['Célestine','#d0578a'], palom:['Paloma','#c2303a'], eloi:['Éloi','#1f7f86'] });
+Object.assign(SAGA_WHO,{ perri:['Perrine','#4f8a4c'], honor:['Honoré','#2f5f9a'], touss:['Toussaint','#6a3f9a'], celes:['Célestine','#d0578a'], palom:['Paloma','#c2303a'], eloi:['Éloi','#1f7f86'], ondin:['Ondine','#b8860b'] });
 Object.assign(WHO_LOOK,{
  perri:{id:10013,role:'barman',outfit:{skin:'#f6d3b6',hairC:'#c2602c',hair:'pony',top:'#fbf6ea',bottom:'#6b7f4f',shoes:'#8a5a34',hat:null,extras:[],accent:'#7fa65a',w:.96,h:1},
   hd:{sl:'long',col:'flaps',vest:null,btn:3,btnC:null,neckw:null,apron:'bib',apC:'#7fa65a',bot:'skirt',couronne:['#f7b8cf','#ffffff','#f3cf5a'],eye:'#4f7a4a',smile:1}},
@@ -19,6 +19,8 @@ Object.assign(WHO_LOOK,{
   hd:{sl:'short',col:null,vest:null,btn:0,neckw:null,apron:null,bot:'skirt',lis:'#e6bd55',volants:['#17131a','#d8404a'],fleur:'#ffd9a0',eye:'#3a2616',smile:1}},
  eloi:{id:10033,role:'cleaner',outfit:{skin:'#efc19c',hairC:'#8f8a86',hair:'tuft',top:'#e9dcc0',bottom:'#2c6f78',shoes:'#5a3a22',hat:null,extras:[],accent:'#8a5a34',w:1,h:1.03},
   hd:{sl:'long',col:'flaps',btn:0,apron:'bib',apC:'#8a5a34',glove:'#5a3a22',susp:'#1f5a62',lunettes:'#d9a441',outils:1,eye:'#3f7f86',smile:1}},
+ ondin:{id:10037,role:'cleaner',outfit:{skin:'#e8b48c',hairC:'#d8d4cc',hair:'bob',top:'#fdfbf4',bottom:'#22345a',shoes:'#f2bd2e',hat:null,extras:[],accent:'#c8323a',w:1.03,h:1.02},
+  hd:{sl:'long',col:null,btn:0,neckw:'kerchief',neckC:'#c8323a',apron:'bib',apC:'#f2bd2e',marin:'#2a4a86',glove:'#22345a',fanal:1,eye:'#3f6f9f',smile:1}},
 });
 Object.assign(PORTRAIT,{
  perri:{age:0,fem:1,hair:'pony',expr:'warm',frk:1,fl:'couronne',lips:'#c8605a'},
@@ -27,8 +29,9 @@ Object.assign(PORTRAIT,{
  celes:{age:0,fem:1,hair:'bob',hat:'toque',glasses:'cat',gcol:'#8a3f63',expr:'smile',ear:'#fffaf0',lips:'#c94a78'},
  palom:{age:1,fem:1,hair:'bun',expr:'smirk',fl:'fleur',ear:'#e8c46a',lips:'#b3202f'},
  eloi:{age:1,hair:'short',hat:'cap',hatc:'#9a683c',expr:'smile',mous:'curl',fl:'lunettes'},
+ ondin:{age:2,fem:1,hair:'bob',hat:'suroit',hatc:'#f2bd2e',expr:'warm',wr:1,lips:'#b8505a'},
 });
-Object.assign(EV_IC,{ ancre:'M12 8v13M12 8a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8 11h8M4 14c0 4 4 7 8 7s8-3 8-7', carte:'M6 3h12v18H6zM12 8l3 4-3 4-3-4z', macaron:'M4 10a8 6 0 0 1 16 0zM4 10h16M5 13h14M4 15h16a8 5 0 0 1-16 0z', danse:'M13 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 8l-2 6 4 3v5M10 14l-4 7M12 9l6 3M12 9L6 8' });
+Object.assign(EV_IC,{ phare:'M9 21l1.200-11h3.600L15 21zM8 21h8M9.500 10h5V7h-5zM12 4v3M9 7l3-3 3 3M4 6l3 1.500M4 11l3-1.500M20 6l-3 1.500M20 11l-3-1.500', ancre:'M12 8v13M12 8a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM8 11h8M4 14c0 4 4 7 8 7s8-3 8-7', carte:'M6 3h12v18H6zM12 8l3 4-3 4-3-4z', macaron:'M4 10a8 6 0 0 1 16 0zM4 10h16M5 13h14M4 15h16a8 5 0 0 1-16 0z', danse:'M13 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 8l-2 6 4 3v5M10 14l-4 7M12 9l6 3M12 9L6 8' });
 
 // ---------- les pièces de costume ----------
 Object.assign(HDP,{
@@ -43,6 +46,11 @@ Object.assign(HDP,{
  rayures:bt=>hdT('raya'+bt,()=>{ const L=[]; for(const y of [.172,.206,.24,.274,.308]) L.push(hgLoft([hdRing(bt,y+.0072,-.002),hdRing(bt,y+.0062,.0032),hdRing(bt,y-.0062,.0032),hdRing(bt,y-.0072,-.002)],24,{})); const g=hgJoin(...L); g.wf=hdWT; return g; }),
  rayuresM:()=>hdT('rayM',()=>{ const r=(y,q)=>hgLoft(hgY([[y+.0062,q-.002],[y+.0052,q+.0016],[y-.0052,q+.0012],[y-.0062,q-.0024]]),14,{}), g=hgJoin(r(-.02,.0452),r(-.05,.0412),r(-.078,.0372),r(-.106,.0345),r(-.13,.0325)); g.wf=(x,y,z)=>[0,1,sst(-.105,-.065,y)]; return g; }),
  bachi:k=>hdT('bach'+k,()=>k===1?hgLoft(hgY([[.254,.1645,.1605],[.258,.1665,.1625],[.292,.1665,.1625],[.296,.163,.159]]),26,{flip:1}):k===2?hgSph(12,9,(x,y,z)=>[x*.034,.372+y*.03,-.006+z*.034]):hgJoin(hgLoft(hgY([[.25,.163,.159],[.296,.1635,.1595]]),26,{flip:1}),hgLoft(hgY([[.292,.16,.156],[.304,.19,.186],[.322,.2,.196],[.34,.19,.186],[.35,.12,.118]]),28,{flip:1,capB:.004}))),      // bonnet de marin : ruban, pompon
+ // chapeau de pluie des marins : calotte ronde, bord court devant et long sur la nuque ; 1 le ruban
+ suroit:k=>hdT('suro'+k,()=>{ if(k) return hgLoft(hgY([[.268,.168,.164],[.272,.171,.167],[.29,.17,.166],[.294,.166,.162]]),28,{flip:1}); const pli=g=>hgMap(g,(x,y,z)=>{ const r=Math.hypot(x,z), b=sst(.17,.25,r), d=z<0?-z/r:0; return [x,y-b*(.012+.055*d),z*(1+b*.28*d)]; });
+   return hgJoin(pli(hgLoft(hgY([[.256,.236,.226],[.264,.24,.23],[.274,.232,.222],[.28,.166,.162]]),32,{flip:1})),pli(hgLoft(hgY([[.256,.236,.226],[.252,.15,.146]]),32,{})),hgLoft(hgY([[.27,.166,.162],[.31,.168,.164],[.35,.154,.15],[.385,.118,.115],[.405,.066,.064]]),28,{flip:1,capB:.006})); }),
+ // la petite lanterne de cuivre à la ceinture : 0 la monture, 1 la lumière
+ fanal:(bt,k)=>hdT('fana'+bt+k,()=>{ const x=hdTr(bt,.1,1)+.045, y=.07, z=.03, g=k?hgEll(10,8,x,y,z,.019,.026,.019):hgJoin(hgLoft([[x,y-.036,z,.027,.027],[x,y-.026,z,.027,.027]],14,{flip:1,capB:.002}),hgLoft([[x,y+.024,z,.028,.028],[x,y+.032,z,.026,.026],[x,y+.048,z,.009,.009]],14,{flip:1,capB:.002}),...[0,1,2,3].map(i=>{ const a=i*Math.PI/2+.78, q=Math.cos(a)*.022, w=Math.sin(a)*.022; return hgTube([[x+q,y-.03,z+w],[x+q,y+.028,z+w]],.0035,5); }),hgTube(hgArc(12,t=>[x+Math.cos(t*Math.PI)*.018,y+.045+Math.sin(t*Math.PI)*.026,z]),.0035,5)); g.wf=hdWT; return g; }),
  hdf:k=>hdT('hdf'+k,()=>{ const P=g=>hgMove(hgRot(hgMove(g,0,-.27,0),-.07,0,-.1),0,.272,0); if(k) return P(hgLoft(hgY([[.279,.1575,.1535],[.283,.1605,.1565],[.318,.1585,.1545],[.322,.1555,.1515]]),28,{flip:1}));
    const b=hgMap(hgJoin(hgLoft(hgY([[.262,.238,.226],[.27,.241,.229],[.279,.236,.224],[.281,.155,.151]]),32,{flip:1}),hgLoft(hgY([[.262,.238,.226],[.258,.15,.146]]),32,{})),(x,y,z)=>[x,y+.5*x*x*sst(.15,.24,Math.abs(x)),z]);
    return P(hgJoin(b,hgLoft(hgY([[.272,.157,.153],[.33,.15,.146],[.42,.152,.148],[.488,.166,.162],[.498,.162,.158],[.5,.12,.118]]),30,{flip:1,capB:-.002}))); }),      // haut-de-forme du magicien, à peine penché
@@ -66,19 +74,22 @@ Object.assign(HDP,{
   if(S.macaron){ tor(T.macaron(bt,0),'#e8608f'); tor(T.macaron(bt,1),'#fff3dc'); }
   if(S.volants){ tor(T.volants(bt,0),S.volants[0]); tor(T.volants(bt,1),S.volants[1]); }
   if(S.outils){ tor(T.outils(bt,0),'#5a3a22'); tor(T.outils(bt,1),'#c4c9d0',K.metal); }
+  if(S.fanal){ tor(T.fanal(bt,0),'#b8862e',K.metal); tor(T.fanal(bt,1),'#ffe9a0',K.gloss); }
   if(S.couronne){ hd(T.couronne(3),'#5f8f4a'); hd(T.couronne(0),S.couronne[0]); hd(T.couronne(1),S.couronne[1]); hd(T.couronne(2),S.couronne[2]); }
   if(S.fleur){ hd(T.fleur(2),'#3f8f57'); hd(T.fleur(0),S.fleur); hd(T.fleur(1),'#e0a53a'); }
   if(S.lunettes){ hd(T.lunettes(2),'#4a2f1e'); hd(T.lunettes(0),S.lunettes,K.metal); hd(T.lunettes(1),'#7fd0d8',K.gloss); }
   if(S.hatK==='bachi'){ hd(T.bachi(0),'#fdfbf4'); hd(T.bachi(1),'#22345a'); hd(T.bachi(2),'#d0303c',K.hair); }
+  else if(S.hatK==='suroit'){ hd(T.suroit(0),S.hatC||'#f2bd2e',K.gloss); hd(T.suroit(1),'#22345a'); }
   else if(S.hatK==='hdf'){ hd(T.hdf(0),S.hatC||'#241b36'); hd(T.hdf(1),S.hatB||'#c2374a'); }
   return it; }; }
 
 // ---------- les mêmes, dessinés (portraits de secours, quand la 3D manque) ----------
-{ const f=portraitSVG; portraitSVG=function(k,L0,P0,bg0){ const s=f.apply(this,arguments), P=P0||PORTRAIT[k]||{}; if(!s||!(P.fl||P.hat==='bachi'||P.hat==='hdf')) return s; let h=''; const c=P.hatc;
+{ const f=portraitSVG; portraitSVG=function(k,L0,P0,bg0){ const s=f.apply(this,arguments), P=P0||PORTRAIT[k]||{}; if(!s||!(P.fl||P.hat==='bachi'||P.hat==='hdf'||P.hat==='suroit')) return s; let h=''; const c=P.hatc;
   const fl=(x,y,r,a,b)=>[0,1,2,3,4].map(i=>`<circle cx="${(x+Math.cos(i*1.2566)*r).toFixed(1)}" cy="${(y+Math.sin(i*1.2566)*r).toFixed(1)}" r="${r*.8}" fill="${a}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.6}" fill="${b}"/>`;
   if(P.fl==='couronne') h=[[60,66],[76,55],[92,49],[108,49],[124,55],[140,66]].map(([x,y],i)=>fl(x,y,6.5,i%2?'#ffffff':'#f7b8cf','#f3cf5a')).join('');
   if(P.fl==='fleur') h=fl(142,64,11,'#ffd9a0','#e0a53a');
   if(P.fl==='lunettes') h=`<path d="M56 66 Q100 44 144 66" stroke="#4a2f1e" stroke-width="7" fill="none"/>`+[82,118].map(x=>`<circle cx="${x}" cy="57" r="13" fill="#7fd0d8" stroke="#d9a441" stroke-width="5"/>`).join('');
   if(P.hat==='bachi') h=`<path d="M46 54 Q42 26 100 24 Q158 26 154 54Z" fill="#fdfbf4" stroke="#d9d3c4" stroke-width="2"/><path d="M56 52 Q100 42 144 52 l0 14 Q100 55 56 66Z" fill="#22345a"/><circle cx="100" cy="24" r="10" fill="#d0303c"/>`;
+  if(P.hat==='suroit') h=`<path d="M58 56 Q56 20 100 18 Q144 20 142 56Z" fill="${c}"/><path d="M57 46 Q100 38 143 46 l0 10 Q100 48 57 56Z" fill="#22345a"/><path d="M34 72 Q44 50 100 50 Q156 50 166 72 Q130 60 100 60 Q70 60 34 72Z" fill="${shade(c,-.08)}"/>`;
   if(P.hat==='hdf') h=`<path d="M66 56 L62 6 Q100 -4 138 6 L134 56Z" fill="${c}"/><path d="M65 42 Q100 50 135 42 l-1 14 Q100 64 66 56Z" fill="#c2374a"/><path d="M40 56 Q100 76 160 56 Q150 72 100 72 Q50 72 40 56Z" fill="${shade(c,.12)}"/>`;
   return s.replace(/<\/g><\/svg>$/,h+'</g></svg>'); }; }

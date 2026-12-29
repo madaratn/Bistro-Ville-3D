@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.75
+# Chez Odette — prototype v0.99.77
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.77 : une récompense à chaque niveau, de 15 à 30
+Choix de Sally (29 décembre) : après le niveau 14, il ne restait rien à débloquer. Tout ce qui suit est gratuit.
+
+- **Seize récompenses** (`src/paliers.js`, liste `PAL`) : quatre plats (fondue au fromage, crème brûlée, vol-au-vent, pièce montée), sept décos exclusives (casseroles de cuivre, tapis aux agrumes, néon croissant de lune, tapis du bel étang, coucou, tapis du paon, et le vitrail de Mamie Odette au niveau 30), trois projets offerts par le quartier (kiosque à musique, lanternes du quai, montgolfière), un personnage au niveau 20 et une fête au niveau 25.
+- **Ondine**, gardienne de phare, se montre dès le niveau 14 et arrive au niveau 20 : 10 % d'expérience en plus.
+- **Expérience allégée** : 6 000 points au niveau 14, puis 150 de plus par niveau. Du niveau 14 au niveau 30 : 114 000 au lieu de 325 000 environ. Rien ne change avant le niveau 14.
+- **La fenêtre « Niveau supérieur ! »** montre la récompense et la suivante ; la liste complète s'ouvre depuis le profil, à partir du niveau 10. Elle ne promet plus de place dans l'équipe après le niveau 12, où l'équipe est déjà au complet.
+- **Personnages à gagner étalés** : Mado 3, Aminata 5, Basile 7, Perrine 9, Honoré 11, Toussaint 13. Une partie commencée avant garde ceux qu'elle voyait déjà (`state.pk.vis`).
+- **Parties déjà au-dessus du niveau 14** : tout ce qui est mérité est donné au premier lancement, et « Quoi de neuf ? » le dit.
+- **Test** : `tests/t_paliers.py` ; `tests/t_persos.py` suit le nouvel étalement.
 
 ### v0.99.75 : le classement avec peu de joueurs
 Capture de Sally (29 décembre), qui participe seule : sa case apparaît en double dans le bandeau, et ses points restent à zéro.

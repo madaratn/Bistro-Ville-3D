@@ -1,0 +1,12 @@
+/* une récompense par niveau, de 15 à 30 (src/paliers.js) */
+.plI{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#fffaf0,#f3dfb8);border:2px solid #e3c98f;overflow:hidden;box-sizing:border-box}
+.plI img{display:block;width:100%;height:100%;object-fit:contain}.plI.perso img{object-fit:cover}
+.plI svg{width:66%;height:66%;fill:none;stroke:#8a4b20;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plG{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin:4px 0 12px;padding:12px 12px 14px;border-radius:18px;background:radial-gradient(circle at 50% 38%,#fffdf0,#ffe6a2);border:2.5px solid #e0ab3f;color:#4a2e16}
+.plG em{font-style:normal;font-weight:800;font-size:13.5px;color:#7a4a12}.plG .plI{width:118px;height:118px;border-radius:24px;margin:4px 0}.plG b{font-size:20px;line-height:1.2}.plG>span:last-child{font-size:14px;color:#6b4a2a}
+.plN{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:16px;background:#fffaf0;border:2px solid #ecd6ae;margin-bottom:12px;text-align:left}.plN div{display:grid;min-width:0}.plN small{font-size:13px;color:#7a5a3a}.plN b{font-size:16px;line-height:1.2;color:#4a2e16}
+.plP{margin:10px 0 0}.plP i{background:linear-gradient(180deg,#f2a93a,#b8691a)}.pfR.plP svg path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.plL{display:grid;gap:7px}.plR{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 8px;border-radius:16px;background:#f6ead3;border:2px solid #e3d0ab;color:#4a2e16}.plR em{flex:none;width:30px;text-align:center;font-style:normal;font-weight:800;font-size:17px;color:#7a5a3a}
+.plR>div{flex:1;min-width:0;display:grid}.plR b{font-size:16px;line-height:1.2}.plR small{font-size:13px;color:#7a5a3a}.plR.ok{background:#fffdf6;border-color:#8fc79a}.plR.nx{background:#fff3cf;border-color:#e0ab3f;box-shadow:0 0 0 2px #e0ab3f}.plR:not(.ok):not(.nx) .plI img{filter:grayscale(.55);opacity:.75}
+.plK{flex:none;width:28px;height:28px;padding:5px;box-sizing:border-box;border-radius:50%;background:#2f8a4f;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:560px){.plL{grid-template-columns:1fr 1fr}}

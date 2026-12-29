@@ -18,7 +18,7 @@ function rueCarte(){ const L=life; RUE.g=null; if(!L) return; const P=RUE.p, R=R
      if(droit&&rond?(dx/(mx+R))**2+(dz/(mz+R))**2<=1:Math.hypot(Math.max(0,dx-mx),Math.max(0,dz-mz))<=R) G[j*W+i]=1; } } }
   for(const k of o.children) note(k); };
  // ce que les projets du quartier ajoutent (manège, jeux, statue) ne gêne qu'une fois construit
- const P3={manege:[L.gCar],jeux:L.gPlay||[],statue:[L.gStatue]}; for(const k in P3) for(const o of P3[k]) if(o) mob.add(o);
+ const P3={manege:[L.gCar],jeux:L.gPlay||[],statue:[L.gStatue],kiosque:[L.gKios],lanternes:[L.gLant]}; for(const k in P3) for(const o of P3[k]) if(o) mob.add(o);
  for(const o of cityRoot.children) note(o); RUE.b=B; RUE.sup={}; for(const k in P3){ G=new Uint8Array(W*H); for(const o of P3[k]) if(o){ mob.delete(o); note(o); } const N=[]; G.forEach((v,i)=>{ if(v) N.push(i); }); RUE.sup[k]=N; } RUE.G=new Float32Array(W*H); RUE.F=new Int32Array(W*H); RUE.V=new Uint32Array(W*H); RUE.n=0; rueProjets(true); }
 function rueProjets(neuf){ if(!RUE.b) return; const s=Object.keys(RUE.sup).filter(k=>projHas(k)).join(); if(!neuf&&s===RUE.s) return; RUE.s=s; const G=RUE.b.slice(); for(const k of s?s.split(','):[]) for(const i of RUE.sup[k]) G[i]=1; RUE.g=G; }
 const rueI=x=>Math.floor((x-RUE.x0)/RUE.p), rueJ=z=>Math.floor((z-RUE.z0)/RUE.p), rueLibre=(i,j)=>i<0||j<0||i>=RUE.w||j>=RUE.h||!RUE.g[j*RUE.w+i];

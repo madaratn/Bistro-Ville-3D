@@ -28,7 +28,7 @@ i = js.index('const EN_SRC={'); j = js.index('\n};', i) + 3
 src_obj = json.loads(subprocess.run(['node', '-e', js[i:j] + '\nprocess.stdout.write(JSON.stringify(EN_SRC))'], capture_output=True, text=True).stdout)
 for k, v in src_obj.items(): add(k, v, 'src')
 # 2) les listes de la version anglaise, dans l'ordre de gen.py
-lots = [('all.json', ['t1.txt', 't2.txt', 't3.txt', 't4.txt']), ('play_tpl.json', ['t5.txt'])] + [(f'k{n}.json', [f't{n}.txt']) for n in range(6, 41) if os.path.exists(os.path.join(LG, f'k{n}.json'))]
+lots = [('all.json', ['t1.txt', 't2.txt', 't3.txt', 't4.txt']), ('play_tpl.json', ['t5.txt'])] + [(f'k{n}.json', [f't{n}.txt']) for n in range(6, 60) if os.path.exists(os.path.join(LG, f'k{n}.json'))]
 for keysf, files in lots:
     K = json.load(open(os.path.join(LG, keysf), encoding='utf-8'))
     tr, extra = readt(files)

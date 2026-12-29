@@ -1,0 +1,65 @@
+X|Fondue au fromage|Cheese fondue
+X|Crème brûlée|Crème brûlée
+X|Vol-au-vent|Vol-au-vent
+X|Pièce montée|Cream puff tower
+X|Casseroles de cuivre|Copper pans
+X|Néon croissant de lune|Crescent moon neon
+X|Coucou de la poule en toque|Chef hen cuckoo clock
+X|Vitrail de Mamie Odette|Granny Odette’s stained glass
+X|Tapis aux agrumes|Citrus rug
+X|Tapis du bel étang|Lily pond rug
+X|Grand tapis du paon|Grand peacock rug
+X|Un kiosque à musique sur la place|A bandstand on the square
+X|Contrebasse, grosse caisse et pupitres : la place a enfin sa scène.|Double bass, big drum and music stands: the square finally has its stage.
+X|Des lanternes le long du quai|Lanterns along the quay
+X|Le soir, toutes les couleurs se reflètent dans la rivière.|In the evening, every color glows in the river.
+X|Une montgolfière au-dessus des toits|A hot-air balloon above the rooftops
+X|De là-haut, on voit surtout ton enseigne.|From up there, your sign is the first thing you see.
+X|Gardienne de phare|Lighthouse keeper
+X|Vingt ans seule en haut d’un phare breton. Elle note tout dans son carnet, même la soupe du mardi.|Twenty years alone at the top of a Breton lighthouse. She writes everything in her notebook, even Tuesday’s soup.
+X|Carnet de bord|Logbook
+X|Elle note les bonnes idées de toute l’équipe : tu gagnes 10 % d’expérience en plus.|She writes down the whole team’s good ideas: you earn 10% more experience.
+X|Atteins le niveau 20|Reach level 20
+X|Un personnage à gagner : ouvre Équipe|A character to earn: open Staff
+X|Un autre personnage se montre au niveau #.|Another character appears at level #.
+X|Bonsoir. Ou bonjour. Là-haut, on finit par confondre. Ondine, vingt ans de phare.|Good evening. Or good morning. Up there, you end up mixing them up. Ondine, twenty years in a lighthouse.
+X|Ondine ! Le phare s’est arrêté ?|Ondine! Has the lighthouse stopped?
+X|Il tourne tout seul, maintenant. Alors je cherche une autre lumière à garder. La tienne se voit de loin.|It runs by itself now. So I’m looking for another light to keep. Yours can be seen from afar.
+X|J’ai mon seau, ma lanterne et mon carnet. Je note tout ce qui marche, et je vous le relis le soir.|I have my bucket, my lantern and my notebook. I write down everything that works, and I read it back to you all in the evening.
+X|Nouveau plat|New dish
+X|Déco murale exclusive|Exclusive wall decor
+X|Tapis exclusif|Exclusive rug
+X|Offert par le quartier|A gift from the neighborhood
+X|Personnage à rencontrer|A character to meet
+X|Une surprise|A surprise
+X|À mettre à la carte|Add it to your menu
+X|Déco, puis Murs|Decor, then Walls
+X|Déco, puis Sols|Decor, then Floors
+X|Sur la place|On the square
+X|Équipe, puis Personnages|Staff, then Characters
+X|Odette prépare quelque chose|Odette is up to something
+X|Une surprise d’Odette|A surprise from Odette
+X|La fête du quartier|The neighborhood party
+X|Ta récompense|Your reward
+X|Arrive dans un moment calme|Arrives at a quiet moment
+X|Au niveau #|At level #
+X|Aller voir|Go and see
+X|Ferme les yeux. Non, pas toi, les clients. Toi, regarde dehors.|Close your eyes. No, not you, the customers. You, look outside.
+X|Tout le quartier s’est cotisé. Même Monsieur Albert. Surtout Monsieur Albert.|The whole neighborhood chipped in. Even Monsieur Albert. Especially Monsieur Albert.
+X|Vingt-cinq niveaux. Quand j’ai ouvert, je n’avais que trois tables et une casserole. Ce soir, la fête est pour toi.|Twenty-five levels. When I opened, I only had three tables and a saucepan. Tonight, the party is for you.
+X|★ Tout le quartier est là|★ The whole neighborhood is here
+X|Un cadeau de toute la rue|A gift from the whole street
+X|Énergie au maximum|Full energy
+X|Récompenses de niveau|Level rewards
+X|Récompenses|Rewards
+X|Tu les as toutes|You have them all
+X|Retour au profil|Back to profile
+X|De 15 à 30, chaque niveau donne une récompense, gratuitement.|From 15 to 30, every level gives a reward, for free.
+X|# / # récompenses|# / # rewards
+X|Gagné|Earned
+X|Une récompense à chaque niveau|A reward at every level
+X|Déco exclusive : elle se gagne au niveau #.|Exclusive decor: you earn it at level #.
+X|Ondine|Ondine
+X|De 15 à 30, chaque niveau donne un plat, une déco, un projet de quartier ou un personnage, et l’expérience demandée est plus légère.|From 15 to 30, every level gives a dish, a decoration, a neighborhood project or a character, and you need less experience.
+X|Tu en as déjà gagné # : elles t’attendent.|You have already earned #: they are waiting for you.
+X|Pour les voir : touche ton icône en haut de l’écran.|To see them: tap your icon at the top of the screen.

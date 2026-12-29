@@ -3,7 +3,7 @@ import asyncio, json, os
 from playwright.async_api import async_playwright
 from commun import Resultats, PASSER, jeu_debug, navigateur, partie, init_partie, D as DD, charger
 
-R = Resultats('personnages : six à gagner, six premium en invités, un talent chacun')
+R = Resultats('personnages : sept à gagner, six premium en invités, un talent chacun')
 CAP = os.environ.get('PERSOS_CAPTURES')
 CALME = "(()=>{ pkT=0; pkCalmeT=99; pkTic(); return 1; })()"      # un moment tranquille du jeu, tout de suite
 SCENE = "(()=>{ let g=0; const v=[]; while(scOn&&g++<60){ if(scOn.who&&!v.includes(scOn.who)) v.push(scOn.who); if(scOn.typing) scTap(); scTap(); } return JSON.stringify(v); })()"
@@ -28,19 +28,23 @@ async def main():
 
         # 1) les fiches sont complètes, et une partie d'avant apprend la nouvelle
         e = json.loads(await J("PK_K.map(k=>[k,!!ROLES[PK[k].r],PK[k].nom.length>2,PK[k].b.length>40,!!EV_IC[PK[k].ic],PK[k].pr?PK_DIT[k].out.length>20:PK[k].n>0&&typeof PK[k].v()==='number',PK_DIT[k].in.length>1,WHO_LOOK[k].role===PK[k].r,!!PORTRAIT[k]&&!!SAGA_WHO[k]])"))
-        R.ok('douze fiches complètes', len(e) == 12 and all(all(x[1:]) for x in e), e)
+        R.ok('treize fiches complètes', len(e) == 13 and all(all(x[1:]) for x in e), e)
         R.ok('« Quoi de neuf ? » les annonce', 'Des personnages à rencontrer' in await pg.evaluate("document.getElementById('mc').innerText"))
         await D(PASSER); await pg.wait_for_timeout(700); await D(PASSER)
         await D("(()=>{ window.__u=update; update=function(){}; modalQ.length=0; closeModal(); pkAuto=true; return 1; })()")
 
-        # 2) dévoilés peu à peu : rien au niveau 2, les trois à gagner au niveau 3, les premium au niveau 5, la deuxième série aux niveaux 6 et 8
-        e = json.loads(await J("(()=>{ const l=state.level, o=[]; for(const n of [2,3,4,5,6,8]){ state.level=n; o.push([pkTop()!=='',pkVus().length]); } state.level=l; return o; })()"))
-        R.ok('la collection s’ouvre au niveau 3, puis s’étoffe aux niveaux 5, 6 et 8', e == [[False, 0], [True, 3], [True, 3], [True, 6], [True, 9], [True, 12]], e)
-        e = json.loads(await J("[2,3,4,5,6,7,8].map(L=>pkNiveau(L).length)"))
-        R.ok('le passage aux niveaux 3, 5, 6 et 8 l’annonce', e == [0, 1, 0, 1, 1, 0, 1], e)
+        # 2) dévoilés un par un (v0.99.77) : un seul à gagner au niveau 3, puis un tous les deux niveaux ; les premium aux niveaux 5 et 8
+        e = json.loads(await J("pkS().vis"))
+        R.ok('une partie d’avant garde les six personnages qu’elle voyait déjà', sorted(e) == ['amina', 'basile', 'honor', 'mado', 'perri', 'touss'], e)
+        e = json.loads(await J("(()=>{ const f=(l,v)=>{ const a=state.level, p=state.pk; state.level=l; state.pk={}; pkInit(v); const r=pkVus().length; state.level=a; state.pk=p; return r; }; return [f(10,false),f(10,true),f(4,true),f(2,true)]; })()"))
+        R.ok('nouvelle partie : arrivées étalées ; ancienne partie : rien de repris', e == [10, 12, 3, 0], e)
+        e = json.loads(await J("(()=>{ const l=state.level, v=pkS().vis, o=[]; pkS().vis=[]; for(const n of [2,3,4,5,7,8,9,11,13,14]){ state.level=n; o.push([pkTop()!=='',pkVus().length]); } state.level=l; pkS().vis=v; return o; })()"))
+        R.ok('la collection s’ouvre au niveau 3 avec Mado seule, puis s’étoffe peu à peu', e == [[False, 0], [True, 1], [True, 1], [True, 5], [True, 6], [True, 9], [True, 10], [True, 11], [True, 12], [True, 13]], e)
+        e = json.loads(await J("[2,3,4,5,6,7,8,9,10,11,13,14,20].map(L=>pkNiveau(L).length)"))
+        R.ok('chaque arrivée est annoncée au passage de niveau', e == [0, 1, 0, 2, 0, 1, 1, 1, 0, 1, 1, 1, 0], e)
 
         # 3) un objectif atteint : le personnage se présente, puis travaille ; il ne prend la place de personne
-        e = json.loads(await J("(()=>{ state.pk={sur:1}; state.tot.drinks=state.tot.rushes=0; const m=maxStaff(), n=state.staff.length, w=wagesCost(); state.tot.served=PK.basile.n; pkT=0; pkCalmeT=99; pkTic(); return {gagne:pkS().o,scene:!!(scOn||modalQ.length),m,n,m2:maxStaff(),n2:state.staff.length,salaire:wagesCost()-w,q:crew.some(a=>a.s.pk==='basile')}; })()"))
+        e = json.loads(await J("(()=>{ state.pk={sur:1,vis:Object.keys(PK_AVANT)}; state.tot.drinks=state.tot.rushes=0; const m=maxStaff(), n=state.staff.length, w=wagesCost(); state.tot.served=PK.basile.n; pkT=0; pkCalmeT=99; pkTic(); return {gagne:pkS().o,scene:!!(scOn||modalQ.length),m,n,m2:maxStaff(),n2:state.staff.length,salaire:wagesCost()-w,q:crew.some(a=>a.s.pk==='basile')}; })()"))
         R.ok('objectif atteint : Basile entre, une place de plus pour lui', list(e['gagne']) == ['basile'] and e['scene'] and e['n2'] == e['n'] + 1 and e['m2'] == e['m'] + 1 and 60 < e['salaire'] < 110 and e['q'], e)
         await pg.wait_for_timeout(700); q = json.loads(await D(SCENE)); await pg.wait_for_timeout(600)
         R.ok('il se présente lui-même, avec Odette', 'basile' in q and 'o' in q, q)
@@ -117,17 +121,19 @@ async def main():
           const E=mk('eloi'), I={k:'spill',x:3,y:3,t:9,T:9}; out.eloi=[evWipe(E),+evTip({evC:E.s}).toFixed(2),f([E],()=>[evAuto(I,1),evAuto(I,1),evAuto(I,1.1)]),f([],()=>evAuto({k:'spill',x:3,y:3},9))]; warming=w; return out; })()"""))
         R.ok('deuxième série : chaque talent fait ce que dit sa fiche', e == {'perri': [6, 9, 1.1], 'honor': [1, .8], 'touss': [100, 1.15], 'celes': ['ready', 'ready', 'wait', True, True], 'celesP': True, 'palom': [1.2, 70, 50], 'eloi': [.5, 1.2, [False, False, True], False]}, e)
 
-        # 9) les douze en vrai service : le numéro de Nino, deux plats pour Dorian, personne ne se bloque
+        # 9) les treize en vrai service : le numéro de Nino, deux plats pour Dorian, personne ne se bloque
         e = json.loads(await J("""(()=>{ update=window.__u; mepGate=()=>false; const qm=queueModal; queueModal=()=>{}; incSpawn=()=>false; closeModal(); state.staff=[]; crew=[]; for(const k of PK_K){ pkS().vu[k]=1; if(!pkAt(k)) pkEntre(k); } dayOf().t=300; buildCrew(); setOpen(true); mode='play';
-          let deux=0, num=0, vite=0, mx=0, bloque=0; const imm={}, sv0=state.day.served; for(let i=0;i<9000;i++){ update(.1); if(ui.panel) closeModal(); if(scOn) scOn=null; for(const a of crew){ if(a.tray) deux++; if(a.pkN>0) num++; if(a.pkV) vite++; const m=a.job?(imm[a.s.pk]=a.job===a.__j?(imm[a.s.pk]||0)+.1:0):0; a.__j=a.job; mx=Math.max(mx,m); } }
-          queueModal=qm; return {servis:state.day.served-sv0,deux:deux>0,numeros:pkAt('nino').nn||0,vite:vite>0,plusLong:+mx.toFixed(0),place:[state.staff.length,maxStaff()]}; })()"""))
-        R.ok('quinze minutes de service avec les douze : ils servent, et chacun joue son talent', e['servis'] > 60 and e['deux'] and e['numeros'] >= 4 and e['vite'] and e['plusLong'] < 60, e)
+          let num=0, vite=0, mx=0, bloque=0; const imm={}, sv0=state.day.served; for(let i=0;i<9000;i++){ update(.1); if(ui.panel) closeModal(); if(scOn) scOn=null; for(const a of crew){ if(a.pkN>0) num++; if(a.pkV) vite++; const m=a.job?(imm[a.s.pk]=a.job===a.__j?(imm[a.s.pk]||0)+.1:0):0; a.__j=a.job; mx=Math.max(mx,m); } }
+          const servis=state.day.served-sv0, place=[state.staff.length,maxStaff()], numeros=pkAt('nino').nn||0;   // puis Dorian seul à servir : les plats prêts l'attendent, il en prend deux
+          for(const s of state.staff.filter(s=>s.role==='waiter'&&s.pk!=='dorian')) pkSort(s); { const d=dayOf(); d.t=300; delete d.closing; delete d.night; } buildCrew(); setOpen(true); let deux=0; for(let i=0;i<9000&&!deux;i++){ update(.1); if(ui.panel) closeModal(); if(scOn) scOn=null; for(const a of crew) if(a.tray&&a.s.pk==='dorian') deux++; }
+          queueModal=qm; return {servis,deux:deux>0,numeros,vite:vite>0,plusLong:+mx.toFixed(0),place}; })()"""))
+        R.ok('quinze minutes de service avec les treize : ils servent, et chacun joue son talent', e['servis'] > 60 and e['deux'] and e['numeros'] >= 4 and e['vite'] and e['plusLong'] < 60, e)
         e = json.loads(await J("(()=>{ const a=crew.find(a=>a.s.pk==='nino'); a.job=null; a.pkN=2; for(let i=0;i<4;i++) render(); const o=aObjs.get(a)||[...aObjs.values()].find(o=>o.jg), on=!!(o&&o.jg&&o.jg.visible&&o.jg.children.length===3); const y=o&&o.jg?o.jg.children.map(b=>b.position.y):[]; a.pkN=1.2; for(let i=0;i<4;i++) render(); const bouge=o&&o.jg?o.jg.children.some((b,i)=>Math.abs(b.position.y-y[i])>.02):false; a.pkN=0; for(let i=0;i<4;i++) render(); return [on,bouge,!!(o&&o.jg&&!o.jg.visible)]; })()"))
         R.ok('ses bouteilles volent pendant le numéro, et seulement là', e == [True, True, True], e)
 
         # les objectifs de la deuxième série, lus dans la partie
-        e = json.loads(await J("(()=>{ state.tot.drinks=PK.perri.n; state.tot.rushes=PK.honor.n; state.inc.t.complain=[PK.touss.n,0]; const l=state.level, v=['perri','honor','touss'], P=pkS(); for(const k of v){ delete P.o[k]; } state.level=5; pkAuto=true; pkT=0; pkTic(); const a=v.map(k=>!!P.o[k]); state.level=6; pkT=0; pkTic(); const b=v.map(k=>!!P.o[k]); state.level=l; return [a,b]; })()"))
-        R.ok('boissons, coups de feu et réclamations : gagnés au niveau 6, pas avant', e == [[False] * 3, [True] * 3], e)
+        e = json.loads(await J("(()=>{ state.tot.drinks=PK.perri.n; state.tot.rushes=PK.honor.n; state.inc.t.complain=[PK.touss.n,0]; const l=state.level, v=['perri','honor','touss'], P=pkS(); delete P.vis; for(const k of v){ delete P.o[k]; } pkAuto=true; const a=[], b=[]; for(const k of v){ state.level=pkNv(k)-1; pkT=0; pkTic(); a.push(!!P.o[k]); state.level=pkNv(k); pkT=0; pkTic(); b.push(!!P.o[k]); } state.level=l; return [a,b]; })()"))
+        R.ok('boissons, coups de feu et réclamations : gagnés au niveau 9, 11 ou 13, pas avant', e == [[False] * 3, [True] * 3], e)
         # une partie de la v0.99.51 apprend l'arrivée des six nouveaux, une seule fois
         e = json.loads(await J("(()=>{ const a=state.pk2; delete state.pk2; const t=pkInit(true), u=pkInit(true); state.pk2=a; return [t.includes('Six nouveaux personnages'),u]; })()"))
         R.ok('« Quoi de neuf ? » annonce la deuxième série, une seule fois', e == [True, ''], e)

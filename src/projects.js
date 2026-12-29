@@ -7,7 +7,11 @@ const PROJ=[
  {k:'manege',n:'Installer un manège sur la place',p:15000,u:8,fl:.05,t:'Les enfants tirent leurs parents jusqu’ici, et les parents ont faim.',w:'z'},
  {k:'feux',n:'Des feux d’artifice tous les soirs',p:18000,u:10,tip:.10,t:'Le soir, on vient de loin pour le spectacle.',w:'y'},
  {k:'train',n:'Rouvrir la ligne du petit train',p:28000,u:12,fl:.06,t:'Le train à vapeur repasse sur le viaduc et amène des voyageurs.',w:'y'},
- {k:'statue',n:'Une statue pour Mamie Odette',p:40000,u:14,fl:.05,tip:.10,t:'Au milieu de la place, pour que personne n’oublie qui a fait vivre ce quartier.',w:'o'}];
+ {k:'statue',n:'Une statue pour Mamie Odette',p:40000,u:14,fl:.05,tip:.10,t:'Au milieu de la place, pour que personne n’oublie qui a fait vivre ce quartier.',w:'o'},
+ // offerts par le quartier (`cad`), au niveau dit : rien à payer (src/paliers.js)
+ {k:'kiosque',cad:1,n:'Un kiosque à musique sur la place',p:0,u:17,tip:.05,t:'Contrebasse, grosse caisse et pupitres : la place a enfin sa scène.',w:'l'},
+ {k:'lanternes',cad:1,n:'Des lanternes le long du quai',p:0,u:23,fl:.03,t:'Le soir, toutes les couleurs se reflètent dans la rivière.',w:'z'},
+ {k:'ballon',cad:1,n:'Une montgolfière au-dessus des toits',p:0,u:28,tip:.05,t:'De là-haut, on voit surtout ton enseigne.',w:'y'}];
 const projHas=k=>!!(state.proj&&state.proj[k]);
 const projFlow=()=>1+PROJ.reduce((s,P)=>s+(projHas(P.k)?(P.fl||0):0),0), projTip=()=>1+PROJ.reduce((s,P)=>s+(projHas(P.k)?(P.tip||0):0),0);
 const projNext=()=>PROJ.find(P=>!projHas(P.k));

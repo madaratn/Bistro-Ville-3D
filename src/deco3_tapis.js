@@ -56,7 +56,7 @@ function rugTap(x,y){ if(!inRest(x,y)) return; const L=state.rugs||(state.rugs=[
  if(rugSel==='x'){ if(!cur) return; pushUndo(); L.splice(L.indexOf(cur),1); const back=Math.floor(RUGS[cur.t].p/2); state.coins+=back; state.tv=(state.tv||0)+1; sfx('pop'); toast('Tapis repris : +'+back+' pièces'); hud(); return; }
  if(cur){ const R=RUGS[cur.t]; if(R.w===R.h) return toast('Ce tapis est déjà posé. Prends la gomme pour le retirer.'); if(!rugFits(cur.t,cur.r?0:1,cur.x,cur.y,cur)) return toast('Pas la place de le tourner ici.'); pushUndo(); cur.r=cur.r?0:1; state.tv=(state.tv||0)+1; sfx('pop'); return; }
  if(!rugSel) return toast('Choisis d’abord un tapis en bas.');
- const R=RUGS[rugSel]; if(achLocked(R)) return toast('Déco exclusive : elle se débloque au rang « '+ACH_RK[R.ach][0]+' ». Va voir tes succès !'); if(state.level<(R.u||1)) return toast('Disponible au niveau '+R.u);
+ const R=RUGS[rugSel]; if(achLocked(R)) return toast(achLockMsg(R)); if(state.level<(R.u||1)) return toast('Disponible au niveau '+R.u);
  if(L.length>=RUG_MAX) return toast('Pas plus de '+RUG_MAX+' tapis dans la salle.');
  const rot=R.w!==R.h&&rugRot?1:0, w=rot?R.h:R.w, h=rot?R.w:R.h, X=clamp(x-Math.floor((w-1)/2),0,S-w), Y=clamp(y-Math.floor((h-1)/2),0,S-h);
  if(!rugFits(rugSel,rot,X,Y)) return toast('Pas assez de place ici pour ce tapis.');
