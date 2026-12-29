@@ -52,6 +52,7 @@ TESTS = [
     ('écran dégagé', [PY, 't_ecran.py'], False),      # Jeux, Ville, Succès et la fête dans un tiroir : trois langues, plié, déplié, couché
     ('le joueur d’abord', [PY, 't_implique.py'], False),      # nouvelle partie : prologue en trois pages, accueil, pause, conseil, M. Pinson ; ancienne partie inchangée
     ('sans joueur, presque rien', [PY, 't_ralenti.py'], False),      # le service au ralenti quand personne ne touche l'écran
+    ('bandeau du classement', [PY, 't_bandeau.py'], False),      # le classement qui défile sous le menu : trois langues, plié, déplié
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),

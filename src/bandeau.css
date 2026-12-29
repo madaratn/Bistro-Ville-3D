@@ -1,0 +1,19 @@
+/* v0.99.67 : le classement qui défile tout en bas, sous le menu (src/bandeau.js) ; body.bd : le bandeau est là, le menu et ce qui est posé dessus remontent */
+#bdR{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:stretch;width:100%;height:calc(env(safe-area-inset-bottom) + 30px);padding:0 0 env(safe-area-inset-bottom);border:0;border-top:2.5px solid var(--woodD,#5e3719);background:#3e2210;color:#fff6e6;font:600 13px/1 Fredoka,system-ui,sans-serif;text-align:left;cursor:pointer}
+#bdR.hide{display:none}
+.bdE{flex:none;display:flex;align-items:center;padding:0 10px;background:#8a4b20;font-weight:700;font-size:12px;white-space:nowrap;box-shadow:3px 0 6px rgba(0,0,0,.35);z-index:1}
+.bdW{flex:1;min-width:0;overflow:hidden;position:relative}
+.bdT{display:inline-flex;height:100%;align-items:center;white-space:nowrap;will-change:transform;animation:bdV 60s linear infinite}
+@keyframes bdV{to{transform:translateX(-50%)}}
+.bdI{display:inline-flex;align-items:center;gap:6px;padding:0 14px}
+.bdI b{font-weight:700}.bdI i{font-style:normal;color:#ffd873}.bdI u{text-decoration:none;color:#f0dcc0}.bdI s{text-decoration:none;color:#d9bf94;font-size:11.5px}
+.bdI em{font-style:normal;font-weight:800;font-size:12px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;border-radius:9px;line-height:18px;text-align:center;background:#6b4020}
+.bdI em.r0{background:#ffd34d;color:#4a2e16}.bdI em.r1{background:#dfe5ea;color:#4a2e16}.bdI em.r2{background:#e2a068;color:#3e2210}
+.bdI.me{height:20px;border-radius:10px;background:#125030;margin:0 6px;padding:0 10px}
+body.bd #bottom{bottom:calc(env(safe-area-inset-bottom) + 38px)}
+body.bd #goal{bottom:calc(env(safe-area-inset-bottom) + 132px)}
+body.bd #dx{bottom:calc(env(safe-area-inset-bottom) + 186px)}
+body.bd #achN{bottom:calc(env(safe-area-inset-bottom) + 200px)}
+body.bd #appQ{bottom:calc(env(safe-area-inset-bottom) + 124px)}
+body.watch #bdR,body.visit #bdR,body.showroom #bdR,body.cine #bdR,body.scn #bdR{display:none}
+@media (prefers-reduced-motion:reduce){.bdT{animation:none;transition:transform .01s}}

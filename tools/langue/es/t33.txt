@@ -47,3 +47,8 @@ X|En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd
 X|Service au ralenti|Servicio a medio gas
 X|Touche l’écran pour relancer la salle|Toca la pantalla para reactivar la sala
 X|Ton équipe tient la salle|Tu equipo se encarga de la sala
+X|Voisins du jeu|Vecinos del juego
+X|Classement des bistrots|Clasificación de los bistrós
+X|Touche ici pour entrer au classement|Toca aquí para entrar en la clasificación
+X|Le classement défile sous le menu|La clasificación pasa por debajo del menú
+X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Touche le bandeau pour ouvrir la Ville et y installer le tien.|Los bistrós de la Ciudad, su nivel y sus puntos de la semana. Toca la franja para abrir la Ciudad e instalar allí el tuyo.

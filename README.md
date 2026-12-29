@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.66
+# Chez Odette — prototype v0.99.67
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.67 : le classement défile sous le menu
+Demande de Sally (29 décembre) : « comment je vais me comparer avec les autres joueurs », avec un classement sous le menu qui défile de droite à gauche.
+
+- **Un bandeau tout en bas de l'écran** : rang, nom, niveau et points de la semaine des dix premiers bistrots de la Ville (`mpRank`, le même classement que dans la Ville), et le joueur en tête du défilé, en vert. Le toucher ouvre le classement, ou la carte pour s'installer. Le menu et l'objectif remontent de 28 px (`body.bd`).
+- **Les voisins inventés ne passent pas pour des joueurs** : hors ligne, l'étiquette fixe dit « Voisins du jeu ». Avec un serveur, elle dit « Classement », et chaque voisin inventé porte la mention « voisin du jeu ».
+- **Rien n'est envoyé** : sans serveur (le cas aujourd'hui), tout se passe sur le téléphone. Un joueur pas encore installé en ville voit son bistrot sans rang, avec l'invitation à entrer.
+- Il arrive au niveau 2, une fois le tutoriel fini, et s'efface en déco, en visite et dans les scènes. Animations réduites : il tourne par pages au lieu de défiler.
+- **La suite, choisie par Sally** (carte de décision du 29 décembre) : un serveur pour de vrais joueurs volontaires, noms et scores seulement, sans messages. Rien ne s'ouvre avant son accord sur `privacy.html`.
+
+Code : `src/bandeau.js`, `src/bandeau.css`, `src/bandeau_patch.py`. Test : `tests/t_bandeau.py`.
 
 ### v0.99.66 : moins de touchers, et 15 minutes sans le joueur
 Retours de joueurs du 29 décembre : « il y a trop de touchers » et « on ne peut pas laisser le jeu tourner tout seul 15 minutes et faire autre chose ».
