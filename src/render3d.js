@@ -1129,6 +1129,7 @@ cv.addEventListener('pointerdown',e=>{
  audioInit(); if(watch.on){ watchStop(); return; } try{cv.setPointerCapture(e.pointerId);}catch(_){}
  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  holdStop(); if(ptrs.size===1&&mode==='play'&&!visit.on&&near(e.clientX,e.clientY,(DX+DXO+1)/2,1.02,S+.08,42)) holdStart(e.clientX,e.clientY);
+ else if(ptrs.size===1&&e.button===0&&!e.shiftKey) holdDeco(e.clientX,e.clientY);
  if(ptrs.size===1){ drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,orbit:e.button===2||e.shiftKey}; moved=false;
   if(mode==='edit'&&!placing&&sel){ const g=screenToGrid(e.clientX,e.clientY), f=pickFurn(e.clientX,e.clientY)||fAt(g[0],g[1]); if(f&&f===sel) drag.f=f; } }
  else if(ptrs.size===2){ pinch={d:pd(),dist:cam.dist,a:pa(),yaw:cam.yawT,cy:pcy(),pitch:cam.pitchT,rot:false,tilt:false}; moved=true; drag=null; if(odrag){ odrag=null; dragPt=null; ghost=null; editUI(); } }
@@ -1142,7 +1143,7 @@ cv.addEventListener('pointermove',e=>{
   if(!pinch.tilt&&!pinch.rot&&Math.abs(dy)>26&&Math.abs(pinch.d-pd())<pinch.d*.12){ pinch.tilt=true; pinch.cy=pcy(); pinch.pitch=cam.pitchT; } else if(pinch.tilt) cam.pitch=cam.pitchT=clamp(pinch.pitch+(pcy()-pinch.cy)*.005,CAM_PMIN,CAM_PMAX);
   clampCam(); }
  else if(drag&&drag.orbit){ cam.yaw=cam.yawT=cam.yawT-(e.clientX-drag.lx)*.007; cam.pitch=cam.pitchT=clamp(cam.pitchT+(e.clientY-drag.ly)*.005,CAM_PMIN,CAM_PMAX); drag.lx=e.clientX; drag.ly=e.clientY; moved=true; }
- else if(drag){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){ moved=true; holdStop(); }
+ else if(drag){ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>(holdOn()?16:9)){ moved=true; holdStop(); }      // l'anneau tourne : un doigt posé longtemps bouge toujours un peu
   if(moved&&drag.f){ if(!odrag){ odrag=drag.f; drag.f0=[drag.f.x,drag.f.y]; odrag0=drag.f0; sel=drag.f; const c=FURN[sel.t].cat; if(['Tables','Chaises','Cuisine','Déco','Bar'].includes(c)) etab=c; editUI(); } dragPt={x:e.clientX,y:e.clientY,t:e.pointerType}; dragGhost(); }
   else if(moved){ const a=groundAt(drag.lx,drag.ly), b=groundAt(e.clientX,e.clientY); if(a&&b){ cam.tx+=a.x-b.x; cam.tz+=a.z-b.z; clampCam(); updCam(); try{ incPan=null; }catch(_){} } drag.lx=e.clientX; drag.ly=e.clientY; } }      // v0.99.44 : le doigt passe avant un recadrage automatique en cours (sinon la vue revenait toute seule pendant qu'on la faisait glisser)
 });
@@ -1425,10 +1426,27 @@ function chairStyle(q,F){
 
 /* --- appui long sur le panneau de la porte : 2 secondes pour ouvrir ou fermer --- */
 let holdTm=null, holdDone=false, holdEl=null;
-function holdStart(x,y){ if(!holdEl){ holdEl=document.createElement('div'); holdEl.id='hold'; holdEl.innerHTML='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><circle class="p" cx="30" cy="30" r="25"/></svg>'; document.body.appendChild(holdEl); }
- holdEl.style.transform=`translate(${x-36}px,${y-36}px)`; holdEl.classList.remove('on'); void holdEl.offsetWidth; holdEl.classList.add('on');
- holdTm=setTimeout(()=>{ holdTm=null; holdEl.classList.remove('on'); holdDone=true; if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){} toggleOpen(); },2000); }
+const holdOn=()=>!!holdTm&&!!holdEl&&holdEl.classList.contains('on');
+function holdStart(x,y,ms=2000,fait=toggleOpen){ if(!holdEl){ holdEl=document.createElement('div'); holdEl.id='hold'; holdEl.innerHTML='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/><circle class="p" cx="30" cy="30" r="25"/></svg>'; document.body.appendChild(holdEl); }
+ holdEl.style.transform=`translate(${x-36}px,${y-36}px)`; holdEl.style.setProperty('--hold',ms+'ms'); holdEl.classList.remove('on'); void holdEl.offsetWidth; holdEl.classList.add('on');
+ holdTm=setTimeout(()=>{ holdTm=null; holdEl.classList.remove('on'); holdDone=true; if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){} fait(); },ms); }
 function holdStop(){ if(holdTm){ clearTimeout(holdTm); holdTm=null; } if(holdEl) holdEl.classList.remove('on'); }
+addEventListener('pointerdown',e=>{ if(!e.isPrimary) holdStop(); },true);      // un second doigt, même posé sur une bulle ou un bouton : ce n'est plus un appui long
+/* --- appui long dans la salle : 3 secondes sur un meuble, un objet du mur ou le sol ouvrent la déco dessus (v0.99.71) ---
+   L'anneau n'apparaît qu'après un tiers de seconde : un toucher normal ne le montre pas, et la recherche de l'objet ne coûte rien. */
+const HOLD_DECO=3000, HOLD_VU=350;
+const holdLibre=()=>mode==='play'&&!!state.tuto&&(!tutS||!!tutS.tip)&&!TG.on&&!ui.panel&&!scOn&&!cine&&!titleOn&&!warming&&!mgOn&&!visit.on&&!VZ.on;
+function holdCible(x,y){ const f=pickFurn(x,y); if(f) return {f}; const [gx,gy]=screenToGrid(x,y), g=inRest(gx,gy)&&fAt(gx,gy); if(g) return {f:g}; const m=wallHit(x,y); if(m) return {m}; return inRest(gx,gy)?{sol:1}:null; }
+function holdDeco(x,y){ if(!holdLibre()) return;
+ holdTm=setTimeout(()=>{ holdTm=null; const c=holdLibre()&&holdCible(x,y); if(c) holdStart(x,y,HOLD_DECO-HOLD_VU,()=>decoSur(c)); },HOLD_VU); }
+function decoSur(c){ if(!holdLibre()) return; drag=null;      // le doigt encore posé ne déplace ni la vue ni le meuble
+ enterEdit(); if(mode!=='edit') return;      // coup de feu en cours : enterEdit l'a dit
+ ecol=false; tileMode=false; rugMode=false; sfx('pop');
+ if(c.m) return wallPick(c.m.sd,c.m.i);
+ if(c.f&&state.furn.includes(c.f)){ sel=c.f; const k=FURN[sel.t].cat; if(['Tables','Chaises','Cuisine','Bar','Déco'].includes(k)) etab=k; } else etab='sols';
+ editUI(); }
+// ceux qui avaient déjà une partie : une ligne dans « Quoi de neuf ? »
+function holdInit(vieux){ if(state.hd71) return ''; state.hd71=1; return vieux?'<div class="row"><div class="emo">👆</div><div class="info"><div class="t">La déco au bout du doigt</div><div class="sub">Garde le doigt 3 secondes sur une table, un tableau ou le sol : la déco s’ouvre dessus.</div></div></div>':''; }
 
 /* ===== v0.61 : la préparation en cuisine, étape par étape ===== */
 const ING_ACT={ble:'roll',oeuf:'whisk',lait:'whisk',beurre:'whisk',chocolat:'whisk',miel:'whisk',riz:'whisk'};

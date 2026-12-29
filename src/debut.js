@@ -63,7 +63,7 @@ const TIPS=[
  {k:'lvl',q:'#pLvl',when:()=>state.level>=2,t:'Ton niveau. Il monte en servant des clients et débloque des plats, des meubles et des employés.'},
  {k:'menu',q:'#bottom [data-open="menu"]',when:()=>gameHour()>=15||state.level>=2||dayOf().n>=2,t:'Le menu. Choisis les plats que tu sers. À force d’être servi, un plat gagne des étoiles de maîtrise et se vend plus cher.'},
  {k:'staff',q:'#bottom [data-open="staff"]',when:()=>gameHour()>=17||dayOf().n>=2,t:'L’équipe. Mes deux anciens ne resteront pas longtemps : c’est ici que tu recrutes. Un apprenti coûte peu, un expert travaille mieux mais son salaire tombe chaque soir.'},
- {k:'deco',q:'#bEdit',when:()=>gameHour()>=19||dayOf().n>=2,t:'La déco. Déplace les meubles, change les murs et le sol, choisis un style, même pendant le service. Une belle salle fait monter ta note.'},
+ {k:'deco',q:'#bEdit',when:()=>gameHour()>=19||dayOf().n>=2,t:'La déco. Déplace les meubles, change les murs et le sol, choisis un style, même pendant le service. Une belle salle fait monter ta note. Le raccourci : garde le doigt 3 secondes sur un meuble.'},
  {k:'mg',q:'#sTous',tir:'#sMg',when:()=>dayOf().n>=2||(state.en&&state.en.v<5&&state.served>=3),t:'Les mini-jeux. Cinq petits jeux, trois parties chacun par journée. Chaque point gagné rend de l’énergie et quelques pièces : parfait quand tu es à sec.'},
  {k:'sto',q:'#sTous',tir:'#sSto',when:()=>!!state.im&&state.served>=12,t:'L’histoire du bistrot, chapitre par chapitre. Chaque étape réussie rapporte gros.'},
  {k:'day',q:'#sTous',tir:'#sDay',when:()=>!!state.im&&gameHour()>=17,t:'Les missions du jour : de petits défis, avec des pièces à la clé.'},

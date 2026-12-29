@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.70
+# Chez Odette — prototype v0.99.71
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,14 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.71 : la déco s’ouvre au bout du doigt
+Demande de Sally (29 décembre) : entrer dans le menu déco en appuyant trois secondes sur une table ou autre chose dans le restaurant.
+
+- **Trois secondes sur un meuble** (`holdDeco`, `src/render3d.js`) : la déco s'ouvre, ce meuble déjà choisi, son onglet affiché. Sur un tableau, une fenêtre, l'enseigne ou l'ardoise : l'onglet Murs, à cet endroit. Sur le sol nu : l'onglet Sols.
+- Un anneau vert se remplit autour du doigt dès un tiers de seconde ; relâcher ou glisser annule. Un petit tremblement (16 px) est accepté. Le doigt encore posé quand la déco s'ouvre ne déplace rien.
+- Rien pendant le tutoriel, une scène, une fenêtre, une visite ou un coup de feu, ni avec deux doigts. Les bulles des clients gardent leur propre toucher. L'écriteau de la porte garde ses deux secondes pour ouvrir ou fermer.
+- Annoncé dans « Quoi de neuf ? » (`state.hd71`) et dans le conseil sur la déco. Test : `tests/t_appui.py`.
 
 ### v0.99.70 : le classement glisse au doigt, et l'on visite un bistrot en touchant sa case
 Demande de Sally (29 décembre) : pouvoir arrêter le défilé, le faire défiler soi-même, et visiter un bistrot depuis le classement.
