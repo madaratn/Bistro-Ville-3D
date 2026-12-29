@@ -83,7 +83,7 @@ function buildLife(root){ lifeA=[]; const c=S/2, zs=S+8.15, L=life={birds:[],fl:
  try{ buildLife2(root,L); }catch(e){ console.warn(e); }
  try{ buildDecor(root,L); }catch(e){ console.warn(e); }
  for(const o of root.children) if(!o.userData.side&&o.position.z>S+6.6) o.userData.side='-';
- L.trees=[[-6,S+5.3],[1.5,S+5.4],[S-2,S+5.3],[S+5,S+5.4],[-2.4,1],[S+1.6,1.6]];
+ L.trees=[[-6,S+5.3],[1.5,S+5.4],[S-2,S+5.3],[S+5,S+5.4],[-6.8,1],[S+1.6,1.6]];
 }
 function lfStroll(a){ const L=life, r=Math.random(); let x,z; if(r<.62){ const K=pick(L.keep); x=K.x+rnd(-.5,.5); z=K.kid?K.z+1.05:L.zs+rnd(.75,1.0); a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(3,6),fn:q=>{ q.rotT=Math.PI; if(Math.random()<.3) q.hop=.4; }}); }
  else if(r<.8){ const an=Math.random()*6.28; x=L.fx+Math.cos(an)*2; z=L.fz+Math.abs(Math.sin(an))*1.7+.3; a.plan.push({pts:[[x-.5,z-.5]]},{w:rnd(2,5),fn:q=>{ q.rotT=Math.atan2(L.fx-x,L.fz-z); }}); }

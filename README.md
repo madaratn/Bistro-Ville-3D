@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.70
+# Chez Odette — prototype v0.99.74
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -9,7 +9,7 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 
 | Système | Contenu |
 |---|---|
-| Restaurant isométrique | Salle 8×8 agrandissable jusqu'à 14×14, rue, porte, haies, enseigne avec le nom du resto, ardoise du menu |
+| Restaurant isométrique | Salle 11×11 agrandissable jusqu'à 16×16, jardin à gauche, rue, porte, haies, enseigne avec le nom du resto, ardoise du menu |
 | Clients et service | Arrivent par la rue (file d'attente si c'est complet), sont accueillis et conduits à une table propre par un serveur (une tablée par table), lisent le menu, lèvent la main, commandent sur la tablette du serveur (la commande s'affiche sur l'écran de la cuisine), mangent, demandent l'addition (terminal de paiement), laissent un pourboire selon leur satisfaction |
 | Entretien | Après le départ des clients : débarrassage avec un bac, restes vidés dans la poubelle, vaisselle au retour plonge (bord de la cuisine), lavée à l'évier par un cuisinier |
 | Circulation | Chacun réserve la case où il va, attend que l'autre passe, contourne ou s'écarte poliment dans les passages étroits ; serveurs chargés et clients prioritaires |
@@ -23,6 +23,35 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.74 : le classement des vrais joueurs, et la visite de leur bistrot
+Choix de Sally (29 décembre) : de vrais joueurs, volontaires, sans messages, et l'aménagement de leur salle pour pouvoir leur rendre visite.
+
+- **La Ville, Classement, « Vrais joueurs »** : un onglet avec l'explication et le bouton « Participer ». Avant ce bouton, le serveur n'est jamais contacté.
+- **Ce qui part** : le nom du bistrot, l'icône, le niveau, les points de la semaine, l'aménagement de la salle, et une clé au hasard. Jamais le prénom.
+- **Le bandeau** montre les vrais joueurs dès que l'on participe. Toucher une case ouvre la fiche, avec « Visiter ».
+- **« Me retirer »** efface la fiche et l'aménagement sur le serveur. Sans nouvelles pendant 45 jours, ils s'effacent seuls. Un nom peut être signalé.
+- **Le serveur** : `server/classement/` (Cloudflare Workers et D1), adresse dans `RANG_URL` (`src/build3d.py`). Vide, l'onglet disparaît.
+
+Code : `src/rang.js`, `src/bandeau.js`, `src/ville.js`, `src/voisins.js`. Test : `tests/t_rang.py`.
+
+### v0.99.72 : une salle plus grande, et le jardin à gauche du resto
+Demandes de Sally (29 décembre) : « visuellement je vois de l’espace mais j’arrive pas à mettre des chaises ou tables », « je veux que le resto paraît plus grand », « mets le jardin à gauche du resto », « comme ça on peut planter directement depuis là-bas et récupérer aussi ».
+
+- **Des salles plus grandes** (`src/grand_patch.py`) : 11×11 au départ (au lieu de 9×9), puis 12, 13, 14 et 16 aux mêmes niveaux (3, 5, 8, 12) et aux mêmes prix. Le palier du niveau 3 ne servait à rien : on y était déjà. Une partie en cours passe une seule fois à la taille de son palier (`grandir`, `state.gr72`) : aucun meuble de la salle ne bouge, la place en plus est à droite et devant (une cuisine dans un autre coin suit son coin). La déco se compte sur l’ancienne surface du palier (`DECO_AIRE`) : personne ne perd d’étoiles, et l’électricité ne coûte pas plus cher.
+- **Pourquoi des places étaient refusées** : la vérification ne connaissait que les cases vides, alors que l’équipe longe les meubles depuis la v0.99.35. Elle demande maintenant leur vrai chemin (`vraiChemin`).
+- **Les cases disent vrai** : vert, le meuble se pose ; rouge, la case est prise (une chaise occupe une case entière) ; orange, passage à garder (`caseRefusee`). Un doigt un peu à côté tombe sur la case libre voisine (`caseProche`). Devant la porte, le jeu dit pourquoi il refuse. En mode déco, la vue recule un peu, et les ombres des clients absents ne restent plus au sol en mode léger.
+- **Le jardin dehors** (`src/jardin.js`) : les parcelles de `state.garden`, le long du mur de gauche, avec leurs plantes à quatre étapes. Toucher une parcelle vide propose les graines, une parcelle mûre se récolte, une autre dit le temps qui reste, la pancarte + vend une parcelle. La fenêtre du potager reste dans « Plus ». Le poulailler et trois arbres ont été déplacés.
+
+Test : `tests/t_grand.py`.
+
+### v0.99.71 : la déco s’ouvre au bout du doigt
+Demande de Sally (29 décembre) : entrer dans le menu déco en appuyant trois secondes sur une table ou autre chose dans le restaurant.
+
+- **Trois secondes sur un meuble** (`holdDeco`, `src/render3d.js`) : la déco s'ouvre, ce meuble déjà choisi, son onglet affiché. Sur un tableau, une fenêtre, l'enseigne ou l'ardoise : l'onglet Murs, à cet endroit. Sur le sol nu : l'onglet Sols.
+- Un anneau vert se remplit autour du doigt dès un tiers de seconde ; relâcher ou glisser annule. Un petit tremblement (16 px) est accepté. Le doigt encore posé quand la déco s'ouvre ne déplace rien.
+- Rien pendant le tutoriel, une scène, une fenêtre, une visite ou un coup de feu, ni avec deux doigts. Les bulles des clients gardent leur propre toucher. L'écriteau de la porte garde ses deux secondes pour ouvrir ou fermer.
+- Annoncé dans « Quoi de neuf ? » (`state.hd71`) et dans le conseil sur la déco. Test : `tests/t_appui.py`.
 
 ### v0.99.70 : le classement glisse au doigt, et l'on visite un bistrot en touchant sa case
 Demande de Sally (29 décembre) : pouvoir arrêter le défilé, le faire défiler soi-même, et visiter un bistrot depuis le classement.

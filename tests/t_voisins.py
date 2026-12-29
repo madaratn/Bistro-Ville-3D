@@ -335,7 +335,7 @@ async def visite():
         R.ok('… le car de touristes et ses cinq figurants sont revenus, la terrasse et la rue n’ont pas bougé', d2b == d3b and f3 and f3[0] == 'car' and f3[3] == d2['fx'][3], [(k, str(d2b[k])[:120], str(d3b[k])[:120]) for k in d2b if d2b[k] != d3b[k]][:3] or f3)
 
         # ---- le bistrot d'un vrai joueur, plus grand que le mien : son aménagement arrive par le réseau ----
-        n = await D("""(()=>{ const real=state, c=crew, k=custs; const g=newState(); state=g; g.size=14; defaultLayout(); const sn=mpSnap(); sn.n='Chez Sam'; state=real; crew=c; custs=k; setSize(); rebuildOcc();
+        n = await D("""(()=>{ const real=state, c=crew, k=custs; const g=newState(); state=g; g.size=16; defaultLayout(); const sn=mpSnap(); sn.n='Chez Sam'; state=real; crew=c; custs=k; setSize(); rebuildOcc();
           const p={id:'u_sam',n:'Chez Sam',b:'Sam',lv:18,d:0,sl:7,p:120,st:42,ft:[0,0],t:Date.now()}; MP.all.push(p); MP.byId.set(p.id,p); window.__dem=0;
           const g0=NET.drv.get.bind(NET.drv); NET.drv.get=function(cle){ if(cle==='bistros/u_sam'){ window.__dem++; return new Promise(r=>setTimeout(()=>r(JSON.parse(JSON.stringify(sn))),500)); } return g0(cle); };
           return sn.size; })()""")
@@ -348,7 +348,7 @@ async def visite():
         t = await attendre(pg, D, "VZ.on&&!VZ.carte", 20000)
         v = json.loads(await D(VISITE)); dem2 = await D("window.__dem")
         R.ok('… une seule demande au réseau en tout', dem2 == 1, dem2)
-        R.ok('… sa salle (plus grande que la mienne) vit : équipe, clients, rue rebâtie à sa taille, sans ma terrasse', t is not None and n == 14 and v['taille'] == 14 and v['taille'] != t0 and v['chefs'] >= 1 and v['serveurs'] >= 1 and v['clients'] >= 1 and v['rueBatie'] and not v['terrasse'] and v['nom'] == 'Chez Sam', v)
+        R.ok('… sa salle (plus grande que la mienne) vit : équipe, clients, rue rebâtie à sa taille, sans ma terrasse', t is not None and n == 16 and v['taille'] == 16 and v['taille'] != t0 and v['chefs'] >= 1 and v['serveurs'] >= 1 and v['clients'] >= 1 and v['rueBatie'] and not v['terrasse'] and v['nom'] == 'Chez Sam', v)
         if CAP: await pg.wait_for_timeout(600); await pg.screenshot(path=os.path.join(CAP, 'joueur.jpg'), type='jpeg', quality=72)
         await pg.wait_for_timeout(2000)
         await pg.click('#vbar [data-vb="quit"]')

@@ -7,7 +7,7 @@ function lfSquirrel(){ const g=new THREE.Group(), c=lfM('#b5653a'); const b=mesh
 function lfRabbit(){ const g=new THREE.Group(), c=lfM(pick(['#d9cdb6','#fff6e0','#8a6a4a'])); const b=mesh(SP(.08,10,8),c,0,.08,0); b.scale.set(.85,.85,1.2); g.add(b); g.add(mesh(SP(.05,8,6),c,0,.15,.08)); for(const s of [-1,1]){ const e=mesh(CA(.012,.08),c,s*.022,.24,.07,false); e.rotation.z=-s*.15; g.add(e); } g.add(mesh(SP(.025,6,5),lfM('#ffffff'),0,.08,-.1,false)); return g; }
 function buildLife5(root,L){ const c=L.c, zr=S+17.6;
  // écureuil, moineaux de la haie, lapins, grenouilles, mouettes
- L.sq=lfSquirrel(); L.sq.userData={m:0,t:0,a:0,tr:0,side:'-'}; root.add(L.sq); L.sqT=[[-2.4,1],[-2,4.6]];
+ L.sq=lfSquirrel(); L.sq.userData={m:0,t:0,a:0,tr:0,side:'-'}; root.add(L.sq); L.sqT=[[-6.8,1],[-6.6,3.9]];
  L.spar=[]; for(let i=0;i<(LITE?2:5);i++){ const b=lfSmall('#8a6a4a',.62); b.userData.x=.6+Math.random()*(S-1.4); b.userData.t=rnd(1,5); b.userData.j=0; b.userData.side='-'; b.position.set(b.userData.x,.42,S+.02); root.add(b); L.spar.push(b); }
  L.rab=[]; for(let i=0;i<(LITE?1:3);i++){ const r=lfRabbit(); r.userData={x:c-15+i*2,z:S+13.6+Math.random(),tx:0,tz:0,j:0,p:rnd(1,4),side:'-'}; r.position.set(r.userData.x,0,r.userData.z); root.add(r); L.rab.push(r); }
  L.frogs=[]; for(const [x,z] of [[c-3.2,zr+.95],[c+7.4,zr-.85]]){ const g=new THREE.Group(); g.add(mesh(CY(.17,.17,.012,12),lfM('#4f9a54'),0,.014,0,false)); const f=new THREE.Group(); const b=mesh(SP(.05,8,6),lfM('#7bc86c'),0,.045,0); b.scale.set(1,.7,1.15); f.add(b); for(const s of [-1,1]) f.add(mesh(SP(.016,6,5),lfM('#fff'),s*.025,.085,.03,false)); g.add(f); g.position.set(x,0,z); g.userData={f,t:rnd(3,9),j:0,side:'-'}; root.add(g); L.frogs.push(g); }
