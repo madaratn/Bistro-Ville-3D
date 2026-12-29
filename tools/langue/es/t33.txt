@@ -56,3 +56,8 @@ X|Classement de la semaine|Clasificación semanal
 X|Classement · voisins du jeu|Clasificación · vecinos del juego
 X|Toi|Tú
 X|Entrer au classement|Entrar en la clasificación
+X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Fais-le glisser au doigt, et touche un bistrot pour le visiter.|Los bistrós de la Ciudad, su nivel y sus puntos de la semana. Deslízala con el dedo y toca un bistró para visitarlo.
+X|Faire défiler le classement|Hacer avanzar la clasificación
+X|Arrêter le classement|Detener la clasificación
+X|Ce bistrot a quitté la ville.|Este bistró ha dejado la ciudad.
+X|Voir tout le classement|Ver toda la clasificación

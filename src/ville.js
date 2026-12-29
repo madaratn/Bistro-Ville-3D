@@ -80,7 +80,7 @@ function mpJoin(d){ const m=mpS(); if(!NET.can){ toast('Tu es en simple visite i
  if(!first){ if(state.coins<300){ toast('Déménager coûte 300 pièces.'); return; } state.coins-=300; } let sl=Math.floor(Math.random()*MP_SLOTS); for(let k=0;k<MP_SLOTS;k++){ if(!used.has((sl+k)%MP_SLOTS)){ sl=(sl+k)%MP_SLOTS; break; } }
  m.in=1; m.d=d; m.sl=sl; if(!m.wk){ m.wk=mpWk(); m.p=0; m.s0=state.served||0; } save(); mpBuild(); mpSync(true); MP.sel=mpMe(); MP.view=null; toast(first?'Bienvenue en ville ! Ton bistrot s’installe : '+MP_D[d][0]+'.':'Déménagement réussi : '+MP_D[d][0]+'.'); sfx('level'); }
 // ---------- visiter un bistrot : son aménagement remplace le mien le temps de la visite ----------
-function mpVisit(id){ const p=MP.byId.get(id); if(!p||mode!=='play'||visit.on||MP.vis||VZ.carte) return; closeModal();
+function mpVisit(id){ const p=MP.byId.get(id); if(!p||mode!=='play'||visit.on||MP.vis||VZ.carte) return; MP.ret=ui.panel==='bistrot'?'':ui.panel==='ville'?ui.tab:'carte'; closeModal();      // MP.ret : où revenir après la visite
  // (si une scène ou une fenêtre s'est ouverte pendant le trajet, on reste chez soi)
  const go=sn=>{ if(mode!=='play'||MP.vis||scOn||titleOn||ui.panel){ vzCarteFin(); return; } save(); const B={furn:state.furn,floor:state.floor,wall:state.wall,tiles:state.tiles,wallObj:state.wallObj,rugs:state.rugs||[],size:state.size,kz:state.kz,name:state.name,crew,custs};
   showBak=B; MP.vis={id,p}; mode='show'; document.body.classList.add('showroom','mpvis');
@@ -104,7 +104,7 @@ function mpVisExit(){ const B=showBak; if(!B||!MP.vis||VZ.carte) return;
  vzApres(()=>{ if(showBak!==B||!MP.vis){ vzCarteFin(); return; }
   try{ vzSort(); }catch(e){ console.warn(e); } vzTerrasse(false);      // l'état et le monde du joueur reviennent avant tout le reste
   Object.assign(state,{furn:B.furn,floor:B.floor,wall:B.wall,tiles:B.tiles,wallObj:B.wallObj,rugs:B.rugs||[],size:B.size,kz:B.kz,name:B.name}); crew=B.crew; custs=B.custs; showBak=null; MP.vis=null; setSize(); state.tv=(state.tv||0)+1; mode='play'; document.body.classList.remove('showroom','mpvis'); const b=$('#vbar'); if(b) b.classList.add('hide'); try{ centerCam(); }catch(e){} hud(); try{ mpSync(); }catch(e){}
-  openPanel('ville','carte');      // comme avant : on revient sur la carte de la Ville (ouverte sous la carte de voyage, qui se lève dessus)
+  if(MP.ret!=='') openPanel('ville',MP.ret||'carte');      // on revient d'où l'on est parti : la carte de la Ville, le classement (v0.99.70), ou la salle si l'on venait du bandeau
   vzPret(vzCarteFin); }); }
 function mpVisBar(){ let b=$('#vbar'); if(!b){ b=document.createElement('div'); b.id='vbar'; document.body.appendChild(b); b.addEventListener('click',e=>{ const t=e.target.closest('[data-vb]'); if(!t) return; audioInit(); if(t.dataset.vb==='quit') mpVisExit(); else if(t.dataset.vb==='like'){ mpLike(MP.vis.id); mpVisBar(); } }); }
  const p=MP.vis.p, g=p.g&&MP.gById.get(p.g), liked=mpLiked(p.id); b.classList.remove('hide');

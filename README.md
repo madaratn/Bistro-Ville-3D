@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.69
+# Chez Odette — prototype v0.99.70
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.70 : le classement glisse au doigt, et l'on visite un bistrot en touchant sa case
+Demande de Sally (29 décembre) : pouvoir arrêter le défilé, le faire défiler soi-même, et visiter un bistrot depuis le classement.
+
+- **Au doigt** : le défilé est une vraie zone à faire glisser, dans les deux sens. Il repart six secondes après le dernier geste.
+- **Le bouton à droite** l'arrête pour de bon ou le relance. Le choix est gardé avec la partie (`optG('bd')`).
+- **Toucher une case** ouvre la fiche du bistrot, avec « Visiter ». Au retour, on retrouve sa salle.
+- **La Ville, Classement** : un bouton « Visiter » sur chaque ligne ; au retour, on retrouve le classement (`MP.ret`).
+- Toucher sa propre case, à gauche, ouvre la Ville comme avant.
+
+Code : `src/bandeau.js`, `src/bandeau.css`, `src/ville.js`, `src/guilde.js`. Test : `tests/t_bandeau.py`.
 
 ### v0.99.69 : un classement plus visible
 Demande de Sally (29 décembre) : l'icône du joueur avec son niveau et ses points dessous, les trois premiers en or, argent et bronze, puis tous les autres jusqu'au dernier.

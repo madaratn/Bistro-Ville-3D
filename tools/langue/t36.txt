@@ -56,3 +56,8 @@ X|Classement de la semaine|This week’s leaderboard
 X|Classement · voisins du jeu|Leaderboard · computer neighbours
 X|Toi|You
 X|Entrer au classement|Join the leaderboard
+X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Fais-le glisser au doigt, et touche un bistrot pour le visiter.|The Town’s bistros, their levels and their points for the week. Swipe through it, and tap a bistro to visit it.
+X|Faire défiler le classement|Scroll the leaderboard
+X|Arrêter le classement|Stop the leaderboard
+X|Ce bistrot a quitté la ville.|This bistro has left the town.
+X|Voir tout le classement|See the full leaderboard
