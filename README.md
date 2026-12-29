@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.72
+# Chez Odette — prototype v0.99.73
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,15 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.73 : des notifications plus petites
+Demande de Sally (29 décembre) : « Les notifications sont trop grandes, surtout pour les longs textes ».
+
+- **Deux lignes au plus** (`src/notif_patch.py`, `src/notif.css`) : le message se limitait à la moitié de l'écran et s'étirait en hauteur, jusqu'à sept lignes. Il prend maintenant la place entre les boutons de gauche et de droite, en plus petit. Un texte plus long tourne ses lignes tout seul, deux par deux, avec une petite flèche tant qu'il reste une suite.
+- Il ne touche plus l'étiquette d'un événement, la pastille de l'élan ne dépasse plus derrière lui, et pendant un coup de feu il se met sous le chrono.
+- **L'objectif en entier** : deux lignes si le texte est long, et la barre décollée du texte. Les défis express se posent au-dessus, quelle que soit sa hauteur (`--gh`).
+
+Test : `tests/t_notif.py`.
 
 ### v0.99.72 : une salle plus grande, et le jardin à gauche du resto
 Demandes de Sally (29 décembre) : « visuellement je vois de l’espace mais j’arrive pas à mettre des chaises ou tables », « je veux que le resto paraît plus grand », « mets le jardin à gauche du resto », « comme ça on peut planter directement depuis là-bas et récupérer aussi ».

@@ -1,0 +1,18 @@
+/* v0.99.73 : des notifications plus petites (src/notif_patch.py). Deux lignes au plus, entre les boutons de gauche et de droite ; un texte plus long tourne ses lignes tout seul. */
+#toast{--nz:1;top:calc((env(safe-area-inset-top) + 92px)/var(--nz));box-sizing:border-box;width:max-content;max-width:calc(min(430px,100vw - 156px)/var(--nz));padding:5px 11px 6px;border-width:2px;border-radius:13px;font-size:12.5px;line-height:16px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 3px 0 rgba(62,34,16,.3)}
+#toast .ntT{display:block;max-height:32px;overflow:hidden;text-wrap:balance;scroll-behavior:smooth}
+#toast .ntT img,#toast .ntT svg{max-width:15px;max-height:15px;vertical-align:-3px}
+#toast .ntT .coin{width:13px;height:13px;vertical-align:-2px}
+#toast.sui::after{content:'';position:absolute;right:3px;bottom:6px;border:4px solid transparent;border-bottom:0;border-top:6px solid #ffd98a}      /* la suite arrive */
+body.fs1 #toast{--nz:1.12}body.fs2 #toast{--nz:1.24}
+#toast.on~#el{opacity:0}      /* la pastille de l'élan ne dépasse plus derrière le message */
+body:has(#rushbar:not(.hide)) #toast{top:calc((env(safe-area-inset-top) + 144px)/var(--nz))}      /* coup de feu : le chrono reste visible */
+@media (prefers-reduced-motion:reduce){#toast .ntT{scroll-behavior:auto}}
+body.rm #toast .ntT{scroll-behavior:auto}
+/* l'objectif : le texte entier, sur deux lignes s'il le faut, et la barre un peu plus bas ; les défis express se posent au-dessus, quelle que soit sa hauteur (--gh) */
+#goal .gt{white-space:normal;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#goal .gb{margin-top:3px}
+#dx{bottom:calc(env(safe-area-inset-bottom) + 117px + var(--gh,41px))}
+#achN{bottom:calc(env(safe-area-inset-bottom) + 131px + var(--gh,41px))}
+body.bd #dx{bottom:calc(env(safe-area-inset-bottom) + 187px + var(--gh,41px))}
+body.bd #achN{bottom:calc(env(safe-area-inset-bottom) + 201px + var(--gh,41px))}
