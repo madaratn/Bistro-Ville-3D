@@ -14,12 +14,13 @@
    ========================================================= */
 const BDR={el:null,key:'',next:null,page:0,PX:42,x:0,t:0,raf:0,main:0,sel:null,ATT:6000};      // PX : pixels par seconde ; x : position du défilé ; main : dernier geste du joueur ; ATT : attente avant de repartir
 // le visage d'un bistrot : une des icônes du profil. Le joueur a la sienne ; un voisin du jeu garde toujours la même
-const bdIc=p=>{ if(p.me) return pfIc(); const K=PF_K.filter(k=>!PF_PLATS[k]); let n=7; for(const c of String(p.id)) n=(n*31+c.charCodeAt(0))>>>0; return K[n%K.length]; };
-const bdListe=()=>mpRank().map((p,k)=>[p,k]);
+const bdIc=p=>{ if(p.me) return pfIc(); if(p.ic) return p.ic; const K=PF_K.filter(k=>!PF_PLATS[k]); let n=7; for(const c of String(p.id)) n=(n*31+c.charCodeAt(0))>>>0; return K[n%K.length]; };
+const bdListe=()=>(rgVu()?RG.L:mpRank()).map((p,k)=>[p,k]);      // de vrais joueurs quand on participe (src/rang.js)
+const bdRang=()=>{ if(rgVu()) return RG.moi?[RG.moi.rang-1,RG.moi.p]:[-1,0]; const R=mpRank(), i=R.findIndex(p=>p.me); return [i,i>=0?R[i].p:0]; };
 const bdNiv=(lv,p)=>`<span class="bdN"><i>Niv. ${lv}</i><u>${fmt(p)} points</u></span>`;
 function bdItem(p,i){ return `<button class="bdI r${Math.min(i,3)}${p.me?' me':''}" data-bd="${mpEsc(p.id)}"><span class="bdH"><em>${i+1}</em>${pfImg(bdIc(p))}<b translate="no">${mpEsc(p.n)}</b></span>${bdNiv(p.me?state.level:p.lv,p.p)}${p.npc&&NET.kind!=='local'?'<s>voisin du jeu</s>':''}</button>`; }
 // la case fixe, à gauche : le joueur, son rang, son niveau et ses points, sans attendre que le défilé passe par lui
-function bdMoi(){ const R=mpRank(), i=R.findIndex(p=>p.me); return `<span class="bdH">${i>=0?`<em>${i+1}</em>`:''}${pfImg(pfIc())}<b>${i>=0?'Toi':'Niv. '+state.level}</b></span>${i>=0?bdNiv(state.level,R[i].p):'<span class="bdN"><u>Entrer au classement</u></span>'}`; }
+function bdMoi(){ const [i,pts]=bdRang(); return `<span class="bdH">${i>=0?`<em>${i+1}</em>`:''}${pfImg(pfIc())}<b>${i>=0?'Toi':'Niv. '+state.level}</b></span>${i>=0?bdNiv(state.level,pts):'<span class="bdN"><u>Entrer au classement</u></span>'}`; }
 const bdW=()=>BDR.el.querySelector('.bdW'), bdStop=()=>!!optG('bd',0), bdTenu=()=>performance.now()-BDR.main<BDR.ATT;
 const bdTour=()=>FL.calme()?0:bdW().firstChild.scrollWidth/2;      // la longueur d'un tour
 // deux fois la même suite : le défilé se raccorde sans saut. La deuxième est cachée aux lecteurs d'écran et au clavier
@@ -38,17 +39,18 @@ function bdCree(){ const b=BDR.el=document.createElement('div'); b.id='bdR'; b.c
  w.addEventListener('focusin',e=>{ if(e.target.matches(':focus-visible')) main(); });
  b.addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return; try{ audioInit(); }catch(err){} sfx('pop');
   if(t.classList.contains('bdP')){ optS('bd',bdStop()?0:1); BDR.main=0; bdMaj(); }
-  else if(t.dataset.bd){ if(!MP.byId.get(t.dataset.bd)) return; BDR.sel=t.dataset.bd; openPanel('bistrot'); }
-  else openPanel('ville',mpJoined()?'rang':'carte'); }); }
+  else if(t.dataset.bd){ if(!bdFiche(t.dataset.bd)) return; BDR.sel=t.dataset.bd; openPanel('bistrot'); }
+  else openPanel('ville',RG_URL||mpJoined()?'rang':'carte'); }); }
 // la fiche d'un bistrot touché dans le défilé : son rang, et « Visiter » tout de suite
-PANELS.bistrot=()=>{ const p=MP.byId.get(BDR.sel); return {title:'Classement des bistrots',html:(p?mpCard(p):'<p class="center sub">Ce bistrot a quitté la ville.</p>')+'<p class="center"><button class="b alt sm" data-a="bdtout">Voir tout le classement</button></p>'}; };
-PICON.bistrot=PICON.ville; ACT.bdtout=()=>{ MP.sub='j'; openPanel('ville','rang'); };
+const bdFiche=id=>rgFiche(id)||MP.byId.get(id);
+PANELS.bistrot=()=>{ const p=bdFiche(BDR.sel); return {title:'Classement des bistrots',html:(p?p.rg?rgCarte(p):mpCard(p):'<p class="center sub">Ce bistrot a quitté la ville.</p>')+'<p class="center"><button class="b alt sm" data-a="bdtout">Voir tout le classement</button></p>'}; };
+PICON.bistrot=PICON.ville; ACT.bdtout=()=>{ MP.sub=rgVu()?'v':'j'; openPanel('ville','rang'); };
 function bdMaj(){ if(!BDR.el) bdCree(); const b=BDR.el;
  // une nouvelle partie garde l'écran simple : le bandeau arrive au niveau 2, une fois le tutoriel fini
  const on=mode==='play'&&!!state.tuto&&!tutS&&state.level>=2&&!scOn&&!cine&&!titleOn&&MP.on&&MP.all.length>0&&innerHeight>520;      // téléphone couché : la salle d'abord
  b.classList.toggle('hide',!on); document.body.classList.toggle('bd',on); if(!on) return;
  const m=b.firstChild, mh=bdMoi(); if(m._h!==LANG+mh){ m._h=LANG+mh; m.innerHTML=mh; }
- const e=m.nextSibling, et=NET.kind==='local'?'Classement · voisins du jeu':'Classement de la semaine'; if(e._t!==et){ e._t=et; e.textContent=et; }
+ const e=m.nextSibling, et=!rgVu()&&NET.kind==='local'?'Classement · voisins du jeu':'Classement de la semaine'; if(e._t!==et){ e._t=et; e.textContent=et; }
  const h=bdListe().map(x=>bdItem(x[0],x[1])).join(''), k=NET.kind+LANG+h; if(k!==BDR.key){ const tout=!BDR.key||BDR.et!==et; BDR.key=k; BDR.et=et; BDR.next=h; if(tout) bdPose(h); }
  if(BDR.next&&(bdStop()||FL.calme())&&!bdTenu()) bdPose(BDR.next,true);
  bdBouton(); if(!BDR.raf&&!bdStop()&&!FL.calme()){ BDR.t=performance.now(); BDR.raf=requestAnimationFrame(bdPas); }

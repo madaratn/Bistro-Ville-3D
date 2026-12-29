@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.73
+# Chez Odette — prototype v0.99.74
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.74 : le classement des vrais joueurs, et la visite de leur bistrot
+Choix de Sally (29 décembre) : de vrais joueurs, volontaires, sans messages, et l'aménagement de leur salle pour pouvoir leur rendre visite.
+
+- **La Ville, Classement, « Vrais joueurs »** : un onglet avec l'explication et le bouton « Participer ». Avant ce bouton, le serveur n'est jamais contacté.
+- **Ce qui part** : le nom du bistrot, l'icône, le niveau, les points de la semaine, l'aménagement de la salle, et une clé au hasard. Jamais le prénom.
+- **Le bandeau** montre les vrais joueurs dès que l'on participe. Toucher une case ouvre la fiche, avec « Visiter ».
+- **« Me retirer »** efface la fiche et l'aménagement sur le serveur. Sans nouvelles pendant 45 jours, ils s'effacent seuls. Un nom peut être signalé.
+- **Le serveur** : `server/classement/` (Cloudflare Workers et D1), adresse dans `RANG_URL` (`src/build3d.py`). Vide, l'onglet disparaît.
+
+Code : `src/rang.js`, `src/bandeau.js`, `src/ville.js`, `src/voisins.js`. Test : `tests/t_rang.py`.
 
 ### v0.99.73 : des notifications plus petites
 Demande de Sally (29 décembre) : « Les notifications sont trop grandes, surtout pour les longs textes ».

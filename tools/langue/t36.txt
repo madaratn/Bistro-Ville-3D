@@ -52,6 +52,19 @@ X|Classement des bistrots|Bistro leaderboard
 X|Touche ici pour entrer au classement|Tap here to join the leaderboard
 X|Le classement défile sous le menu|The leaderboard scrolls below the menu
 X|Les bistrots de la Ville, leur niveau et leurs points de la semaine. Touche le bandeau pour ouvrir la Ville et y installer le tien.|The Town’s bistros, their levels and their points for the week. Tap the banner to open the Town and set up yours there.
+X|Vrais joueurs|Real players
+X|Compare-toi à de vrais joueurs|Compare yourself with real players
+X|Si tu participes, le jeu envoie le nom de ton bistrot, ton icône, ton niveau, tes points de la semaine et l’aménagement de ta salle. Les autres joueurs les voient et peuvent visiter ton bistrot. Rien d’autre ne part, et tu peux te retirer quand tu veux.|If you take part, the game sends your bistro’s name, your icon, your level, your points for the week and the layout of your room. Other players can see them and visit your bistro. Nothing else is sent, and you can leave whenever you like.
+X|Participer|Take part
+X|Un client servi vaut un point. Le classement repart de zéro chaque lundi.|Each customer served is worth one point. The leaderboard starts over every Monday.
+X|Le classement ne répond pas pour l’instant.|The leaderboard isn’t responding right now.
+X|Réessayer|Try again
+X|Le classement arrive…|The leaderboard is on its way…
+X|Me retirer du classement|Leave the leaderboard
+X|Sûr ? Ta fiche sera effacée|Sure? Your entry will be deleted
+X|Tu as quitté le classement : ta fiche est effacée.|You’ve left the leaderboard: your entry is deleted.
+X|Signaler ce nom|Report this name
+X|Merci, ce nom est signalé.|Thanks, this name has been reported.
 X|Classement de la semaine|This week’s leaderboard
 X|Classement · voisins du jeu|Leaderboard · computer neighbours
 X|Toi|You

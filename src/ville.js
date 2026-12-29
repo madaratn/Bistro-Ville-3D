@@ -80,7 +80,7 @@ function mpJoin(d){ const m=mpS(); if(!NET.can){ toast('Tu es en simple visite i
  if(!first){ if(state.coins<300){ toast('Déménager coûte 300 pièces.'); return; } state.coins-=300; } let sl=Math.floor(Math.random()*MP_SLOTS); for(let k=0;k<MP_SLOTS;k++){ if(!used.has((sl+k)%MP_SLOTS)){ sl=(sl+k)%MP_SLOTS; break; } }
  m.in=1; m.d=d; m.sl=sl; if(!m.wk){ m.wk=mpWk(); m.p=0; m.s0=state.served||0; } save(); mpBuild(); mpSync(true); MP.sel=mpMe(); MP.view=null; toast(first?'Bienvenue en ville ! Ton bistrot s’installe : '+MP_D[d][0]+'.':'Déménagement réussi : '+MP_D[d][0]+'.'); sfx('level'); }
 // ---------- visiter un bistrot : son aménagement remplace le mien le temps de la visite ----------
-function mpVisit(id){ const p=MP.byId.get(id); if(!p||mode!=='play'||visit.on||MP.vis||VZ.carte) return; MP.ret=ui.panel==='bistrot'?'':ui.panel==='ville'?ui.tab:'carte'; closeModal();      // MP.ret : où revenir après la visite
+function mpVisit(id){ const p=MP.byId.get(id)||rgFiche(id); if(!p||mode!=='play'||visit.on||MP.vis||VZ.carte) return; MP.ret=ui.panel==='bistrot'?'':ui.panel==='ville'?ui.tab:'carte'; closeModal();      // MP.ret : où revenir après la visite
  // (si une scène ou une fenêtre s'est ouverte pendant le trajet, on reste chez soi)
  const go=sn=>{ if(mode!=='play'||MP.vis||scOn||titleOn||ui.panel){ vzCarteFin(); return; } save(); const B={furn:state.furn,floor:state.floor,wall:state.wall,tiles:state.tiles,wallObj:state.wallObj,rugs:state.rugs||[],size:state.size,kz:state.kz,name:state.name,crew,custs};
   showBak=B; MP.vis={id,p}; mode='show'; document.body.classList.add('showroom','mpvis');
@@ -108,7 +108,7 @@ function mpVisExit(){ const B=showBak; if(!B||!MP.vis||VZ.carte) return;
   vzPret(vzCarteFin); }); }
 function mpVisBar(){ let b=$('#vbar'); if(!b){ b=document.createElement('div'); b.id='vbar'; document.body.appendChild(b); b.addEventListener('click',e=>{ const t=e.target.closest('[data-vb]'); if(!t) return; audioInit(); if(t.dataset.vb==='quit') mpVisExit(); else if(t.dataset.vb==='like'){ mpLike(MP.vis.id); mpVisBar(); } }); }
  const p=MP.vis.p, g=p.g&&MP.gById.get(p.g), liked=mpLiked(p.id); b.classList.remove('hide');
- b.innerHTML=`<div class="vbT"><small>${p.npc?'Un voisin du jeu':'En visite chez'}</small><b>${mpEsc(p.n)}</b><span>Niveau ${p.lv}${p.rk?' · '+ACH_RK[p.rk][0]:''}${g?' · '+mpEsc(g.n):''}</span></div><div class="vbB">${p.me?'':`<button data-vb="like" class="${liked?'on':''}" ${liked?'disabled':''}>♥ ${liked?'Coup de cœur donné':'Coup de cœur'}</button>`}<button data-vb="quit" class="q">Rentrer chez moi</button></div>`; }
+ b.innerHTML=`<div class="vbT"><small>${p.npc?'Un voisin du jeu':'En visite chez'}</small><b>${mpEsc(p.n)}</b><span>Niveau ${p.lv}${p.rk?' · '+ACH_RK[p.rk][0]:''}${g?' · '+mpEsc(g.n):''}</span></div><div class="vbB">${p.me||p.rg?'':`<button data-vb="like" class="${liked?'on':''}" ${liked?'disabled':''}>♥ ${liked?'Coup de cœur donné':'Coup de cœur'}</button>`}<button data-vb="quit" class="q">Rentrer chez moi</button></div>`; }
 const mpDay=()=>Math.floor(Date.now()/864e5);
 const mpLiked=id=>{ const m=state.mp; return !!(m&&m.lk&&m.lk[id]===mpDay()); };
 const mpLikes=id=>MP.all.reduce((s,p)=>s+(p.lk&&p.lk[id]?1:0),0)+(MP.byId.get(id)&&MP.byId.get(id).npc?(+String(id).replace(/\D/g,'')*7)%23:0);
