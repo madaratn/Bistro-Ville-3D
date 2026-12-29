@@ -193,6 +193,17 @@ const LG_PHRASES=[
  ['Chez Odette v{=1} · {2}','Chez Odette v{1} · {2}','Chez Odette v{1} · {2}'],
  ['- {=1} · jour {#2} · {=3}','- {1} · day {2} · {3}','- {1} · día {2} · {3}'],
  ['Leçons d’Odette : {#1} sur {#2} pour {=3}','Odette’s lessons: {1} of {2} for {3}','Lecciones de Odette: {1} de {2} para {3}'],
+ // la salle agrandie (v0.99.72)
+ ['{#1} cases de plus pour tes tables et ta déco','{1} more tiles for your tables and decor','{1} casillas más para tus mesas y tu decoración'],
+ ['Le jardin est dehors, à gauche','The garden is outside, on the left','El huerto está fuera, a la izquierda'],
+ ['Tes plantes y sont déjà. Touche une parcelle pour planter ou récolter, sans passer par un menu.','Your plants are already there. Tap a plot to plant or harvest, no menu needed.','Tus plantas ya están allí. Toca una parcela para plantar o cosechar, sin pasar por un menú.'],
+ ['{1} : encore {2}','{1}: {2} left','{1}: faltan {2}'],
+ ['{1} : encore {#2} min {#3} s','{1}: {2} min {3} s left','{1}: faltan {2} min {3} s'],
+ ['{1} : encore {#2} min','{1}: {2} min left','{1}: faltan {2} min'],
+ ['{1} : encore {#2} s','{1}: {2} s left','{1}: faltan {2} s'],
+ ['Ta salle s’agrandit','Your dining room gets bigger','Tu sala se agranda'],
+ ['Garde cette case libre : c’est le passage de la porte.','Keep this tile free: it’s the way through the door.','Deja libre esta casilla: es el paso de la puerta.'],
+ ['Touche une case verte. En rouge, c’est déjà pris.','Tap a green tile. Red ones are taken.','Toca una casilla verde. Las rojas están ocupadas.'],
  // une réplique entre guillemets dont seul le texte est au dictionnaire (en dernier : tout le reste passe avant)
  ['« {1} »','“{1}”','«{1}»'],
 ];

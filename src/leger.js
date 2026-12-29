@@ -22,10 +22,10 @@ const _lgB=new THREE.Box3();
 function lgPied(g){ if(g.userData.lgP===undefined){ const p=g.position.clone(), r=g.rotation.y; g.position.set(0,0,0); g.rotation.y=0; g.updateMatrixWorld(true); _lgB.setFromObject(g); g.position.copy(p); g.rotation.y=r; g.updateMatrixWorld(true);
   g.userData.lgP=_lgB.isEmpty()||_lgB.max.y<.12?null:[(_lgB.min.x+_lgB.max.x)/2,(_lgB.min.z+_lgB.max.z)/2,_lgB.max.x-_lgB.min.x,_lgB.max.z-_lgB.min.z]; } return g.userData.lgP; }
 function lgOmbres(){ const on=LITE&&!visit.on&&!cine; if(!on){ if(LG.me) LG.me.visible=false; return; }
- const veut=aObjs.size+fObjs.size; if(!LG.me||veut>LG.max) lgToile(Math.max(160,Math.ceil(veut*1.5))); LG.me.visible=true; LG.n=0;
+ const veut=aObjs.size+fObjs.size; if(!LG.me||veut>LG.max) lgToile(Math.max(320,Math.ceil(veut*1.5))); LG.me.visible=true; LG.n=0;
  for(const o of fObjs.values()){ if(o.g.visible===false) continue; const P=lgPied(o.g); if(!P) continue; const r=o.g.rotation.y, c=Math.cos(r), s=Math.sin(r), w=Math.abs(c)*P[2]+Math.abs(s)*P[3], d=Math.abs(s)*P[2]+Math.abs(c)*P[3];
   lgTache(o.g.position.x+P[0]*c+P[1]*s+.07,.012,o.g.position.z-P[0]*s+P[1]*c-.04,w*1.45+.12,d*1.45+.12); }
- for(const [a,o] of aObjs){ if(o.on===false||!o.root.visible||a.sitting) continue; const k=o.root.scale.x; lgTache(o.root.position.x+.06,.014,o.root.position.z-.03,.66*k,.52*k); }      // (assis, l'ombre de la chaise suffit)
+ if(agentRoot.visible) for(const [a,o] of aObjs){ if(o.on===false||!o.root.visible||a.sitting) continue; const k=o.root.scale.x; lgTache(o.root.position.x+.06,.014,o.root.position.z-.03,.66*k,.52*k); }      // (assis, l'ombre de la chaise suffit)
  LG.me.count=LG.n; LG.me.material.opacity=.5-.14*nightF(); LG.me.instanceMatrix.needsUpdate=true; }
 
 // --- la finesse : plus fine qu'avant, sauf si le téléphone ne suit pas (il est alors revu une semaine plus tard)
