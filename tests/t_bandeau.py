@@ -12,7 +12,7 @@ X = "()=>-document.querySelector('.bdW').scrollLeft"
 async def doigt(pg, x, d, y):
     """Un vrai glissement du doigt, de x à x+d."""
     c = await pg.context.new_cdp_session(pg)
-    async def t(k, X=None): await c.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [] if X is None else [{'x': X, 'y': y}]})
+    async def t(k, X=None): await asyncio.wait_for(c.send('Input.dispatchTouchEvent', {'type': k, 'touchPoints': [] if X is None else [{'x': X, 'y': y}]}), 60)      # jamais d'attente sans fin
     await t('touchStart', x)
     for i in range(1, 13): await t('touchMove', x + d * i / 12); await pg.wait_for_timeout(16)
     await t('touchEnd'); await pg.wait_for_timeout(700)
@@ -104,7 +104,8 @@ async def reduit(b):
 async def main():
     async with async_playwright() as p:
         b = await navigateur(p)
-        await asyncio.gather(cas(b, 'fr', 360, 840), cas(b, 'en', 360, 840), cas(b, 'es', 690, 800), cas(b, 'fr', 690, 800))
+        # une page à la fois : sur GitHub, quatre pages glissées au doigt en même temps arrêtaient parfois tout le dessin de Chrome, et le test attendait sans fin
+        for a in (('fr', 360, 840), ('en', 360, 840), ('es', 690, 800), ('fr', 690, 800)): await cas(b, *a)
         await reduit(b); await b.close()
     R.fin()
 
