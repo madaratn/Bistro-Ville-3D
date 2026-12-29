@@ -26,8 +26,17 @@ async def cas(b, langue, w, h, sv):
     mot = {'fr': 'Tapis et sols plus simples', 'en': 'Easier rugs and floors', 'es': 'Alfombras y suelos más fáciles'}[langue]
     R.ok(T + '« Quoi de neuf ? » l’annonce', mot in await pg.evaluate("document.getElementById('mc').innerText"))
     await D(PASSER); await pg.wait_for_timeout(700); await D(PASSER); await D(VIDE)
-    await D("enterEdit('Déco'); 1"); await pg.wait_for_timeout(2500)
-    P = json.loads(await D(POSE)); await pg.wait_for_timeout(900)
+
+    async def calme():      # ouvrir la déco recule et fait glisser la vue, image par image : on attend qu'elle soit posée (plus long sur une machine lente)
+        a = None; n = 0
+        for _ in range(160):
+            await pg.wait_for_timeout(250); c = await D("[[0,0],[S,S],[0,S]].flatMap(p=>toScreen(p[0],0,p[1]).slice(0,2).map(Math.round)).join()+'/'+renderer.info.render.frame"); v, f = c.split('/')
+            if a and v == a[0] and f != a[1]: n += 1
+            elif not a or v != a[0]: n = 0
+            a = (v, f)
+            if n >= 3: return
+    await D("enterEdit('Déco'); 1"); await pg.wait_for_timeout(1000); await calme()
+    P = json.loads(await D(POSE)); await pg.wait_for_timeout(500); await calme()
     if not R.ok(T + 'trois tapis posés', len(P['rugs']) == 3 and P['v'], P): return await ctx.close()
     long_, m1, m2 = P['rugs']
     etat = lambda: D(ETAT)
@@ -37,7 +46,7 @@ async def cas(b, langue, w, h, sv):
     async def pt(x, y): return json.loads(await D("JSON.stringify(toScreen(%s+.5,0,%s+.5).slice(0,2))" % (x, y)))
 
     async def touche(x, y):
-        p = await pt(x, y); await pg.touchscreen.tap(*p); await pg.wait_for_timeout(350)
+        await calme(); p = await pt(x, y); await pg.touchscreen.tap(*p); await pg.wait_for_timeout(350)
 
     async def bouton(sel): await pg.locator(sel).first.tap(); await pg.wait_for_timeout(350)
     photo = lambda n: pg.screenshot(path=os.path.join(SORTIE, 'tapis-%s-%d-%s.png' % (langue, w, n)))
@@ -55,7 +64,7 @@ async def cas(b, langue, w, h, sv):
     # déplacer : toucher une case, puis glisser
     await touche(m2['x'], m2['y']); await touche(*P['v']); e = await E()
     R.ok(T + 'toucher une autre case y déplace le tapis', [r for r in e['rugs'] if r['t'] == 'mat' and [r['x'], r['y']] == P['v']] and e['n'] == 3 and e['pick'], e)
-    a, z = await pt(*P['v']), await pt(m2['x'], m2['y']); cdp = await ctx.new_cdp_session(pg)
+    await calme(); a, z = await pt(*P['v']), await pt(m2['x'], m2['y']); cdp = await ctx.new_cdp_session(pg)
     doigt = lambda t, *p: cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [{'x': x, 'y': y} for x, y in p]})
     await doigt('touchStart', a)
     for k in range(1, 7): await doigt('touchMove', [a[0] + (z[0] - a[0]) * k / 6, a[1] + (z[1] - a[1]) * k / 6]); await pg.wait_for_timeout(60)
