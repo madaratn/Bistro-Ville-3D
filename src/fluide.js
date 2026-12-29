@@ -30,12 +30,10 @@ function flSkip(){ try{ if(!ui.panel||ui.panel==='scene'||mode!=='play'||cine||s
 // ---------- le toucher qui ouvre une fenêtre ne la touche pas (v0.99.80) ----------
 // Toucher la salle ou la place ouvre la fenêtre dès que le doigt se lève ; le navigateur envoie ensuite le « clic » du même toucher, qui tombe
 // sur la fenêtre à peine ouverte. Sur le fond, il la refermait aussitôt (les étals d'Albert et de Zoé, dont la fenêtre est courte) ; sur un
-// bouton, il l'aurait pressé. Juste après l'ouverture, un clic dont le doigt ne s'est pas posé sur la fenêtre est donc ignoré.
-// (v0.99.81 : tout se passe sur la fenêtre elle-même ; rien n'écoute les touchers du reste de l'écran)
-{ const M=$('#modal'); let vu=!M.classList.contains('hide'), ouv=0;      // ouv : l'heure d'ouverture, tant que le doigt ne s'est pas posé dessus
-  new MutationObserver(()=>{ const v=!M.classList.contains('hide'); if(v!==vu){ vu=v; ouv=v?performance.now():0; } }).observe(M,{attributes:true,attributeFilter:['class']});
-  M.addEventListener('pointerdown',()=>{ ouv=0; },true);
-  M.addEventListener('click',e=>{ if(ouv&&e.isTrusted&&e.detail&&performance.now()-ouv<1000){ e.stopImmediatePropagation(); e.preventDefault(); } },true); }
+// bouton, il l'aurait pressé. Un clic dont le doigt s'est posé hors de la fenêtre est donc ignoré.
+{ const M=$('#modal'); let hors=0;
+  addEventListener('pointerdown',e=>{ hors=M.contains(e.target)?0:performance.now(); },true);
+  addEventListener('click',e=>{ const h=hors; hors=0; if(h&&e.isTrusted&&performance.now()-h<1500&&M.contains(e.target)){ e.stopImmediatePropagation(); e.preventDefault(); } },true); }
 
 // ---------- les onglets : le contenu arrive du côté où l'on va ----------
 { const f=ACT.tab;

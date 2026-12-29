@@ -30,50 +30,47 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nom: neuf-1
-            args: ''
+          - nom: verrou-1
+            args: 'bandeau'
             fixe: ''
-          - nom: neuf-2
-            args: ''
+          - nom: verrou-2
+            args: 'bandeau'
             fixe: ''
-          - nom: neuf-3
-            args: ''
+          - nom: verrou-3
+            args: 'bandeau'
             fixe: ''
-          - nom: neuf-4
-            args: ''
+          - nom: verrou-4
+            args: 'bandeau'
             fixe: ''
-          - nom: neuf-5
-            args: ''
+          - nom: verrou-5
+            args: 'bandeau'
             fixe: ''
-          - nom: neuf-6
-            args: ''
+          - nom: verrou-6
+            args: 'bandeau'
             fixe: ''
-          - nom: neuf-7
-            args: ''
+          - nom: verrou-7
+            args: 'bandeau'
             fixe: ''
-          - nom: neuf-8
-            args: ''
+          - nom: verrou-8
+            args: 'bandeau'
             fixe: ''
-          - nom: vieux-1
-            args: ''
-            fixe: 'vieux'
-          - nom: vieux-2
-            args: ''
-            fixe: 'vieux'
-          - nom: vieux-3
-            args: ''
-            fixe: 'vieux'
-          - nom: vieux-4
-            args: ''
-            fixe: 'vieux'
-          - nom: vieux-5
-            args: ''
-            fixe: 'vieux'
-          - nom: vieux-6
-            args: ''
-            fixe: 'vieux'
-          - nom: Etals
-            args: 'etals t_clics t_retour'
+          - nom: verrou-9
+            args: 'bandeau'
+            fixe: ''
+          - nom: verrou-10
+            args: 'bandeau'
+            fixe: ''
+          - nom: verrou-11
+            args: 'bandeau'
+            fixe: ''
+          - nom: verrou-12
+            args: 'bandeau'
+            fixe: ''
+          - nom: verrou-13
+            args: 'bandeau'
+            fixe: ''
+          - nom: verrou-14
+            args: 'bandeau'
             fixe: ''
     steps:
       - uses: actions/checkout@v4
