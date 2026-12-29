@@ -21,7 +21,7 @@ async function empreinte(s) { const h = await crypto.subtle.digest('SHA-256', ne
 const entier = (v, a, b) => typeof v === 'number' && isFinite(v) ? Math.min(b, Math.max(a, Math.floor(v))) : a;
 let pret = null;
 const prepare = db => pret || (pret = db.batch([
-  db.prepare('CREATE TABLE IF NOT EXISTS joueurs (id TEXT PRIMARY KEY, n TEXT NOT NULL, ic TEXT NOT NULL DEFAULT 't1', lv INTEGER NOT NULL, p INTEGER NOT NULL, wk TEXT NOT NULL, vu INTEGER NOT NULL, cache INTEGER NOT NULL DEFAULT 0)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS joueurs (id TEXT PRIMARY KEY, n TEXT NOT NULL, ic TEXT NOT NULL, lv INTEGER NOT NULL, p INTEGER NOT NULL, wk TEXT NOT NULL, vu INTEGER NOT NULL, cache INTEGER NOT NULL DEFAULT 0)'),
   db.prepare('CREATE INDEX IF NOT EXISTS rang ON joueurs (wk, p DESC, id)'),
   db.prepare('CREATE TABLE IF NOT EXISTS signalements (id TEXT NOT NULL, par TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (id, par))'),
 ]).catch(e => { pret = null; throw e; }));
