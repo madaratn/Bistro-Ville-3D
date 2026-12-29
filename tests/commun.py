@@ -80,6 +80,8 @@ async def charger(pg, chemin, apres=1000):
     Sur une machine plus lente (celle de GitHub), le chargement prend plus de temps : on attend jusqu'à 2 minutes."""
     await pg.goto(url(chemin), wait_until='commit', timeout=120000)
     await pg.wait_for_function(PRET, timeout=150000)
+    # Un test long ne touche pas toujours l'écran : pas de « service au ralenti » (v0.99.65), sauf dans le test qui le vérifie.
+    await pg.evaluate("()=>{ if(window.__dbg) try{ __dbg('IM_VEILLE=1e12') }catch(e){} }")
     await pg.wait_for_timeout(apres)
 
 

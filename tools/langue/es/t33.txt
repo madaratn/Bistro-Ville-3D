@@ -44,3 +44,5 @@ X|À toi : touche-le pour l’accueillir.|Te toca: tócalo para recibirlo.
 X|Je repasse ce soir, à la fermeture. Il me faudra 500 pièces en caisse. Ce n’est qu’un début : la dette, elle, est de 50 000.|Volveré esta noche, al cierre. Necesitaré 500 monedas en caja. Es solo el principio: la deuda es de 50.000.
 X|Tu sais servir. Et voici pourquoi tu joues : ton but est toujours affiché ici. Touche-le.|Ya sabes servir. Y esto es por lo que juegas: tu meta siempre se muestra aquí. Tócala.
 X|En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd’hui, et ce que ça rapporte.|Arriba, tu meta: salvar el bistró. Debajo, lo que puedes hacer hoy y lo que da.
+X|Service au ralenti|Servicio a medio gas
+X|Touche l’écran pour relancer la salle|Toca la pantalla para reactivar la sala

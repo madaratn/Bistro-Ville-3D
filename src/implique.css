@@ -28,3 +28,9 @@ body.imc #tut{visibility:hidden!important}
 .imP{background:#fff2cf;border:2px solid #e2b968;border-radius:16px;padding:11px 13px;margin:10px 0}
 .imP>b{display:block;font-size:16px;margin-bottom:4px}
 .imL{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:14px;margin-top:6px}.imL .bar{grid-column:1/3}
+/* le service au ralenti (v0.99.65) */
+#imRal{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.9);z-index:6;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s,transform .4s,visibility 0s .4s;display:grid;gap:2px;text-align:center;width:max-content;max-width:calc(100vw - 48px);padding:12px 20px;border-radius:20px;background:#fff8e8;border:3px solid #5b3413;box-shadow:0 5px 0 #5b3413,0 12px 22px rgba(0,0,0,.3);color:#4a2a10}
+#imRal.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .4s,transform .4s}
+body.scn #imRal,body.cine #imRal{display:none}
+#imRal b{font-size:17px}
+#imRal span{font-size:14px;font-weight:600}

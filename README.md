@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.64
+# Chez Odette — prototype v0.99.65
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,13 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.65 : le bistrot ne gagne plus tout seul
+Choix de Sally (carte de décision du 29 décembre) : le jeu **reste facile**, mais il rapporte très peu quand personne ne touche l'écran. Mesuré avant, sur la partie de test : sans un toucher, la salle gagnait autant qu'avec un joueur présent.
+
+**Pour toutes les parties**, nouvelles et anciennes (`src/implique.js`, `imRalenti`). Après une minute de montre sans toucher l'écran (`IM_VEILLE`), le service passe au ralenti : presque plus de clients en salle et en terrasse (`IM_FLUX`), et l'horloge dix fois plus lente (`IM_LENT`), pour que les salaires du soir ne ruinent pas une partie laissée ouverte. Un message le dit ; un toucher relance tout. Jamais pendant le tutoriel, un coup de feu, une visite, ni pendant l'accueil par le joueur (là, c'est la pause « Tu es là ? » de la v0.99.64). Le mode « Regarder » compte comme les autres : au bout d'une minute sans toucher, il ralentit aussi.
+
+Test : `tests/t_ralenti.py`. Les autres tests ne touchent pas toujours l'écran : `charger()` (tests/commun.py) coupe le ralenti pour eux.
 
 ### v0.99.64 : le joueur d'abord
 Retours de joueurs du 28 décembre : « on ne comprend pas pourquoi on joue », « trop simple », « ils ont laissé le jeu jouer tout seul », « la scène d'intro est trop longue ». Demande : que le joueur soit impliqué dès la première interaction.

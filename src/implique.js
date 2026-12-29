@@ -76,3 +76,21 @@ function imPourquoi(){ if(!state.im) return ''; const left=debtLeft(), p=(state.
 function imEcheance(){ const ok=state.coins>=IM_ECH&&debtLeft()>=IM_ECH, c=Math.max(0,Math.floor(state.coins));
  if(ok){ state.coins-=IM_ECH; state.debt=debtLeft()-IM_ECH; state.day.c0=state.coins; state.im.ech=1; save(); hud(); }
  queueFirst(()=>({title:'La visite de M. Pinson',html:imQui('p',ok?'« Cinq cents pièces, le compte y est. Je range l’avis de saisie… pour l’instant. »':'« Il me fallait 500 pièces. Je repasserai demain soir. Ne me faites pas ressortir les serrures. »')+(ok?`<div class="imTam">PAYÉ</div><p class="center">Première échéance réglée. La dette descend à <b>${fmt(debtLeft())}</b></p>`:`<p class="center">En caisse ce soir : <b>${fmt(c)}</b></p><p class="center sub">Accueille vite, conseille bien et touche les pourboires : chaque client content rapporte plus.</p>`)+`<p class="center"><button class="b green" data-a="close">Voir le bilan</button></p>`})); }
+
+/* ---------- LE BISTROT NE GAGNE PLUS TOUT SEUL (v0.99.65), pour toutes les parties ----------
+   Choix de Sally : le jeu reste facile, mais il ne rapporte presque rien quand personne ne touche l'écran.
+   Après IM_VEILLE sans un toucher, le service tourne au ralenti : presque plus de clients (salle et terrasse), et l'horloge ralentit
+   aussi, pour que les salaires du soir ne ruinent pas une partie laissée ouverte. Un toucher, et tout repart.
+   Le temps est celui de la montre, pas celui du jeu. Pas de ralenti pendant le tutoriel, un coup de feu ou une visite,
+   ni tant que le joueur accueille lui-même (là, c'est imPause qui l'attend). */
+let IM_VEILLE=60000, imVu=performance.now(), imRal=false;
+const IM_LENT=.1, IM_FLUX=.05;      // l'horloge ; les arrivées (moitié moins encore : une salle vide se remplit plus vite, par tablées)
+const imReveil=()=>{ imVu=performance.now(); if(imRal) imRalenti(false); };
+for(const e of ['pointerdown','keydown','wheel']) addEventListener(e,imReveil,true);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) imReveil(); });
+const imLent=()=>imRal?IM_LENT:1, imFlux=()=>imRal?IM_FLUX:1;
+const imVeillePas=()=>!state||!state.tuto||warming||cine||mode!=='play'||!isOpen()||rush||TG.on||tutS||visit.on||VZ.on||imGel||imAcc();
+function imRalenti(o){ imRal=o; let el=document.getElementById('imRal');
+ if(o&&!el){ el=document.createElement('div'); el.id='imRal'; el.setAttribute('role','status'); el.innerHTML='<b>Service au ralenti</b><span>Touche l’écran pour relancer la salle</span>'; document.body.appendChild(el); }
+ if(el) el.classList.toggle('on',o); if(!o) spawnT=Math.min(spawnT,1.5); }
+{ const f=update; update=function(){ const non=imVeillePas(); if(non){ imVu=performance.now(); if(imRal) imRalenti(false); } else if(!imRal&&performance.now()-imVu>=IM_VEILLE) imRalenti(true); return f.apply(this,arguments); }; }

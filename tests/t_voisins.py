@@ -52,7 +52,7 @@ COMPARE = r"""((a,b,ign)=>{ const A=window.__photos[a], B=window.__photos[b], D=
    D.push([k,'…'+x.slice(Math.max(0,i-70),i+50),'…'+y.slice(Math.max(0,i-70),i+50)]); } } return JSON.stringify(D); })"""
 # Ce qui change de toute façon pendant qu'on regarde ailleurs (l'horloge, la caméra, la rue qui vit, les caches d'affichage,
 # les compteurs d'identifiants) et qui n'appartient pas à la partie du joueur.
-IGNORE = ['VZ', 'cam', 'last', 'acc', 'gAcc', 'saveAcc', 'uid', 'occVer', 'oxC', 'TRF', 'toastT', 'AQ', 'PF', 'FL', 'ptrs', 'drag', 'moved', 'parts', 'cars', 'steamAcc', 'city', 'lifeA', 'life', 'lifeW', 'lifeRoadBusy',
+IGNORE = ['VZ', 'imVu', 'cam', 'last', 'acc', 'gAcc', 'saveAcc', 'uid', 'occVer', 'oxC', 'TRF', 'toastT', 'AQ', 'PF', 'FL', 'ptrs', 'drag', 'moved', 'parts', 'cars', 'steamAcc', 'city', 'lifeA', 'life', 'lifeW', 'lifeRoadBusy',
           'evA', 'fObjs', 'aObjs', 'tObjs', 'iObjs', 'tableItems', 'readyAt', 'cookAt', 'cookInfo', 'ghostChairs', 'ovEls', 'ovUsed', 'momEls', 'incEls', 'mepEls', 'mepGs', 'wallEls', 'statAnim', 'streetLights',
           'viewStale', 'railT', 'vOff', 'kdsT', 'agHors', 'agTri', 'signState', '_tSeat', '_bkCache', 'icoMemo', 'LGC', 'thumbs', 'foodThumbs', 'foodImgs', 'NET', 'MP', 'MUS', 'CM', 'AC', 'VOL', 'BK', 'ERRS', 'errT', 'majT',
           'TERR', 'terrSp', 'occ', 'occ2', 'KR', 'S', 'DX', 'DXO', 'ui', 'modalQ', 'dlg', 'hudT', 'goalAt', 'incHudT', 'incFxA', 'achT0', 'achNudT', 'tipT', 'tipBusyT', 'mepVT', 'mepFxT', 'noelBtnT', 'nlWT', 'nlSnow', 'f2FwT', 'F2',

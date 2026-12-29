@@ -44,3 +44,5 @@ X|À toi : touche-le pour l’accueillir.|Your turn: tap them to welcome them.
 X|Je repasse ce soir, à la fermeture. Il me faudra 500 pièces en caisse. Ce n’est qu’un début : la dette, elle, est de 50 000.|I’ll be back tonight, at closing time. I’ll need 500 coins in the till. That’s only a start: the debt itself is 50,000.
 X|Tu sais servir. Et voici pourquoi tu joues : ton but est toujours affiché ici. Touche-le.|You know how to serve. And here’s why you’re playing: your goal is always shown here. Tap it.
 X|En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd’hui, et ce que ça rapporte.|At the top, your goal: save the bistro. Below, what you can do today, and what it earns you.
+X|Service au ralenti|Slow service
+X|Touche l’écran pour relancer la salle|Tap the screen to get things going again

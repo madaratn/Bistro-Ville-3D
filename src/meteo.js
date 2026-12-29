@@ -69,7 +69,7 @@ function meteoFx(dt){
  terrBuild(); if(TERR.root) TERR.root.visible=!cine;
  if(!TERR.seats.length) return;
  const open=terrOpenNow();
- if(open){ TERR.spawnT-=g; if(TERR.spawnT<=0){ TERR.spawnT=rnd(14,24)/Math.max(1,TERR.seats.length/4); const free=TERR.seats.filter(s=>!s.busy); if(free.length&&city.ready){ const s=pick(free), L=Math.random()<.5, lz=laneZ(L?1:-1,false); s.busy=true; s.ord=null; s.w=null; makeGroup([[L?W_END_L:W_END_R(),lz]],[[s.x,lz],[s.x,s.z]],'sit',1,s); } } }
+ if(open){ TERR.spawnT-=g*imFlux(); if(TERR.spawnT<=0){ TERR.spawnT=rnd(14,24)/Math.max(1,TERR.seats.length/4); const free=TERR.seats.filter(s=>!s.busy); if(free.length&&city.ready){ const s=pick(free), L=Math.random()<.5, lz=laneZ(L?1:-1,false); s.busy=true; s.ord=null; s.w=null; makeGroup([[L?W_END_L:W_END_R(),lz]],[[s.x,lz],[s.x,s.z]],'sit',1,s); } } }
  for(const s of TERR.seats){
   if(s.busy&&!s.w){ const w=city.walkers.find(w=>w.venue===s&&w.sit); if(w){ s.w=w; s.drink=null; w.sitT=999; const d=terrDrink(); s.ord=d?{k:d,t:0,pat:100,auto:rnd(13,20)}:null; if(!d) w.sitT=rnd(8,14); } }
   if(s.w&&s.w.sit&&s.ord&&!s.ord.served){ const o=s.ord; o.t+=g; o.pat=Math.max(0,100-o.t/28*100); if(o.t>=o.auto&&crew.length) terrServe(s,false); else if(o.pat<=0){ s.ord=null; s.w.sitT=.4; try{ floatAt(s.x-.5,s.z-.5,'Parti…','#a8463a'); }catch(e){} } }
