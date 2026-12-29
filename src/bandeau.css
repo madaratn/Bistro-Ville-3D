@@ -17,3 +17,5 @@ body.bd #achN{bottom:calc(env(safe-area-inset-bottom) + 200px)}
 body.bd #appQ{bottom:calc(env(safe-area-inset-bottom) + 124px)}
 body.watch #bdR,body.visit #bdR,body.showroom #bdR,body.cine #bdR,body.scn #bdR{display:none}
 @media (prefers-reduced-motion:reduce){.bdT{animation:none;transition:transform .01s}}
+/* le classement des vrais joueurs (src/rang.js) */
+.rgR{cursor:default}.rgF{position:relative;flex:none;width:30px;height:30px;padding:5px;border:0;border-radius:9px;background:none;color:#7a5a3a;cursor:pointer}.rgF svg{width:20px;height:20px;display:block}.rgF:disabled{opacity:.35}

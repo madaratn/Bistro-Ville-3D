@@ -1,0 +1,86 @@
+# Le classement des vrais joueurs (src/rang.js, server/classement/worker.js) : rien ne part sans accord, deux joueurs se voient, on peut se retirer.
+import asyncio, json, os, socket, subprocess, urllib.request, urllib.error
+from playwright.async_api import async_playwright
+from commun import Resultats, PASSER, SORTIE, RACINE, jeu_debug, navigateur, partie, init_partie, D as DD, charger
+
+R = Resultats('classement des vrais joueurs')
+s = socket.socket(); s.bind(('127.0.0.1', 0)); PORT = s.getsockname()[1]; s.close()
+URL = os.environ.get('RANG_ESSAI') or 'http://127.0.0.1:%d' % PORT      # RANG_ESSAI : l'adresse d'un « wrangler dev » déjà lancé
+VIDE = "(()=>{ modalQ.length=0; closeModal(); return 1; })()"
+
+
+def api(ou, o):
+    q = urllib.request.Request(URL + '/api/' + ou, data=json.dumps(o).encode(), headers={'Content-Type': 'application/json'})
+    try: return json.loads(urllib.request.build_opener(urllib.request.ProxyHandler({})).open(q, timeout=10).read())
+    except urllib.error.HTTPError as e: return e.code
+
+
+async def joueur(b, langue, w, h, nom, url=URL):
+    ctx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
+    pg = await ctx.new_page(); R.suivre(pg, nom); D = DD(pg); envois = []
+    pg.on('request', lambda q: envois.append((q.url, q.post_data)) if '/api/' in q.url else None)
+    await pg.add_init_script("window.__RANG_URL=%s;" % json.dumps(url) + init_partie(partie(), "localStorage.setItem('bv_lang','%s');" % langue))
+    await charger(pg, jeu_debug(), 800); await D(PASSER); await pg.wait_for_timeout(600); await D(PASSER); await D(VIDE)
+    await D("(()=>{ update=function(){}; state.name=%s; return 1; })()" % json.dumps(nom))
+    await pg.wait_for_function("()=>document.body.classList.contains('bd')", timeout=30000)
+    return ctx, pg, D, envois
+
+
+def serveur():
+    wk = api('top', {})['wk']; k = lambda c: c * 40; f = lambda c, n, p, **o: api('score', dict({'s': k(c), 'n': n, 'lv': 5, 'p': p, 'wk': wk}, **o))
+    a = f('a', 'Le Zinc', 50); R.ok('serveur : ma fiche et mon rang', a['moi']['rang'] == 1 and a['moi']['p'] == 50, a)
+    b = f('b', 'Chez Bob', 999999); R.ok('serveur : pas de bond de points', b['moi']['p'] <= 600 and b['moi']['rang'] == 1, b['moi'])
+    R.ok('serveur : ni clé ni empreinte de clé reconnaissable dans la réponse', k('a') not in json.dumps(b))
+    R.ok('serveur : autre semaine, zéro point', f('c', 'Vieux', 400, wk='w1')['moi']['p'] == 0)
+    n = [f(c, x, 1)['moi']['n'] for c, x in (('d', 'P.u.t.a.i.n'), ('e', '<b>Chez Léa'), ('f', 'www.pub.com'), ('0', 'La Dispute'), ('1', 'C0nnard'))]
+    R.ok('serveur : noms nettoyés, sans punir un vrai nom', n == ['Bistrot', 'bChez Léa', 'Bistrot', 'La Dispute', 'Bistrot'], n)
+    ib = next(x['id'] for x in b['top'] if x.get('me'))
+    R.ok('serveur : signaler demande de participer', api('signale', {'s': k('9'), 'id': ib}) == 403)
+    for c in 'aacd': api('signale', {'s': k(c), 'id': ib})
+    R.ok('serveur : trois signalements cachent le nom', next(x['n'] for x in api('top', {})['top'] if x['id'] == ib) == 'Bistrot')
+    R.ok('serveur : demandes tordues refusées', [api('score', {'s': 'x'}), api('score', []), api('rien', {'s': k('a')}), api('score', {'s': k('a'), 'n': 'x' * 2000})] == [400, 400, 404, 413])
+    for c in 'abcdef01': api('retrait', {'s': k(c)})
+    R.ok('serveur : retrait, plus aucune fiche', api('top', {})['top'] == [])
+
+
+async def main():
+    p0 = None
+    if not os.environ.get('RANG_ESSAI'):
+        p0 = subprocess.Popen(['node', os.path.join(RACINE, 'server', 'classement', 'essai.mjs'), str(PORT)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True); p0.stdout.readline()
+    try:
+        serveur()
+        async with async_playwright() as p:
+            b = await navigateur(p)
+            (c1, p1, D1, e1), (c2, p2, D2, e2), (c3, p3, D3, e3) = await asyncio.gather(joueur(b, 'fr', 360, 840, 'Le Zinc'), joueur(b, 'en', 690, 800, 'Menu'), joueur(b, 'es', 360, 840, 'Casa', ''))
+            await p1.tap('#bdR'); await p1.wait_for_timeout(600)
+            R.ok('le bandeau ouvre « Vrais joueurs », avec l’explication', await p1.evaluate("!!document.querySelector('#modal [data-a=rgon]')&&document.querySelector('#modal .vSeg .on').textContent==='Vrais joueurs'"))
+            R.ok('sans accord : le serveur n’est jamais contacté', e1 == [] and e2 == [], (e1, e2))
+            await p1.screenshot(path=os.path.join(SORTIE, 'rang-accord.png'))
+            await D1("(()=>{ rgS().on=0; return 1; })()"); await p1.tap('#modal [data-a=rgon]'); await p1.wait_for_selector('.rgR.me', timeout=15000)
+            o = json.loads(e1[0][1]); R.ok('ce qui part : clé, nom, niveau, points, semaine, rien d’autre', sorted(o) == ['lv', 'n', 'p', 's', 'wk'] and o['n'] == 'Le Zinc' and o['p'] == 0, o)
+            await D2("(()=>{ ACT.rgon(); state.served+=120; RG.t=0; return 1; })()"); await p2.wait_for_function("()=>window.__dbg('!!RG.L&&!RG.vol')", timeout=15000)
+            await p2.wait_for_timeout(3300); await D2("(()=>{ state.name='Menu '; return rgEnvoie(); })()")
+            # l'attente entre deux envois (20 s) garde l'ancien score : on repart d'une fiche neuve pour ne pas l'attendre
+            k2 = await D2("state.rg.s"); api('retrait', {'s': k2}); await D2("(()=>{ state.name='Menu'; rgEnvoie(); openPanel('ville','rang'); return 1; })()"); await p2.wait_for_function("()=>window.__dbg('!!RG.moi&&RG.moi.p===120')", timeout=15000)
+            await D1("rgEnvoie(); 1"); await p1.wait_for_function("()=>document.querySelectorAll('.rgR').length===2", timeout=15000)
+            t = await p1.evaluate("()=>[...document.querySelectorAll('.rgR')].map(r=>r.innerText.replace(/\\s+/g,' '))")
+            R.ok('deux joueurs se voient, dans le bon ordre', 'Menu' in t[0] and '120' in t[0] and 'Le Zinc' in t[1], t)
+            await p1.screenshot(path=os.path.join(SORTIE, 'rang-liste.png'))
+            await p2.wait_for_selector('.rgR.me', timeout=10000)
+            t = await p2.evaluate("()=>document.getElementById('mc').innerText"); R.ok('en anglais, et le nom « Menu » reste un nom', 'Real players' in t and 'Leave the leaderboard' in t and 'Menu' in t, t[:300])
+            await p2.screenshot(path=os.path.join(SORTIE, 'rang-en-690.png'))
+            await D1(VIDE); await p1.wait_for_function("()=>document.querySelector('.bdE').textContent==='Classement'", timeout=10000)
+            t = await p1.evaluate("()=>document.querySelector('.bdT').textContent"); R.ok('le bandeau ne montre plus que de vrais joueurs', 'Menu' in t and 'Le Zinc' in t and 'Cocotte' not in t, t[:200])
+            await D1("save(); 1"); await D1("(()=>{ openPanel('ville','rang'); return 1; })()"); await p1.tap('#modal [data-a=rgoff]'); await p1.wait_for_timeout(300)
+            R.ok('se retirer : une confirmation d’abord', await D1("rgOn()")); await p1.tap('#modal [data-a=rgoff]')
+            await p1.wait_for_function("()=>window.__dbg('!state.rg.s')", timeout=15000)
+            R.ok('retiré : fiche effacée sur le serveur, clé oubliée', [x['n'] for x in api('top', {})['top']] == ['Menu'], api('top', {}))
+            await p1.wait_for_function("()=>document.querySelector('.bdE').textContent==='Voisins du jeu'", timeout=10000)
+            await D3("(()=>{ openPanel('ville','rang'); return 1; })()"); await p3.wait_for_timeout(400)
+            R.ok('sans adresse de serveur : l’onglet n’existe pas, rien ne part', await p3.evaluate("!document.querySelector('#modal [data-v=v]')&&!!document.querySelector('#modal .vSeg')") and e3 == [])
+            await b.close()
+    finally:
+        if p0: p0.kill()
+    R.fin()
+
+asyncio.run(main())
