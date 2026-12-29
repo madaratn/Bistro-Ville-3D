@@ -46,3 +46,4 @@ X|Tu sais servir. Et voici pourquoi tu joues : ton but est toujours affiché ici
 X|En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd’hui, et ce que ça rapporte.|Arriba, tu meta: salvar el bistró. Debajo, lo que puedes hacer hoy y lo que da.
 X|Service au ralenti|Servicio a medio gas
 X|Touche l’écran pour relancer la salle|Toca la pantalla para reactivar la sala
+X|Ton équipe tient la salle|Tu equipo se encarga de la sala

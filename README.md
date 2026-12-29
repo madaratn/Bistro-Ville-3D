@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.65
+# Chez Odette — prototype v0.99.66
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,20 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.66 : moins de touchers, et 15 minutes sans le joueur
+Retours de joueurs du 29 décembre : « il y a trop de touchers » et « on ne peut pas laisser le jeu tourner tout seul 15 minutes et faire autre chose ».
+
+**Moins de touchers.** Mesuré sur la partie de test, une journée de 20 minutes : environ 290 gestes proposés avant, une centaine après, pour des recettes proches.
+- **La caisse, en difficulté Normale** (environ 190 touchers, 30 maintenant) : après un encaissement, l'équipe tient la caisse 30 secondes (`IM_CAISSE`) et met de côté le pourboire du patron (`state.inc.pot`). Le toucher suivant le rapporte en entier.
+- Un toucher ramasse **tous** les pourboires posés. Étincelles de cuisson et trouvailles : deux fois plus rares, deux fois plus généreuses. Imprévus plus espacés en Normale. Les bulles « commande » et « addition », que l'équipe traite seule, n'apparaissent que si elle tarde (9 secondes).
+- **Nouvelle partie** : le joueur accueille toujours lui-même au début, mais le serveur prend le relais après 8 tablées (`IM_ACC`) au lieu de tout le chapitre 1.
+- La difficulté Chef garde sa caisse et ses imprévus d'avant.
+
+**Le bistrot sans le joueur** (`src/implique.js`, `imRal`), pour toutes les parties. Après 90 secondes sans toucher, **l'équipe tient la salle pendant 15 minutes** : un tiers des places, pas d'imprévu, de défi ni d'événement, les fenêtres et les scènes attendent le retour du joueur. Mesuré : un peu plus de la moitié des recettes d'un joueur actif, et la journée reste bénéficiaire. Ensuite, le ralenti de la v0.99.65. La journée se termine toujours à 23 h : l'équipe n'ouvre pas le lendemain toute seule.
+**Appli en arrière-plan ou écran éteint** (`imAbsence`) : le jeu est arrêté ; au retour, l'équipe rend ses comptes pour 15 minutes au plus, à la moitié du rythme de la journée, et l'horloge avance d'autant. Un jeu complètement fermé ne rapporte toujours rien.
+
+Test : `tests/t_ralenti.py`.
 
 ### v0.99.65 : le bistrot ne gagne plus tout seul
 Choix de Sally (carte de décision du 29 décembre) : le jeu **reste facile**, mais il rapporte très peu quand personne ne touche l'écran. Mesuré avant, sur la partie de test : sans un toucher, la salle gagnait autant qu'avec un joueur présent.

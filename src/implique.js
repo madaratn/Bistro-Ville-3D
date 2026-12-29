@@ -42,9 +42,9 @@ function imPause(){ if(imGel) return; imSeuls=0; imCarte(imQui('o','Tu es là ? 
 const IM_ENV={Plat:['J’ai marché toute la journée. Je meurs de faim !','Je n’ai rien avalé depuis hier. Il me faut du solide !'],'Entrée':['Je voudrais quelque chose de léger, s’il vous plaît.','Une petite faim, pas plus. Que me conseillez-vous ?'],Dessert:['J’ai envie de sucré. Vous avez quelque chose ?','C’est l’heure du goûter ! Qu’est-ce que vous me proposez ?']};
 function imChoix(){ let m=menuNow(); const cs=L=>[...new Set(L.map(id=>DISHM[id].c))].filter(k=>IM_ENV[k]); if(cs(m).length<2) m=state.menu; const C=cs(m); if(C.length<2) return null;
  const k=pick(C), bon=pick(m.filter(id=>DISHM[id].c===k)), non=pick(m.filter(id=>DISHM[id].c!==k&&IM_ENV[DISHM[id].c])); return {t:pick(IM_ENV[k]),bon,L:Math.random()<.5?[bon,non]:[non,bon]}; }
-let imQT=20;
+let imQT=20; const IM_ACC=8;      // tablées accueillies avant que le serveur prenne le relais (v0.99.66 : « trop de touchers » ; avant, tout le chapitre 1)
 function imTick(dt){ if(!imOn()) return;
- if(!state.im.acc&&state.tuto&&((state.story&&state.story.ch>=1)||dayOf().n>=4)&&!ui.panel&&!scBusy()&&!modalQ.length){ state.im.acc=1; save(); const w=state.staff.find(s=>s.role==='waiter');
+ if(!state.im.acc&&state.tuto&&((state.im.a||0)>=IM_ACC||(state.story&&state.story.ch>=1)||dayOf().n>=4)&&!ui.panel&&!scBusy()&&!modalQ.length){ state.im.acc=1; save(); const w=state.staff.find(s=>s.role==='waiter');
   if(w) queueModal(()=>({title:'Ton équipe progresse',html:`<div class="hero"><img class="fi" style="width:96px;height:96px" src="${staffImg(w)}" alt=""></div><p class="center"><b>L’accueil est assuré</b></p><p class="center">Ton serveur t’a bien regardé faire : il accueille maintenant les clients à la porte. Tu peux toujours y aller avant lui.</p><p class="center"><button class="b green" data-a="close">Bravo !</button></p>`})); }
  for(const c of custs) if(c.imQ>0&&(c.imQ-=dt/gameSpeed())<=0) c.imQ=0;      // on ne l'a pas conseillé : le serveur prend la commande, sans suite fâcheuse
  if(TG.on||rush||mode!=='play') return; imQT-=dt/gameSpeed(); if(imQT>0) return;
@@ -77,20 +77,54 @@ function imEcheance(){ const ok=state.coins>=IM_ECH&&debtLeft()>=IM_ECH, c=Math.
  if(ok){ state.coins-=IM_ECH; state.debt=debtLeft()-IM_ECH; state.day.c0=state.coins; state.im.ech=1; save(); hud(); }
  queueFirst(()=>({title:'La visite de M. Pinson',html:imQui('p',ok?'« Cinq cents pièces, le compte y est. Je range l’avis de saisie… pour l’instant. »':'« Il me fallait 500 pièces. Je repasserai demain soir. Ne me faites pas ressortir les serrures. »')+(ok?`<div class="imTam">PAYÉ</div><p class="center">Première échéance réglée. La dette descend à <b>${fmt(debtLeft())}</b></p>`:`<p class="center">En caisse ce soir : <b>${fmt(c)}</b></p><p class="center sub">Accueille vite, conseille bien et touche les pourboires : chaque client content rapporte plus.</p>`)+`<p class="center"><button class="b green" data-a="close">Voir le bilan</button></p>`})); }
 
-/* ---------- LE BISTROT NE GAGNE PLUS TOUT SEUL (v0.99.65), pour toutes les parties ----------
-   Choix de Sally : le jeu reste facile, mais il ne rapporte presque rien quand personne ne touche l'écran.
-   Après IM_VEILLE sans un toucher, le service tourne au ralenti : presque plus de clients (salle et terrasse), et l'horloge ralentit
-   aussi, pour que les salaires du soir ne ruinent pas une partie laissée ouverte. Un toucher, et tout repart.
-   Le temps est celui de la montre, pas celui du jeu. Pas de ralenti pendant le tutoriel, un coup de feu ou une visite,
-   ni tant que le joueur accueille lui-même (là, c'est imPause qui l'attend). */
-let IM_VEILLE=60000, imVu=performance.now(), imRal=false;
-const IM_LENT=.1, IM_FLUX=.05;      // l'horloge ; les arrivées (moitié moins encore : une salle vide se remplit plus vite, par tablées)
-const imReveil=()=>{ imVu=performance.now(); if(imRal) imRalenti(false); };
+/* ---------- LE BISTROT SANS LE JOUEUR (v0.99.65, revu en v0.99.66), pour toutes les parties ----------
+   v0.99.65 : presque plus rien au bout d'une minute sans toucher. Retour des joueurs : « on ne peut pas laisser le jeu tourner tout seul
+   15 minutes et faire autre chose ». Trois temps, comptés à la montre (pas au temps du jeu) :
+   - imRal=0 : le joueur est là (dernier toucher il y a moins de IM_VEILLE) ;
+   - imRal=1 : pendant IM_SEUL (15 minutes), l'équipe tient la salle. Moins de clients, elle règle les imprévus, mais ni pourboire du
+     patron, ni défi, ni événement : jouer rapporte nettement plus. Les fenêtres et les scènes attendent le retour du joueur ;
+   - imRal=2 : ensuite, le ralenti de la v0.99.65 (presque plus de clients, horloge dix fois plus lente).
+   L'appli passée en arrière-plan compte pareil (imAbsence) : 15 minutes au plus, et la journée avance d'autant.
+   Rien de tout cela pendant le tutoriel, un coup de feu ou une visite, ni tant que le joueur accueille lui-même (là, c'est imPause). */
+let IM_VEILLE=90000, IM_SEUL=900000, imVu=performance.now(), imRal=0, imS0=null;
+const IM_LENT=.1, IM_FLUX=[1,.6,.05], IM_SALLE=.33;      // l'horloge au ralenti ; les arrivées selon imRal ; la part de la salle que l'équipe seule remplit
+const imLent=()=>imRal===2?IM_LENT:1, imFlux=()=>IM_FLUX[imRal], imEquipe=()=>imRal>0;
+const imPlaces=()=>imRal===1?Math.max(2,Math.ceil(seatCount()*IM_SALLE)):seatCount()+queueCap();      // (le débit suit les places, pas les arrivées : la salle est presque toujours pleine)
+const imReveil=()=>{ imVu=performance.now(); if(imRal) imRalenti(0); };
 for(const e of ['pointerdown','keydown','wheel']) addEventListener(e,imReveil,true);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) imReveil(); });
-const imLent=()=>imRal?IM_LENT:1, imFlux=()=>imRal?IM_FLUX:1;
 const imVeillePas=()=>!state||!state.tuto||warming||cine||mode!=='play'||!isOpen()||rush||TG.on||tutS||visit.on||VZ.on||imGel||imAcc();
-function imRalenti(o){ imRal=o; let el=document.getElementById('imRal');
- if(o&&!el){ el=document.createElement('div'); el.id='imRal'; el.setAttribute('role','status'); el.innerHTML='<b>Service au ralenti</b><span>Touche l’écran pour relancer la salle</span>'; document.body.appendChild(el); }
- if(el) el.classList.toggle('on',o); if(!o) spawnT=Math.min(spawnT,1.5); }
-{ const f=update; update=function(){ const non=imVeillePas(); if(non){ imVu=performance.now(); if(imRal) imRalenti(false); } else if(!imRal&&performance.now()-imVu>=IM_VEILLE) imRalenti(true); return f.apply(this,arguments); }; }
+function imRalenti(o){ const av=imRal; imRal=o; let el=document.getElementById('imRal');
+ if(o&&!el){ el=document.createElement('div'); el.id='imRal'; el.setAttribute('role','status'); document.body.appendChild(el); }
+ if(o) el.innerHTML=o===1?'<b>Ton équipe tient la salle</b>':'<b>Service au ralenti</b><span>Touche l’écran pour relancer la salle</span>';
+ if(el){ el.classList.toggle('on',o>0); el.classList.toggle('p',o===1); }
+ if(!av&&o) imS0={t:performance.now(),e:state.earned};
+ if(o===1) for(const I of incs) if(!I.done) incEnd(I);      // l'équipe s'en occupe : ni récompense, ni punition
+ if(!o){ spawnT=Math.min(spawnT,1.5); const S=imS0; imS0=null; if(S&&performance.now()-S.t>60000) imRetour((performance.now()-S.t)/60000,state.earned-S.e); if(modalQ.length) setTimeout(nextModal,700); } }
+const imRetour=(mn,g)=>{ if(g>=1) toast('Ton équipe a tenu la salle : +'+fmt(Math.floor(g))+' pièces en '+Math.max(1,Math.round(mn))+' min.'); };
+{ const f=update; update=function(){ if(imVeillePas()){ imVu=performance.now(); if(imRal) imRalenti(0); } else { const t=performance.now()-imVu, n=t<IM_VEILLE?0:t<IM_VEILLE+IM_SEUL?1:2; if(n>imRal) imRalenti(n); } return f.apply(this,arguments); }; }
+// sans le joueur : pas de nouvel événement ni de défi, et les fenêtres attendent son retour
+{ const f=evTick; evTick=function(){ if(imEquipe()&&!ev) return; return f.apply(this,arguments); }; }
+{ const f=dxTick; dxTick=function(){ if(imEquipe()&&!dx&&!dxMsg) return; return f.apply(this,arguments); }; }
+{ const f=nextModal; nextModal=function(){ if(imEquipe()&&!dayOf().night) return; return f.apply(this,arguments); }; }
+// l'appli en arrière-plan (ou l'écran éteint) : le jeu est arrêté ; au retour, l'équipe rend ses comptes, à moitié de ce que rapporte la journée
+function imAbsence(s){ s=Math.min(s,IM_SEUL/1000); if(s<60||imVeillePas()||ev) return 0; const d=dayOf(); if(d.night||d.closing) return 0;
+ s=Math.min(s,DAY_LEN-60-d.t); if(s<30) return 0; const I=d.inc||{}, H=(d.hist||[]).slice(-1)[0], jour=(I.food||0)+(I.drink||0)+(I.tip||0);
+ const r=d.t>180?jour/d.t:H?H.rev*.6/DAY_LEN:0, g=Math.floor(r*.5*s); if(g<1) return 0;
+ earn(g); dayAdd('food',g); dailyAdd('earned',g); d.t+=s; save(); hud(); imRetour(s/60,g); return g; }
+let imBg=0;
+{ const f=appPause; appPause=function(){ if(!appBg) imBg=Date.now(); return f.apply(this,arguments); }; }
+{ const f=appResume; appResume=function(){ const b=appBg?imBg:0; const r=f.apply(this,arguments); if(b){ imReveil(); imBg=0; try{ imAbsence((Date.now()-b)/1000); }catch(e){ console.warn(e); } } return r; }; }
+
+/* ---------- MOINS DE TOUCHERS (v0.99.66), sauf en difficulté Chef ----------
+   La caisse demandait à elle seule près de 190 touchers par journée de 20 minutes. Après un encaissement, l'équipe tient la caisse
+   IM_CAISSE secondes et met de côté le pourboire du patron (state.inc.pot) : le toucher suivant le rapporte en entier, avec les tables qui attendent. */
+const IM_CAISSE=30; let imCz=0;
+const imCaisse=()=>imCz>0&&incDiff()===1&&!rush&&!TG.on&&!tutS;
+{ const f=incCashTick; incCashTick=function(rt,live){ if(imCz>0&&live) imCz-=rt; const seul=imEquipe()&&incDiff()===1;
+ if((seul||imCaisse())&&incCash()) for(const c of custs) if(c.st==='bill'&&!c.dead&&!c.dash&&!c.cashOff&&!c.nb&&c.cashT===undefined){ incStaffPays(c); if(!seul) c.pot=1; }
+ return f.apply(this,arguments); }; }
+{ const f=momTip; momTip=function(c,price){ if(c&&c.pot){ c.pot=0; const s=incS(); s.pot=(s.pot||0)+Math.max(1,Math.round(price*.25)); return; } return f.apply(this,arguments); }; }
+{ const f=incCashTap; incCashTap=function(c){ const n=state.coins, r=f.apply(this,arguments); if(state.coins===n||incDiff()!==1) return r; imCz=IM_CAISSE; const s=incS(), p=s.pot||0;
+ if(p>0){ s.pot=0; earn(p); dayAdd('tip',p); dailyAdd('earned',p); floatAt(c.fx,c.fy-1.9,'Pourboires : +'+fmt(p),null,true); hud(); } return r; }; }
+// un seul toucher ramasse tous les pourboires posés sur les tables
+{ const f=momTap; momTap=function(id){ const m=moms.find(m=>m.id===id); if(m&&m.k==='tip') for(const x of moms) if(x!==m&&x.k==='tip'&&x.t>0){ m.v+=x.v; x.v=0; x.t=0; dailyAdd('gest',1); } return f.apply(this,arguments); }; }

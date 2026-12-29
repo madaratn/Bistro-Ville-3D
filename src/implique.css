@@ -34,3 +34,6 @@ body.imc #tut{visibility:hidden!important}
 body.scn #imRal,body.cine #imRal{display:none}
 #imRal b{font-size:17px}
 #imRal span{font-size:14px;font-weight:600}
+#imRal.p{padding:8px 16px;border-width:2px;box-shadow:0 3px 0 #5b3413,0 6px 12px rgba(0,0,0,.25)}
+#imRal.p b{font-size:14px}
+body.watch #imRal.p{display:none}

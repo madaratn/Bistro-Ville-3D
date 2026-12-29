@@ -94,9 +94,9 @@ function incTick(dt){
  for(const s of incSmoke){ if(live) s.t-=rt; if(s.t>0||incBroken.has(s.f.id)) stoveBusy.add(s.f.id); else stoveBusy.delete(s.f.id); } incSmoke=incSmoke.filter(s=>s.t>0);
  incSlipTick(); incVipTick(dt);
  try{ incSvTick(); }catch(e){ console.warn(e); }
- if(!live||!isOpen()||rush||dayOf().n<3) return;
+ if(!live||!isOpen()||rush||dayOf().n<3||imEquipe()) return;
  incT-=dt*(typeof ev!=='undefined'&&ev?.5:1); if(incT>0) return;
- const p=Math.min(1,incP()), D=incDiff(), base=D===2?40-20*p:50-25*p;
+ const p=Math.min(1,incP()), D=incDiff(), base=D===2?40-20*p:80-36*p;      // v0.99.66 : moins d'imprévus en normale (« trop de touchers »)
  incT=base/Math.max(.6,svcNow().flow)/(incPeak()?1.3:1)*rnd(.75,1.25);
  const cap=2+Math.round(1.6*p)+(D===2?1:0); if(incs.filter(I=>I.k!=='spill').length>=cap){ incT=6; return; }
  if(!incSpawn()) incT=8;

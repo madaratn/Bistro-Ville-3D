@@ -24,6 +24,8 @@ const LG_PHRASES=[
  ['Jour {#1} terminé · il est 23 h','Day {1} is over · it’s 11 pm','Día {1} terminado · son las 23:00'],
  ['Jour {#1} · 23 h, les derniers clients terminent','Day {1} · 11 pm, the last customers are finishing','Día {1} · 23:00, los últimos clientes están terminando'],
  ['Vitesse ×{#1} · glisse pour déplacer','Speed ×{1} · drag to move','Velocidad ×{1} · desliza para mover'],
+ ['Ton équipe a tenu la salle : +{#1} pièces en {#2} min.','Your team ran the room: +{1} coins in {2} min.','Tu equipo se encargó de la sala: +{1} monedas en {2} min.'],
+ ['Pourboires : +{#1}','Tips: +{1}','Propinas: +{1}'],
  ['Temps accéléré ×{#1}','Time sped up ×{1}','Tiempo acelerado ×{1}'],
  ['Réserve ×{#1} · touche une case pour le poser','Storage ×{1} · tap a tile to place it','Reserva ×{1} · toca una casilla para colocarlo'],
  ['Déco exclusive : elle se débloque au rang « {1} ». Va voir tes succès !','Exclusive decor: it unlocks at the rank “{1}”. Check your achievements!','Decoración exclusiva: se desbloquea en el rango «{1}». ¡Mira tus logros!'],

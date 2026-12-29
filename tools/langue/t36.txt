@@ -46,3 +46,4 @@ X|Tu sais servir. Et voici pourquoi tu joues : ton but est toujours affiché ici
 X|En haut, ton but : sauver le bistrot. En dessous, ce que tu peux faire aujourd’hui, et ce que ça rapporte.|At the top, your goal: save the bistro. Below, what you can do today, and what it earns you.
 X|Service au ralenti|Slow service
 X|Touche l’écran pour relancer la salle|Tap the screen to get things going again
+X|Ton équipe tient la salle|Your team is running the room

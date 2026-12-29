@@ -7,3 +7,8 @@ RX("<span class=\"gb\"><i style=\"width:100%\"></i></span>';\n  el.classList.tog
 # Le service au ralenti quand personne ne touche l'écran (v0.99.65)
 RX("(dayOf().closing&&!dayOf().night))) dayTick(dt);","(dayOf().closing&&!dayOf().night))) dayTick(dt*imLent());")
 RX("spawnT-=dt*(rush?3:1)*storyMul()","spawnT-=dt*imFlux()*(rush?3:1)*storyMul()")
+# Moins de touchers (v0.99.66) : étincelles de cuisson et trouvailles deux fois plus rares, et deux fois plus généreuses
+RX("momCookT=11+Math.random()*10;","momCookT=24+Math.random()*18;")
+RX("m.j.t*=.3; addXP(2);","m.j.t*=.3; addXP(4);")
+RX("itemT=rnd(30,55); spawnItem();","itemT=rnd(65,110); if(!imEquipe()) spawnItem();")
+RX("  if(state.menu.length&&active<seatCount()+queueCap()&&","  if(state.menu.length&&active<imPlaces()&&")

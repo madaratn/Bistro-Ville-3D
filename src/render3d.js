@@ -974,8 +974,8 @@ function updOverlay(){
   else if(c.st==='look'){ ovPut('c'+c.id,c.fx+.5,1.18,c.fy+.5,'ob','<div class="th">'+(c.t>.6?'🤔':'👀')+'</div>'); }
   else if(c.st==='host'&&!c.hostBy&&imAcc()&&(!c.grp||c.grp.m.find(m=>!m.dead&&m.st==='host')===c)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob imO','<div class="bb"><span>👋</span></div>'); if(e){ const p=imPart(c); ovVar(e,'--p',p.toFixed(0)+'%'); ovVar(e,'--c',p<40?'#e5484d':'#2fae6e'); } }
   else if(imDem(c)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob imO','<div class="bb imD"><span><b>?</b></span></div>'); if(e){ ovVar(e,'--p',Math.min(100,c.imQ/18*100).toFixed(0)+'%'); ovVar(e,'--c','#8a5cf0'); } }
-  else if(c.st==='order'&&!c.orderBy&&c.ordT>2.5){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>📝</span></div>`); if(e){ ovVar(e,'--p',c.pat.toFixed(0)+'%'); ovVar(e,'--c',`${patC(c.pat,1.2,62,52)}`); } }
-  else if(c.st==='bill'&&!c.billBy&&c.billT>2&&!incCashOf(c)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>🧾</span></div>`); if(e){ ovVar(e,'--p','100%'); ovVar(e,'--c','#c9b79c'); } }
+  else if(c.st==='order'&&!c.orderBy&&c.ordT>(rush||TG.on?2.5:9)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>📝</span></div>`); if(e){ ovVar(e,'--p',c.pat.toFixed(0)+'%'); ovVar(e,'--c',`${patC(c.pat,1.2,62,52)}`); } }
+  else if(c.st==='bill'&&!c.billBy&&c.billT>(rush||TG.on?2:9)&&!incCashOf(c)){ const e=ovPut('c'+c.id,c.fx+.5,1.3,c.fy+.5,'ob',`<div class="bb"><span>🧾</span></div>`); if(e){ ovVar(e,'--p','100%'); ovVar(e,'--c','#c9b79c'); } }
   else if(c.st==='queue'&&c.pat<55){ const e=ovPut('c'+c.id,c.fx+.5,h,c.fy+.5,'ob',`<div class="bb"><span>⏳</span></div>`); if(e){ ovVar(e,'--p',c.pat.toFixed(0)+'%'); ovVar(e,'--c',`${patC(c.pat,1.2,72,48)}`); } }
  }
  for(const a of (ED?[]:crew)) if(a.job&&a.job.s==='work'&&a.job.st){ const s=a.job.st, o=a.job.o, pr=1-a.job.t/a.job.T; const e=ovPut('k'+s.id,s.x+.5,1.3,s.y+.5,'ob',`<div class="ck"><span>${foodIcon(DISHM[o.dish].e)}</span><i class="si">${STEP_IC[o.steps[o.si].k]||''}</i></div>`); if(e) ovVar(e,'--p',(pr*100).toFixed(0)+'%'); }
@@ -1180,7 +1180,7 @@ function tap(sx,sy){
  // le joueur en salle : accueillir, prendre la commande, encaisser
  { const c=custs.find(k=>!k.dead&&((k.st==='host'||(k.st==='look'&&k.seat))||(k.sitting&&k.table&&((k.st==='order'&&!k.orderBy)||(k.st==='bill'&&!k.billBy))))&&near(sx,sy,k.fx+.5,.55,k.fy+.5,40));
   if(c){ const grp=c.grp?c.grp.m.filter(m=>!m.dead):[c];
-   if(c.st==='host'||c.st==='look'){ if(imAcc()) dailyAdd('help',1); else if(!spendHelp()) return; grp.filter(m=>m.st==='host'||m.st==='look').forEach((m,i)=>goSeat(m,i*.4)); c.say='👋'; c.sayT=1; sfx('pop'); floatAt(c.fx,c.fy,'👍 +1 XP','#2f9e63'); addXP(1); return; }
+   if(c.st==='host'||c.st==='look'){ if(imAcc()){ state.im.a=(state.im.a||0)+1; dailyAdd('help',1); } else if(!spendHelp()) return; grp.filter(m=>m.st==='host'||m.st==='look').forEach((m,i)=>goSeat(m,i*.4)); c.say='👋'; c.sayT=1; sfx('pop'); floatAt(c.fx,c.fy,'👍 +1 XP','#2f9e63'); addXP(1); return; }
    if(c.st==='order'){ const ps=grp.filter(m=>m.st==='order'&&!m.orderBy&&m.sitting); if(grp.some(m=>m.sitting&&m.st==='menu')){ toast('Ils n’ont pas encore choisi…'); return; } if(imTap(c)) return; if(!spendHelp()) return; ps.forEach(m=>placeOrder(m)); sfx('send'); floatAt(c.fx,c.fy,'📝 +1 XP','#2f9e63'); addXP(1); return; }
    if(c.st==='bill'){ if(incCashOf(c)) return incCashTap(c); if(!spendHelp()) return; grp.filter(m=>m.st==='bill'&&!m.billBy).forEach(m=>finishMeal(m)); return; } } }
  for(const f of state.furn){ const k=kindOf(f); if(k!=='counter'&&k!=='bar') continue; if(!near(sx,sy,f.x+.5,.72,f.y+.5,38)) continue;
@@ -1192,7 +1192,7 @@ function tap(sx,sy){
   dirty.delete(id); freeSince.delete(id); cleaning.delete(id); sparkle(t.x,t.y,8,'#ffffff'); floatAt(t.x,t.y,'Propre ! +1 XP','#2f9e63'); addXP(1); sfx('pop'); return; }
  for(const f of state.furn) if(f.t==='odette'&&(near(sx,sy,f.x+.5,.6,f.y+.5,34)||near(sx,sy,f.x+.5,1.15,f.y+.5,34))){ sfx('pop'); openPanel('souvenirs'); return; }
  for(const f of state.furn) if(kindOf(f)==='jukebox'&&near(sx,sy,f.x+.5,.5,f.y+.5,40)){ setTrack((state.track||0)+(state.music===false?0:1),f); sfx('pop'); return; }
- for(const it of items){ if(near(sx,sy,it.x+.5,.45,it.y+.5,38)){ state.inv[it.k]=(state.inv[it.k]||0)+1; items=items.filter(i=>i!==it); floatAt(it.x,it.y,'+1 '+ING[it.k].e,'#2f9e63'); sparkle(it.x,it.y,6); toast('Tu as trouvé : '+ING[it.k].e+' '+ING[it.k].n+' !'); sfx('pop'); return; } }
+ for(const it of items){ if(near(sx,sy,it.x+.5,.45,it.y+.5,38)){ state.inv[it.k]=(state.inv[it.k]||0)+2; items=items.filter(i=>i!==it); floatAt(it.x,it.y,'+2 '+ING[it.k].e,'#2f9e63'); sparkle(it.x,it.y,6); toast('Tu as trouvé : '+ING[it.k].e+' '+ING[it.k].n+' !'); sfx('pop'); return; } }
  for(const t of trash){ if(near(sx,sy,t.x+.5,.13,t.y+.5,32)){ trash=trash.filter(x=>x!==t); if(t.tg&&t.tg.job&&t.tg.job.t===t) t.tg.job=null; floatAt(t.x,t.y,'Propre ! +1 XP','#2f9e63'); addXP(1); sfx('pop'); return; } }
  for(const a of crew){ if(near(sx,sy,a.fx+.5,.55,a.fy+.5,30)){ toast(ROLES[a.s.role].e+' '+a.s.name+' — '+ROLES[a.s.role].n+' niv. '+evLv(a.s)); return; } }
  for(const c of custs){ if(c.st==='wait'&&near(sx,sy,c.fx+.5,.55,c.fy+.5,30)){ toast('Ce client attend : '+DISHM[c.order.dish].e+' '+DISHM[c.order.dish].n); return; } }

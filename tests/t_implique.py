@@ -62,7 +62,7 @@ async def neuve(p, w, h):
         v = await pg.evaluate("[!!document.querySelector('#modal .imWho'),!!document.querySelector('#modal .imTam')]")
         R.ok(T + ('500 pièces réunies : M. Pinson est payé, la dette baisse d’autant' if paye else 'pas assez : il repasse demain, rien n’est pris'),
              r['ech'] == (1 if paye else 0) and r['dette'] == (500 if paye else 0) and v == [True, paye] and r['file'] >= 1, (r, v))
-        for _ in range(4):      # un niveau gagné peut passer entre les deux
+        for _ in range(8):      # un niveau gagné peut passer entre les deux
             await D("closeModal(); 1"); await pg.wait_for_timeout(300)
             if await pg.evaluate("!!document.querySelector('#modal .bilan')"): break
         R.ok(T + '… puis le bilan du jour', await pg.evaluate("!!document.querySelector('#modal .bilan')"))
