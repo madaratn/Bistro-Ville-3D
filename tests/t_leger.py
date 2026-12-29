@@ -32,13 +32,16 @@ async def image(p):
 
 
 async def debut(p, lang, w, h):
-    b, pg, D = await ouvrir(p, None, "localStorage.setItem('bv_lang','%s');" % lang, w, h, dpr=1); fr = []; n = 0
+    b, pg, D = await ouvrir(p, None, "localStorage.setItem('bv_lang','%s');" % lang, w, h, dpr=1); fr = []; pages = []; n = 0
     while await pg.evaluate("!!document.querySelector('#prolog #prNext')") and n < 15:
         await pg.wait_for_timeout(250); t = await pg.evaluate("(document.querySelector('#prolog')||{}).innerText||''")      # (la dernière image peut se retirer pendant l'attente)
         if lang != 'fr' and any(m in t for m in ('Pinson, de la banque', 'Déchirer', 'reprends', 'Odette est tomb', 'Rembourse')):
             fr.append(t[:120])
+        # on compte les pages vues, pas les touchers : sur une machine lente, l'avis qui se déchire et la fin qui s'efface en prennent plus
+        s = await pg.evaluate("(document.querySelector('#prolog:not(.out) .inCap small')||{}).textContent||''")
+        if s and s not in pages: pages.append(s)
         await pg.evaluate("document.querySelector('#prNext')?.click()"); n += 1
-    R.ok('début de l’histoire en images (%s, %d×%d) : trois pages, tout est traduit' % (lang, w, h), 3 <= n <= 6 and not fr, (n, fr)); await b.close()
+    R.ok('début de l’histoire en images (%s, %d×%d) : trois pages, tout est traduit' % (lang, w, h), len(pages) == 3 and n < 15 and not fr, (n, pages, fr)); await b.close()
 
 
 async def main():
