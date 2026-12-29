@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.77
+# Chez Odette — prototype v0.99.78
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,16 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.78 : enlever un tapis d'un toucher, un sol qui couvre toute la salle
+Demande de Sally (29 décembre) : « J'ai mis des tapis, j'arrive pas à les enlever. Quand je choisis un sol, je veux que ça prenne partout, même si j'ai mis des carreaux avant un par un ».
+
+- **Les tapis** (`src/deco3_tapis.js`) : la seule façon d'en enlever un était la gomme, tout au bout de la liste des tapis. Maintenant, en déco, toucher un tapis le choisit comme un meuble, dans tous les onglets : « Enlever » (la moitié du prix revient), « Pivoter », et on le déplace en le glissant ou en touchant une autre case. Un meuble posé dessus passe avant. L'appui long sur un tapis ouvre la déco avec ce tapis choisi. La gomme est la première fiche du rayon Tapis.
+- **Le tapis de la porte** (rouge à l'entrée, vert à la sortie) fait partie de la salle : le toucher l'explique.
+- **« Toute la salle »** (`src/tapis_patch.py`) : le sol choisi remplace aussi les carreaux posés un par un. Retoucher le sol déjà en place les enlève. « Annuler » les remet.
+- Les fiches des sols et des murs s'arrêtent à droite des boutons collés à gauche, au lieu de passer derrière.
+
+Test : `tests/t_tapis.py`.
 
 ### v0.99.77 : le matériel de cuisine évolue
 Demandes de Sally (29 décembre) : « une évolution du matériel qui se fait avec le temps, et plus le niveau est haut plus il est performant », « on peut accélérer avec les coins du jeu », « l'amélioration coûte déjà l'argent du jeu et n'est disponible qu'après un certain niveau ».

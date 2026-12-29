@@ -52,10 +52,31 @@ function rugFits(t,rot,X,Y,skip){ const R=RUGS[t], w=rot?R.h:R.w, h=rot?R.w:R.h;
 // la cuisine a bougé : les tapis qu'elle recouvre sont repris et remboursés en entier
 function rugsKit(){ const L=state.rugs||[]; let back=0, n=0; for(let i=L.length-1;i>=0;i--){ const r=L[i], R=RUGS[r.t]; if(!R) continue; const [w,h]=rugDim(r); let hit=false; for(let b=0;b<h&&!hit;b++) for(let a=0;a<w;a++) if(inKitchen(r.x+a,r.y+b)){ hit=true; break; } if(hit){ L.splice(i,1); back+=R.p; n++; } }
  if(n){ state.coins+=back; state.tv=(state.tv||0)+1; toast('Tapis repris sous la cuisine : +'+back+' pièces'); } return n; }
-function rugTap(x,y){ if(!inRest(x,y)) return; const L=state.rugs||(state.rugs=[]), cur=rugAt(x,y);
- if(rugSel==='x'){ if(!cur) return; pushUndo(); L.splice(L.indexOf(cur),1); const back=Math.floor(RUGS[cur.t].p/2); state.coins+=back; state.tv=(state.tv||0)+1; sfx('pop'); toast('Tapis repris : +'+back+' pièces'); hud(); return; }
- if(cur){ const R=RUGS[cur.t]; if(R.w===R.h) return toast('Ce tapis est déjà posé. Prends la gomme pour le retirer.'); if(!rugFits(cur.t,cur.r?0:1,cur.x,cur.y,cur)) return toast('Pas la place de le tourner ici.'); pushUndo(); cur.r=cur.r?0:1; state.tv=(state.tv||0)+1; sfx('pop'); return; }
- if(!rugSel) return toast('Choisis d’abord un tapis en bas.');
+// v0.99.78 : toucher un tapis le choisit, comme un meuble, dans n'importe quel onglet : on le tourne, on le déplace ou on l'enlève (rugPick)
+let rugPick=null;
+const rugCur=()=>rugPick&&(state.rugs||[]).includes(rugPick)?rugPick:(rugPick=null);
+const rugBack=r=>Math.floor(RUGS[r.t].p/2);
+const rugVu=()=>{ state.tv=(state.tv||0)+1; };
+function rugChoisir(r){ rugPick=rugPick===r?null:r; sel=null; ghost=null; placing=null; wslot=null; rugSel=null; sfx('pop'); }
+function rugEnlever(r){ const L=state.rugs, back=rugBack(r); pushUndo(); L.splice(L.indexOf(r),1); state.coins+=back; rugPick=null; rugVu(); sfx('pop'); toast(back?'Tapis repris : +'+back+' pièces':'Tapis enlevé'); hud(); }
+function rugTourner(r){ const R=RUGS[r.t], rot=r.r?0:1, w=rot?R.h:R.w, h=rot?R.w:R.h, X=clamp(r.x,0,S-w), Y=clamp(r.y,0,S-h);
+ if(!rugFits(r.t,rot,X,Y,r)){ sfx('bad'); return toast('Pas la place de le tourner ici.'); } pushUndo(); r.r=rot; r.x=X; r.y=Y; rugVu(); sfx('pop'); }
+// (X, Y) : la case du coin voulue ; le tapis reste dans la salle
+const rugCoin=(r,X,Y)=>{ const [w,h]=rugDim(r); return [clamp(X,0,S-w),clamp(Y,0,S-h)]; };
+function rugDeplacer(r,X,Y){ [X,Y]=rugCoin(r,X,Y); if(X===r.x&&Y===r.y) return; if(!rugFits(r.t,r.r?1:0,X,Y,r)){ sfx('bad'); return toast('Pas assez de place ici pour ce tapis.'); } pushUndo(); r.x=X; r.y=Y; rugVu(); sfx('pop'); }
+function rugVers(r,x,y){ const [w,h]=rugDim(r); rugDeplacer(r,x-Math.floor((w-1)/2),y-Math.floor((h-1)/2)); }
+// le tapis de la porte (rouge à l'entrée, vert à la sortie) fait partie de l'entrée
+const rugPorte=(x,y)=>y===S-1&&(x===DX||x===DXO);
+// en déco, hors du rayon des tapis : vrai si le toucher concernait un tapis
+function rugTouche(x,y){ if(!inRest(x,y)){ rugPick=null; return false; } const r=rugAt(x,y), c=rugCur(); if(r){ rugChoisir(r); return true; } if(c){ rugVers(c,x,y); return true; }
+ if(rugPorte(x,y)){ toast('Ce tapis marque la porte du bistrot : il reste là.'); return true; } return false; }
+function rugSelHTML(){ const r=rugCur(); if(!r) return ''; const R=RUGS[r.t], b=rugBack(r);
+ return `<div class="sc"><span class="eim"><img src="${swR(r.t)}" alt="" style="object-fit:contain"></span><div class="si2"><b>${R.n}</b><span>Glisse-le pour le déplacer</span></div><button class="sx" data-e="desel">✕</button></div>
+  <div class="sa">${R.w!==R.h?'<button data-e="rrot"><i>↻</i>Pivoter</button>':''}<button data-e="rrem" class="red"><i>${b?'🪙':'🗑'}</i>${b?'Enlever +'+b:'Enlever'}</button></div>`; }
+function rugTap(x,y){ if(!inRest(x,y)){ rugPick=null; return; } const L=state.rugs||(state.rugs=[]), cur=rugAt(x,y);
+ if(rugSel==='x'){ if(cur) rugEnlever(cur); return; }
+ if(cur) return rugChoisir(cur);
+ if(!rugSel){ if(rugCur()) return rugVers(rugPick,x,y); if(rugPorte(x,y)) return toast('Ce tapis marque la porte du bistrot : il reste là.'); return toast('Choisis d’abord un tapis en bas.'); }
  const R=RUGS[rugSel]; if(achLocked(R)) return toast('Déco exclusive : elle se débloque au rang « '+ACH_RK[R.ach][0]+' ». Va voir tes succès !'); if(state.level<(R.u||1)) return toast('Disponible au niveau '+R.u);
  if(L.length>=RUG_MAX) return toast('Pas plus de '+RUG_MAX+' tapis dans la salle.');
  const rot=R.w!==R.h&&rugRot?1:0, w=rot?R.h:R.w, h=rot?R.w:R.h, X=clamp(x-Math.floor((w-1)/2),0,S-w), Y=clamp(y-Math.floor((h-1)/2),0,S-h);
@@ -63,7 +84,7 @@ function rugTap(x,y){ if(!inRest(x,y)) return; const L=state.rugs||(state.rugs=[
  if(state.coins<R.p){ sfx('bad'); return toast('Pas assez de pièces'); }
  pushUndo(); state.coins-=R.p; L.push({t:rugSel,x:X,y:Y,r:rot}); state.tv=(state.tv||0)+1; sfx('coin'); hud(); }
 function rugCards(){ const L=Object.keys(RUGS).map(k=>{ const R=RUGS[k]; if(!stOK(R)||(R.noel&&!noelHas(k))) return ''; const lk=achLocked(R), lock=state.level<(R.u||1)||lk; return `<button class="ecard${rugSel===k?' on':''}${lock?' lock':''}" data-rg="${k}"><span class="eim"><img src="${swR(k)}" alt="" style="width:74px;height:62px"></span><span class="en">${R.n}</span><span class="ep${state.coins<R.p?' poor':''}">${lk?achLockTx(R):lock?'🔒 niv. '+R.u:R.p?R.p+' 🪙':'Offert'}</span><i class="est">${R.w}×${R.h}</i></button>`; }).join('');
- return `<button class="ecard${rugRot?' on':''}" data-rg="rot"><span class="eim sw" style="font-size:30px;color:#8a5a34">↻</span><span class="en">Sens du tapis</span><span class="ep">${rugRot?'En travers':'En long'}</span></button>`+(L||'<span class="enone">Aucun tapis dans ce style.</span>')+`<button class="ecard${rugSel==='x'?' on':''}" data-rg="x"><span class="eim sw" style="background:repeating-linear-gradient(45deg,#f3dfb8 0 6px,#fff 6px 12px)"></span><span class="en">Gomme</span><span class="ep">Reprendre</span></button>`; }
+ return `<button class="ecard${rugSel==='x'?' on':''}" data-rg="x"><span class="eim sw" style="background:repeating-linear-gradient(45deg,#f3dfb8 0 6px,#fff 6px 12px)"></span><span class="en">Gomme</span><span class="ep">Reprendre</span></button><button class="ecard${rugRot?' on':''}" data-rg="rot"><span class="eim sw" style="font-size:30px;color:#8a5a34">↻</span><span class="en">Sens du tapis</span><span class="ep">${rugRot?'En travers':'En long'}</span></button>`+(L||'<span class="enone">Aucun tapis dans ce style.</span>'); }
 // le tapis d'un restaurant témoin, au milieu de la salle s'il y tient
 const SHOW_RUG={paris:'persR',sea:'sailor',diner:'starR',zen:'zenR',rustic:'kilimR',indus:'berber',garden:'vichyR',lux:'palace'};
 function showRug(k){ state.rugs=[]; const t=SHOW_RUG[k], R=RUGS[t]; if(!R) return; const X=clamp(Math.floor((S-R.w)/2),0,S-R.w), Y=clamp(S-2-R.h,0,S-R.h); if(rugFits(t,0,X,Y)) state.rugs.push({t,x:X,y:Y,r:0}); }
