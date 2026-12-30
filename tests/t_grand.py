@@ -125,8 +125,12 @@ async def jardin(b, vp, lang):
     await doigt(1); t = await D("document.getElementById('toast').textContent")
     R.ok('%s : une parcelle qui pousse dit combien de temps' % lang, {'fr': 'Laitue', 'en': 'Lettuce', 'es': 'Lechuga'}[lang] in t and {'fr': 'encore', 'en': 'left', 'es': 'faltan'}[lang] in t and await D("!!state.garden[1]"), t)
     await doigt(2); R.ok('%s : toucher une parcelle vide propose les graines' % lang, await D("ui.panel==='garden'&&ui.plot===2"))
-    await pg.click('[data-a="seed"][data-v="laitue"]'); await pg.wait_for_timeout(900)
-    R.ok('%s : la graine choisie, on revient au jardin où elle pousse' % lang, await D("!ui.panel&&state.garden[2].k==='laitue'&&jdEtape(2)==='laitue:0'&&JD.k[2]==='laitue:0'"))
+    await pg.click('[data-a="seed"][data-v="laitue"]')
+    pousse = "!ui.panel&&state.garden[2].k==='laitue'&&jdEtape(2)==='laitue:0'&&JD.k[2]==='laitue:0'"
+    for _ in range(40):      # le jardin se redessine à l'image suivante : bien plus d'une seconde sur une machine lente
+        await pg.wait_for_timeout(250)
+        if await D(pousse): break
+    R.ok('%s : la graine choisie, on revient au jardin où elle pousse' % lang, await D(pousse))
     await doigt(6); R.ok('%s : la pancarte + ouvre l’achat d’une parcelle' % lang, await D("ui.panel==='garden'&&ui.plot===null")); await D("closeModal(); 1")
     R.ok('%s : à travers le mur, on ne touche pas le jardin' % lang, await D("(()=>{ const p=toScreen(0,.7,2.5); return jdSous(p[0],p[1])===-1; })()"))
     await pg.close()

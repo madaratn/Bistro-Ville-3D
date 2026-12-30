@@ -73,8 +73,12 @@ async def ecrans(p, langue, taille):
     await pg.screenshot(path=os.path.join(SORTIE, 'paliers_%s_%d.png' % (langue, taille[0])))
     await D("(()=>{ closeModal(); state.xp=0; addXP(xpNeed(19)); return 1; })()"); await pg.wait_for_timeout(300)
     # la fenêtre monte du bas de l'écran : on la mesure une fois posée (sur une machine lente, l'arrivée dure plus d'une seconde)
-    for _ in range(60):
-        if await J("(()=>{ const m=document.getElementById('mc'); return !!m.querySelector('.b[data-a=close]')&&!document.getAnimations().some(a=>a.playState==='running'&&a.effect.target&&a.effect.target.contains(m)); })()") in (True, 'true'): break
+    # puis le portrait rebondit dedans et dépasse un instant de quelques pixels : on attend que tout soit calme quatre fois de suite
+    calme = 0
+    for _ in range(80):
+        r = await J("(()=>{ const m=document.getElementById('mc'); return !!m.querySelector('.b[data-a=close]')&&!document.getAnimations().some(a=>a.playState==='running'&&a.effect.target&&(a.effect.target.contains(m)||m.contains(a.effect.target)&&a.effect.getTiming().iterations!==Infinity)); })()")
+        calme = calme + 1 if r in (True, 'true') else 0
+        if calme >= 4: break
         await pg.wait_for_timeout(250)
     e = json.loads(await J("(()=>{ const mc=document.getElementById('mc'), b=mc.querySelector('.b[data-a=close]').getBoundingClientRect(); return [mc.innerText,b.bottom<=innerHeight,mc.scrollWidth<=mc.clientWidth]; })()"))
     R.ok('%s %d : la fenêtre de niveau tient à l’écran, bouton compris' % (langue, taille[0]), mots[2] in e[0] and 'Ondine' in e[0] and e[1] and e[2], e)
