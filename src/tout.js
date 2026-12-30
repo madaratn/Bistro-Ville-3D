@@ -28,10 +28,7 @@ ACT.harvestall=()=>{ let n=0; state.garden.forEach((p,i)=>{ if(!toutMur(p)) retu
 // ---------- ingrédients d'exception : toutes les quêtes remplies ----------
 const toutExcN=()=>EXQ.reduce((s,q)=>s+Math.max(0,xqReady(q)),0);
 const toutExcBtn=()=>toutBtn('xclaimall','Tout récupérer',toutExcN());
-ACT.xclaimall=()=>{ const X=xq(), got={}; let n=0;
- for(const q of EXQ){ let g=0; while(xqReady(q)>0&&g++<50){ X.got[q.k]=(X.got[q.k]||0)+1; state.inv[q.k]=(state.inv[q.k]||0)+1; got[q.k]=(got[q.k]||0)+1; n++; } }
- if(!n) return; addXP(20*n); closeModal();
- rewardShow({title:'Ingrédients d’exception',sub:n+' ingrédients gagnés',items:[...Object.keys(got).sort((a,b)=>ING[a].r-ING[b].r).map(k=>rwIng(k,got[k])),{xp:1,n:'+'+20*n+' XP'}]}); };
+// ACT.xclaimall : src/rares.js
 
 // ---------- calendrier de l'Avent : toutes les cases qu'on peut ouvrir ----------
 const toutNoelBtn=()=>toutBtn('noelall','Tout ouvrir',noelTodo());

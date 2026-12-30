@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.82
+# Chez Odette — prototype v0.99.83
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,18 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.83 : les ingrédients spéciaux mènent au boost
+Demande de Sally (30 décembre) : « Pour les ingrédients spéciaux et le fait qu'on peut les utiliser pour booster un plat, c'est pas bien organisé : dès qu'on prend les récompenses ça se ferme tout seul, et tout le monde pense qu'il n'y a rien d'autre là-bas ».
+
+- **La cause** : « Récupérer » fermait la fenêtre, et le boost (« Sublimer un plat ») était tout en bas, sous les sept objectifs.
+- **Maintenant** (`src/rares.js`) : deux volets, « Booster un plat » et « En gagner ». Après une récompense, la fenêtre reste ouverte sur le premier, avec l'ingrédient gagné déjà choisi : un toucher sur le plat et c'est fait. Le prix d'avant et celui d'après sont affichés, le plat le plus cher en tête.
+- **Les mots** : on dit « booster », plus « sublimer » ni « marier » ; la fenêtre s'appelle « Ingrédients spéciaux » et son onglet « Boost ».
+- **Les autres chemins** : un bouton sur chaque plat de la carte, un autre dans le garde-manger, et un sur toute récompense qui contient un ingrédient épique ou légendaire (coffre du jour, calendrier…). La pastille compte aussi un ingrédient prêt à servir.
+- **Rien ne change** dans les règles ni dans les sauvegardes : +15 % (épique), +30 % (légendaire), un ingrédient par plat, remplacé seulement par un plus rare.
+- **Pour une récompense qui mène quelque part** : `rewardShow({fin:'…'})` change le texte du bouton de fin.
+
+Test : `tests/t_rares.py`.
 
 ### v0.99.82 : le menu Plus rangé
 Demande de Sally (30 décembre) : « Le menu Plus est beaucoup trop rempli, tu peux le réorganiser comme il faut et fusionner des widgets qui ont du sens pour être ensemble ».

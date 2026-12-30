@@ -1,0 +1,18 @@
+X|Booster un plat|Potenciar un plato
+X|En gagner|Conseguir más
+X|Booster|Potenciar
+X|Ingrédients spéciaux|Ingredientes especiales
+X|Choisis un ingrédient|Elige un ingrediente
+X|Choisis le plat à booster|Elige el plato que quieres potenciar
+X|Il se vendra plus cher, pour toujours. L’ingrédient est utilisé.|Se venderá más caro, para siempre. El ingrediente se gasta.
+X|Tous tes plats ont déjà un ingrédient aussi rare. Garde celui-ci pour un nouveau plat.|Todos tus platos ya tienen un ingrediente igual de raro. Guarda este para un plato nuevo.
+X|Tu n’as pas d’ingrédient spécial en ce moment.|Ahora mismo no tienes ingredientes especiales.
+X|Chacun booste un plat : il se vend 15 ou 30 % plus cher, pour toujours.|Cada uno potencia un plato: se vende un 15 o un 30 % más caro, para siempre.
+X|Voir comment en gagner|Ver cómo conseguirlos
+X|Ces ingrédients ne s’achètent pas et ne poussent pas : remplis un objectif pour en gagner un, autant de fois que tu veux.|Estos ingredientes no se compran ni se cultivan: cumple un objetivo para ganar uno, tantas veces como quieras.
+X|Choisir un plat à booster|Elegir un plato que potenciar
+X|Plat boosté|Plato potenciado
+X|Super !|¡Genial!
+X|Tes ingrédients épiques et légendaires servent à booster un plat.|Tus ingredientes épicos y legendarios sirven para potenciar un plato.
+X|Booster un plat, c’est plus simple|Potenciar un plato es más fácil
+X|Truffe, safran, caviar… Récupère un ingrédient spécial, puis choisis tout de suite le plat à vendre plus cher. C’est dans Plus, Jardin et ingrédients, onglet Boost.|Trufa, azafrán, caviar… Recoge un ingrediente especial y elige enseguida el plato que se venderá más caro. Está en Más, Huerto e ingredientes, pestaña Boost.

@@ -7,7 +7,7 @@ function menuHTML2(){
   { const sv=svcNow(), now=menuNow(); html+=`<div class="svcH"><b>${sv.n}</b> · ${hLabel(sv.h0)} – ${hLabel(sv.h1)}<div class="svcT">${SVC.map(x=>`<i class="${x.k===sv.k?'on':''}" style="flex:${x.h1-x.h0}">${x.s}</i>`).join('')}</div>${now.length?'':'<div class="sub">Aucun de tes plats ne correspond à ce service : les clients prennent ce qu’il y a, sans enthousiasme.</div>'}</div>`; }
   html+=pdjHTML();
   html+=`<div class="dHead"><i></i><b>La carte</b><em>${state.menu.length} / ${menuSlots()} plats</em><i></i></div><div class="dGrid">`;
-  html+=state.menu.map(id=>{ const d=DISHM[id]; return `<div class="dCard">${pic(d,price(d))}<div class="dNm">${d.n}</div><div class="dBad">${svcBadges(d)}</div>${mastRow(id)}<div class="dMeta">${d.t} s de cuisson</div><button class="b sm alt" data-a="remMenu" data-v="${id}" ${state.menu.length<=1?'disabled':''}>Retirer</button></div>`; }).join('');
+  html+=state.menu.map(id=>{ const d=DISHM[id]; return `<div class="dCard">${pic(d,price(d))}<div class="dNm">${d.n}</div><div class="dBad">${svcBadges(d)}</div>${mastRow(id)}${exCarte(id)}<div class="dMeta">${d.t} s de cuisson</div><button class="b sm alt" data-a="remMenu" data-v="${id}" ${state.menu.length<=1?'disabled':''}>Retirer</button></div>`; }).join('');
   for(let i=state.menu.length;i<menuSlots();i++) html+=`<button class="dCard dAdd" data-a="tab" data-v="plats"><span>+</span>Ajouter un plat</button>`;
   html+='</div>';
  } else {

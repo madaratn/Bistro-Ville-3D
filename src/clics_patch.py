@@ -14,7 +14,6 @@ RX("function momTip(c,price,sat){ if(incCashing){ incCashTip(c,price); return; }
 # ---------- « Tout récupérer » (src/tout.js) : le bouton dans les fenêtres qui ont plusieurs choses à prendre ----------
 RX("  html+=`<h3>Missions du jour</h3>`;","  html+=`<h3>Missions du jour</h3>`+toutMissionsBtn();")
 RX("et récolte tes ingrédients.</p><div class=\"plots\">';","et récolte tes ingrédients.</p>'+toutRecolteBtn()+'<div class=\"plots\">';")
-RX("  html+=EXQ.map(q=>{ const I=ING[q.k], v=(X.c[q.c]||0)-(X.got[q.k]||0)*q.n, rd=xqReady(q);","  html+=toutExcBtn()+EXQ.map(q=>{ const I=ING[q.k], v=(X.c[q.c]||0)-(X.got[q.k]||0)*q.n, rd=xqReady(q);")
 
 # ---------- la fenêtre de récompense : les lots défilent tout seuls, un seul toucher pour tout récupérer ----------
 # (avant : un toucher pour ouvrir le coffre, un par lot, un pour récupérer ; trois missions et le coffre du jour demandaient 15 touchers)

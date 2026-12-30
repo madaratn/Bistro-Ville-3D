@@ -1,0 +1,20 @@
+/* les ingrédients spéciaux (v0.99.83, src/rares.js) */
+.exS{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 14px}
+.exS button{position:relative;min-height:50px;min-width:0;padding:6px 8px;border:2px solid #d9bf94;border-radius:14px;background:#f3e2c2;color:#6b4a2e;font:700 15px/1.15 Fredoka,system-ui,sans-serif;cursor:pointer}
+.exS button.on{background:linear-gradient(180deg,#63d98f,#27a05c);border-color:#17603a;color:#fff;box-shadow:0 3px 0 #17603a;text-shadow:0 1px 0 #17603a}
+.exS .acTd{position:absolute;top:-7px;right:-4px;margin:0;text-shadow:none}
+.exN{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font:700 16px/1.2 Fredoka,system-ui,sans-serif;color:#5a3a20}
+.exN i{flex:none;width:26px;height:26px;border-radius:50%;background:#e2543f;color:#fff;font-style:normal;font-size:15px;display:flex;align-items:center;justify-content:center}
+.exI{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.exI button{position:relative;min-width:0;padding:7px 4px 8px;border:2.5px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);font:700 13px/1.15 Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.exI button.on{border-color:var(--rc);box-shadow:0 0 0 2px var(--rc),0 0 12px color-mix(in srgb,var(--rc) 50%,transparent)}
+.exI .exP{height:46px;font-size:34px;line-height:46px}.exI .exP img{width:46px;height:46px;object-fit:contain}
+.exI em{font-style:normal;color:#fff;background:color-mix(in srgb,var(--rc) 60%,#000);border-radius:999px;padding:1px 9px;font-size:12.5px;margin-top:auto}
+.exI u{position:absolute;top:4px;right:7px;text-decoration:none;font-size:13px;color:#6b4a2e}
+.exPx{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;font:600 14.5px/1.3 Fredoka,system-ui,sans-serif;color:#6b4a2e}.exPx b{color:#17703f;font-size:16.5px}
+.row.exV{border-color:#27a05c;box-shadow:0 0 0 2px #27a05c}
+.exO{text-align:center;padding:16px 12px;border:2px dashed #d9bf94;border-radius:16px;margin-bottom:14px}.exO p{margin:0 0 12px}
+.exC{display:block;margin:4px auto;max-width:100%;border:0;border-radius:999px;padding:3px 10px;font:700 12px/1.25 Fredoka,system-ui,sans-serif;color:#fff;background:#6b3aa8}
+button.exC{min-height:30px;background:#1f7a48;cursor:pointer}
+.exG{margin-bottom:12px}
+#rw .rwBo{position:relative;z-index:2;border:2.5px solid #7a4a00;border-radius:16px;padding:9px 20px;background:linear-gradient(180deg,#ffd873,#f0a52e);color:#4a2e16;font:700 16px/1.2 Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 #7a4a00;cursor:pointer}

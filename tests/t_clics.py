@@ -105,7 +105,7 @@ async def main():
         await pg.click('#modal [data-a=xclaimall]')
         await pg.wait_for_function("()=>document.querySelector('#rw').classList.contains('fin')", timeout=20000)
         f = json.loads(await D("JSON.stringify({inv:%s.map(k=>state.inv[k]||0),reste:toutExcN(),titre:document.querySelector('#rw .rwT b').textContent,cartes:document.querySelectorAll('#rw .rwC').length})" % json.dumps(e['ks'])))
-        R.ok('ingrédients d’exception : tout est pris d’un geste', f['reste'] == 0 and sum(f['inv']) - sum(e['inv0']) == e['n'] and f['titre'] == 'Ingrédients d’exception' and f['cartes'] >= 3, f)
+        R.ok('ingrédients d’exception : tout est pris d’un geste', f['reste'] == 0 and sum(f['inv']) - sum(e['inv0']) == e['n'] and f['titre'] == 'Ingrédients spéciaux' and f['cartes'] >= 3, f)
         await pg.wait_for_timeout(500); await pg.click('#rw'); await pg.wait_for_timeout(400)
 
         # 5) la caisse, difficulté normale : un geste encaisse toutes les tables qui attendent

@@ -76,7 +76,8 @@ const LG_PHRASES=[
  ['Maîtrise {1}','{1} mastery','Maestría {1}'],
  ['Maîtrise {1} : {2}','{1} mastery: {2}','Maestría {1}: {2}'],
  ['Commandé deux fois plus souvent · payé {#1} pièces au lieu de {#2}','Ordered twice as often · sells for {1} coins instead of {2}','Se pide el doble · se paga a {1} monedas en vez de {2}'],
- ['Sublimé : {1} (+{#2} %)','Elevated: {1} (+{2}%)','Realzado: {1} (+{2} %)'],
+ ['Boosté : {1} (+{#2} %)','Boosted: {1} (+{2}%)','Potenciado: {1} (+{2} %)'],
+ ['+{#1} %','+{1}%','+{1} %'],
  ['{#1} s de préparation','{1}s to prepare','{1} s de preparación'],
  // l'histoire
  ['{#1}. {2}','{1}. {2}','{1}. {2}'],
@@ -238,7 +239,7 @@ const LG_PHRASES=[
  ['Matériel','Equipment','Equipo'],
  ['Terrasse','Terrace','Terraza'],
  ['Styles','Styles','Estilos'],
- ['Rares','Rare','Raros'],
+ ['Boost','Boost','Boost'],
  ['Habitués','Regulars','Clientes'],
  ['Projets','Projects','Proyectos'],
  ['Le bistrot','The bistro','El bistró'],

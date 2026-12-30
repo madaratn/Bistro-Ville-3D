@@ -12,7 +12,7 @@
 const PG_G={
  mat:{n:'Cuisine et terrasse',L:[['mat','Matériel'],['terrasse','Terrasse']]},
  shop:{n:'Boutique et styles',L:[['shop'],['shows','Styles']],avant:1},
- garden:{n:'Jardin et ingrédients',L:[['garden'],['exc','Rares']]},
+ garden:{n:'Jardin et ingrédients',L:[['garden'],['exc','Boost']]},
  market:{n:'Place et voisins',L:[['market','Marché'],['habit','Habitués'],['projets','Projets']]},
 };
 const PG_R=[['Le bistrot',['mat','shop','gestion']],['Le quartier',['garden','market','quiz']]];

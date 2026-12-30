@@ -38,7 +38,7 @@ function rewardNext(){ const S2=rwS, el=$('#rw'); if(!S2||!el) return; const its
  c.innerHTML=`<div class="rwI">${it.coin?'<i class="coin big"></i>':it.xp?'<strong class="rwX">XP</strong>':it.en?'<strong class="rwX">⚡</strong>':`<img src="${it.img||''}" alt="">`}</div><b>${it.n}</b><span>${it.coin||it.xp||it.en?'':RAR[r][0]}</span>`;
  el.querySelector('.rwCards').appendChild(c); el.style.setProperty('--rc',c.style.getPropertyValue('--rc')); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); sfx(r>=3?'level':'coin'); S2.lock=performance.now()+280;
  if(S2.i>=its.length-1){ S2.done=true; el.classList.add('fin'); el.querySelector('.rwHint').textContent='Touche pour récupérer'; } }
-const rwIng=(k,q=1)=>({img:foodThumbs[ING[k].e],n:ING[k].n+(q>1?' × '+q:''),r:ING[k].r});""")
+const rwIng=(k,q=1)=>({img:foodThumbs[ING[k].e],n:ING[k].n+(q>1?' × '+q:''),r:ING[k].r,k});""")
 RX("pick(Object.keys(ING))","pick(ingEasy())",2)
 # coffre du jour : tirage par rareté + ouverture animée
 a=js.index(" chest:()=>{ const D=dailyCheck();"); b=js.index("\n",a)
@@ -55,19 +55,8 @@ RX(" dailyAdd('gest',1); const D=dailyCheck();"," dailyAdd('gest',1); xqAdd('ges
 RX("const s=mastS(id);\n if(s>s0&&!warming){","const s=mastS(id); if(s>s0&&s===2) xqAdd('silver'); if(s>s0&&s===3) xqAdd('gold');\n if(s>s0&&!warming){")
 RX("D.fin=true; earn(50);","D.fin=true; xqAdd('fin'); earn(50);")
 RX("(p=>Math.max(2,Math.round(p*(1+.06*mastS(d.id)))))(dishPrice0(d))","(p=>Math.max(2,Math.round(p*(1+.06*mastS(d.id)+subB(d.id)))))(dishPrice0(d))")
-RX("const PANELS={","""const PANELS={
- exc(){ const X=xq(), own=Object.keys(ING).filter(k=>ING[k].r>=3&&state.inv[k]>0);
-  if(ui.subD){ const d=DISHM[ui.subD], cur=state.sub&&state.sub[d.id];
-   return {title:'Sublimer : '+d.n,html:`<p class="center sub">Choisis l’ingrédient d’exception à marier à ce plat. Épique : +15 % sur son prix. Légendaire : +30 %. Le choix est définitif pour cet ingrédient.</p>`+(own.length?own.map(k=>`<div class="row"><div class="emo">${ING[k].e}</div><div class="info"><div class="t">${ING[k].n} ${rarTag(ING[k])}</div><div class="sub">En stock : ${state.inv[k]} · +${ING[k].r>=4?30:15} %</div></div><button class="b sm green" data-a="subdo" data-v="${k}" ${cur&&ING[cur].r>=ING[k].r?'disabled':''}>Marier</button></div>`).join(''):'<p class="center">Tu n’as pas encore d’ingrédient épique ou légendaire.</p>')+'<p class="center"><button class="b alt" data-a="subpick" data-v="">Retour</button></p>'}; }
-  let html='<p class="center sub">Les ingrédients épiques et légendaires ne s’achètent pas et ne poussent pas : ils se méritent. Chacun sert à sublimer un plat.</p>';
-  html+=EXQ.map(q=>{ const I=ING[q.k], v=(X.c[q.c]||0)-(X.got[q.k]||0)*q.n, rd=xqReady(q); return `<div class="row exq ${rd>0?'ready':''}" style="--rc:${RAR[I.r][1]}"><div class="emo">${I.e}</div><div class="info"><div class="t">${I.n} ${rarTag(I)}</div><div class="sub">${q.t}</div><div class="bar"><i style="width:${Math.min(100,100*v/q.n)}%"></i></div><div class="sub">${Math.min(v,q.n)} / ${q.n} · en stock : ${state.inv[q.k]||0}</div></div>${rd>0?`<button class="b sm green" data-a="xclaim" data-v="${q.k}">Récupérer</button>`:''}</div>`; }).join('');
-  html+='<h3 class="exH">Sublimer un plat</h3>'+state.menu.map(id=>{ const d=DISHM[id], s=state.sub&&state.sub[id]; return `<div class="row"><div class="emo">${d.e}</div><div class="info"><div class="t">${d.n}</div><div class="sub">${s?'Sublimé : '+ING[s].n+' (+'+(ING[s].r>=4?30:15)+' %)':'Pas encore sublimé'} · ${dishPrice(d)} 🪙</div></div><button class="b sm" data-a="subpick" data-v="${id}" ${own.length?'':'disabled'}>${s?'Changer':'Sublimer'}</button></div>`; }).join('');
-  return {title:'Ingrédients d’exception',html}; },""")
-RX(" close:()=>closeModal(),",""" close:()=>closeModal(),
- xclaim:k=>{ const q=EXQ.find(q=>q.k===k); if(!q||xqReady(q)<=0) return; const X=xq(); X.got[k]=(X.got[k]||0)+1; state.inv[k]=(state.inv[k]||0)+1; addXP(20); closeModal(); rewardShow({title:RAR[ING[k].r][0]+' !',sub:q.t,items:[rwIng(k),{xp:1,n:'+20 XP'}]}); },
- subpick:v=>{ ui.subD=v||null; renderPanel(); },
- subdo:k=>{ const id=ui.subD; if(!id||!(state.inv[k]>0)) return; state.inv[k]--; (state.sub||(state.sub={}))[id]=k; ui.subD=null; sfx('level'); const d=DISHM[id]; closeModal(); rewardShow({chest:false,title:'Plat sublimé',sub:d.n+' se vend maintenant '+dishPrice(d)+' pièces',items:[{img:foodThumbs[d.e],n:d.n,r:ING[k].r},rwIng(k)]}); },""")
-RX("const MORE=[","const MORE=[['exc','Ingrédients d’exception','quiz','#d9b8ff','#9a5ce0','#5b33c4'],")
+# la fenêtre des ingrédients spéciaux et ses actions : src/rares.js
+RX("const MORE=[","const MORE=[['exc','Ingrédients spéciaux','quiz','#d9b8ff','#9a5ce0','#5b33c4'],")
 # étiquette de rareté au jardin, au marché et dans le garde-manger
 n=js.count('<div class="t">${i.n}</div>'); assert n>=2,n
 js=js.replace('<div class="t">${i.n}</div>','<div class="t">${i.n} ${rarTag(i)}</div>')

@@ -1,0 +1,18 @@
+X|Booster un plat|Boost a dish
+X|En gagner|Earn some
+X|Booster|Boost
+X|Ingrédients spéciaux|Special ingredients
+X|Choisis un ingrédient|Choose an ingredient
+X|Choisis le plat à booster|Choose the dish to boost
+X|Il se vendra plus cher, pour toujours. L’ingrédient est utilisé.|It will sell for more, forever. The ingredient is used up.
+X|Tous tes plats ont déjà un ingrédient aussi rare. Garde celui-ci pour un nouveau plat.|All your dishes already have an ingredient this rare. Keep this one for a new dish.
+X|Tu n’as pas d’ingrédient spécial en ce moment.|You have no special ingredients right now.
+X|Chacun booste un plat : il se vend 15 ou 30 % plus cher, pour toujours.|Each one boosts a dish: it sells for 15 or 30% more, forever.
+X|Voir comment en gagner|See how to earn some
+X|Ces ingrédients ne s’achètent pas et ne poussent pas : remplis un objectif pour en gagner un, autant de fois que tu veux.|These ingredients can’t be bought or grown: complete a goal to earn one, as many times as you like.
+X|Choisir un plat à booster|Choose a dish to boost
+X|Plat boosté|Dish boosted
+X|Super !|Great!
+X|Tes ingrédients épiques et légendaires servent à booster un plat.|Your epic and legendary ingredients are for boosting a dish.
+X|Booster un plat, c’est plus simple|Boosting a dish is easier
+X|Truffe, safran, caviar… Récupère un ingrédient spécial, puis choisis tout de suite le plat à vendre plus cher. C’est dans Plus, Jardin et ingrédients, onglet Boost.|Truffle, saffron, caviar… Collect a special ingredient, then pick the dish to sell for more right away. It’s in More, Garden and ingredients, Boost tab.
