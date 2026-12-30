@@ -29,7 +29,7 @@ async def cas(b, lg, w, h):
     await pg.screenshot(path=os.path.join(SORTIE, 'plus-%s-%d.png' % (lg, w)))
     for p in ('mat', 'garden', 'market'):
         await D(OUVRE % p); await pg.wait_for_timeout(350); e = json.loads(await pg.evaluate(ONGLETS))
-        R.ok('%s : les onglets de « %s » tiennent tous' % (nom, p), e[1] <= 1 and e[2] == 1 and len(e[0]) == {'mat': 2, 'garden': 4, 'market': 3}[p], e)
+        R.ok('%s : les onglets de « %s » tiennent tous' % (nom, p), e[1] <= 1 and e[2] == 1 and len(e[0]) == {'mat': 2, 'garden': 4, 'market': 4}[p], e)
     if lg != 'fr' or w != 360: await ctx.close(); return
 
     # rien n'a disparu : chaque entrée de MORE est dans le menu, dans un groupe, ou dans le tiroir de gauche

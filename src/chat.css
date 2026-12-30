@@ -1,0 +1,18 @@
+/* ===================== v0.99.84 : le chat du bistrot ===================== */
+.chH{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(180deg,#fff3d6,#ffe4ad);border:2px solid #f0c66e;margin:10px 0}
+.chH>img{flex:none;width:104px;height:104px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #d9a94e;box-sizing:border-box}
+.chH p{margin:0;font-size:15px;line-height:1.35;color:#4a2e16}.chH p b{display:block;margin-top:5px;font-size:13px;color:#8a4b20}
+.chF{flex:1;min-width:0}.chF label{display:block;font-size:13px;font-weight:700;color:#7a4a1c;margin-bottom:3px}
+.chN{display:flex;gap:8px;align-items:center}.chN .b{flex:none;min-width:48px;min-height:48px;padding:0 10px;margin:0}
+.chN input{flex:1;width:100%;min-width:0;min-height:48px;box-sizing:border-box;font-family:inherit;font-size:17px;font-weight:700;color:#3a2a1f;background:#fff;border:2px solid #d9a94e;border-radius:12px;padding:8px 10px;outline:none;user-select:text;-webkit-user-select:text}
+.chN input:focus{border-color:#c9772e;box-shadow:0 0 0 3px rgba(201,119,46,.2)}
+.chN .b svg{width:28px;height:28px}
+.chG{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;margin-bottom:10px}
+.chG button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;padding:7px 2px 6px;border-radius:14px;border:2px solid #ecd6ae;background:#fffaf0;font-family:inherit;color:#4a2e16;cursor:pointer}
+.chG button.on{border-color:#3f9f6a;box-shadow:0 0 0 2px #3f9f6a;background:#f0faf1}
+.chG img,.chG i{width:44px;height:44px;border-radius:50%;display:block}
+.chG span{font-size:13px;font-weight:700;line-height:1.1;text-align:center}.chG small{font-size:12px;color:#7a5a3a}
+.chG button.lk{cursor:default}.chG button.lk img{filter:grayscale(1);opacity:.5}
+.chJ{padding:9px 12px 11px;border-radius:14px;background:#fffaf0;border:2px solid #ecd6ae}.chJ>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-bottom:5px;font-size:13px;color:#7a5a3a}.chJ b{font-size:15px;color:#4a2e16}
+@media (max-width:370px){.chH{gap:11px;padding:10px}.chH>img{width:88px;height:88px}}
+.b.chB{min-height:48px;padding-left:24px;padding-right:24px}

@@ -63,6 +63,7 @@ TESTS = [
     ('notifications', [PY, 't_notif.py'], False),      # deux lignes au plus, un long texte tourne ses lignes, rien de recouvert, l'objectif entier : trois langues, plié, déplié
     ('matériel de cuisine', [PY, 't_materiel.py'], False),      # prix, niveau du bistrot, attente, fin payée, vitesse, allure, trois langues, plié et déplié
     ('menu Plus', [PY, 't_plus.py'], False),      # groupes à onglets, rien de perdu, compteurs, glisser : trois langues, plié et déplié
+    ('chat du bistrot', [PY, 't_chat.py'], False),      # adoption, nom, caresses, chaise rendue aux clients, anciennes parties : trois langues, plié et déplié
     ('ingrédients spéciaux', [PY, 't_rares.py'], False),      # la récompense mène au boost, prix annoncé, carte, garde-manger, coffre : trois langues, plié et déplié
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),

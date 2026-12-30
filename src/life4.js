@@ -99,7 +99,7 @@ function buildLife4(root,L){ const c=L.c, zr=S+17.6;
  L.taps.push({o:L.cat,y:.35,r:30,fn:()=>{ say(L.cat.position.x,L.cat.position.z,'Miaou !','#c9772e'); L.cat.userData.jump=.5; L.cat.userData.p=0; sfx('pop'); }});
 }
 function lifeTap(sx,sy){ const L=life; if(!L||!L.taps||mode!=='play'||visit.on||cine) return false; const p=groundAt(sx,sy); if(p&&p.x>-.6&&p.x<S+.6&&p.z>-.6&&p.z<S+1.3) return false;
- let best=null,bd=1e9; for(const t of L.taps){ const x=t.o?t.o.position.x:t.x, z=t.o?t.o.position.z:t.z; const [px,py,pz]=toScreen(x,t.y,z); if(pz>=1) continue; const d=Math.hypot(px-sx,py-sy); if(d<t.r&&d<bd){ bd=d; best=t; } } if(!best) return false; try{ best.fn(); }catch(e){ console.warn(e); } return true; }
+ let best=null,bd=1e9; for(const t of L.taps){ if(t.o&&t.o===L.cat&&!t.o.visible) continue; const x=t.o?t.o.position.x:t.x, z=t.o?t.o.position.z:t.z; const [px,py,pz]=toScreen(x,t.y,z); if(pz>=1) continue; const d=Math.hypot(px-sx,py-sy); if(d<t.r&&d<bd){ bd=d; best=t; } } if(!best) return false; try{ best.fn(); }catch(e){ console.warn(e); } return true; }
 function lifeFirework(x,y,z){ const cols=[['#ff5d8f','#ffd23f'],['#4fc3f7','#ffffff'],['#7bd66c','#ffd23f'],['#b388ff','#ff8fb6'],['#ff9a3d','#ffe27a']][Math.floor(Math.random()*5)]; const n=LITE?22:46; for(let i=0;i<n;i++){ const a=Math.random()*6.28, b=Math.acos(2*Math.random()-1), v=rnd(1.6,3.2); spawnPart(STAR,cols[i%2],x,y,z,Math.sin(b)*Math.cos(a)*v,Math.cos(b)*v+1,Math.sin(b)*Math.sin(a)*v,rnd(.9,1.5),.26,0,true); } spawnPart(GLOW,'#ffffff',x,y,z,0,0,0,.3,3.2,0,true); }
 function lifeTick4(dt,T){ const L=life, n=nightF(), zr=S+17.6; try{ lifeTick5(dt,T); }catch(e){ console.warn(e); }
  if(L.river) L.river.offset.x-=dt*.012;

@@ -214,3 +214,16 @@ image # : #
 image # : ?
 employé
 # points · # à #
+// v0.99.84 : les noms proposés pour le chat, et deux textes traduits par une règle de src/langue_phrases.js
+Moustache
+Biscotte
+Réglisse
+Pistache
+Caramel
+Noisette
+Brioche
+Filou
+Truffe
+Gribouille
+Prochain cadeau : # jours
+Jours de câlins : #

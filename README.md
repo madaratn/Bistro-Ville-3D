@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.83
+# Chez Odette — prototype v0.99.84
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,18 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.84 : le chat du bistrot
+Choix de Sally (30 décembre), après une petite étude des jeux de bistrot équivalents : « On adopte le chat de la rue, on lui donne un nom, il dort dans la salle et se laisse caresser. »
+
+- **L'adoption** (`src/chat.js`) : à partir du niveau 2 et du deuxième jour, le chat du muret attend devant la porte, avec une bulle. Le toucher ouvre sa fenêtre : pelage (cinq), nom, « L'adopter ». C'est gratuit.
+- **Sa vie** : il marche dans la salle, s'assoit, fait sa toilette, dort sur une chaise libre et la rend dès qu'un client la prend. Il n'occupe aucune case et n'entre pas en cuisine. Quand il rend visite à un client assis, celui-ci patiente un peu mieux.
+- **Les caresses** : un toucher, il ronronne. La première du jour rend 3 d'énergie et compte un jour de câlins ; 3, 7 et 14 jours donnent un nœud papillon, un foulard et une petite toque. Rien ne se perd si on oublie un jour.
+- **Le service passe avant** : dans `tap()`, un client, un plat ou une table au même endroit garde son toucher.
+- **Sa fenêtre** : une fois adopté, elle est dans Plus, Place et voisins, onglet « Le chat » (nom, collier, accessoire, pelage).
+- **Sauvegardes** : `state.chat={n,r,c,a,j,k}` ; absent, le chat attend devant la porte. Ne pas renommer les clés de `CH_R`, `CH_C` et `CH_A`.
+
+Test : `tests/t_chat.py`.
 
 ### v0.99.83 : les ingrédients spéciaux mènent au boost
 Demande de Sally (30 décembre) : « Pour les ingrédients spéciaux et le fait qu'on peut les utiliser pour booster un plat, c'est pas bien organisé : dès qu'on prend les récompenses ça se ferme tout seul, et tout le monde pense qu'il n'y a rien d'autre là-bas ».
