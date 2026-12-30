@@ -42,7 +42,9 @@ async def une(p, w, h, lg):
     seul = json.loads(await D(SERVICE % 'false'))
     R.ok(T + 'sans un toucher, le bistrot gagne au moins cinq fois moins', actif['gain'] > 100 and seul['gain'] * 5 <= actif['gain'] and seul['ral'] == 2, (actif, seul))
     R.ok(T + 'l’horloge ralentit d’autant (les salaires ne ruinent personne)', 0 < seul['heures'] * 5 <= actif['heures'], (actif, seul))
-    await D(PASSER + "; document.body.classList.remove('scn'); 1"); await pg.wait_for_timeout(900)
+    await D(PASSER + "; document.body.classList.remove('scn'); 1")
+    try: await pg.wait_for_function("()=>{ const s=getComputedStyle(document.querySelector('#imRal')); return s.visibility==='visible'&&+s.opacity>.9; }", timeout=20000)      # l'apparition est progressive : sur une machine chargée, 900 ms ne suffisaient pas toujours
+    except Exception: pass      # la vérification ci-dessous dira ce qui manque
     v = await pg.evaluate("(()=>{ const e=document.querySelector('#imRal'), r=e.getBoundingClientRect(), s=getComputedStyle(e); return {vu:s.visibility==='visible'&&+s.opacity>.9,dans:r.left>=0&&r.right<=innerWidth,t:e.innerText}; })()")
     await pg.screenshot(path=os.path.join(SORTIE, 'ralenti_%s_%d.jpg' % (lg, w)), type='jpeg', quality=75)
     R.ok(T + 'le message est affiché, en entier', v['vu'] and v['dans'] and (lg == 'fr') == ('ralenti' in v['t']), v)
