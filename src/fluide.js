@@ -36,21 +36,23 @@ function flSkip(){ try{ if(!ui.panel||ui.panel==='scene'||mode!=='play'||cine||s
   addEventListener('click',e=>{ const h=hors; hors=0; if(h&&e.isTrusted&&performance.now()-h<1500&&M.contains(e.target)){ e.stopImmediatePropagation(); e.preventDefault(); } },true); }
 
 // ---------- les onglets : le contenu arrive du côté où l'on va ----------
+function flGlisse(d){
+    try{ const s=document.querySelector('#modal .sheet'); s.classList.remove('tabL','tabR'); if(d&&!FL.calme()){ void s.offsetWidth; s.classList.add(d>0?'tabR':'tabL'); clearTimeout(FL.tt); FL.tt=setTimeout(()=>s.classList.remove('tabL','tabR'),320); }
+      const on=document.querySelector('#tabs button.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'nearest',block:'nearest'}); }catch(e){}
+}
 { const f=ACT.tab;
   ACT.tab=function(v){ let d=0; try{ const L=TABS[ui.panel]||[], i0=L.findIndex(t=>t[0]===ui.tab), i1=L.findIndex(t=>t[0]===v); d=i1>i0?1:i1<i0?-1:0; }catch(e){}
     const r=f.apply(this,arguments);
-    try{ const s=document.querySelector('#modal .sheet'); s.classList.remove('tabL','tabR'); if(d&&!FL.calme()){ void s.offsetWidth; s.classList.add(d>0?'tabR':'tabL'); clearTimeout(FL.tt); FL.tt=setTimeout(()=>s.classList.remove('tabL','tabR'),320); }
-      const on=document.querySelector('#tabs button.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'nearest',block:'nearest'}); }catch(e){}
-    return r; }; }
+    flGlisse(d); return r; }; }
 
 // ---------- le doigt : glisser à gauche ou à droite change d'onglet, tirer l'en-tête vers le bas ferme ----------
 { const M=$('#modal'), mc=$('#mc'), sheet=M.querySelector('.sheet'), mh=M.querySelector('.mh'); let t0=null, d0=null;
   const defile=el=>{ for(let e=el;e&&e!==mc;e=e.parentElement){ if(e.scrollWidth>e.clientWidth+6){ const o=getComputedStyle(e).overflowX; if(o==='auto'||o==='scroll') return true; } } return false; };
-  mc.addEventListener('touchstart',e=>{ t0=null; if(e.touches.length!==1||!TABS[ui.panel]) return; const t=e.touches[0], el=e.target;
+  mc.addEventListener('touchstart',e=>{ t0=null; if(e.touches.length!==1||!pgOnglets().length) return; const t=e.touches[0], el=e.target;
     if(!el||!el.closest||el.closest('input,textarea,select,canvas,[data-noswipe]')||defile(el)) return; t0={x:t.clientX,y:t.clientY,t:performance.now()}; },{passive:true});
   mc.addEventListener('touchend',e=>{ const s=t0; t0=null; if(!s||!e.changedTouches.length) return; const t=e.changedTouches[0], dx=t.clientX-s.x, dy=t.clientY-s.y;
     if(Math.abs(dx)<64||Math.abs(dx)<2.4*Math.abs(dy)||performance.now()-s.t>650) return;
-    try{ const L=TABS[ui.panel]||[], i=L.findIndex(x=>x[0]===ui.tab), j=i+(dx<0?1:-1); if(i<0||j<0||j>=L.length) return; ACT.tab(L[j][0]); hud(); vib(6); }catch(er){} },{passive:true});
+    try{ const L=pgOnglets(), i=L.findIndex(pgIci), j=i+(dx<0?1:-1); if(i<0||j<0||j>=L.length) return; pgAller(L[j]); hud(); vib(6); }catch(er){} },{passive:true});
   mc.addEventListener('touchcancel',()=>{ t0=null; },{passive:true});
   // tirer l'en-tête vers le bas
   const lache=ferme=>{ const d=d0; d0=null; if(!d||!d.on) return; sheet.style.transition='transform .17s ease-out';

@@ -55,7 +55,7 @@ async def main():
         e = json.loads(await J("[[...document.querySelectorAll('#modal .pfS b')].map(x=>x.textContent.replace(/\\s/g,'')),[String(dayNow()),String(aT('served')),String(seatCount()),String(state.staff.length)]]"))
         R.ok('les chiffres du bistrot', e[0][1:5] == e[1] and len(e[0]) == 6, e)
         await D("(()=>{ closeModal(); openPanel('more'); return 1; })()"); await pg.wait_for_timeout(700)
-        await pg.tap('#modal .moreB[data-v=profil]'); await pg.wait_for_timeout(700)
+        await pg.tap('#mc [data-v=profil]'); await pg.wait_for_timeout(700)
         R.ok('Plus → Profil', await D("ui.panel") == 'profil')
 
         # 4 bis) les réglages depuis le profil (v0.99.63) : visibles sans défiler, et le nom en cours de frappe est gardé

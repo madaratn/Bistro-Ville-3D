@@ -51,7 +51,7 @@ MORE.push(['mat','Matériel de cuisine','gear','#ffc08a','#e5773d','#a84b1c']);
 // en salle, toucher un appareil ouvre la fenêtre (tap, src/render3d.js : après les clients, les plats et l'équipe)
 function matTouche(sx,sy){ if(mode!=='play'||visit.on||showBak||rush||tutS||!state.tuto) return false; for(const f of state.furn) if(MATF[kindOf(f)]&&near(sx,sy,f.x+.5,.55,f.y+.5,24)){ sfx('pop'); openPanel('mat'); return true; } return false; }
 // les anciennes parties : une ligne dans « Quoi de neuf ? »
-function matInit(vieux){ if(state.mt77) return ''; state.mt77=1; return vieux?'<div class="row"><div class="emo">🍳</div><div class="info"><div class="t">Ton matériel de cuisine évolue</div><div class="sub">Gazinières, fours, plans de travail et éviers ont dix niveaux, de plus en plus rapides. Touche un appareil en cuisine, ou ouvre Plus, Matériel de cuisine.</div></div></div>':''; }
+function matInit(vieux){ if(state.mt77) return ''; state.mt77=1; return vieux?'<div class="row"><div class="emo">🍳</div><div class="info"><div class="t">Ton matériel de cuisine évolue</div><div class="sub">Gazinières, fours, plans de travail et éviers ont dix niveaux, de plus en plus rapides. Touche un appareil en cuisine, ou ouvre Plus, Cuisine et terrasse.</div></div></div>':''; }
 // le rappel du téléphone (src/partage.js), s'il reste plus d'une demi-heure d'attente
 function matRappel(){ let b=0; for(const k in MATF){ const m=matE(k); if(!m.a) continue; const t=m.a+m.d*1000; if(t>Date.now()+30*60e3&&(!b||t<b)) b=t; } return b?[{id:7105,at:rapHour(b),title:'Ta cuisine est prête',body:'Mamie Odette : « Le matériel est amélioré. Viens voir comme ça chauffe ! »'}]:[]; }
 

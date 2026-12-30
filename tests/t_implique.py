@@ -63,8 +63,10 @@ async def neuve(p, w, h):
         R.ok(T + ('500 pièces réunies : M. Pinson est payé, la dette baisse d’autant' if paye else 'pas assez : il repasse demain, rien n’est pris'),
              r['ech'] == (1 if paye else 0) and r['dette'] == (500 if paye else 0) and v == [True, paye] and r['file'] >= 1, (r, v))
         for _ in range(8):      # un niveau gagné peut passer entre les deux
-            await D("closeModal(); 1"); await pg.wait_for_timeout(300)
-            if await pg.evaluate("!!document.querySelector('#modal .bilan')"): break
+            await D("closeModal(); 1")
+            try: await pg.wait_for_function("()=>!document.querySelector('#modal').classList.contains('hide')", timeout=4000)      # la fenêtre suivante arrive d'elle-même : sur une machine lente, refermer trop tôt fermait le bilan à peine ouvert
+            except Exception: pass
+            if await pg.evaluate("!!document.querySelector('#modal .bilan')&&!document.querySelector('#modal').classList.contains('hide')"): break
         R.ok(T + '… puis le bilan du jour', await pg.evaluate("!!document.querySelector('#modal .bilan')"))
     # le relais
     await D("closeModal(); modalQ.length=0; setOpen(true); state.story.ch=1; state.story.seen=1; 1")

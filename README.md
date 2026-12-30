@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.81
+# Chez Odette — prototype v0.99.82
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.82 : le menu Plus rangé
+Demande de Sally (30 décembre) : « Le menu Plus est beaucoup trop rempli, tu peux le réorganiser comme il faut et fusionner des widgets qui ont du sens pour être ensemble ».
+
+- **Avant** : vingt tuiles, à faire défiler. **Maintenant** (`src/plus.js`) : le profil en tête, six tuiles en deux rayons (« Le bistrot », « Le quartier ») et quatre petits boutons (photo, avis, tutoriel, menu principal). Tout tient sans défiler, plié comme déplié.
+- **Quatre groupes à onglets** (`PG_G`) : Cuisine et terrasse (matériel, terrasse) ; Boutique et styles (la boutique, les restaurants témoins) ; Jardin et ingrédients (potager, épicerie, garde-manger, ingrédients d'exception) ; Place et voisins (marché, habitués, projets). Chaque fenêtre garde son nom interne : `openPanel('exc')`, `openPanel('habit')`… marchent comme avant et montrent leurs voisines. On passe de l'une à l'autre en touchant l'onglet ou en glissant.
+- **Plus de doublons** : Histoire, Missions, Ville, Succès et Noël sont déjà dans le tiroir de gauche ; ils ne sont plus répétés dans Plus, et sa pastille rouge ne les compte plus.
+- **Ajouter une entrée** : `MORE.push(…)` comme avant, puis la ranger dans `PG_G`, `PG_R` ou `PG_P`. Une entrée oubliée apparaît quand même, dans une rangée à part.
+- **Corrigé au passage** : dans « Mes habitués », le plat préféré recouvrait les lignes voisines ; la première carte des comptes passait sous le store rouge ; les fenêtres du quartier ont leur propre icône au lieu de l'étoile.
+
+Test : `tests/t_plus.py`.
 
 ### v0.99.81 : les personnages premium ont leurs tenues, leur démarche et leurs gestes
 Demande de Sally (29 décembre) : travailler les personnages premium, leur animation et leurs vêtements. Images et film approuvés avant la mise en ligne.

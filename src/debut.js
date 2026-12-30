@@ -70,7 +70,7 @@ const TIPS=[
  {k:'ach',q:'#sTous',tir:'#sAch',when:()=>!!state.im&&dayOf().n>=2&&gameHour()>=13,t:'Tes succès : des paliers à franchir et des récompenses à récupérer.'},
  {k:'ville',q:'#sTous',tir:'#sVille',when:()=>!!state.im&&dayOf().n>=3,t:'La Ville : installe ton bistrot près de ceux des autres joueurs, visite-les, rejoins une confrérie.'},
  {k:'set',q:'#pSet',when:()=>!!state.im&&dayOf().n>=3&&gameHour()>=12,t:'Les réglages : le son, l’image, la langue, la difficulté et la sauvegarde.'},
- {k:'more',q:'#bMore',when:()=>dayOf().n>=2,t:'Ici : l’histoire, le jardin, la place du marché où tes voisins tiennent boutique, tes habitués, les projets du quartier et les comptes.'},
+ {k:'more',q:'#bMore',when:()=>dayOf().n>=2,t:'Ici : le jardin et les ingrédients, la place du marché, tes habitués et les projets du quartier, le matériel, la boutique et les comptes.'},
  {k:'place',when:()=>dayOf().n>=2&&gameHour()>=9.5,t:'En face du bistrot, il y a la place du marché. Fais glisser la vue pour te promener dans le quartier, et touche tes voisins pour les saluer.'},
  {k:'cam',q:'#sCam',when:()=>(!!state.im&&state.served>=7)||(dayOf().n>=2&&gameHour()>=11),t:'La caméra. Ce bouton tourne la vue. Avec deux doigts, tu peux aussi pivoter, incliner et zoomer.'}];
 function tipFree(){ return state.tuto&&!tutS&&mode==='play'&&!dayOf().night&&!ui.panel&&!modalQ.length&&!scBusy()&&!document.getElementById('tut')&&!(typeof titleOn!=='undefined'&&titleOn)&&!(typeof cine!=='undefined'&&cine)&&!(typeof visit!=='undefined'&&visit.on)&&!(typeof watch!=='undefined'&&watch.on)&&!(typeof mgOn!=='undefined'&&mgOn)&&!(typeof rwS!=='undefined'&&rwS)&&!(typeof rush!=='undefined'&&rush); }
