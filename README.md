@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.84
+# Chez Odette — prototype v0.99.85
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,20 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.85 : inventer sa propre recette
+Choix de Sally (31 décembre), cinquième idée de l'étude des jeux de bistrot : « Le joueur crée son plat à lui. »
+
+- **Où** : Menu, onglet Recettes, « Mes créations ». Trois recettes en tout, aux niveaux 4, 10 et 18 (`SG_NV`).
+- **Ce qu'on choisit** (`src/recette.js`) : trois ingrédients parmi 23, une présentation (assiette, bol, tourte, petit pain, coupe), entrée, plat ou dessert, et un nom. Le plat est dessiné en 3D à partir de ces choix, dans le menu comme en salle.
+- **L'accord** : de une à trois étoiles, sans hasard. `SG_OUI` liste les paires qui se marient, `SG_NON` celles qui se fâchent. Odette dit pourquoi, et le prix est affiché avant de créer.
+- **Le prix** : 80, 95 ou 110 % du meilleur plat déjà ouvert du même service ; il monte donc avec le niveau.
+- **Le coût** : 3 de chaque ingrédient. Changer le nom, la présentation ou le service est gratuit ; on ne paie que les ingrédients nouveaux. Le niveau et la maîtrise du plat restent.
+- **Un plat comme les autres** : améliorer, booster, ardoise, commandes des voisins. Il est dans `DISHM`, mais pas dans `DISH` (les plats fixes).
+- **Sauvegardes** : `state.sig={moi1:{n,c,f,i}}` ; absent, rien d'inventé. `sgSync` écarte une recette abîmée et retire de la carte un plat qui n'existe plus. Ne pas renommer les clés de `SG_F` et `SG_C`, ni `SG_ID`.
+- **Le nom choisi ne se traduit pas** : `sgPose` l'ajoute au dictionnaire tel quel.
+
+Test : `tests/t_recette.py`.
 
 ### v0.99.84 : le chat du bistrot
 Choix de Sally (30 décembre), après une petite étude des jeux de bistrot équivalents : « On adopte le chat de la rue, on lui donne un nom, il dort dans la salle et se laisse caresser. »
