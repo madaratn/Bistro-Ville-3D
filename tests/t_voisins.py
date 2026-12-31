@@ -60,6 +60,8 @@ IGNORE = ['VZ', 'imVu', 'cam', 'last', 'acc', 'gAcc', 'saveAcc', 'uid', 'occVer'
           'popAt', 'binOpen', 'BUST', '_bkRel', 'carT', 'incHud', 'lastR', 'floaters', 'icoRe', 'lifePlaneT', 'lifeSay', 'statKey', 'state', 'evFx', 'cityKey', 'crew', 'custs', 'incs', '_sc', '_mdH', '_m', '_g', '_et', '_em', '_mats2', '_hdC', 'HD', 'GFX', 'WNC', 'SWC', 'FCELLC', 'ARTC', 'ARTM', 'RUGM', 'CHK', 'LIT', 'HD_BM', 'HDI', 'scFaceC', 'FOOD_PROTO', 'FOOD_KEYS',
           'LAMPES', 'SD', 'SDF', 'SDG', 'SDP', 'FOU', 'PREP', 'IMG', 'RES', 'RUE']      # (v0.99.49 : l'affichage en groupe garde ses recettes et ses places ; ses brouillons de calcul commencent par _sd)
 # (v0.99.52 : les brouillons de calcul de src/gestes.js, réécrits en entier pour chaque personnage à chaque image)
+# le potager 3D : son compte à rebours d'affichage tourne en boucle (toutes les demi-secondes) ; les parcelles elles-mêmes sont dans l'état sauvegardé, comparé à part
+IGNORE += ['JD']
 IGNORE += ['GSD', 'gsAngles', '_gsc', '_gf', '_gm4', '_e'] + ['_q' + x for x in 'b s c e a f h 1 2 i'.split()]
 # Ce que l'affichage anime à chaque image, même quand le service est arrêté : un personnage finit de se tourner (rot rejoint rotT
 # en douceur). Le test termine donc ce mouvement au moment où il arrête le service ; il reste une tolérance d'un vingtième de radian

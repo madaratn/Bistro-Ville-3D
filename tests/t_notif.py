@@ -31,7 +31,11 @@ async def cas(b, langue, w, h):
     await charger(pg, jeu_debug(), 800)
     await D(PASSER); await pg.wait_for_timeout(700); await D(PASSER)
     await D("update=function(){}; modalQ.length=0; closeModal(); window.__t=toast; 1"); await pg.wait_for_timeout(300)
-    await D(COURT); await pose(pg); c = await pg.evaluate(VU)
+    # un message court ne reste que deux secondes : on le mesure dans l'image même où il est posé ; s'il est parti avant (machine lente), on le redemande
+    for _ in range(3):
+        await D(COURT)
+        try: c = await (await pg.wait_for_function("()=>(%s)()&&(%s)()" % (POSE, VU), timeout=5000)).json_value(); break
+        except Exception: c = await pg.evaluate(VU)
     R.ok(nom + ' : un message court tient sur une ligne', c['on'] and not c['sui'] and c['tout'] <= 17 and c['h'] < 34, c)
     # le jeu ne dit plus rien d'autre pendant qu'on suit le long message
     await D(LONG); await D("toast=function(){}; 1"); await pose(pg); e = await pg.evaluate(VU)
