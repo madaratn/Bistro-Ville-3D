@@ -7,7 +7,7 @@ from commun import Resultats, PASSER, jeu_debug, navigateur, partie, init_partie
 
 R = Resultats('menus plus fluides')
 # un glissement du doigt, d'un point à un autre, sur l'élément qui se trouve au départ
-GLISSER = """(([sel,x0,y0,x1,y1,pas])=>{ const el=sel==='.mh'?document.querySelector('#modal .mh'):document.elementFromPoint(x0,y0); if(!el||!el.closest(sel)) return 'pas de '+sel+' en '+x0+','+y0;
+GLISSER = """(([sel,x0,y0,x1,y1,pas])=>{ const el=sel==='.mh'?document.querySelector('#modal .mh'):document.elementFromPoint(x0,y0); if(!el||!el.closest(sel)) return 'pas de '+sel+' en '+x0+','+y0+' : '+(el?el.tagName+'#'+el.id+'.'+el.className+' dans '+((el.closest('[id]')||{}).id||'')+', fenêtre '+JSON.stringify(document.querySelector('#modal .sheet').getBoundingClientRect())+' '+document.querySelector('#modal .sheet').className:'rien');
   const T=(x,y)=>new Touch({identifier:7,target:el,clientX:x,clientY:y,pageX:x,pageY:y}), ev=(n,x,y,fin)=>el.dispatchEvent(new TouchEvent(n,{bubbles:true,cancelable:true,touches:fin?[]:[T(x,y)],targetTouches:fin?[]:[T(x,y)],changedTouches:[T(x,y)]}));
   ev('touchstart',x0,y0); for(let i=1;i<=pas;i++) ev('touchmove',x0+(x1-x0)*i/pas,y0+(y1-y0)*i/pas); ev('touchend',x1,y1,true); return 'ok'; })"""
 
@@ -44,6 +44,9 @@ async def main():
         R.ok('l’élan retombe : la fenêtre ne garde pas la marque du glissement', 'tab' not in c, c)
 
         # 3) un glissement du doigt vers la gauche passe à l'onglet suivant, vers la droite au précédent ; un défilement vertical ne change rien
+        # le jeu tourne derrière : quelque chose peut passer un instant devant la fenêtre ; s'il y reste, l'échec dit quoi
+        try: await pg.wait_for_function("()=>{ const e=document.elementFromPoint(300,420); return !!(e&&e.closest('#mc')); }", timeout=5000)
+        except Exception: pass
         r = await pg.evaluate(GLISSER, ['#mc', 300, 420, 90, 430, 6]); await pg.wait_for_timeout(120)
         t1 = await D("ui.tab")
         r2 = await pg.evaluate(GLISSER, ['#mc', 180, 520, 190, 300, 6]); await pg.wait_for_timeout(120)
