@@ -1,0 +1,4 @@
+# v0.99.88 : le profil de chaque membre de l'équipe (src/profils.js). Ici, la ligne de Mon équipe et l'annonce aux anciennes parties.
+RX("""<div class="tmF" style="border-color:${teamMood(s)[1]}"><img src="${staffImg(s)}" alt=""></div><div class="info"><div class="t">${s.name} · ${R.n} ${teamStars(s)}</div>""","""<button class="tmF eqP" data-a="eqva" data-v="${s.id}" aria-label="Profil" style="border-color:${teamMood(s)[1]}"><img src="${staffImg(s)}" alt=""></button><div class="info"><div class="t">${s.name} · ${R.n} ${teamStars(s)}</div>""")
+RX("${evBtn(s)}</div><button class=\"b sm alt\" data-a=\"role\"","<div class=\"eqR\">${eqBtn(s)}${evBtn(s)}</div></div><button class=\"b sm alt\" data-a=\"role\"")
+RX(" { const h=sgInit(loaded); if(h) NEWS.push(h); }\n"," { const h=eqInit(loaded); if(h) NEWS.push(h); }\n { const h=sgInit(loaded); if(h) NEWS.push(h); }\n")

@@ -1,0 +1,64 @@
+X|Employé précédent|Empleado anterior
+X|Employé suivant|Empleado siguiente
+X|Humeur|Humor
+X|Vient de|Viene de
+X|Déteste|No soporta
+X|Son rêve|Su sueño
+X|Compétences apprises|Habilidades aprendidas
+X|Aucune compétence apprise pour l’instant.|Todavía ninguna habilidad aprendida.
+X|Au sommet de son métier|En la cima de su oficio
+X|# XP avant le niveau #|# XP hasta el nivel #
+X|jours dans l’équipe|días en el equipo
+X|jour dans l’équipe|día en el equipo
+X|tâches faites|tareas hechas
+X|tâche faite|tarea hecha
+X|vitesse|velocidad
+X|pièces par jour|monedas al día
+X|Nantes|Nantes
+X|Strasbourg|Estrasburgo
+X|Toulouse|Toulouse
+X|Rennes|Rennes
+X|Montreuil|Montreuil
+X|Ajaccio|Ajaccio
+X|Grenoble|Grenoble
+X|Bruxelles|Bruselas
+X|Dakar|Dakar
+X|le bruit d’une salle pleine|el bullicio de una sala llena
+X|les vieux vinyles|los vinilos antiguos
+X|les marchés du dimanche|los mercados de domingo
+X|les mots croisés|los crucigramas
+X|la pluie sur les vitres|la lluvia en los cristales
+X|les parties de pétanque|las partidas de petanca
+X|les romans policiers|las novelas policíacas
+X|le café très serré|el café muy corto
+X|danser dans la cuisine|bailar en la cocina
+X|les trains de nuit|los trenes nocturnos
+X|les tartes encore tièdes|las tartas aún tibias
+X|les films en noir et blanc|las películas en blanco y negro
+X|les assiettes ébréchées|los platos desportillados
+X|le réveil du lundi|el despertador del lunes
+X|le café tiède|el café tibio
+X|les chaises qui grincent|las sillas que chirrían
+X|partager une addition en neuf|dividir una cuenta entre nueve
+X|les torchons mal pliés|los paños mal doblados
+X|les courants d’air|las corrientes de aire
+X|les parapluies mouillés|los paraguas mojados
+X|les couteaux mal aiguisés|los cuchillos sin filo
+X|les téléphones à table|los móviles en la mesa
+X|les nappes de travers|los manteles torcidos
+X|la coriandre|el cilantro
+X|ouvrir une crêperie au bord de la mer|abrir una crepería junto al mar
+X|faire le tour du monde en train|dar la vuelta al mundo en tren
+X|inventer un dessert à son nom|inventar un postre con su nombre
+X|apprendre le piano|aprender a tocar el piano
+X|gagner un concours de tartes|ganar un concurso de tartas
+X|écrire un livre de cuisine|escribir un libro de cocina
+X|adopter un très grand chien|adoptar un perro muy grande
+X|voir une aurore boréale|ver una aurora boreal
+X|chanter une fois au cabaret|cantar una vez en un cabaret
+X|avoir un potager sur les toits|tener un huerto en la azotea
+X|traverser l’Atlantique à la voile|cruzar el Atlántico a vela
+X|cuisiner un jour pour Mamie Odette|cocinar un día para la abuela Odette
+X|Chaque employé a son profil|Cada empleado tiene su perfil
+X|Son histoire, son humeur, ses chiffres et ses compétences. Touche un employé en salle, ou ouvre Équipe puis « Profil ».|Su historia, su humor, sus cifras y sus habilidades. Toca a un empleado en la sala, o abre Equipo y luego «Perfil».
+X|Chaque employé et chaque personnage a sa garde-robe : hauts, tabliers, coiffes, couleurs et pièces premium. Ouvre Équipe, puis Profil et Garde-robe.|Cada empleado y cada personaje tiene su guardarropa: partes de arriba, delantales, sombreros, colores y prendas premium. Abre Equipo y luego Perfil y Guardarropa.
