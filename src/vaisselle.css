@@ -1,0 +1,16 @@
+/* ===================== v0.99.86 : assiettes et couverts premium (src/vaisselle.js) ===================== */
+.vsH>img{border-radius:16px;width:132px;height:132px;background:radial-gradient(circle,#fffdf6,#f6dfae)}
+.vsH>div{flex:1;min-width:0}
+.vsC .dPic{background:radial-gradient(circle at 50% 46%,#fffaf0 0,#f3dfb8 60%,#e3c68c 100%)}
+.vsC .dPic::after{display:none}
+.vsC .dPic{aspect-ratio:1/1}
+.vsC .dPic>img{width:100%;height:100%;object-fit:contain;margin-top:-9%}.vsC:not(.lock) .dPic>img{filter:drop-shadow(0 4px 5px rgba(90,53,32,.22))}
+.vsC.lock .dPic>img{opacity:.6}
+.vsP{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(180deg,#f7d36a,#d79a1e);color:#4a2c08;font-weight:700;font-size:12.5px;padding:3px 0;letter-spacing:.04em}
+.vsC .dNm{min-height:2.3em}
+.vsC .b{min-height:44px}
+.vsB{display:grid;justify-items:center;line-height:1.15;min-width:104px}.vsB small{font-size:12.5px;font-weight:600}.vsB b{font-size:14.5px;white-space:nowrap}
+.vsC .vsN{min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:700;color:#6b4a2a;margin-top:auto}
+.vsC .vsN.ici{color:#17703f}
+.sgA{display:flex;justify-content:center;margin:10px 0 0}
+@media (max-width:370px){.vsH>img{width:112px;height:112px}}

@@ -235,14 +235,14 @@ function sdEssai(g){ const ud=g.userData, mob=new Set(), N=[]; g.traverse(n=>N.p
  return mob; }
 { const f=bakeByMat; bakeByMat=function(){ if(SD.on) return; return f.apply(this,arguments); }; }
 { const f=lfBake; lfBake=function(root,g){ if(!SD.on) return f.apply(this,arguments); const o=new THREE.Group(); g.traverse(m=>{ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }); o.add(g); o.userData.side='-'; root.add(o); return o; }; }
-function sdMeuble(g,key){ const ud=g.userData; if(ud.plates) for(const p of ud.plates) sdBloc(p,'reste'); sdBloc(g,'M|'+key,SD.rec.has((LITE?'L|':'')+'M|'+key)?null:sdEssai(g)); }      // (la recette suffit pour les suivants)
+function sdMeuble(g,key){ const ud=g.userData; if(ud.plates) for(const p of ud.plates) sdBloc(p,'reste'+vsCle()); sdBloc(g,'M|'+key,SD.rec.has((LITE?'L|':'')+'M|'+key)?null:sdEssai(g)); }      // (la recette suffit pour les suivants)
 { const f=furnBake; furnBake=function(g,key){ if(SD.on) try{ return sdMeuble(g,key); }catch(e){ console.warn('soude',key,e); } return f(g,key); }; }
 
 /* ---------- plats, assiettes, accessoires ---------- */
 // les assiettes et les plats posés : une place n'existe que lorsqu'elle a servi (une salle vide n'en traîne plus des centaines)
 { const f=itemsGroup, h=setItems;
  itemsGroup=function(g,y,n,spread){ if(!SD.on) return f(g,y,n,spread); const it=new THREE.Group(); it.position.y=y; it.userData={n,spread}; g.add(it); g.userData.items=it; };
- setItems=function(g,list){ const it=g.userData.items; if(SD.on&&it&&it.userData.n){ const U=it.userData; while(it.children.length<Math.min(U.n,list.length)){ const i=it.children.length, slot=new THREE.Group(); slot.position.x=(i-(U.n-1)/2)*U.spread; slot.add(sdBloc(sdAssiette(),'assiette'),new THREE.Object3D()); const s=emoSprite('🍽️',.27); slot.add(s); slot.userData.sp=s; slot.visible=false; it.add(slot); } } return h(g,list); }; }
+ setItems=function(g,list){ const it=g.userData.items; if(SD.on&&it&&it.userData.n){ const U=it.userData; while(it.children.length<Math.min(U.n,list.length)){ const i=it.children.length, slot=new THREE.Group(); slot.position.x=(i-(U.n-1)/2)*U.spread; slot.add(sdBloc(vsPlat()||sdAssiette(),'assiette'+vsCle()),new THREE.Object3D()); const s=emoSprite('🍽️',.27); slot.add(s); slot.userData.sp=s; slot.visible=false; it.add(slot); } } return h(g,list); }; }
 function sdAssiette(){ const g=new THREE.Group(); g.add(mesh(CY(.12,.085,.022,24),M('#ffffff',{roughness:.25}),0,-.105,0,false)); const r=mesh(TO(.1,.008),M('#e9e3d8'),0,-.093,0,false); r.rotation.x=Math.PI/2; g.add(r); return g; }
 // un plat : ses morceaux opaques sont soudés dans l'ordre où on les mange, une bouchée retire la fin de la liste
 const SDF=new Map();
@@ -254,7 +254,7 @@ function sdEtape(R,k){ let I=R.et[k]; if(!I){ const g=new THREE.BufferGeometry()
   const n=sdNoeud(R.geo,sdEtape(R,R.n)); n.matrixAutoUpdate=true; n.position.y=y; n.sdR=R; n.sdS=R.n; for(const [i,m] of R.reste){ const c=m.clone(); c.userData.sdI=i; n.add(c); } o.add(n); ud.fo=n; sp.visible=false; };
  eatFood=function(o,pr){ const R=o.sdR; if(!R) return h(o,pr); const keep=FOOD_KEEP[R.fid]||0, m=R.n-keep, k=keep+(pr<=0?m:Math.max(0,Math.ceil((1-pr)*m))); if(k===o.sdS) return; o.sdS=k; o.sd=sdEtape(R,Math.min(k,R.n)); for(const c of o.children) c.visible=c.userData.sdI<k; }; }
 // ce que les gens tiennent : plateau, bac, tablette, menu, téléphone, fourchette
-{ const f=charProps; charProps=function(){ const o=f.apply(this,arguments); if(SD.on) try{ for(const k of ['tray','tab','tpe','menuB','phone','fork']) if(o[k]) sdBloc(o[k],'tenu|'+k); if(o.tub) sdBloc(o.tub,'tenu|tub',new Set([o.tubPl])); }catch(e){ console.warn('soude',e); } return o; }; }
+{ const f=charProps; charProps=function(){ const o=f.apply(this,arguments); if(SD.on) try{ for(const k of ['tray','tab','tpe','menuB','phone','fork']) if(o[k]) sdBloc(o[k],'tenu|'+k+(k==='tray'||k==='fork'?vsCle():'')); if(o.tub) sdBloc(o.tub,'tenu|tub',new Set([o.tubPl])); }catch(e){ console.warn('soude',e); } return o; }; }
 
 // voitures, vélos, affaires des passants, panneau de la porte, tables de la terrasse
 const sdMob=u=>{ const o=new Set(); sdRefs(o,u,0,new Set()); return o; };

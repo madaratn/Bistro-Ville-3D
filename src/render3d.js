@@ -366,7 +366,7 @@ function rebuildStatic(){
 
 /* --- mobilier --- */
 function itemsGroup(g,y,n,spread){ const it=new THREE.Group(); it.position.y=y; const pm=M('#ffffff',{roughness:.25});
- for(let i=0;i<n;i++){ const slot=new THREE.Group(); slot.position.x=(i-(n-1)/2)*spread; slot.add(mesh(CY(.12,.085,.022,24),pm,0,-.105,0,false)); slot.add(mesh(TO(.1,.008),M('#e9e3d8'),0,-.093,0,false)).children; slot.children[1].rotation.x=Math.PI/2; const s=emoSprite('🍽️',.27); slot.add(s); slot.userData.sp=s; slot.visible=false; it.add(slot); }
+ for(let i=0;i<n;i++){ const slot=new THREE.Group(); slot.position.x=(i-(n-1)/2)*spread; const va=vsPlat(); if(va) slot.add(va,new THREE.Object3D()); else { slot.add(mesh(CY(.12,.085,.022,24),pm,0,-.105,0,false)); slot.add(mesh(TO(.1,.008),M('#e9e3d8'),0,-.093,0,false)); slot.children[1].rotation.x=Math.PI/2; } const s=emoSprite('🍽️',.27); slot.add(s); slot.userData.sp=s; slot.visible=false; it.add(slot); }
  g.add(it); g.userData.items=it; }
 function setItems(g,list){ const it=g.userData.items; if(!it) return; it.children.forEach((slot,i)=>{ const e=list[i]; if(e){ slot.visible=true; setFood(slot,slot.userData.sp,e.e||e,-.092); if(slot.userData.fo) eatFood(slot.userData.fo,e.pr||0); slot.children[0].visible=slot.children[1].visible=!e.dr; if(e.dx!==undefined) slot.position.set(e.dx*.15,0,e.dz*.15); } else slot.visible=false; }); }
 function buildFurn(t,f){
@@ -389,9 +389,9 @@ function buildFurn(t,f){
   if(F.edge) g.add(mesh(RB(tw+.025,.022,td+.025,.01),M(F.edge,{metalness:.7,roughness:.3}),cx,H-.03,cz,false));
   ud.top=H+(F.runner?.016:.004);
   // grandes assiettes avec restes : miettes, couverts croisés, serviette froissée
-  ud.plates=[]; const pw=M('#ffffff',{roughness:.3}), sil=M('#d9dde3',{metalness:.8,roughness:.25});
+  ud.plates=[]; const pw=M(vsCoul('#ffffff'),{roughness:.3}), sil=M(VS_C[vsC()].m,{metalness:.8,roughness:.25});
   for(const [x,z,ry] of [[.12,.05,.4],[-.12,-.05,2.2]]){ const p=new THREE.Group(); p.scale.setScalar(.8);
-   p.add(mesh(CY(.145,.105,.022,24),pw,0,0,0,false)); const rim=mesh(TO(.125,.008),M('#ece6da'),0,.012,0,false); rim.rotation.x=Math.PI/2; p.add(rim);
+   p.add(mesh(CY(.145,.105,.022,24),pw,0,0,0,false)); const rim=mesh(TO(.125,.008),M(vsCoul('#ece6da',1)),0,.012,0,false); rim.rotation.x=Math.PI/2; p.add(rim);
    for(const [cx,cz,c,r2] of [[.03,.02,'#b98a52',.022],[-.04,.03,'#d9a05a',.016],[.0,-.045,'#8fae5a',.018],[-.05,-.02,'#c8553d',.014],[.055,-.03,'#e8c46a',.012]]) p.add(mesh(SP(r2,6,5),M(c,{roughness:.8}),cx,.02,cz,false));
    const fk=mesh(new THREE.BoxGeometry(.012,.006,.2),sil,.02,.03,0,false); fk.rotation.y=.5; p.add(fk); const kn=mesh(new THREE.BoxGeometry(.012,.006,.2),sil,-.01,.034,0,false); kn.rotation.y=-.45; p.add(kn);
    const nap=mesh(SP(.045,7,5),M('#fff7ea',{roughness:.95,flatShading:true}),.15,.02,.09,false); nap.scale.set(1,.5,.8); p.add(nap);
@@ -810,7 +810,7 @@ function syncFurn(T,n){
  const seen=new Set(), kv=occVer+'|'+Math.floor(performance.now()/400);      // la forme d'un meuble dépend de ses voisins : on ne la redemande que si la salle a changé, ou deux fois par seconde (v0.99.49)
  for(const f of state.furn){
   let o=fObjs.get(f.id);
-  const key=o&&o.kv===kv&&o.kt===f.t?o.key:f.t+(f.t==='odette'?'|'+souvN():'')+(kindOf(f)==='chair'?chairBackDir(f).join():kindOf(f)==='table'?tableJoin(f).join('')+'|'+tableSeats(f):'')+(matAllure(kindOf(f))||'');
+  const key=o&&o.kv===kv&&o.kt===f.t?o.key:f.t+(f.t==='odette'?'|'+souvN():'')+(kindOf(f)==='chair'?chairBackDir(f).join():kindOf(f)==='table'?tableJoin(f).join('')+'|'+tableSeats(f)+vsCle():'')+(matAllure(kindOf(f))||'');
   if(o&&o.key!==key){ furnRoot.remove(o.g); disposeTree(o.g); o=null; }
   if(!o){ o={g:buildFurn(f.t,f),key}; try{ furnBake(o.g,key); }catch(e){ console.warn('bake',f.t,e); } furnRoot.add(o.g); fObjs.set(f.id,o); }
   if(o.kv!==kv){ o.kv=kv; o.kt=f.t; o.st=o.g.userData.kind==='chair'?seatTable(f):null; }
@@ -1263,8 +1263,9 @@ function tableSets(g,f,top,F){ const S0=tableSeats(f); if(!S0) return; const dir
  const sil=M('#d9dde3',{metalness:.8,roughness:.25}), nap=M(F.runner||(F.cloth&&F.cloth!=='#fff0d6'&&F.cloth!=='#ffffff'?'#fffaf0':'#c8553d'),{roughness:.95}), gls=M('#e8f4f6',{roughness:.06,metalness:.25}), y=top+.004, rot=-(typeof furnRot==='function'?furnRot(f):0)*Math.PI/2;
  for(const [dx,dz] of dirs){ if(Math.abs(dx)+Math.abs(dz)!==1) continue; const q=new THREE.Group(); q.position.set(dx*.132,y,dz*.132); q.rotation.y=Math.atan2(dx,dz);
   const L=!has(-dz,dx), R=!has(dz,-dx);          // un voisin à angle droit : on laisse le coin libre
-  if(L){ q.add(mesh(new THREE.BoxGeometry(.046,.005,.086),nap,-.121,.0025,.0,false)); q.add(mesh(new THREE.BoxGeometry(.008,.003,.062),sil,-.121,.0065,.018,false)); q.add(mesh(new THREE.BoxGeometry(.02,.003,.03),sil,-.121,.0065,-.026,false)); }
-  if(R){ q.add(mesh(new THREE.BoxGeometry(.009,.003,.058),sil,.119,.0015,.02,false)); q.add(mesh(new THREE.BoxGeometry(.014,.0025,.05),sil,.119,.0013,-.03,false));
+  const simple=!vsDresse(q,L,R);
+  if(L){ q.add(mesh(new THREE.BoxGeometry(.046,.005,.086),nap,-.121,.0025,.0,false)); if(simple){ q.add(mesh(new THREE.BoxGeometry(.008,.003,.062),sil,-.121,.0065,.018,false)); q.add(mesh(new THREE.BoxGeometry(.02,.003,.03),sil,-.121,.0065,-.026,false)); } }
+  if(R){ if(simple){ q.add(mesh(new THREE.BoxGeometry(.009,.003,.058),sil,.119,.0015,.02,false)); q.add(mesh(new THREE.BoxGeometry(.014,.0025,.05),sil,.119,.0013,-.03,false)); }
    q.add(mesh(CY(.004,.019,.004,10),gls,.085,.002,-.088,false)); q.add(mesh(CY(.004,.004,.03,6),gls,.085,.017,-.088,false)); q.add(mesh(CY(.021,.013,.034,12),gls,.085,.048,-.088,false)); }
   const w=new THREE.Group(); w.rotation.y=rot; w.add(q); g.add(w); } }
 function winDrapes(o,W,t){ const fab=M('#f6ecd8',{roughness:.96}), acc=M(shade(W.w,.12),{roughness:.9}), rod=M('#6b4a2e',{roughness:.5}), round=t==='winR', hh=round?.42:.46, w0=round?.36:.4;

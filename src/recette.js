@@ -85,7 +85,7 @@ const SG_COUL={laitue:'#a5d07a',tomate:'#d8472f',ble:'#e8c78a',carotte:'#ee9440'
 // pose n morceaux par ingrédient : en trois quartiers (melange=0) ou mêlés, dans un rond de rayon r
 function sgGarni(g,L,y,r,n,melange){ L.forEach((k,j)=>{ for(let i=0;i<n;i++){ const a=melange?(i*3+j)*2.4:j*2.094+(i-(n-1)/2)*(2/n), d=melange?r*Math.sqrt((i*3+j+.6)/(3*n)):r*(i%2?.92:.5); SG_M[k](g,Math.cos(a)*d,y+(melange?.004*(i%2):0),Math.sin(a)*d,i+j); } }); }
 const SG_B={
- assiette:(g,L)=>{ fd(g,CY(.108,.092,.012,26),_fm('#ffffff',{roughness:.25}),0,.006,0); fd(g,TO(.101,.0028),_fm('#c8553d',{roughness:.35}),0,.0125,0).rotation.x=Math.PI/2; fd(g,CY(.07,.074,.004,22),_fm(SG_COUL[L[0]],{roughness:.25}),0,.0135,0); sgGarni(g,L,.015,.064,5,0); },
+ assiette:(g,L)=>{ if(vsA()==='simple'){ fd(g,CY(.108,.092,.012,26),_fm('#ffffff',{roughness:.25}),0,.006,0); fd(g,TO(.101,.0028),_fm('#c8553d',{roughness:.35}),0,.0125,0).rotation.x=Math.PI/2; } fd(g,CY(.07,.074,.004,22),_fm(SG_COUL[L[0]],{roughness:.25}),0,.0135,0); sgGarni(g,L,.015,.064,5,0); },
  bol:(g,L)=>{ bowl(g,.1,'#3f6f9f',SG_COUL[L[0]],.072); sgGarni(g,L,.07,.066,4,0); },
  tourte:(g,L)=>{ fd(g,CY(.102,.086,.03,24),_fm('#d99a4e'),0,.015,0); fd(g,CY(.088,.088,.006,22),_fm(SG_COUL[L[0]],{roughness:.35}),0,.031,0); for(let i=0;i<18;i++){ const a=i/18*Math.PI*2; fd(g,SP(.0165,8,6),_fm(i%2?'#dfa050':'#c98438',{roughness:.5}),Math.cos(a)*.094,.033,Math.sin(a)*.094).scale.y=.7; } sgGarni(g,L,.032,.066,4,1); },
  pain:(g,L)=>{ fd(g,CY(.072,.066,.024,20),_fm('#d99a4e'),0,.012,0); L.forEach((k,j)=>{ fd(g,CY(.071-j*.002,.071-j*.002,.008,18),_fm(SG_COUL[k],{roughness:.4}),0,.028+j*.02,0); for(let i=0;i<7;i++){ const a=i*.898+j*.5; SG_M[k](g,Math.cos(a)*.062,.024+j*.02,Math.sin(a)*.062,i); } });
@@ -95,13 +95,16 @@ const SG_B={
 function sgPlat3D(r){ const g=new THREE.Group(); SG_B[r.f](g,r.i); return g; }
 
 // ---------- les images : un petit appareil photo, rangé quand il ne sert plus ----------
-const SG_PH={r:null,t:0,c:new Map()}, sgCle=r=>r.f+'|'+r.i.join();
-function sgPhoto(r){ const k=sgCle(r); if(SG_PH.c.has(k)) return SG_PH.c.get(k); let u='';
- try{ let A=SG_PH.r; if(!A){ const c=document.createElement('canvas'), T=192; c.width=c.height=T; const w=new THREE.WebGLRenderer({canvas:c,antialias:!LITE,alpha:true,preserveDrawingBuffer:true}); w.outputColorSpace=SRGB; w.toneMapping=THREE.ACESFilmicToneMapping; w.setPixelRatio(1); w.setSize(T,T,false);
+const SG_PH={r:null,t:0,c:new Map()}, sgCle=r=>r.f+'|'+r.i.join()+vsCle();
+// g : l'objet, v : d'où on le regarde, z : plus petit, plus près
+function sgCliche(g,v,z){ let u='';
+ try{ let A=SG_PH.r; if(!A){ const c=document.createElement('canvas'), T=320; c.width=c.height=T; const w=new THREE.WebGLRenderer({canvas:c,antialias:!LITE,alpha:true,preserveDrawingBuffer:true}); w.outputColorSpace=SRGB; w.toneMapping=THREE.ACESFilmicToneMapping; w.setPixelRatio(1); w.setSize(T,T,false);
    const sc=new THREE.Scene(); sc.environment=envDe(w); sc.environmentIntensity=.6; sc.add(new THREE.HemisphereLight(0xfff8ee,0xb89a7a,1.6)); const d=new THREE.DirectionalLight(0xffffff,2.2); d.position.set(-2,4,3); sc.add(d); A=SG_PH.r={c,w,sc,cm:new THREE.PerspectiveCamera(26,1,.05,50)}; }
-  const g=sgPlat3D(r), b=new THREE.Box3(), m=new THREE.Vector3(), s=new THREE.Vector3(); g.add(mesh(CY(.125,.09,.02,24),M('#ffffff',{roughness:.3}),0,-.011,0,false)); A.sc.add(g); b.setFromObject(g); b.getCenter(m); b.getSize(s);
-  const d=s.length()/2/Math.sin(13*Math.PI/180)*.92; A.cm.position.set(m.x+d*.25,m.y+d*.8,m.z+d*.55); A.cm.lookAt(m); A.w.render(A.sc,A.cm); u=A.c.toDataURL(); A.sc.remove(g); }catch(e){ console.warn('recette',e); return ''; }
- clearTimeout(SG_PH.t); SG_PH.t=setTimeout(sgRange,5000); if(SG_PH.c.size>40) SG_PH.c.clear(); SG_PH.c.set(k,u); return u; }
+  const b=new THREE.Box3(), m=new THREE.Vector3(), s=new THREE.Vector3(); A.sc.add(g); b.setFromObject(g); b.getCenter(m); b.getSize(s);
+  const d=s.length()/2/Math.sin(13*Math.PI/180)*.92*(z||1); A.cm.position.set(m.x+d*v[0],m.y+d*v[1],m.z+d*v[2]); A.cm.lookAt(m); A.w.render(A.sc,A.cm); u=A.c.toDataURL(); A.sc.remove(g); }catch(e){ console.warn('recette',e); return ''; }
+ clearTimeout(SG_PH.t); SG_PH.t=setTimeout(sgRange,5000); return u; }
+function sgPhoto(r){ const k=sgCle(r); if(SG_PH.c.has(k)) return SG_PH.c.get(k); const g=sgPlat3D(r), a=vsA(); if(a==='simple') g.add(mesh(CY(.125,.09,.02,24),M('#ffffff',{roughness:.3}),0,-.011,0,false)); else { const p=vsDessin(a); p.position.y=-.011; g.add(p); }
+ const u=sgCliche(g,[.25,.8,.55]); if(!u) return u; if(SG_PH.c.size>40) SG_PH.c.clear(); SG_PH.c.set(k,u); return u; }
 function sgRange(){ const A=SG_PH.r; SG_PH.r=null; if(A) try{ A.w.dispose(); if(A.w.forceContextLoss) A.w.forceContextLoss(); }catch(e){} }
 
 // ---------- la recette devient un plat du jeu ----------
@@ -146,7 +149,7 @@ PANELS.recette=()=>{ const B=ui.sg; if(!B) return {title:'Ma recette',html:''}; 
  let h=`<div class="chH sgH">${img?`<img src="${img}" alt="">`:`<div class="sgV">${B.i.length} / 3</div>`}<div>${A?`${sgEtoiles(A.s)}<p>${A.t}</p><strong>${sgPrix(B.id,B.c,B.i)} 🪙</strong>`:'<p>Choisis trois ingrédients : je te dirai s’ils vont ensemble.<b>Mamie Odette</b></p>'}</div></div>`;
  h+=`<div class="chF"><label for="sgNom">Le nom de ton plat</label><div class="chN"><input type="text" id="sgNom" maxlength="${SG_MAX}" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" translate="no" value="${mpEsc(B.n)}"><button class="b alt sm" data-a="sgdes" aria-label="Un autre nom">🎲</button></div></div>`;
  h+=`<h3>Trois ingrédients</h3><div class="sgI">${sgIng().map(k=>{ const on=B.i.includes(k), q=state.inv[k]||0; return `<button class="${on?'on':''}${q<SG_Q&&!(r&&r.i.includes(k))?' peu':''}" data-a="sging" data-v="${k}" aria-pressed="${on}"><i>${foodIcon(ING[k].e)}</i><span>${ING[k].n}</span><small>×${q}</small></button>`; }).join('')}</div>`;
- h+=`<h3>La présentation</h3>${sgPuces(SG_F,B.f,'sgf')}<h3>On le sert en</h3>${sgPuces(SG_C,B.c,'sgc')}`;
+ h+=`<h3>La présentation</h3>${sgPuces(SG_F,B.f,'sgf')}<div class="sgA"><button class="b alt sm" data-a="vsva">Changer d’assiettes</button></div><h3>On le sert en</h3>${sgPuces(SG_C,B.c,'sgc')}`;
  h+='<div class="sgB">'; if(plein&&nv.length) h+=`<div class="ings sgQ"><small>Il te faut</small>${nv.map(k=>ingTag(k,SG_Q)).join('')}</div>`; else if(r&&plein) h+='<p class="sub center">Tu gardes les mêmes ingrédients : c’est gratuit.</p>';
  if(mq.length) h+=`<button class="b alt" data-a="sgch">${mq.some(k=>ING[k].b)?'Aller à l’épicerie':'Aller au potager'}</button>`;
  h+=`<button class="b green" data-a="sgfait" ${plein&&!mq.length?'':'disabled'}>${r?'Enregistrer':'Créer mon plat'}</button></div>`;
