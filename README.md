@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.86
+# Chez Odette — prototype v0.99.87
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,6 +24,18 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.87 : la garde-robe de l'équipe
+Demandes de Sally (31 décembre) : « des habits premium pour le personnel », « Je veux que chaque personnage soit customizable sur les habits », « Les personnes premium ont des habits premium en plus de ce qui est disponible pour tous les autres ».
+
+- **Où** : le bouton « Habiller » sur chaque ligne de l'équipe et dans la fiche d'un personnage, ou Plus, Boutique et styles, onglet « Tenues ». Le personnage tourne en 3D dans sa tenue ; chaque pièce est photographiée sur lui.
+- **Chacun à part** (`src/tenues.js`) : haut, tablier, coiffe, cou, détail, couleur du bas, et quinze couleurs. Toute l'équipe, les personnages gagnés et les six premium. « D'origine » est toujours là, et changer est gratuit.
+- **Les pièces premium** (`TN_P`, `pr`) : 16 pièces, de 800 à 5 500 pièces du jeu, à partir du niveau 4 à 13 du bistrot (`nv`). On voit la pièce portée avant d'acheter ; elle s'achète une fois et toute l'équipe peut la porter. Purement décoratif, aucun euro.
+- **Les habits exclusifs** (`TN_X`) : deux pour chacun des six personnages premium, le premier offert, le second à 4 000. `pal` remplace les couleurs de leur tenue taillée (`src/premium.js`), `x` ajoute des pièces (étoiles, cape, confettis, perles, pois, ailes de laiton). Eux seuls peuvent les porter, en plus du vestiaire commun.
+- **Une tenue d'une seule pièce** : le tablier et le cou d'un personnage premium ne changent que s'il porte un autre haut. Il garde alors sa coiffe, sa démarche et ses gestes.
+- **Les portraits** : celui qui a changé de tenue est rephotographié une fois, dès que le jeu a un moment.
+- **Sauvegardes** : `state.tn={a:{pièce:1},p:{personnage:habits}}` et `s.hab` pour un employé ; absents, tenues d'origine. Une clé inconnue est ignorée. Ne pas renommer les clés de `TN_P`, `TN_X` et `TN_C`.
+
+Test : `tests/t_tenues.py`.
 ### v0.99.86 : assiettes et couverts premium
 Demande de Sally (31 décembre) : « Tu peux faire assiette et couvert premium ? »
 

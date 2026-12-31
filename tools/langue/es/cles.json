@@ -23743,5 +23743,935 @@
 "C’est offert : elle passe de #×# à #×# cases. Tes meubles n’ont pas bougé, la place en plus est à droite et devant.",
 "It’s a gift: it goes from #×# to #×# tiles. Your furniture hasn’t moved; the extra space is on the right and at the front.",
 "x:t40.txt"
+],
+[
+"Vrais joueurs",
+"Real players",
+"x:t36.txt"
+],
+[
+"Compare-toi à de vrais joueurs",
+"Compare yourself with real players",
+"x:t36.txt"
+],
+[
+"Si tu participes, le jeu envoie le nom de ton bistrot, ton icône, ton niveau, tes points de la semaine et l’aménagement de ta salle. Les autres joueurs les voient et peuvent visiter ton bistrot. Rien d’autre ne part, et tu peux te retirer quand tu veux.",
+"If you take part, the game sends your bistro’s name, your icon, your level, your points for the week and the layout of your room. Other players can see them and visit your bistro. Nothing else is sent, and you can leave whenever you like.",
+"x:t36.txt"
+],
+[
+"Participer",
+"Take part",
+"x:t36.txt"
+],
+[
+"Un client servi vaut un point, à partir du moment où tu participes. Le classement repart de zéro chaque lundi.",
+"Each customer served is worth one point, from the moment you join. The leaderboard starts over every Monday.",
+"x:t36.txt"
+],
+[
+"Le classement ne répond pas pour l’instant.",
+"The leaderboard isn’t responding right now.",
+"x:t36.txt"
+],
+[
+"Réessayer",
+"Try again",
+"x:t36.txt"
+],
+[
+"Le classement arrive…",
+"The leaderboard is on its way…",
+"x:t36.txt"
+],
+[
+"Me retirer du classement",
+"Leave the leaderboard",
+"x:t36.txt"
+],
+[
+"Sûr ? Ta fiche sera effacée",
+"Sure? Your entry will be deleted",
+"x:t36.txt"
+],
+[
+"Tu as quitté le classement : ta fiche est effacée.",
+"You’ve left the leaderboard: your entry is deleted.",
+"x:t36.txt"
+],
+[
+"Signaler ce nom",
+"Report this name",
+"x:t36.txt"
+],
+[
+"Merci, ce nom est signalé.",
+"Thanks, this name has been reported.",
+"x:t36.txt"
+],
+[
+"🔒 Bistrot niveau #",
+"🔒 Bistro level #",
+"x:t40.txt"
+],
+[
+"Tapis enlevé",
+"Rug removed",
+"x:t40.txt"
+],
+[
+"Enlever",
+"Remove",
+"x:t40.txt"
+],
+[
+"Enlever +#",
+"Remove +#",
+"x:t40.txt"
+],
+[
+"Ce tapis marque la porte du bistrot : il reste là.",
+"This mat marks the bistro’s door: it stays there.",
+"x:t40.txt"
+],
+[
+"Choisis un tapis, ou touche celui à enlever.",
+"Pick a rug, or tap one to remove it.",
+"x:t40.txt"
+],
+[
+"Tapis et sols plus simples",
+"Easier rugs and floors",
+"x:t40.txt"
+],
+[
+"En déco, touche un tapis pour le déplacer ou l’enlever. Et un sol choisi couvre toute la salle, même les carreaux posés un par un.",
+"In decor mode, tap a rug to move or remove it. And the floor you choose covers the whole room, even tiles laid one by one.",
+"x:t40.txt"
+],
+[
+"Fondue au fromage",
+"Cheese fondue",
+"x:t42.txt"
+],
+[
+"Crème brûlée",
+"Crème brûlée",
+"x:t42.txt"
+],
+[
+"Vol-au-vent",
+"Vol-au-vent",
+"x:t42.txt"
+],
+[
+"Pièce montée",
+"Cream puff tower",
+"x:t42.txt"
+],
+[
+"Casseroles de cuivre",
+"Copper pans",
+"x:t42.txt"
+],
+[
+"Néon croissant de lune",
+"Crescent moon neon",
+"x:t42.txt"
+],
+[
+"Coucou de la poule en toque",
+"Chef hen cuckoo clock",
+"x:t42.txt"
+],
+[
+"Vitrail de Mamie Odette",
+"Granny Odette’s stained glass",
+"x:t42.txt"
+],
+[
+"Tapis aux agrumes",
+"Citrus rug",
+"x:t42.txt"
+],
+[
+"Tapis du bel étang",
+"Lily pond rug",
+"x:t42.txt"
+],
+[
+"Grand tapis du paon",
+"Grand peacock rug",
+"x:t42.txt"
+],
+[
+"Un kiosque à musique sur la place",
+"A bandstand on the square",
+"x:t42.txt"
+],
+[
+"Contrebasse, grosse caisse et pupitres : la place a enfin sa scène.",
+"Double bass, big drum and music stands: the square finally has its stage.",
+"x:t42.txt"
+],
+[
+"Des lanternes le long du quai",
+"Lanterns along the quay",
+"x:t42.txt"
+],
+[
+"Le soir, toutes les couleurs se reflètent dans la rivière.",
+"In the evening, every color glows in the river.",
+"x:t42.txt"
+],
+[
+"Une montgolfière au-dessus des toits",
+"A hot-air balloon above the rooftops",
+"x:t42.txt"
+],
+[
+"De là-haut, on voit surtout ton enseigne.",
+"From up there, your sign is the first thing you see.",
+"x:t42.txt"
+],
+[
+"Gardienne de phare",
+"Lighthouse keeper",
+"x:t42.txt"
+],
+[
+"Vingt ans seule en haut d’un phare breton. Elle note tout dans son carnet, même la soupe du mardi.",
+"Twenty years alone at the top of a Breton lighthouse. She writes everything in her notebook, even Tuesday’s soup.",
+"x:t42.txt"
+],
+[
+"Carnet de bord",
+"Logbook",
+"x:t42.txt"
+],
+[
+"Elle note les bonnes idées de toute l’équipe : tu gagnes 10 % d’expérience en plus.",
+"She writes down the whole team’s good ideas: you earn 10% more experience.",
+"x:t42.txt"
+],
+[
+"Atteins le niveau 20",
+"Reach level 20",
+"x:t42.txt"
+],
+[
+"Un personnage à gagner : ouvre Équipe",
+"A character to earn: open Staff",
+"x:t42.txt"
+],
+[
+"Un autre personnage se montre au niveau #.",
+"Another character appears at level #.",
+"x:t42.txt"
+],
+[
+"Bonsoir. Ou bonjour. Là-haut, on finit par confondre. Ondine, vingt ans de phare.",
+"Good evening. Or good morning. Up there, you end up mixing them up. Ondine, twenty years in a lighthouse.",
+"x:t42.txt"
+],
+[
+"Ondine ! Le phare s’est arrêté ?",
+"Ondine! Has the lighthouse stopped?",
+"x:t42.txt"
+],
+[
+"Il tourne tout seul, maintenant. Alors je cherche une autre lumière à garder. La tienne se voit de loin.",
+"It runs by itself now. So I’m looking for another light to keep. Yours can be seen from afar.",
+"x:t42.txt"
+],
+[
+"J’ai mon seau, ma lanterne et mon carnet. Je note tout ce qui marche, et je vous le relis le soir.",
+"I have my bucket, my lantern and my notebook. I write down everything that works, and I read it back to you all in the evening.",
+"x:t42.txt"
+],
+[
+"Nouveau plat",
+"New dish",
+"x:t42.txt"
+],
+[
+"Déco murale exclusive",
+"Exclusive wall decor",
+"x:t42.txt"
+],
+[
+"Tapis exclusif",
+"Exclusive rug",
+"x:t42.txt"
+],
+[
+"Offert par le quartier",
+"A gift from the neighborhood",
+"x:t42.txt"
+],
+[
+"Personnage à rencontrer",
+"A character to meet",
+"x:t42.txt"
+],
+[
+"Une surprise",
+"A surprise",
+"x:t42.txt"
+],
+[
+"À mettre à la carte",
+"Add it to your menu",
+"x:t42.txt"
+],
+[
+"Déco, puis Murs",
+"Decor, then Walls",
+"x:t42.txt"
+],
+[
+"Déco, puis Sols",
+"Decor, then Floors",
+"x:t42.txt"
+],
+[
+"Sur la place",
+"On the square",
+"x:t42.txt"
+],
+[
+"Équipe, puis Personnages",
+"Staff, then Characters",
+"x:t42.txt"
+],
+[
+"Odette prépare quelque chose",
+"Odette is up to something",
+"x:t42.txt"
+],
+[
+"Une surprise d’Odette",
+"A surprise from Odette",
+"x:t42.txt"
+],
+[
+"Ta récompense",
+"Your reward",
+"x:t42.txt"
+],
+[
+"Arrive dans un moment calme",
+"Arrives at a quiet moment",
+"x:t42.txt"
+],
+[
+"Ferme les yeux. Non, pas toi, les clients. Toi, regarde dehors.",
+"Close your eyes. No, not you, the customers. You, look outside.",
+"x:t42.txt"
+],
+[
+"Tout le quartier s’est cotisé. Même Monsieur Albert. Surtout Monsieur Albert.",
+"The whole neighborhood chipped in. Even Monsieur Albert. Especially Monsieur Albert.",
+"x:t42.txt"
+],
+[
+"Vingt-cinq niveaux. Quand j’ai ouvert, je n’avais que trois tables et une casserole. Ce soir, la fête est pour toi.",
+"Twenty-five levels. When I opened, I only had three tables and a saucepan. Tonight, the party is for you.",
+"x:t42.txt"
+],
+[
+"★ Tout le quartier est là",
+"★ The whole neighborhood is here",
+"x:t42.txt"
+],
+[
+"Un cadeau de toute la rue",
+"A gift from the whole street",
+"x:t42.txt"
+],
+[
+"Énergie au maximum",
+"Full energy",
+"x:t42.txt"
+],
+[
+"Récompenses de niveau",
+"Level rewards",
+"x:t42.txt"
+],
+[
+"Récompenses",
+"Rewards",
+"x:t42.txt"
+],
+[
+"Tu les as toutes",
+"You have them all",
+"x:t42.txt"
+],
+[
+"Retour au profil",
+"Back to profile",
+"x:t42.txt"
+],
+[
+"De 15 à 30, chaque niveau donne une récompense, gratuitement.",
+"From 15 to 30, every level gives a reward, for free.",
+"x:t42.txt"
+],
+[
+"# / # récompenses",
+"# / # rewards",
+"x:t42.txt"
+],
+[
+"Gagné",
+"Earned",
+"x:t42.txt"
+],
+[
+"Une récompense à chaque niveau",
+"A reward at every level",
+"x:t42.txt"
+],
+[
+"Déco exclusive : elle se gagne au niveau #.",
+"Exclusive decor: you earn it at level #.",
+"x:t42.txt"
+],
+[
+"Ondine",
+"Ondine",
+"x:t42.txt"
+],
+[
+"De 15 à 30, chaque niveau donne un plat, une déco, un projet de quartier ou un personnage, et l’expérience demandée est plus légère.",
+"From 15 to 30, every level gives a dish, a decoration, a neighborhood project or a character, and you need less experience.",
+"x:t42.txt"
+],
+[
+"Tu en as déjà gagné # : elles t’attendent.",
+"You have already earned #: they are waiting for you.",
+"x:t42.txt"
+],
+[
+"Pour les voir : touche ton icône en haut de l’écran.",
+"To see them: tap your icon at the top of the screen.",
+"x:t42.txt"
+],
+[
+"Booster un plat",
+"Boost a dish",
+"x:t43.txt"
+],
+[
+"En gagner",
+"Earn some",
+"x:t43.txt"
+],
+[
+"Booster",
+"Boost",
+"x:t43.txt"
+],
+[
+"Ingrédients spéciaux",
+"Special ingredients",
+"x:t43.txt"
+],
+[
+"Choisis un ingrédient",
+"Choose an ingredient",
+"x:t43.txt"
+],
+[
+"Choisis le plat à booster",
+"Choose the dish to boost",
+"x:t43.txt"
+],
+[
+"Il se vendra plus cher, pour toujours. L’ingrédient est utilisé.",
+"It will sell for more, forever. The ingredient is used up.",
+"x:t43.txt"
+],
+[
+"Tous tes plats ont déjà un ingrédient aussi rare. Garde celui-ci pour un nouveau plat.",
+"All your dishes already have an ingredient this rare. Keep this one for a new dish.",
+"x:t43.txt"
+],
+[
+"Tu n’as pas d’ingrédient spécial en ce moment.",
+"You have no special ingredients right now.",
+"x:t43.txt"
+],
+[
+"Chacun booste un plat : il se vend 15 ou 30 % plus cher, pour toujours.",
+"Each one boosts a dish: it sells for 15 or 30% more, forever.",
+"x:t43.txt"
+],
+[
+"Voir comment en gagner",
+"See how to earn some",
+"x:t43.txt"
+],
+[
+"Ces ingrédients ne s’achètent pas et ne poussent pas : remplis un objectif pour en gagner un, autant de fois que tu veux.",
+"These ingredients can’t be bought or grown: complete a goal to earn one, as many times as you like.",
+"x:t43.txt"
+],
+[
+"Choisir un plat à booster",
+"Choose a dish to boost",
+"x:t43.txt"
+],
+[
+"Plat boosté",
+"Dish boosted",
+"x:t43.txt"
+],
+[
+"Tes ingrédients épiques et légendaires servent à booster un plat.",
+"Your epic and legendary ingredients are for boosting a dish.",
+"x:t43.txt"
+],
+[
+"Booster un plat, c’est plus simple",
+"Boosting a dish is easier",
+"x:t43.txt"
+],
+[
+"Truffe, safran, caviar… Récupère un ingrédient spécial, puis choisis tout de suite le plat à vendre plus cher. C’est dans Plus, Jardin et ingrédients, onglet Boost.",
+"Truffle, saffron, caviar… Collect a special ingredient, then pick the dish to sell for more right away. It’s in More, Garden and ingredients, Boost tab.",
+"x:t43.txt"
+],
+[
+"Tenues",
+"Outfits",
+"x:t44.txt"
+],
+[
+"Garde-robe",
+"Wardrobe",
+"x:t44.txt"
+],
+[
+"Habiller",
+"Dress",
+"x:t44.txt"
+],
+[
+"Haut",
+"Top",
+"x:t44.txt"
+],
+[
+"Tablier",
+"Apron",
+"x:t44.txt"
+],
+[
+"Coiffe",
+"Hat",
+"x:t44.txt"
+],
+[
+"Cou",
+"Neck",
+"x:t44.txt"
+],
+[
+"Détail",
+"Accent",
+"x:t44.txt"
+],
+[
+"Bas",
+"Bottoms",
+"x:t44.txt"
+],
+[
+"D’origine",
+"Original",
+"x:t44.txt"
+],
+[
+"Marinière",
+"Breton top",
+"x:t44.txt"
+],
+[
+"Chemise",
+"Shirt",
+"x:t44.txt"
+],
+[
+"Polo",
+"Polo",
+"x:t44.txt"
+],
+[
+"Col roulé",
+"Turtleneck",
+"x:t44.txt"
+],
+[
+"Gilet brodé",
+"Embroidered vest",
+"x:t44.txt"
+],
+[
+"Veste de soirée",
+"Evening jacket",
+"x:t44.txt"
+],
+[
+"Veste d’officier",
+"Officer’s jacket",
+"x:t44.txt"
+],
+[
+"Veste à paillettes",
+"Sequin jacket",
+"x:t44.txt"
+],
+[
+"Sans tablier",
+"No apron",
+"x:t44.txt"
+],
+[
+"Court",
+"Short",
+"x:t44.txt"
+],
+[
+"Long",
+"Long",
+"x:t44.txt"
+],
+[
+"À bavette",
+"With bib",
+"x:t44.txt"
+],
+[
+"Cuir cousu",
+"Stitched leather",
+"x:t44.txt"
+],
+[
+"Satin brodé d’or",
+"Gold-stitched satin",
+"x:t44.txt"
+],
+[
+"Tête nue",
+"Bareheaded",
+"x:t44.txt"
+],
+[
+"Toque",
+"Chef’s hat",
+"x:t44.txt"
+],
+[
+"Casquette",
+"Cap",
+"x:t44.txt"
+],
+[
+"Béret",
+"Beret",
+"x:t44.txt"
+],
+[
+"Canotier",
+"Boater",
+"x:t44.txt"
+],
+[
+"Fichu",
+"Headscarf",
+"x:t44.txt"
+],
+[
+"Borsalino à plume",
+"Feathered fedora",
+"x:t44.txt"
+],
+[
+"Grande toque d’or",
+"Grand golden toque",
+"x:t44.txt"
+],
+[
+"Haut-de-forme",
+"Top hat",
+"x:t44.txt"
+],
+[
+"Rien",
+"None",
+"x:t44.txt"
+],
+[
+"Nœud papillon",
+"Bow tie",
+"x:t44.txt"
+],
+[
+"Cravate",
+"Tie",
+"x:t44.txt"
+],
+[
+"Écharpe",
+"Scarf",
+"x:t44.txt"
+],
+[
+"Foulard de soie",
+"Silk scarf",
+"x:t44.txt"
+],
+[
+"Lavallière",
+"Pussy bow",
+"x:t44.txt"
+],
+[
+"Lunettes rondes",
+"Round glasses",
+"x:t44.txt"
+],
+[
+"Rose au revers",
+"Lapel rose",
+"x:t44.txt"
+],
+[
+"Étoile d’or",
+"Gold star",
+"x:t44.txt"
+],
+[
+"Montre à gousset",
+"Pocket watch",
+"x:t44.txt"
+],
+[
+"Grande cape",
+"Long cape",
+"x:t44.txt"
+],
+[
+"Blanche de gala",
+"Gala white",
+"x:t44.txt"
+],
+[
+"Nuit étoilée",
+"Starry night",
+"x:t44.txt"
+],
+[
+"Habit d’ivoire",
+"Ivory tailcoat",
+"x:t44.txt"
+],
+[
+"Velours émeraude",
+"Emerald velvet",
+"x:t44.txt"
+],
+[
+"Soir de Broadway",
+"Broadway night",
+"x:t44.txt"
+],
+[
+"Carnaval",
+"Carnival",
+"x:t44.txt"
+],
+[
+"Chocolat doré",
+"Golden chocolate",
+"x:t44.txt"
+],
+[
+"Tango noir",
+"Black tango",
+"x:t44.txt"
+],
+[
+"Flamenca du soleil",
+"Sunshine flamenco",
+"x:t44.txt"
+],
+[
+"Laboratoire",
+"Laboratory",
+"x:t44.txt"
+],
+[
+"Aviateur",
+"Aviator",
+"x:t44.txt"
+],
+[
+"Blanc",
+"White",
+"x:t44.txt"
+],
+[
+"Gris",
+"Gray",
+"x:t44.txt"
+],
+[
+"Noir",
+"Black",
+"x:t44.txt"
+],
+[
+"Bleu marine",
+"Navy",
+"x:t44.txt"
+],
+[
+"Bleu",
+"Blue",
+"x:t44.txt"
+],
+[
+"Turquoise",
+"Turquoise",
+"x:t44.txt"
+],
+[
+"Vert",
+"Green",
+"x:t44.txt"
+],
+[
+"Menthe",
+"Mint",
+"x:t44.txt"
+],
+[
+"Jaune",
+"Yellow",
+"x:t44.txt"
+],
+[
+"Orange",
+"Orange",
+"x:t44.txt"
+],
+[
+"Rouge",
+"Red",
+"x:t44.txt"
+],
+[
+"Rose",
+"Pink",
+"x:t44.txt"
+],
+[
+"Violet",
+"Purple",
+"x:t44.txt"
+],
+[
+"Brun",
+"Brown",
+"x:t44.txt"
+],
+[
+"Couleur",
+"Color",
+"x:t44.txt"
+],
+[
+"Couleur du bas",
+"Bottoms color",
+"x:t44.txt"
+],
+[
+"À toi",
+"Yours",
+"x:t44.txt"
+],
+[
+"Pièces",
+"Pieces",
+"x:t44.txt"
+],
+[
+"Qui habiller ?",
+"Who do you want to dress?",
+"x:t44.txt"
+],
+[
+"Pas maintenant",
+"Not now",
+"x:t44.txt"
+],
+[
+"Tenue d’origine",
+"Original outfit",
+"x:t44.txt"
+],
+[
+"Acheter · # 🪙",
+"Buy · # 🪙",
+"x:t44.txt"
+],
+[
+"Acheter · #",
+"Buy · #",
+"x:t44.txt"
+],
+[
+"Il te manque # pièces.",
+"You need # more coins.",
+"x:t44.txt"
+],
+[
+"Ses habits exclusifs, et toute la garde-robe de l’équipe.",
+"Exclusive outfits, plus the whole team wardrobe.",
+"x:t44.txt"
+],
+[
+"Choisis une pièce : la tenue change tout de suite.",
+"Pick a piece: the outfit changes right away.",
+"x:t44.txt"
+],
+[
+"Cette tenue est cousue d’une seule pièce. Pour changer le tablier et le cou, choisis d’abord un autre haut.",
+"This outfit is sewn as one piece. To change the apron or neckwear, pick another top first.",
+"x:t44.txt"
+],
+[
+"Sa jupe fait partie de sa tenue : choisis un autre haut pour changer la couleur du bas.",
+"The skirt is part of the outfit: pick another top to change the bottoms color.",
+"x:t44.txt"
+],
+[
+"Les habits sont là pour le plaisir des yeux : ils ne changent pas le service. Une pièce premium achetée est à toi pour toujours, et toute l’équipe peut la porter. Un habit exclusif ne va qu’à son personnage.",
+"Clothes are just for looks: they don’t change the service. A premium piece you buy is yours forever, and the whole team can wear it. An exclusive outfit only fits its own character.",
+"x:t44.txt"
+],
+[
+"Habille ton équipe",
+"Dress your team",
+"x:t44.txt"
+],
+[
+"Chaque employé et chaque personnage a sa garde-robe : hauts, tabliers, coiffes, couleurs et pièces premium. Ouvre Équipe, puis Habiller.",
+"Every employee and character has a wardrobe: tops, aprons, hats, colors and premium pieces. Open Team, then Dress.",
+"x:t44.txt"
 ]
 ]

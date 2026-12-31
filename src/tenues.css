@@ -1,0 +1,28 @@
+/* ===================== v0.99.87 : la garde-robe de l'équipe ===================== */
+.tnQ{display:flex;gap:6px;overflow-x:auto;margin:10px 0 8px;padding:3px 3px 6px;scrollbar-width:none}.tnQ::-webkit-scrollbar{display:none}
+.tnQ button{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border:0;border-radius:13px;background:none;font:inherit;color:#4a3524;cursor:pointer}
+.tnQ img{width:46px;height:46px;border-radius:50%;border:3px solid #d9c7a4;background:#fff6e0;box-sizing:border-box;object-fit:cover}.tnQ .pr img{border-color:#d9a441}
+.tnQ span{font-size:12px;font-weight:700;line-height:1.15;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnQ .on{background:#fff;box-shadow:0 0 0 2.5px #3e2412}
+.tnH{position:sticky;top:0;z-index:4;display:flex;gap:10px;align-items:stretch;padding:9px;border-radius:18px;border:2.5px solid #d9578c;background:linear-gradient(180deg,#fff,#fdeaf2);text-align:left}
+.tnV{position:relative;flex:0 0 52%;height:212px;border-radius:13px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fffaf0,#f3c9d9 95%)}
+.tnV canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.tnV canvas.vis{opacity:1}
+.tnI{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}.tnI>b{font-size:20px;line-height:1.1;color:#3e2412}.tnI>small{font-size:13px;font-weight:700;color:#8a3560;line-height:1.2}
+.tnI p{margin:0;font-size:15px;font-weight:700;line-height:1.25;color:#3e2412}#mc .tnI p.tnN{font-size:13px;font-weight:500;color:#5f4326;line-height:1.32}
+.tnI .b{margin:3px 0 0;width:100%;min-height:44px;padding-left:6px;padding-right:6px}
+.tnPr,.tnT i{font-style:normal;font-size:12px;font-weight:700;line-height:1.2;padding:2px 8px;border-radius:9px;background:linear-gradient(135deg,#ffe28a,#e0a93a);color:#4a2c08}
+.tnZ{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:11px 0 9px}.tnZ.t7{grid-template-columns:repeat(4,1fr)}.tnZ.t7 button:first-child{grid-column:span 2}
+.tnZ button{min-height:42px;padding:5px 4px;border-radius:12px;border:2px solid #ecd6ae;background:#fffaf0;font:700 14px/1.1 Fredoka,system-ui,sans-serif;color:#4a2e16;cursor:pointer}
+.tnZ button.pr{border-color:#d9a441;background:#fff0c4}.tnZ button.on{background:#a83a6b;border-color:#a83a6b;color:#fff}
+.tnG{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
+.tnG button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px 4px 7px;border-radius:15px;border:2px solid #ecd6ae;background:#fffaf0;font:inherit;color:#4a2e16;cursor:pointer}
+.tnG button.pr{border-color:#d9a441;background:linear-gradient(180deg,#fffaf0,#ffefc2)}.tnG button.on{border-color:#3f9f6a;box-shadow:0 0 0 2px #3f9f6a}
+.tnT{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:11px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,#f1e0c4)}.tnT img{display:block;width:100%;height:100%;object-fit:cover}.tnT img:not([src]){visibility:hidden}
+.tnG b{font-size:13px;line-height:1.15;text-align:center;overflow-wrap:anywhere;hyphens:auto}.tnG small{font-size:12.5px;font-weight:700;color:#6b4517;line-height:1.2}.tnG small.ok{color:#14603a}
+.tnT i{position:absolute;left:0;right:0;bottom:0;border-radius:0;background:linear-gradient(180deg,#f7d36a,#d79a1e);text-align:center;letter-spacing:.04em}.tnG .lk .tnT img{filter:grayscale(.75);opacity:.7}
+.tnC{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}.tnC button{width:44px;height:44px;padding:4px;border-radius:50%;border:2px solid transparent;background:none;cursor:pointer}
+.tnC i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(60,30,10,.22)}.tnC button.on{border-color:#3f9f6a;box-shadow:0 0 0 2px #3f9f6a}
+.tnC .or{width:auto;border-radius:14px;padding:0 13px;border-color:#ecd6ae;background:#fffaf0;font:700 14px Fredoka,system-ui,sans-serif;color:#4a2e16}
+.tnB{padding:11px 13px;border-radius:14px;background:#fff3d2;border:2px solid #eccb7c;font-size:14.5px;line-height:1.35;color:#5a3a12}
+.tnF{margin:8px 0 0}.tnF .b{width:100%}
+@media (min-width:560px){.tnZ{grid-template-columns:repeat(6,1fr)}.tnZ.t7{grid-template-columns:repeat(7,1fr)}.tnZ.t7 button:first-child{grid-column:auto}.tnV{flex-basis:46%;height:232px}.tnG{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.tnI>b{font-size:24px}}

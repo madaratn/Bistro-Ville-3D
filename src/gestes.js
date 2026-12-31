@@ -296,7 +296,7 @@ function hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe,C){ const B=o.B, G=gsEtat(o), D=GSD
  _e.set(le*.28-br*1.2,(G.tw[0]-wb)*.55,(G.rl[0]-wr)*.5); _q1.setFromEuler(_e); gsPq(B.chest,_q1); _pc.copy(B.chest.position).applyQuaternion(_qs).add(_ps); _qc.copy(_qs).multiply(_q1); B.chest.scale.set(1+br*1.2,1+br*.6,1+br*2);
  G.sh[0]+=0; const sh0=G.sh[0]; G.sh[0]=sh0+br*.28;
  const sR=-Math.cos(ph*6.2832-.25), sL=-sR; gsBras(a,o,G,D,dt,-1,C?sR:0,k); gsBras(a,o,G,D,dt,1,C?sL:0,k); G.sh[0]=sh0;
- if(o.S.px) pxTissu(a,o,G,D,dt,T,mv,ph,v);
+ if(o.S.px||o.S.tnT) pxTissu(a,o,G,D,dt,T,mv,ph,v);
  // jambes
  const tape=C&&D.pied?Math.max(0,Math.sin(T*10+id)):0; Object.assign(_F1,gsPied(ph,v,mv,G.tour)); Object.assign(_F2,gsPied(gsFrac(ph+.5),v,mv,G.tour)); gsJambe(o,G,D,k,-1,_F1,T,G.app<0?0:tape); gsJambe(o,G,D,k,1,_F2,T,G.app<0?tape:0);
  if(C){ gsOutil(o,D.outil,'outil',B.handR,1); gsOutil(o,D.outil2,'outil2',B.handL,-1); gsServ(o,D.serv); } }

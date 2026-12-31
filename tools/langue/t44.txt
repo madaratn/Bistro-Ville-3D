@@ -1,0 +1,91 @@
+X|Tenues|Outfits
+X|Garde-robe|Wardrobe
+X|Habiller|Dress
+X|Haut|Top
+X|Tablier|Apron
+X|Coiffe|Hat
+X|Cou|Neck
+X|Détail|Accent
+X|Bas|Bottoms
+X|Exclusif|Exclusive
+X|D’origine|Original
+X|Marinière|Breton top
+X|Chemise|Shirt
+X|Polo|Polo
+X|Col roulé|Turtleneck
+X|Gilet brodé|Embroidered vest
+X|Veste de soirée|Evening jacket
+X|Veste d’officier|Officer’s jacket
+X|Veste à paillettes|Sequin jacket
+X|Sans tablier|No apron
+X|Court|Short
+X|Long|Long
+X|À bavette|With bib
+X|Cuir cousu|Stitched leather
+X|Satin brodé d’or|Gold-stitched satin
+X|Tête nue|Bareheaded
+X|Toque|Chef’s hat
+X|Casquette|Cap
+X|Béret|Beret
+X|Canotier|Boater
+X|Fichu|Headscarf
+X|Borsalino à plume|Feathered fedora
+X|Couronne de fleurs|Flower crown
+X|Grande toque d’or|Grand golden toque
+X|Haut-de-forme|Top hat
+X|Rien|None
+X|Nœud papillon|Bow tie
+X|Cravate|Tie
+X|Écharpe|Scarf
+X|Foulard de soie|Silk scarf
+X|Lavallière|Pussy bow
+X|Lunettes rondes|Round glasses
+X|Rose au revers|Lapel rose
+X|Étoile d’or|Gold star
+X|Montre à gousset|Pocket watch
+X|Grande cape|Long cape
+X|Blanche de gala|Gala white
+X|Habit d’ivoire|Ivory tailcoat
+X|Velours émeraude|Emerald velvet
+X|Soir de Broadway|Broadway night
+X|Carnaval|Carnival
+X|Pistache|Pistachio
+X|Chocolat doré|Golden chocolate
+X|Tango noir|Black tango
+X|Flamenca du soleil|Sunshine flamenco
+X|Laboratoire|Laboratory
+X|Aviateur|Aviator
+X|Blanc|White
+X|Gris|Gray
+X|Noir|Black
+X|Bleu marine|Navy
+X|Bleu|Blue
+X|Turquoise|Turquoise
+X|Vert|Green
+X|Menthe|Mint
+X|Jaune|Yellow
+X|Orange|Orange
+X|Rouge|Red
+X|Bordeaux|Burgundy
+X|Rose|Pink
+X|Violet|Purple
+X|Brun|Brown
+X|Couleur|Color
+X|Couleur du bas|Bottoms color
+X|À toi|Yours
+X|Offert|Free
+X|Premium|Premium
+X|Pièces|Pieces
+X|Qui habiller ?|Who do you want to dress?
+X|Pas maintenant|Not now
+X|Tenue d’origine|Original outfit
+X|Acheter · # 🪙|Buy · # 🪙
+X|Acheter · #|Buy · #
+X|Il te manque # pièces.|You need # more coins.
+X|Ses habits exclusifs, et toute la garde-robe de l’équipe.|Exclusive outfits, plus the whole team wardrobe.
+X|Choisis une pièce : la tenue change tout de suite.|Pick a piece: the outfit changes right away.
+X|Cette tenue est cousue d’une seule pièce. Pour changer le tablier et le cou, choisis d’abord un autre haut.|This outfit is sewn as one piece. To change the apron or neckwear, pick another top first.
+X|Sa jupe fait partie de sa tenue : choisis un autre haut pour changer la couleur du bas.|The skirt is part of the outfit: pick another top to change the bottoms color.
+X|Les habits sont là pour le plaisir des yeux : ils ne changent pas le service. Une pièce premium achetée est à toi pour toujours, et toute l’équipe peut la porter. Un habit exclusif ne va qu’à son personnage.|Clothes are just for looks: they don’t change the service. A premium piece you buy is yours forever, and the whole team can wear it. An exclusive outfit only fits its own character.
+X|Habille ton équipe|Dress your team
+X|Chaque employé et chaque personnage a sa garde-robe : hauts, tabliers, coiffes, couleurs et pièces premium. Ouvre Équipe, puis Habiller.|Every employee and character has a wardrobe: tops, aprons, hats, colors and premium pieces. Open Team, then Dress.

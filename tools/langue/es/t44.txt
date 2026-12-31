@@ -1,0 +1,91 @@
+X|Tenues|Conjuntos
+X|Garde-robe|Guardarropa
+X|Habiller|Vestir
+X|Haut|Arriba
+X|Tablier|Delantal
+X|Coiffe|Sombrero
+X|Cou|Cuello
+X|Détail|Detalle
+X|Bas|Abajo
+X|Exclusif|Exclusivo
+X|D’origine|Original
+X|Marinière|Camiseta marinera
+X|Chemise|Camisa
+X|Polo|Polo
+X|Col roulé|Cuello alto
+X|Gilet brodé|Chaleco bordado
+X|Veste de soirée|Chaqueta de noche
+X|Veste d’officier|Chaqueta de oficial
+X|Veste à paillettes|Chaqueta de lentejuelas
+X|Sans tablier|Sin delantal
+X|Court|Corto
+X|Long|Largo
+X|À bavette|Con peto
+X|Cuir cousu|Cuero cosido
+X|Satin brodé d’or|Satén bordado en oro
+X|Tête nue|Sin sombrero
+X|Toque|Gorro de chef
+X|Casquette|Gorra
+X|Béret|Boina
+X|Canotier|Canotier
+X|Fichu|Pañuelo de cabeza
+X|Borsalino à plume|Borsalino con pluma
+X|Couronne de fleurs|Corona de flores
+X|Grande toque d’or|Gran gorro dorado
+X|Haut-de-forme|Sombrero de copa
+X|Rien|Nada
+X|Nœud papillon|Pajarita
+X|Cravate|Corbata
+X|Écharpe|Bufanda
+X|Foulard de soie|Pañuelo de seda
+X|Lavallière|Lazo de gasa
+X|Lunettes rondes|Gafas redondas
+X|Rose au revers|Rosa en la solapa
+X|Étoile d’or|Estrella de oro
+X|Montre à gousset|Reloj de bolsillo
+X|Grande cape|Capa larga
+X|Blanche de gala|Blanco de gala
+X|Habit d’ivoire|Frac marfil
+X|Velours émeraude|Terciopelo esmeralda
+X|Soir de Broadway|Noche de Broadway
+X|Carnaval|Carnaval
+X|Pistache|Pistacho
+X|Chocolat doré|Chocolate dorado
+X|Tango noir|Tango negro
+X|Flamenca du soleil|Flamenca del sol
+X|Laboratoire|Laboratorio
+X|Aviateur|Aviador
+X|Blanc|Blanco
+X|Gris|Gris
+X|Noir|Negro
+X|Bleu marine|Azul marino
+X|Bleu|Azul
+X|Turquoise|Turquesa
+X|Vert|Verde
+X|Menthe|Menta
+X|Jaune|Amarillo
+X|Orange|Naranja
+X|Rouge|Rojo
+X|Bordeaux|Burdeos
+X|Rose|Rosa
+X|Violet|Violeta
+X|Brun|Marrón
+X|Couleur|Color
+X|Couleur du bas|Color de abajo
+X|À toi|Tuyo
+X|Offert|Gratis
+X|Premium|Premium
+X|Pièces|Prendas
+X|Qui habiller ?|¿A quién vestir?
+X|Pas maintenant|Ahora no
+X|Tenue d’origine|Conjunto original
+X|Acheter · # 🪙|Comprar · # 🪙
+X|Acheter · #|Comprar · #
+X|Il te manque # pièces.|Te faltan # monedas.
+X|Ses habits exclusifs, et toute la garde-robe de l’équipe.|Conjuntos exclusivos y todo el guardarropa del equipo.
+X|Choisis une pièce : la tenue change tout de suite.|Elige una prenda: el conjunto cambia al instante.
+X|Cette tenue est cousue d’une seule pièce. Pour changer le tablier et le cou, choisis d’abord un autre haut.|Este conjunto está cosido en una sola pieza. Para cambiar el delantal y el cuello, elige primero otra parte de arriba.
+X|Sa jupe fait partie de sa tenue : choisis un autre haut pour changer la couleur du bas.|La falda forma parte del conjunto: elige otra parte de arriba para cambiar el color de abajo.
+X|Les habits sont là pour le plaisir des yeux : ils ne changent pas le service. Une pièce premium achetée est à toi pour toujours, et toute l’équipe peut la porter. Un habit exclusif ne va qu’à son personnage.|La ropa es solo para disfrutar mirando: no cambia el servicio. Una prenda premium comprada es tuya para siempre y todo el equipo puede llevarla. Un conjunto exclusivo solo le queda a su personaje.
+X|Habille ton équipe|Viste a tu equipo
+X|Chaque employé et chaque personnage a sa garde-robe : hauts, tabliers, coiffes, couleurs et pièces premium. Ouvre Équipe, puis Habiller.|Cada empleado y cada personaje tiene su guardarropa: partes de arriba, delantales, sombreros, colores y prendas premium. Abre Equipo y luego Vestir.

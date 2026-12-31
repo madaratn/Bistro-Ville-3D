@@ -368,4 +368,8 @@ const LG_PHRASES=[
  ['De nouvelles pièces de vaisselle premium','New premium tableware','Nueva vajilla premium'],
  ['De la vaisselle premium','Premium tableware','Vajilla premium'],
  ['Six services d’assiettes et quatre de couverts, à acheter avec les pièces du jeu. C’est dans Plus, Boutique et styles, onglet La vaisselle.','Six plate sets and four cutlery sets, to buy with in-game coins. They’re in More, Shop and styles, Tableware tab.','Seis juegos de platos y cuatro de cubiertos, que se compran con las monedas del juego. Están en Más, Tienda y estilos, pestaña Vajilla.'],
+ // v0.99.87 : la garde-robe
+ ['{1} : c’est à toi !','{1}: it’s yours!','{1}: ¡ya lo tienes!'],
+ ['Acheter · {#1} 🪙','Buy · {1} 🪙','Comprar · {1} 🪙'],
+ ['Il te manque {#1} pièces.','You need {1} more coins.','Te faltan {1} monedas.'],
 ];
