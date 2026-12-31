@@ -67,6 +67,7 @@ TESTS = [
     ('inventer sa recette', [PY, 't_recette.py'], False),      # accord, prix, coût, nom gardé tel quel, service en salle, sauvegarde abîmée : trois langues, plié et déplié
     ('assiettes et couverts', [PY, 't_vaisselle.py'], False),      # achat en pièces, niveau, choix, salle mise à jour, recettes, sauvegarde abîmée : trois langues, plié et déplié
     ('garde-robe', [PY, 't_tenues.py'], False),      # chacun à part, achats en pièces, exclusifs, portrait, sauvegarde abîmée : trois langues, plié et déplié, mode léger
+    ('profil des employés', [PY, 't_equipier.py'], False),      # chacun le sien, depuis l'équipe ou en salle, en 3D, chiffres justes : trois langues, plié et déplié
     ('ingrédients spéciaux', [PY, 't_rares.py'], False),      # la récompense mène au boost, prix annoncé, carte, garde-manger, coffre : trois langues, plié et déplié
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),

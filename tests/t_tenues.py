@@ -60,7 +60,7 @@ async def jeu(b):
         await pg.wait_for_function("()=>window.__dbg(\"(()=>{ const u=staffImg(state.staff[0]); return u.startsWith('data:image/jpeg'); })()\")", timeout=40000); ok = True
     except Exception: ok = False
     R.ok('le portrait de l’employé montre sa nouvelle tenue', ok)
-    R.ok('chaque ligne de l’équipe a son bouton « Habiller »', await pg.evaluate("document.querySelectorAll('#mc [data-a=tnva]').length") == await D("state.staff.length"))
+    R.ok('chaque ligne de l’équipe mène au profil, et le profil à la garde-robe', await pg.evaluate("document.querySelectorAll('#mc .eqL').length") == await D("state.staff.length") and await D("(()=>{ const s=state.staff[0]; ACT.eqva(s.id); const b=document.querySelector('#mc .eqB [data-a=tnva]'); return !!b&&b.dataset.v==='s'+s.id; })()"))
     e = json.loads(await J("Object.keys(localStorage).map(k=>localStorage[k]).some(v=>v.includes('\"officier\"')||v.includes('officier'))"))
     R.ok('la sauvegarde garde les habits', e is True, e)
     await ctx.close()

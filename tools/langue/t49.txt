@@ -1,0 +1,64 @@
+X|Employé précédent|Previous employee
+X|Employé suivant|Next employee
+X|Humeur|Mood
+X|Vient de|Comes from
+X|Déteste|Can’t stand
+X|Son rêve|Dream
+X|Compétences apprises|Skills learned
+X|Aucune compétence apprise pour l’instant.|No skills learned yet.
+X|Au sommet de son métier|At the top of the trade
+X|# XP avant le niveau #|# XP to level #
+X|jours dans l’équipe|days on the team
+X|jour dans l’équipe|day on the team
+X|tâches faites|tasks done
+X|tâche faite|task done
+X|vitesse|speed
+X|pièces par jour|coins per day
+X|Nantes|Nantes
+X|Strasbourg|Strasbourg
+X|Toulouse|Toulouse
+X|Rennes|Rennes
+X|Montreuil|Montreuil
+X|Ajaccio|Ajaccio
+X|Grenoble|Grenoble
+X|Bruxelles|Brussels
+X|Dakar|Dakar
+X|le bruit d’une salle pleine|the buzz of a full room
+X|les vieux vinyles|old vinyl records
+X|les marchés du dimanche|Sunday markets
+X|les mots croisés|crosswords
+X|la pluie sur les vitres|rain on the windows
+X|les parties de pétanque|games of pétanque
+X|les romans policiers|detective novels
+X|le café très serré|very strong espresso
+X|danser dans la cuisine|dancing in the kitchen
+X|les trains de nuit|night trains
+X|les tartes encore tièdes|pies still warm from the oven
+X|les films en noir et blanc|black-and-white films
+X|les assiettes ébréchées|chipped plates
+X|le réveil du lundi|Monday’s alarm clock
+X|le café tiède|lukewarm coffee
+X|les chaises qui grincent|squeaky chairs
+X|partager une addition en neuf|splitting a bill nine ways
+X|les torchons mal pliés|badly folded tea towels
+X|les courants d’air|draughts
+X|les parapluies mouillés|wet umbrellas
+X|les couteaux mal aiguisés|blunt knives
+X|les téléphones à table|phones at the table
+X|les nappes de travers|crooked tablecloths
+X|la coriandre|coriander
+X|ouvrir une crêperie au bord de la mer|to open a crêperie by the sea
+X|faire le tour du monde en train|to go around the world by train
+X|inventer un dessert à son nom|to have a dessert named in their honour
+X|apprendre le piano|to learn the piano
+X|gagner un concours de tartes|to win a pie contest
+X|écrire un livre de cuisine|to write a cookbook
+X|adopter un très grand chien|to adopt a very big dog
+X|voir une aurore boréale|to see the northern lights
+X|chanter une fois au cabaret|to sing at a cabaret, just once
+X|avoir un potager sur les toits|to have a rooftop vegetable garden
+X|traverser l’Atlantique à la voile|to sail across the Atlantic
+X|cuisiner un jour pour Mamie Odette|to cook for Grandma Odette one day
+X|Chaque employé a son profil|Every employee has a profile
+X|Son histoire, son humeur, ses chiffres et ses compétences. Touche un employé en salle, ou ouvre Équipe puis « Profil ».|Their story, mood, numbers and skills. Tap an employee in the room, or open Team and then “Profile”.
+X|Chaque employé et chaque personnage a sa garde-robe : hauts, tabliers, coiffes, couleurs et pièces premium. Ouvre Équipe, puis Profil et Garde-robe.|Every employee and character has a wardrobe: tops, aprons, hats, colors and premium pieces. Open Team, then Profile and Wardrobe.

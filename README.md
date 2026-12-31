@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.87
+# Chez Odette — prototype v0.99.88
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,6 +24,17 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.88 : le profil de chaque membre de l'équipe
+Demande de Sally (31 décembre) : « Je veux que on puisse voir le profil de tous les membres du staff ».
+
+- **Une fiche pour tout le monde** (`src/profils.js`, fenêtre `equipier`) : employés ordinaires et personnages, premium compris. Le personnage en 3D dans sa tenue du moment, son métier, son humeur, son histoire, son niveau, ses jours dans l'équipe, ses tâches faites, sa vitesse, son salaire et ses compétences apprises.
+- **Où** : Mon équipe (le visage ou « Profil »), ou en touchant l'employé en salle. En plein coup de feu et pendant le tutoriel, ce toucher dit seulement son nom. Les flèches passent d'un collègue à l'autre.
+- **La page d'entrée** : « Compétences » et « Garde-robe » partent de cette fiche. Le bouton « Habiller » de chaque ligne de l'équipe (v0.99.87) y a déménagé, et la garde-robe ramène au profil. La fenêtre Personnages reste celle de la collection (gagner, inviter, mettre au repos).
+- **L'histoire d'un employé ordinaire** : sa ville, ce qui lui plaît ou non et son rêve sont tirés de son numéro (`eqTire`), toujours les mêmes. Du récit, sans effet sur le service. Ne pas allonger `EQ_V`, `EQ_A`, `EQ_D`, `EQ_R` : les profils déjà vus changeraient ; remplacer une ligne est possible.
+- **Le portrait ressemble enfin à la personne** : le petit rond d'un employé ordinaire est une photo de son personnage en 3D (`staffImg`, `src/tenues.js`), plus un dessin à part qui pouvait lui donner une autre tête. Le dessin ne sert plus que le temps de la photo, ou si « Personnages détaillés » est coupé.
+- **Sauvegardes** : rien de nouveau, sauf `state.eq88` (l'annonce est passée). Les tâches viennent de `s.xp`, qui existait déjà.
+
+Test : `tests/t_equipier.py`.
 ### v0.99.87 : la garde-robe de l'équipe
 Demandes de Sally (31 décembre) : « des habits premium pour le personnel », « Je veux que chaque personnage soit customizable sur les habits », « Les personnes premium ont des habits premium en plus de ce qui est disponible pour tous les autres ».
 
