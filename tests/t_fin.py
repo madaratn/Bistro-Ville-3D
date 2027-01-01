@@ -1,5 +1,5 @@
 # La fin de chapitre (v0.99.91, src/fin.js) : la scène part et s'enchaîne sans un toucher, les gains une seule fois, le chapitre suivant s'ouvre ; trois langues, plié et déplié.
-import asyncio, json, os
+import asyncio, json, os, time
 from playwright.async_api import async_playwright
 from commun import Resultats, PASSER, SORTIE, jeu_debug, navigateur, partie, init_partie, D as DD, charger
 
@@ -41,7 +41,8 @@ async def seule(b):
     gain = await D("state.coins-__c")
     R.ok('les dernières répliques défilent seules jusqu’à la petite histoire', await attendre(pg, D, REPOND))
     vus = []; t0 = None
-    for _ in range(900):
+    fin = time.monotonic() + 240      # la scène avance d'un dixième de seconde au plus par image : sur une machine lente, elle dure bien plus que ses vingt secondes
+    while time.monotonic() < fin:
         a = await D("finS?finS.a:-1")
         if a == -1: break
         if a not in vus: vus.append(a)
