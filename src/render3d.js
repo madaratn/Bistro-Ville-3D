@@ -839,7 +839,7 @@ function syncAgents(dt,T){
  const loin=cam.dist>fitDist()*.42, seen=new Set(); try{ HD.rim.w=.32*(1-.55*nightF()); }catch(e){}      // la nuit, le liseré de lumière sur les personnages s'efface
  const tri=agTri&&mode==='play'&&!visit.on&&!(typeof cine!=='undefined'&&cine)&&!(typeof scOn!=='undefined'&&scOn); let hors=0;
  if(tri){ _agM.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse); _agFr.setFromProjectionMatrix(_agM); }
- for(const a of crew.concat(custs,city.walkers,evA,lifeA)){
+ for(const a of crew.concat(custs,city.walkers,evA,lifeA,finA)){
   let o=aObjs.get(a);
   if(o&&a.s&&o.role!==a.s.role){ agentRoot.remove(o.root); charFree(o); o=null; }
   if(!o){ o=makeCharC(a); agentRoot.add(o.root); o.on=true; aObjs.set(a,o); }

@@ -33,6 +33,7 @@ function scEl(){ let e=$('#sc'); if(e) return e; e=document.createElement('div')
   const c=ev.target.closest('[data-c]'); if(c){ if(!c.disabled) scPick(+c.dataset.c); return; }
   const g=ev.target.closest('[data-g]'); if(g) return scSign(g.dataset.g);
   if(ev.target.closest('.scMe')) return;
+  if(S.fin&&performance.now()-S.fin.t0<700) return;      // un toucher parti un peu tard ne saute pas une image de la fin de chapitre
   scTap(); });
  return e; }
 // ---------- lancement et fin ----------
@@ -40,13 +41,14 @@ function scenePlay(o,done){
  if(scOn||flowF<2||(typeof titleOn!=='undefined'&&titleOn)||(typeof cine!=='undefined'&&cine)){ setTimeout(()=>scenePlay(o,done),400); return; }
  const e=scEl(), lines=(o.lines||[]).slice();
  if(o.story&&!state.me) lines.unshift(['o',state.story&&state.story.ch>0?'Attends. Le registre du bistrot : tu ne l’as pas encore signé. C’est la tradition, le nom du patron sur la première page.':'Avant toute chose : le registre du bistrot. Le nom du patron sur la première page, c’est la tradition depuis quarante ans.'],['@'],['o/warm','Voilà. C’est signé, c’est officiel : le bistrot est entre tes mains, {{N}}.']);
- scOn={q:lines,o,done,who:null,full:'',n:0,typing:false,wait:null,skip:false,t0:performance.now(),d0:cam.dist,mus:false,last:null,acc:0,lt:performance.now(),log:[],auto:!!optG('auto',0),at:0,hold:0};
+ scOn={q:lines,o,done,who:null,full:'',n:0,typing:false,wait:null,skip:false,t0:performance.now(),d0:cam.dist,mus:false,last:null,acc:0,lt:performance.now(),log:[],auto:!!(o.auto||optG('auto',0)),at:0,hold:0};
  try{ actClear(); }catch(err){} e.classList.remove('logOn');
  try{ for(const a of [...custs,...crew]){ a.moving=false; a.v=0; } }catch(err){}
  e.className='in'+(o.card?' card':'')+(scOn.auto?' auto':''); document.body.classList.add('scn'); e.querySelector('.scTop b').textContent=o.title?scT(o.title):''; e.querySelector('.scSkip').style.display='';
  { const tg=e.querySelector('.scTag'); tg.className='scTag'; tg.innerHTML=''; }
  e.querySelector('.scPo').className='scPo'; e.querySelector('.scName').textContent=''; e.querySelector('.scTxt').firstChild.textContent=''; e.querySelector('.scR').textContent=''; e.querySelector('.scCh').innerHTML=''; e.querySelector('.scMe').innerHTML='';
  if(o.mus&&state.music!==false&&AC){ try{ cineMusicMood(Object.assign({snap:1},o.mus)); cineMusicStart(); scOn.mus=true; }catch(err){} }
+ if(o.fin) return finStart(scOn,o);      // la fin de chapitre a son propre déroulé (src/fin.js)
  requestAnimationFrame(scRaf);
  if(o.card){ const C=o.card, c=e.querySelector('.scCard'); c.className='scCard on'; c.innerHTML=`<small>${C.top||''}</small><em>${C.n||''}</em><b>${scT(C.t||'')}</b><span>${scT(C.sub||'')}</span>`; scOn.wait='card'; scSfx('page'); scOn.cardT=setTimeout(()=>{ if(scOn&&scOn.wait==='card') scCardOff(); },3400); }
  else scNode();
@@ -83,12 +85,13 @@ function scRaf(now){ const S=scOn; if(!S) return; const dt=Math.min(.3,Math.max(
  requestAnimationFrame(scRaf); }
 function scLog(on){ const S=scOn, e=scEl(); if(!S) return; if(on){ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); e.querySelector('.scLog div').innerHTML=S.log.length?S.log.map(l=>l[0]?`<p><b style="color:${l[1]}">${esc(l[0])}</b>${esc(l[2])}</p>`:`<p class="me">${esc(l[2])}</p>`).join(''):'<p class="me">Rien encore.</p>'; e.classList.add('logOn'); const d=e.querySelector('.scLog div'); d.scrollTop=d.scrollHeight; sfx('pop'); } else e.classList.remove('logOn'); }
 function scTap(){ const S=scOn; if(!S) return; S.at=0;
+ if(S.fin) return finSuivant();
  if(S.wait==='card') return scCardOff();
  if(S.wait==='card2'){ S.wait=null; sfx('pop'); return scNode(); }
  if(S.wait) return;
  if(S.typing){ S.n=S.full.length; S.typing=false; scDraw(); scEl().classList.remove('typing'); return; }
  sfx('pop'); scNode(); }
-function scSkip(){ const S=scOn; if(!S) return; if(S.wait==='card') clearTimeout(S.cardT); if(S.wait==='ask'||S.wait==='me') return; S.wait=null; S.skip=true; S.typing=false; scEl().classList.remove('card'); scEl().querySelector('.scCard').className='scCard'; scNode(); }
+function scSkip(){ const S=scOn; if(!S) return; if(S.fin) return finStop(); if(S.wait==='card') clearTimeout(S.cardT); if(S.wait==='ask'||S.wait==='me') return; S.wait=null; S.skip=true; S.typing=false; scEl().classList.remove('card'); scEl().querySelector('.scCard').className='scCard'; scNode(); }
 // ---------- choix ----------
 function scCost(fx){ return fx&&fx.cost?Math.max(0,Math.round(typeof fx.cost==='function'?fx.cost():fx.cost)):0; }
 function scAsk(nd){ const S=scOn, e=scEl(); if(S.skip&&S.last){ scLine(S.last,true); } S.skip=false; S.typing=false; S.n=S.full.length; if(S.full) scDraw(); e.classList.remove('typing'); S.wait='ask'; S.ask=nd;

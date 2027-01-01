@@ -69,6 +69,7 @@ TESTS = [
     ('garde-robe', [PY, 't_tenues.py'], False),      # chacun à part, achats en pièces, exclusifs, portrait, sauvegarde abîmée : trois langues, plié et déplié, mode léger
     ('profil des employés', [PY, 't_equipier.py'], False),      # chacun le sien, depuis l'équipe ou en salle, en 3D, chiffres justes : trois langues, plié et déplié
     ('coup du patron', [PY, 't_patron.py'], False),      # jauge, trois choix, effets en salle, rien sans le joueur, sauvegarde abîmée : trois langues, plié et déplié
+    ('fin de chapitre', [PY, 't_fin.py'], False),      # la scène part et s'enchaîne seule, gains une seule fois, chapitre suivant ouvert, anciennes parties : trois langues, plié et déplié
     ('médailles et Détente', [PY, 't_detente.py'], False),      # seuils selon le niveau, présence, mode Détente proposé et choisi : trois langues, plié et déplié
     ('ingrédients spéciaux', [PY, 't_rares.py'], False),      # la récompense mène au boost, prix annoncé, carte, garde-manger, coffre : trois langues, plié et déplié
     ('terrasse', [PY, 't_terrasse.py'], False),

@@ -8,6 +8,21 @@
    tools/langue/verif.py refuse une phrase recollée qui manque ici.
    ========================================================= */
 const LG_PHRASES=[
+ // la fin de chapitre (src/fin.js)
+ ['Chapitre {#1} terminé','Chapter {1} complete','Capítulo {1} terminado'],
+ ['Plats +{#1} %','Dishes +{1}%','Platos +{1} %'],
+ ['Pourboires +{#1} %','Tips +{1}%','Propinas +{1} %'],
+ ['1 leçon d’Odette','1 lesson from Odette','1 lección de Odette'],
+ ['+5 énergie','+5 energy','+5 de energía'],
+ ['Et maintenant…','And now…','Y ahora…'],
+ ['Retrouvée','Found','Recuperada'],
+ ['Le carnet de Mamie Odette','Granny Odette’s notebook','El cuaderno de la abuela Odette'],
+ ['Fin','The end','Fin'],
+ ['Le début','The start','El inicio'],
+ ['La fin','The ending','El final'],
+ ['Le début et la fin des chapitres que tu as vécus. Tes choix y sont rejoués tels que tu les as faits.','The start and the ending of the chapters you have lived through. Your choices are replayed just as you made them.','El inicio y el final de los capítulos que has vivido. Tus decisiones se repiten tal como las tomaste.'],
+ ['Chaque chapitre a sa fin','Every chapter has its ending','Cada capítulo tiene su final'],
+ ['Dernier objectif atteint ? La scène se joue toute seule : un voisin t’apporte un souvenir, le carnet s’ouvre et le chapitre suivant commence. Pour revoir une fin : Histoire, puis Mes scènes.','Last goal reached? The scene plays by itself: a neighbour brings you a keepsake, the notebook opens and the next chapter begins. To watch an ending again: Story, then My scenes.','¿Último objetivo conseguido? La escena se reproduce sola: un vecino te trae un recuerdo, el cuaderno se abre y empieza el capítulo siguiente. Para volver a ver un final: Historia y luego Mis escenas.'],
  // la plonge express (un mot en gras coupe la phrase en morceaux : chacun a sa ligne)
  ['Touche les','Tap the','Toca los'],
  ['assiettes sales','dirty plates','platos sucios'],

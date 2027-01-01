@@ -58,9 +58,9 @@ try{ document.addEventListener('click',()=>{ setTimeout(()=>{ try{ if(!ui.panel)
 // ---------- histoire : « Mes scènes » et « Précédemment » ----------
 const AWAY0=(()=>{ try{ const s=JSON.parse(localStorage.getItem('bistroville_v2')||'null'); return s&&s.lastSave?Date.now()-s.lastSave:0; }catch(e){ return 0; } })();
 function scGalPanel(){ const st=state.story, n=st&&st.v?Math.min(SAGA.length,st.ch+((st.seen===st.ch||st.step>0||st.started)?1:0)):0;
- let html='<p class="sub center">Les scènes d’ouverture des chapitres que tu as vécus. Tes choix y sont rejoués tels que tu les as faits.</p>';
+ let html='<p class="sub center">Le début et la fin des chapitres que tu as vécus. Tes choix y sont rejoués tels que tu les as faits.</p>';
  for(let i=n-1;i>=0;i--){ const C=SAGA[i]; let w='o'; for(const l of C.intro){ const k=String(l[0]).split('/')[0]; if(SAGA_WHO[k]){ w=k; break; } }
-  html+=`<div class="row"><div class="emo scG">${whoImg(w)}</div><div class="info"><div class="t">${i+1}. ${C.t}</div><div class="sub">${C.sub}</div></div><button class="b sm alt" data-a="scGal" data-v="${i}">Revoir</button></div>`; }
+  html+=`<div class="row"><div class="emo scG">${whoImg(w)}</div><div class="info"><div class="t">${i+1}. ${C.t}</div><div class="sub">${C.sub}</div></div><div class="scGb"><button class="b sm alt" data-a="scGal" data-v="${i}">Le début</button>${i<(st.pages||0)?`<button class="b sm alt" data-a="finRevoir" data-v="${i}">La fin</button>`:''}</div></div>`; }
  if(!n) html+='<p class="center sub">Aucune scène pour l’instant : l’histoire commence dès ton premier service.</p>';
  html+='<p class="center"><button class="b alt sm" data-a="sback">Retour à l’histoire</button></p>'; return {title:'🎬 Mes scènes',html}; }
 function storyRecap(){ if(storyRecap.done) return; storyRecap.done=1; const st=state.story; if(!st||!st.v||AWAY0<3*3600e3||storyEnd()||storyLocked()||!((st.pages||0)>0||st.started)) return;

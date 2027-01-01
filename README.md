@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.90
+# Chez Odette — prototype v0.99.91
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,6 +24,19 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.91 : une petite scène à la fin de chaque chapitre
+Demande de Sally (1er janvier) : « des animations pour les fins de chapitre […] on a une petite histoire, quelque chose qui se passe […] sans avoir à appuyer […] qui montre qu'on vient de finir un chapitre et qui ouvre le prochain ».
+
+- **Tout s'enchaîne seul** (`src/fin.js`) : un voisin entre avec le souvenir du chapitre et rejoint Odette devant le vaisselier ; le souvenir vole jusqu'à son étagère, la salle fait la fête et les gains s'affichent ; le carnet s'ouvre sur la page retrouvée ; la page se tourne sur le chapitre suivant, dont la première scène démarre aussitôt. Une vingtaine de secondes. Un toucher passe à l'image suivante, « Passer » saute tout.
+- **Plus de bouton « Terminer le chapitre » à chercher** : une fois le dernier objectif atteint, le chapitre se termine de lui-même dès que le joueur a les mains libres (`finAuto` : aucune fenêtre, pas de coup de feu, doigt levé). Le bouton reste dans Histoire. Les étapes 1 et 2 se valident comme avant.
+- **Les dernières répliques défilent seules** (`auto:1` dans une scène), au rythme de la lecture. Une question posée au joueur attend toujours sa réponse.
+- **Fin de saison** : trois voisins de plus viennent voir, et la fête est plus grande.
+- **La fenêtre « Chapitre terminé » disparaît** : tout ce qu'elle disait est dans la scène.
+- **Revoir** : Histoire, Mes scènes, « La fin ». Rien n'est gagné une deuxième fois.
+- **Écrire un chapitre** : rien à ajouter. Le porteur est le premier qui parle dans `outro` ; `FIN_QUI` permet d'en choisir un autre.
+- **Sauvegardes** : les gains sont donnés avant la scène. `state.story.out` (déjà là) la rejoue si l'appli est fermée au milieu (`outF` : sans redire les dernières répliques). `state.fin91` : l'annonce est passée. « Réduire les animations » du téléphone : mêmes images, sans mouvement de caméra.
+
+Test : `tests/t_fin.py`.
 ### v0.99.90 : des médailles plus justes, et un mode tranquille
 Demande de Sally (1er janvier) : « Oui je veux bien tu équilibre le jeu et que ça soit plus facile pour les joueurs débutants qui veulent rester dans un mode chill ».
 

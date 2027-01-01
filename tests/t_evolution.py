@@ -63,8 +63,8 @@ async def main():
         R.ok('un employé qui s’en va rend ses leçons', e == [1, 8], e)
 
         # 4) l'histoire donne une leçon
-        e = json.loads(await J("(()=>{ const l=state.lec, st=state.story, ch=st.ch; st.seen=ch; st.step=2; st.started=1; const f=storyStep; storyStep=function(){ return Object.assign({},f(),{ok:true}); }; try{ ACT.sstep(); }finally{ storyStep=f; } const h=modalQ.map(q=>{ try{ return typeof q==='function'?q().html:''; }catch(e){ return ''; } }).join(''); return [st.ch-ch,state.lec-l,h.includes('Une leçon d’Odette')]; })()"))
-        R.ok('terminer un chapitre donne une leçon, et la fenêtre le dit', e == [1, 1, True], e)
+        e = json.loads(await J("(()=>{ const l=state.lec, st=state.story, ch=st.ch; st.seen=ch; st.step=2; st.started=1; const f=storyStep; storyStep=function(){ return Object.assign({},f(),{ok:true}); }; try{ ACT.sstep(); }finally{ storyStep=f; } const h=modalQ.map(q=>{ try{ return q.scene&&q.scene.fin?finHtml(q.scene.fin.ch,q.scene.fin.rw):typeof q==='function'?q().html:''; }catch(e){ return ''; } }).join(''); return [st.ch-ch,state.lec-l,h.includes('1 leçon d’Odette')]; })()"))
+        R.ok('terminer un chapitre donne une leçon, et la petite scène de fin le dit', e == [1, 1, True], e)
 
         # 5) les effets dans le service
         await D("(()=>{ if(scOn) scOn=null; modalQ.length=0; closeModal(); return 1; })()")
