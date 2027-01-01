@@ -172,9 +172,9 @@ function animCharC(a,o,dt,T){
  // ----- pose cible -----
  const seated=k>.5&&a.sitting, talking=a.talk&&a.sitting, laughing=a.grp&&a.grp.laugh>0&&a.sitting, still=!a.moving&&k<.3;
  let aL=.05,aR=.05,zL=.12,zR=.12,lean=(a.lean||0),pit=0,gz, eating=false;
- const breathe=1+Math.sin(T*1.6+id)*.012;
+ const breathe=o.hd?viSouffle(a,o,dt,T):1+Math.sin(T*1.6+id)*.012;
  // marche : bras qui balancent
- if(o.hd){ const q=Math.cos((o.wph||0)-.25)*.62*mv*Math.min(1.15,sp+.1); aL+=q; aR-=q; } else { aL-=sw*.55*mv*sp; aR+=sw*.55*mv*sp; }
+ if(o.hd){ const q=Math.cos((o.wph||0)-.25)*.62*mv*Math.min(1.15,sp+.1); const br=o.vi?o.vi.c.bras:1; aL+=q*br; aR-=q*br; } else { aL-=sw*.55*mv*sp; aR+=sw*.55*mv*sp; }
  if(seated){
   if(a.st==='queue'){ aL=aR=.5; }
   else { aL=aR=1.05; zL=zR=.0; lean+=.06;

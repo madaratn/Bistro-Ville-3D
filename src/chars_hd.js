@@ -14,9 +14,11 @@ const HDN=['root','body','chest','head','armR','foreR','handR','armL','foreL','h
  // v0.99.52 : le bas du dos, le cou, les épaules, les doigts, les pouces et les orteils (à la fin : les numéros des autres os ne changent pas)
  'spine','neck','epR','epL','doiR','doiL','pouR','pouL','ortR','ortL',
  // les tissus qui suivent le mouvement (src/premium.js) : la jupe, le tablier ou la basque, et ce qui flotte derrière
- 'jupe','traine'];
+ 'jupe','traine',
+ // v0.99.92 : les paupières, en haut avec les cils, en bas avec la joue (src/vivant.js)
+ 'cilR','cilL','basR','basL'];
 const HDI={}; HDN.forEach((n,i)=>HDI[n]=i);
-const HDPAR={root:null,body:'root',spine:'body',chest:'spine',neck:'chest',head:'neck',epR:'chest',epL:'chest',armR:'epR',foreR:'armR',handR:'foreR',doiR:'handR',pouR:'handR',armL:'epL',doiL:'handL',pouL:'handL',ortR:'footR',ortL:'footL',foreL:'armL',handL:'foreL',legR:'body',shinR:'legR',footR:'shinR',legL:'body',shinL:'legL',footL:'shinL',eyeR:'head',eyeL:'head',irisR:'eyeR',irisL:'eyeL',browR:'head',browL:'head',arcs:'head',mSmile:'head',mOpen:'head',hair1:'head',hair2:'head',jupe:'spine',traine:'jupe'};
+const HDPAR={root:null,body:'root',spine:'body',chest:'spine',neck:'chest',head:'neck',epR:'chest',epL:'chest',armR:'epR',foreR:'armR',handR:'foreR',doiR:'handR',pouR:'handR',armL:'epL',doiL:'handL',pouL:'handL',ortR:'footR',ortL:'footL',foreL:'armL',handL:'foreL',legR:'body',shinR:'legR',footR:'shinR',legL:'body',shinL:'legL',footL:'shinL',eyeR:'head',eyeL:'head',irisR:'eyeR',irisL:'eyeL',browR:'head',browL:'head',arcs:'head',mSmile:'head',mOpen:'head',hair1:'head',hair2:'head',jupe:'spine',traine:'jupe',cilR:'eyeR',cilL:'eyeL',basR:'eyeR',basL:'eyeL'};
 // position de repos de chaque os, dans le repère de son parent (w = carrure, h = taille du buste)
 // les membres (v0.99.52) : bras et avant-bras, cuisse et mollet, cheville et hanche. Un peu plus longs qu'avant : les mains arrivent aux objets et les pas se voient.
 const HDL={ua:.1,fa:.094,th:.095,sh:.085,an:.02,hy:.2}, HDAK=(HDL.ua+HDL.fa)/.163, HDLK=(HDL.th+HDL.sh)/.13;
@@ -24,7 +26,7 @@ function hdRest(S){ const w=S.w,h=S.h,L=HDL; return {root:[0,0,0],body:[0,L.hy,0
  epR:[-.06*w,.17*h,0],armR:[-.09*w,-.005*h,0],foreR:[0,-L.ua,0],handR:[0,-L.fa,0],epL:[.06*w,.17*h,0],armL:[.09*w,-.005*h,0],foreL:[0,-L.ua,0],handL:[0,-L.fa,0],
  doiR:[.002,-.044,.003],doiL:[-.002,-.044,.003],pouR:[.008,-.018,.024],pouL:[-.008,-.018,.024],
  legR:[-.068,0,0],shinR:[0,-L.th,0],footR:[0,-L.sh,0],ortR:[0,-.008,.055],legL:[.068,0,0],shinL:[0,-L.th,0],footL:[0,-L.sh,0],ortL:[0,-.008,.055],
- eyeR:[-.072,.152,.168],eyeL:[.072,.152,.168],irisR:[0,0,0],irisL:[0,0,0],browR:[-.072,.209,.172],browL:[.072,.209,.172],arcs:[0,.146,.176],mSmile:[0,.086,.182],mOpen:[0,.074,.18],hair1:[0,.27,-.15],hair2:[0,.27,-.15],jupe:[0,.065*h,0],traine:S.pxTr||[0,.015,-.1]}; }
+ eyeR:[-.072,.152,.168],eyeL:[.072,.152,.168],irisR:[0,0,0],irisL:[0,0,0],browR:[-.072,.209,.172],browL:[.072,.209,.172],arcs:[0,.146,.176],mSmile:[0,.086,.182],mOpen:[0,.074,.18],hair1:[0,.27,-.15],hair2:[0,.27,-.15],jupe:[0,.065*h,0],traine:S.pxTr||[0,.015,-.1],cilR:[0,0,0],cilL:[0,0,0],basR:[0,0,0],basL:[0,0,0]}; }
 
 // ---------- géométrie : petites fabriques sans couture (les normales sont recalculées, bien lisses) ----------
 const hgSeg=n=>Math.max(6,Math.round(n*HD.q));
@@ -92,9 +94,11 @@ const hdHL=(f,t,s,b)=>a=>{ const p=Math.abs((((a+Math.PI)%(2*Math.PI))+2*Math.PI
 // point du crâne dans la direction (azimut a, hauteur y entre -1 et 1), à l'épaisseur m
 const hdSk=(a,y,m)=>{ const s=Math.sqrt(Math.max(0,1-y*y)); m=m||1; return [Math.sin(a)*s*HDH[0]*m,HDH[3]+y*HDH[1]*m,Math.cos(a)*s*HDH[2]*m]; };
 
+// la paupière du haut, fermée, descend jusqu'à -0,7 fois l'arc de l'œil ; l'os des cils va plus loin (VI_OS), pour que la ligne des cils garde son épaisseur
+const VI_OS=-.95, VI_BORD=1.7/(1-VI_OS);
 // ---------- gabarits : géométrie + os + nuance de couleur, calculés une fois ----------
 // make() rend {P,I, wf(x,y,z)->[osA,osB,poidsA] (indices locaux), xf(x,y,z,nx,ny,nz)->mélange vers la 2e couleur}
-function hdT(key,make){ key=HD.q+'|'+key; let t=HD.tpl.get(key); if(t) return t; const g=make(), P=Float32Array.from(g.P), I=Uint16Array.from(g.I), n=P.length/3, N=hgNormals(P,I), B=new Uint8Array(n*2), W=new Float32Array(n), X=new Float32Array(n);
+function hdT(key,make){ key=HD.q+'|'+key; let t=HD.tpl.get(key); if(t) return t; const g=make(), P=Float32Array.from(g.P), I=Uint16Array.from(g.I), n=P.length/3, N=g.N?Float32Array.from(g.N):hgNormals(P,I), B=new Uint8Array(n*2), W=new Float32Array(n), X=new Float32Array(n);
  for(let i=0;i<n;i++){ const x=P[i*3],y=P[i*3+1],z=P[i*3+2]; if(g.wf){ const r=g.wf(x,y,z); B[i*2]=r[0]; B[i*2+1]=r[1]; W[i]=r[2]; } else W[i]=1; if(g.xf) X[i]=clamp(g.xf(x,y,z,N[i*3],N[i*3+1],N[i*3+2]),0,1); }
  t={P,N,I,B,W,X,n}; HD.tpl.set(key,t); return t; }
 
@@ -148,19 +152,26 @@ const HDP={
  shoe:()=>hdT('shoe',()=>{ const g=hgSph(14,10,(x,y,z)=>{ const zz=z*.079+.028, w=z<0?.86+.14*(1+z):1, yy=Math.max(-.02,-.012+y*.036*(z>0?1+.12*z:1)); return [x*.051*w,yy,zz]; }); g.xf=(x,y,z)=>y<-.0115?1:0; g.wf=(x,y,z)=>[0,1,1-sst(.035,.07,z)]; return g; }),
  sock:()=>hdT('sock',()=>hgLoft(hgY([[.018,.044],[.006,.045],[-.004,.044]]),10,{})),
  // ---------- la tête ----------
- head:()=>hdT('head',()=>{ const g=hgSph(28,20,(x,y,z)=>{ let fx=1,fz=1; if(y<0){ const t=-y; fx=1-.12*t*t; fz=1-.06*t*t; } if(z<0) fz*=1.03; const ch=Math.exp(-((y+.34)*(y+.34))/.07)*.04*Math.abs(x)*(z>-.2?1:.4); return [x*HDH[0]*fx*(1+ch),HDH[3]+y*HDH[1],z*HDH[2]*fz]; });
+ head:()=>hdT('head',()=>{ const g=hgSph(28,20,(x,y,z)=>{ let fx=1,fz=1; if(y<0){ const t=-y; fx=1-.12*t*t+.022*Math.exp(-Math.pow(t-.62,2)/.045); fz=1-.06*t*t; } if(z<0) fz*=1.03; const ch=Math.exp(-((y+.34)*(y+.34))/.07)*.04*Math.abs(x)*(z>-.2?1:.4); return [x*HDH[0]*fx*(1+ch),HDH[3]+y*HDH[1],z*HDH[2]*fz]; });
    g.xf=(x,y,z)=>{ let b=0; for(const s of [-1,1]){ const dx=x-s*.114,dy=y-.094,dz=z-.148; b=Math.max(b,Math.exp(-(dx*dx+dy*dy*1.7+dz*dz)/.0021)); } return b*.5; }; return g; }),
  ear:()=>hdT('ear',()=>{ const g=hgSph(10,8,(x,y,z)=>[.196+x*.024,.118+y*.04,-.006+z*.028]); g.xf=(x,y,z)=>sst(.2,.214,x)*sst(-.02,.01,z)*.5; return g; }),
- nose:()=>hdT('nose',()=>{ const g=hgSph(10,8,(x,y,z)=>[x*.0205,.106+y*.016,.186+z*.022]); g.xf=()=>.55; return g; }),
+ nose:()=>hdT('nose',()=>{ const g=hgJoin(hgSph(12,9,(x,y,z)=>[x*.0178*(1-.15*Math.max(0,y)),.107+y*.0142,.187+z*.0205]),hgTube([[0,.148,.178],[0,.134,.1835],[0,.12,.19],[0,.11,.194]],t=>[.0075+.0055*t,.0065+.003*t],8,{up:[1,0,0]}),hgEll(8,6,-.0135,.1025,.187,.0078,.0078,.0095),hgEll(8,6,.0135,.1025,.187,.0078,.0078,.0095)); g.xf=(x,y)=>.55*sst(.145,.118,y); return g; }),
  // œil (dans le repère de l'œil, tourné vers l'avant) : blanc + paupière, puis iris + pupille + reflets
- eyeW:()=>hdT('eyeW',()=>hgSph(14,10,(x,y,z)=>[x*.0365,y*.0445,-.006+z*.017])),
- eyeLid:f=>hdT('eyeLid'+f,()=>{ const g=hgTube(hgArc(10,t=>{ const a=(t-.5)*(f?3.5:3.2); return [Math.sin(a)*.039,Math.cos(a)*.047-.003,.008-Math.abs(Math.sin(a))*.008]; }),t=>[hgTaper(f?.0064:.0048,t),.0045],6); return f?hgJoin(g,hgTube([[.036,.012,.004],[.047,.02,-.002],[.054,.03,-.006]],t=>.0042*(1-t*.75),5)):g; }),
- eyeI:()=>hdT('eyeI',()=>hgSph(12,8,(x,y,z)=>[x*.027,-.003+y*.033,.0092+z*.0085])),
- eyeP:()=>hdT('eyeP',()=>hgSph(10,6,(x,y,z)=>[x*.0145,-.003+y*.019,.0152+z*.0052])),
- eyeH:()=>hdT('eyeH',()=>hgJoin(hgSph(8,6,(x,y,z)=>[.0092+x*.0074,.0128+y*.0086,.0186+z*.004]),hgSph(6,5,(x,y,z)=>[-.0085+x*.0036,-.0142+y*.0036,.0182+z*.003]))),
+ eyeW:()=>hdT('eyeW',()=>hgSph(14,10,(x,y,z)=>[x*.0365,y*.0445,-.006+z*.0146])),
+ // les paupières : des rangées posées sur le bord de l'œil, que les os « cil » et « bas » étirent jusqu'au milieu
+ paup:bas=>hdT('paup'+bas,()=>{ const P=[],I=[],N=[],W=[], n=12, m=5, sg=bas?-1:1; for(let j=0;j<=m;j++) for(let i=0;i<=n;i++){ const u=j/m, a=(i/n-.5)*3.3, s=Math.sin(a), c=Math.max(0,Math.cos(a)); P.push(s*.0405,sg*(Math.cos(a)*(bas?.0455:.0475)-.0005),-.0045*Math.pow(1-u,3)+(.0085*u+.0115*Math.sin(u*Math.PI))*Math.pow(c,.6)); const x=s*.55, y=sg*(.55-.75*u), l=Math.hypot(x,y,1); N.push(x/l,y/l,1/l); W.push(bas?u:u*VI_BORD); }
+   for(let j=0;j<m;j++) for(let i=0;i<n;i++){ const a=j*(n+1)+i,b=a+1,c=a+n+1,d=c+1; if(bas) I.push(a,b,c,b,d,c); else I.push(a,c,b,b,c,d); } let k=0, q=0; return {P,I,N,wf:()=>[0,1,1-W[k++]],xf:()=>{ const u=W[q++]/(bas?1:VI_BORD); return bas?sst(.75,1,u)*.55:Math.max(sst(.8,1,u)*.35,sst(.25,0,u)*.7); }}; }),
+ // la ligne des cils : elle descend avec la paupière et garde son épaisseur
+ cils:f=>hdT('cils'+f,()=>{ const pts=hgArc(10,t=>{ const a=(t-.5)*(f?3.5:3.2); return [Math.sin(a)*.039,Math.cos(a)*.047-.003,.0095-Math.abs(Math.sin(a))*.0085]; }), g=hgTube(pts,t=>[hgTaper(f?.0062:.0044,t),.0042],6), tb=(g.P.length/3-2)/pts.length, sm=-.7, W=[]; for(let i=0;i<g.P.length/3;i++){ const k=i<pts.length*tb?Math.floor(i/tb):i-pts.length*tb?pts.length-1:0, yc=pts[k][1], y=g.P[i*3+1]; W.push(Math.abs(y)<.002?0:clamp((1-(sm*yc+y-yc)/y)/(1-VI_OS),0,1)); }
+   const G=f?hgJoin(g,hgTube([[.036,.012,.004],[.047,.02,-.002],[.054,.03,-.006]],t=>.0042*(1-t*.75),5)):g; let k=0; G.wf=()=>{ const w=W[k++]; return [0,1,w===undefined?.55:1-w]; }; return G; }),
+ eyeI:()=>hdT('eyeI',()=>hgSph(12,8,(x,y,z)=>[x*.0238,-.002+y*.0292,.0083+z*.006])),
+ eyeP:()=>hdT('eyeP',()=>hgSph(10,6,(x,y,z)=>[x*.0122,-.002+y*.0158,.0118+z*.0038])),
+ eyeH:()=>hdT('eyeH',()=>hgJoin(hgSph(8,6,(x,y,z)=>[.0082+x*.0064,.0108+y*.0074,.0135+z*.003]),hgSph(6,5,(x,y,z)=>[-.0074+x*.003,-.0118+y*.003,.0133+z*.0025]))),
  brow:k=>hdT('brow'+k,()=>hgTube(hgArc(6,t=>[(t-.5)*.062,Math.sin(t*Math.PI)*.006-(t-.5)*.007,-Math.pow((t-.5)*2,2)*.004]),t=>[hgTaper(k?.009:.007,t*.8+.2),.0052],6)),
  arc1:()=>hdT('arc1',()=>hgTube(hgArc(9,t=>{ const a=(t-.5)*2.5; return [Math.sin(a)*.03,Math.cos(a)*.027-.014,.009-Math.abs(Math.sin(a))*.006]; }),t=>[hgTaper(.007,t),.0052],6)),
  smile:k=>hdT('smile'+k,()=>{ const w=k===2?.042:k===1?.036:.03, d=k===2?.03:.024; return hgTube(hgArc(10,t=>{ const a=(t-.5)*2.2; return [Math.sin(a)*w,-Math.cos(a)*d+d*.72,-Math.pow(Math.sin(a)*w,2)*2.4]; }),t=>[hgTaper(.0064,t),.0048],6); }),
+ // les lèvres, autour de la bouche ouverte
+ levres:()=>hdT('levres',()=>hgMap(hgRot(hgTorus(.0285,.0215,.0042,18,6),Math.PI/2,0,0),(x,y,z)=>[x,y*(y<0?1.08:1),z+.0035])),
  mouthO:()=>hdT('mouthO',()=>hgSph(14,8,(x,y,z)=>[x*.028,y*.021,.0005+z*.0075])),
  tongue:()=>hdT('tongue',()=>hgSph(10,6,(x,y,z)=>[x*.017,-.0095+y*.0085,.0045+z*.005])),
  teeth:()=>hdT('teeth',()=>hgSph(10,5,(x,y,z)=>[x*.02,.0118+y*.0052,.0045+z*.0048])),
@@ -241,7 +252,7 @@ function hdBuildGeo(items){ let nv=0, ni=0; for(const it of items){ nv+=it.t.n; 
 const _hdUM=THREE.Object3D.prototype.updateMatrix, hdOsUM=function(){ if(this.hdT){ this.hdT=false; this.quaternion.setFromEuler(this.rotation,false); } _hdUM.call(this); };
 function hdOs(b){ b.rotation._onChange(()=>{ b.hdT=true; }); b.updateMatrix=hdOsUM; }
 function hdRig(S){ const R=hdRest(S), bones=HDN.map(n=>{ const b=new THREE.Bone(); b.name=n; b.position.fromArray(R[n]); hdOs(b); return b; }); HDN.forEach((n,i)=>{ const p=HDPAR[n]; if(p) bones[HDI[p]].add(bones[i]); });
- const E=.385; bones[HDI.eyeL].rotation.y=E; bones[HDI.eyeR].rotation.y=-E; bones[HDI.browL].rotation.y=E; bones[HDI.browR].rotation.y=-E; if(S.kid) bones[HDI.head].scale.setScalar(1.1);
+ const E=.385; bones[HDI.eyeL].rotation.y=E; bones[HDI.eyeR].rotation.y=-E; bones[HDI.browL].rotation.y=E; bones[HDI.browR].rotation.y=-E; bones[HDI.head].scale.setScalar(S.kid?1.1:.95);
  const wp={}, ou=n=>{ if(wp[n]) return wp[n]; const p=HDPAR[n], q=R[n], b=p?ou(p):[0,0,0]; return wp[n]=[b[0]+q[0],b[1]+q[1],b[2]+q[2]]; }; HDN.forEach(ou); return {bones,wp,E}; }
 // matière unique : la « sorte » de surface (tissu, peau, cheveux, brillant, lumineux, métal) voyage dans le canal alpha des couleurs
 function hdMat(){ if(HD.mat) return HD.mat; const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0});
@@ -304,7 +315,7 @@ function hdSpec(a){
 
 // ---------- la liste des pièces d'un personnage ----------
 const HD_BM={};
-function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.body,I.chest,I.head,I.legL,I.legR,I.spine,I.neck,I.jupe,I.traine],eaR:[I.chest,I.epR],eaL:[I.chest,I.epL],aR:[I.armR,I.foreR],aL:[I.armL,I.foreL],hR:[I.handR],hL:[I.handL],lR:[I.legR,I.shinR],lL:[I.legL,I.shinL],fR:[I.footR,I.ortR],fL:[I.footL,I.ortL],dR:[I.doiR],dL:[I.doiL],pR:[I.pouR],pL:[I.pouL],H:[I.head],H1:[I.head,I.hair1],H2:[I.head,I.hair2],eR:[I.eyeR],eL:[I.eyeL],iR:[I.irisR],iL:[I.irisL],bR:[I.browR],bL:[I.browL],arcs:[I.arcs],mS:[I.mSmile],mO:[I.mOpen]}); }
+function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.body,I.chest,I.head,I.legL,I.legR,I.spine,I.neck,I.jupe,I.traine],eaR:[I.chest,I.epR],eaL:[I.chest,I.epL],aR:[I.armR,I.foreR],aL:[I.armL,I.foreL],hR:[I.handR],hL:[I.handL],lR:[I.legR,I.shinR],lL:[I.legL,I.shinL],fR:[I.footR,I.ortR],fL:[I.footL,I.ortL],dR:[I.doiR],dL:[I.doiL],pR:[I.pouR],pL:[I.pouL],H:[I.head],H1:[I.head,I.hair1],H2:[I.head,I.hair2],eR:[I.eyeR],eL:[I.eyeL],cR:[I.eyeR,I.cilR],cL:[I.eyeL,I.cilL],vR:[I.eyeR,I.basR],vL:[I.eyeL,I.basL],iR:[I.irisR],iL:[I.irisL],bR:[I.browR],bL:[I.browL],arcs:[I.arcs],mS:[I.mSmile],mO:[I.mOpen]}); }
  const it=[], T=HDP, K=HDK, bt=S.bt, w=S.w, h=S.h, M=HD_BM;
  const add=(t,at,c,k,bm,o)=>{ if(!t||!t.n) return null; const e=Object.assign({t,at,c:typeof c==='string'?hdC(c):c,k:k===undefined?1:k,bm},o||{}); if(typeof e.c2==='string') e.c2=hdC(e.c2); it.push(e); return e; };
  const tor=(t,c,k,o)=>add(t,wp.body,c,k,M.T,Object.assign({sx:w,sy:h},o||{})), hd=(t,c,k,bm,o)=>add(t,wp.head,c,k,bm||M.H,o);
@@ -337,12 +348,12 @@ function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.b
  // tête
  const skL=(()=>{ const q=hdC(skin); return q.r*.3+q.g*.59+q.b*.11; })(), blush=new THREE.Color(skin).lerp(hdC(skL<.3?'#c9584f':'#ff5f6f'),skL<.3?.26:.5), skD=shade(skin,-.2);
  hd(T.head(),skin,K.skin,null,{c2:blush}); for(const s of [-1,1]) hd(T.ear(),skin,K.skin,null,{mir:s<0,c2:blush}); hd(T.nose(),skin,K.skin,null,{c2:blush});
- const lidC=shade(S.hairC,-.5), dk='#2a1c15', browC=hdC(S.hairC).r+hdC(S.hairC).g+hdC(S.hairC).b>1.5?shade(S.hairC,-.3):shade(S.hairC,-.18);
+ const lid=shade(skin,-.05), lid2=new THREE.Color(skin).lerp(hdC('#7a2f2a'),.3), dk='#2a1c15', browC=hdC(S.hairC).r+hdC(S.hairC).g+hdC(S.hairC).b>1.5?shade(S.hairC,-.3):shade(S.hairC,-.18);
  for(const s of [-1,1]){ const e=s<0?wp.eyeR:wp.eyeL, ry=s*E;
-  add(T.eyeW(),e,'#fffdf8',K.gloss,s<0?M.eR:M.eL,{ry}); add(T.eyeLid(S.fem?1:0),e,dk,1,s<0?M.eR:M.eL,{ry,mir:s<0});
+  add(T.eyeW(),e,'#fffdf8',K.gloss,s<0?M.eR:M.eL,{ry}); add(T.cils(S.fem?1:0),e,dk,1,s<0?M.cR:M.cL,{ry,mir:s<0}); add(T.paup(0),e,lid,K.skin,s<0?M.cR:M.cL,{ry,c2:lid2}); add(T.paup(1),e,skin,K.skin,s<0?M.vR:M.vL,{ry,c2:lid2});
   add(T.eyeI(),e,S.eye,K.gloss,s<0?M.iR:M.iL,{ry}); add(T.eyeP(),e,'#140d0a',K.gloss,s<0?M.iR:M.iL,{ry}); add(T.eyeH(),e,'#ffffff',K.glow,s<0?M.iR:M.iL,{ry});
-  add(T.brow(S.fem?0:1),s<0?wp.browR:wp.browL,browC,K.hair,s<0?M.bR:M.bL,{ry,mir:s<0}); add(T.arc1(),e,dk,1,M.arcs,{ry}); }
- add(T.smile(S.smile),wp.mSmile,S.lips||'#8a3a34',S.lips?K.hair:1,M.mS); add(T.mouthO(),wp.mOpen,'#571b21',1,M.mO); add(T.tongue(),wp.mOpen,'#e8707c',K.hair,M.mO); add(T.teeth(),wp.mOpen,'#fffaf2',K.hair,M.mO);
+  add(T.brow(S.fem?0:1),s<0?wp.browR:wp.browL,browC,K.hair,s<0?M.bR:M.bL,{ry,mir:s<0}); }
+ add(T.smile(S.smile),wp.mSmile,S.lips||'#8a3a34',S.lips?K.hair:1,M.mS); add(T.levres(),wp.mOpen,S.lips||new THREE.Color(skin).lerp(hdC('#a8403c'),.45),S.lips?K.hair:K.skin,M.mO); add(T.mouthO(),wp.mOpen,'#571b21',1,M.mO); add(T.tongue(),wp.mOpen,'#e8707c',K.hair,M.mO); add(T.teeth(),wp.mOpen,'#fffaf2',K.hair,M.mO);
  if(S.wr) hd(T.wrinkles(),skD,K.skin); if(S.frk) hd(T.freckles(),shade(skin,-.3),K.skin);
  if(S.ear) for(const s of [-1,1]) hd(T.earring(S.ear==='#e8c46a'?1:0),S.ear,S.ear==='#fffaf0'?K.gloss:K.metal,null,{mir:s<0});
  // cheveux
@@ -377,20 +388,5 @@ function makeCharHD(a,q){ const q0=HD.q; let S,rig,geo; HD.q=q||q0; try{ S=hdSpe
  
  pr.fork.visible=false; pr.fork.position.set(0,.115,.012); B.handR.add(pr.fork); pr.phone.visible=false; pr.phone.position.set(0,-.05,.03); pr.phone.rotation.set(1.95,0,0); B.handR.add(pr.phone);
  for(const g of [pr.tray,pr.tub,pr.tab,pr.tpe,pr.menuB,pr.fork,pr.phone]) g.traverse(m=>{ if(m.isMesh) m.castShadow=false; });
- B.arcs.scale.setScalar(.001); B.mOpen.scale.setScalar(.001); B.mSmile.scale.set(.9,.7,1);
+ B.arcs.scale.setScalar(.001); B.eyeR.scale.setScalar(1.1); B.eyeL.scale.setScalar(1.1); B.mOpen.scale.setScalar(.001); B.mSmile.scale.set(.9,.7,1);
  return Object.assign({hd:true,root,mesh,B,S,by0:B.browL.position.y,body:B.body,head:B.head,legs:[B.legR,B.legL],arms:[B.armR,B.armL],role:a.s?a.s.role:null,sc,sx:0,sz:0,sitK:a.sitting?1:0,mv:0,blinkT:rnd(1,4),yaw:0,pit:0,P:{aL:0,aR:0,zL:0,zR:0,lean:0,legL:0,legR:0}},pr); }
-
-// ---------- le visage (le corps, lui, est animé par src/gestes.js) ----------
-function hdFace(a,o,dt,T,F){ const B=o.B, id=a.id||(a.s?a.s.id:3), hid=.001, blink=o.blinkT<.13, sq=F.happy&&!F.eating;
- const es=1.14, ey=(blink?.1:(o.S.eyeO||1))*es; if(sq){ B.eyeR.scale.setScalar(hid); B.eyeL.scale.setScalar(hid); B.arcs.scale.setScalar(es); } else { B.eyeR.scale.set(es,ey,1); B.eyeL.scale.set(es,ey,1); B.arcs.scale.setScalar(hid); }
- // regard : les iris devancent un peu la tête
- const gx=clamp((F.hT-o.yaw)*.9,-1,1)*.0075+Math.sin(T*.7+id)*.0012, gy=clamp(-o.pit*.4,-1,1)*.004; B.irisR.position.set(gx,gy,0); B.irisL.position.set(gx,gy,0);
- // sourcils
- const ang=a.mood==='angry', bz=F.sad?(ang?.34:-.26):F.op?-.06:0, by=(F.sad&&ang?-.006:0)+(F.happy?.005:0)+(F.op?.008:0), q=Math.min(1,dt*9);
- o.bz=(o.bz||0)+(bz-(o.bz||0))*q; o.by=(o.by||0)+(by-(o.by||0))*q; B.browL.rotation.z=o.bz; B.browR.rotation.z=-o.bz; B.browL.position.y=B.browR.position.y=o.by0+o.by;
- // bouche
- const open=F.op||F.eating;
- if(open){ B.mOpen.scale.set(F.eating?.8:1,F.laughing?1.25:F.eating?.9:.55+.45*Math.abs(Math.sin(T*13+id)),1); B.mSmile.scale.setScalar(hid); }
- else { B.mOpen.scale.setScalar(hid); B.mSmile.scale.set(F.happy?1.12:F.sad?.9:.88,F.happy?1.1:F.sad?.8:.62+(F.chew?Math.sin(T*9+id)*.22:0),1); B.mSmile.rotation.z=F.sad?Math.PI:0; }
- // cheveux qui suivent le mouvement
- const hs=clamp(-(o.spd||0)*.22,-.5,0)+Math.sin((o.wph||0)*2)*.07*o.mv+Math.sin(T*1.3+id)*.025; B.hair1.rotation.x=hs+(o.S.hr==='long'?clamp(-(o.pit+(o.P.lean||0))*.62,-.45,.3):0); B.hair2.rotation.x=hs; B.hair1.rotation.z=Math.sin(T*1.1+id)*.03; B.hair2.rotation.z=-B.hair1.rotation.z; }

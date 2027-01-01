@@ -43,6 +43,6 @@
 @keyframes fnTamp{from{opacity:0;transform:rotate(-7deg) scale(2)}to{opacity:1;transform:rotate(-7deg)}}
 .fnV{width:112px;height:112px;margin-top:14px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 3px var(--wc)}.fnV img{width:100%;height:100%;display:block}
 .a3 .fnP2>*{animation:scUp .5s .55s ease-out backwards}.a3 .fnP2>:nth-child(n+3){animation-delay:.8s}
-.calme *{animation:none!important;transition-duration:.01s!important;-webkit-mask:none!important;mask:none!important}.calme .fnG i{opacity:1}
+.calme *{animation:none!important;transition:none!important;-webkit-mask:none!important;mask:none!important}.calme .fnG i{opacity:1}
 @media (max-height:560px){.fnBk{height:78vh;width:min(60vw,420px)}.fnV{display:none}.fnT b{font-size:24px}}
 .scGb{display:flex;flex-direction:column;gap:6px;flex:none}

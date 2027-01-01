@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.91
+# Chez Odette — prototype v0.99.92
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,6 +24,24 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.92 : des personnages plus vivants
+Demande de Sally (1er janvier) : « ajouter un petit peu plus de vie aux personnages, un petit peu plus de réalisme ».
+
+Vu avant, image par image et de tout près : les yeux toujours grands ouverts, un clignement qui écrasait l'œil en un trait, un regard fixe, et un visage qui sautait d'une expression à l'autre (un client ravi repartait les yeux fermés).
+
+- **Les paupières** (`paup`, `cils`, `src/chars_hd.js`) : quatre os de plus, `cilR/L` et `basR/L`. Celle du haut descend avec la ligne des cils, celle du bas remonte quand on sourit. L'iris est un peu plus petit : on voit où chacun regarde. Nez dessiné, lèvres autour de la bouche ouverte, tête d'adulte 5 % plus petite.
+- **Le regard** (`viRegard`, `src/vivant.js`) : les yeux partent d'abord, la tête suit, puis le buste. On suit des yeux un plat qui passe, celui qui parle cherche ses mots en regardant ailleurs, celui qui écoute hoche la tête. Un membre de l'équipe et quelqu'un qui se croisent de près se saluent d'un signe de tête, au plus une fois toutes les quinze secondes.
+- **L'humeur** (`viHumeur`) : joie, agacement, peine et surprise montent et redescendent. Le plat arrive : surprise, puis sourire ; une bonne bouchée se savoure les yeux fermés ; l'attente se lit peu à peu ; une équipe au moral bas a les paupières lourdes.
+- **Le caractère** (`viCar`) : dos, balancement des bras, vivacité, tête penchée, toujours les mêmes pour une même personne. Les anciens sont un peu voûtés, les enfants sautillent et balancent les jambes à table.
+- **À table** : six petits gestes de plus (une mèche derrière l'oreille, les doigts qui pianotent, les bras croisés, s'adosser, une main sur le ventre, un coup de serviette).
+- **Les acteurs des scènes et les portraits** ont les mêmes paupières ; les vignettes sont refaites.
+- **Corrigé au passage** : assis, les petits gestes de la file d'attente ne démarraient jamais (leur minuterie repartait à chaque image).
+- **Fin de chapitre, « Réduire les animations »** : le carnet restait vide un instant sur un appareil lent (`.calme *`, `src/fin.css` : plus aucune transition).
+- **Coût** : environ 4 à 8 millionièmes de seconde de plus par personnage et par image sur la machine de test. Pas mesuré sur le Fold.
+- **Sauvegardes** : `state.vi92` (l'annonce est passée), rien d'autre.
+
+Test : `tests/t_vivant.py`.
+
 ### v0.99.91 : une petite scène à la fin de chaque chapitre
 Demande de Sally (1er janvier) : « des animations pour les fins de chapitre […] on a une petite histoire, quelque chose qui se passe […] sans avoir à appuyer […] qui montre qu'on vient de finir un chapitre et qui ouvre le prochain ».
 
@@ -37,6 +55,7 @@ Demande de Sally (1er janvier) : « des animations pour les fins de chapitre [�
 - **Sauvegardes** : les gains sont donnés avant la scène. `state.story.out` (déjà là) la rejoue si l'appli est fermée au milieu (`outF` : sans redire les dernières répliques). `state.fin91` : l'annonce est passée. « Réduire les animations » du téléphone : mêmes images, sans mouvement de caméra.
 
 Test : `tests/t_fin.py`.
+
 ### v0.99.90 : des médailles plus justes, et un mode tranquille
 Demande de Sally (1er janvier) : « Oui je veux bien tu équilibre le jeu et que ça soit plus facile pour les joueurs débutants qui veulent rester dans un mode chill ».
 

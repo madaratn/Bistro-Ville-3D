@@ -56,10 +56,10 @@ function bustAnim(c,dt,m){ const o=c.o, B=o.B, T=BUST.T, S=scOn, ex=m.ex||'', X=
  const nod=(Math.sin(T*7.3)*.022+Math.sin(T*3.1)*.016)*E.tk, yaw=m.act?(m.on?-sd*.2:sd*.12):-.2, lst=m.act&&!m.on?Math.max(0,Math.sin(T*.9+id))*.04:0;
  B.head.rotation.set(E.pit+nod+lst+Math.sin(T*.83+id)*.018,yaw+Math.sin(T*.47+id)*.06+Math.sin(T*1.9)*.02*E.tk,(m.act?sd:1)*E.rol+Math.sin(T*.61+id)*.022);
  // yeux : clignements, regard vers le lecteur, petites saccades
- o.blinkT-=dt; if(o.blinkT<=0) o.blinkT=rnd(2.2,5); const ey=o.blinkT<.12?.08:E.ey*(o.S.eyeO||1), sq=E.sq>.5&&E.tk<.5;
- if(sq){ B.eyeR.scale.setScalar(hid); B.eyeL.scale.setScalar(hid); B.arcs.scale.setScalar(1); } else { B.eyeR.scale.set(1,ey,1); B.eyeL.scale.set(1,ey,1); B.arcs.scale.setScalar(hid); }
+ const cl=viCligne(o,dt), sq=E.sq>.5&&E.tk<.5; E.ri=(E.ri||0)+((sq?1:0)-(E.ri||0))*Math.min(1,dt*12); { const h0=.07+(1-E.ey)*.75+(o.S.age===2?.1:0), h=h0+(VI_RIRE-h0)*E.ri, b0=E.fr>.5?.1:Math.max(0,E.sx-.9)*.9; E.h=Math.max(h,cl*(1-E.ri)); E.b=b0+(1-b0)*E.ri; }
+ B.eyeR.scale.setScalar(1.06); B.eyeL.scale.setScalar(1.06); B.arcs.scale.setScalar(hid);
  c.gt=(c.gt||0)-dt; if(c.gt<=0){ c.gt=rnd(.8,2.6); c.gx=rnd(-1,1)*(Math.random()<.3?.004:.0012); c.gy=rnd(-1,1)*.0012; }
- const gx=(m.act?(m.on?-sd*.0016:sd*.004):-.0012)+(c.gx||0), gy=(c.gy||0)+.0006-E.pit*.012; B.irisR.position.set(gx,gy,0); B.irisL.position.set(gx,gy,0);
+ const gx=(m.act?(m.on?-sd*.0016:sd*.004):-.0012)+(c.gx||0), gy=(c.gy||0)+.0006-E.pit*.012; B.irisR.position.set(gx,gy,0); B.irisL.position.set(gx,gy,0); viPaup(B,E.h,E.b);
  // sourcils
  B.browL.rotation.z=E.bz; B.browR.rotation.z=-E.bz; B.browL.position.y=o.by0+E.by+E.sk*.007+E.tk*Math.max(0,Math.sin(T*2.3))*.003; B.browR.position.y=o.by0+E.by;
  // bouche : elle articule tant que le texte s'écrit, et se repose sur l'expression du moment

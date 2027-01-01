@@ -33,7 +33,7 @@ function gsEtat(o){ return o.gs||(o.gs={R:gsMain(),L:gsMain(),lean:[0,0],tw:[0,0
 // ---------- ce qu'on demande au corps ----------
 const D_=()=>({on:0,x:0,y:0,z:0,F:[0,0,0],N:[0,0,0],cu:.4,dur:0,px:0,py:0,pz:0,mx:1.3});
 const GSD={R:D_(),L:D_(),lean:0,tw:0,rl:0,bx:0,by:0,bz:0,sh:0,pit:null,yaw:null,rol:0,outil:null,outil2:null,serv:false,ob:null,pied:0,talon:0,vif:0};
-function gsVide(D){ D.R.on=D.L.on=0; D.lean=D.tw=D.rl=D.bx=D.by=D.bz=D.sh=0; D.pit=D.yaw=null; D.rol=0; D.outil=D.outil2=D.ob=null; D.serv=false; D.pied=D.talon=D.vif=0; D.R.cu=D.L.cu=.45; return D; }
+function gsVide(D){ D.R.on=D.L.on=0; D.lean=D.tw=D.rl=D.bx=D.by=D.bz=D.sh=0; D.pit=D.yaw=null; D.rol=0; D.outil=D.outil2=D.ob=null; D.serv=false; D.pied=D.talon=D.vif=D.bal=0; D.R.cu=D.L.cu=.45; return D; }
 // une main va là : F = où pointent les doigts, N = où regarde la paume, cu = doigts (0 tendus, 1 serrés), dur = tenir l'objet sans le lâcher
 const GSF={dev:[0,0,1],bas:[0,-1,0],haut:[0,1,0],plat:[0,-.25,1],pince:[0,-.75,.65]};
 function gsVa(m,s,x,y,z,F,N,cu,dur,p){ m.on=1; m.x=x*s; m.y=y; m.z=z; m.F[0]=F[0]*s; m.F[1]=F[1]; m.F[2]=F[2]; m.N[0]=N[0]*s; m.N[1]=N[1]; m.N[2]=N[2]; m.cu=cu===undefined?.4:cu; m.dur=dur||0; m.px=(p?p[0]:.55)*s; m.py=p?p[1]:-.8; m.pz=p?p[2]:-.45; m.mx=GS.max; }
@@ -187,6 +187,7 @@ function gsAssis(a,o,G,D,dt,T,C){ const id=a.id||0, tb=!!(a.table&&a.seatGeo!==u
  if(a.thankT>0) D.lean+=Math.max(0,Math.sin(a.thankT*7))*.06;
  // une gorgée : le verre quitte la table, monte, redescend
  o.boit=false; if(a.drinkOn&&(a.st==='wait'||a.st==='eat')){ const s=(T*.11+id*.43)%1; if(s>.8){ const u=(s-.8)/.2, h=gsBosse(.12,.4,.58,.84,u); o.boit=u>.12&&u<.86; gL(.12-.095*h,y+.03+(.565-y-.03)*h,.245-.045*h,[-.75+.3*h,.05+.2*h,.65-.75*h],[-.65,-.05,-.75*h],.75,0,[.8,-.7,.1]); D.L.mx=1.35; if(o.boit) D.outil2='verre'; D.pit=-.13*h; D.lean+=.02; return true; } }
+ if(a.st==='eat'&&a.t>1){ gsPetit(a,o,G,D,dt,T,VI_REPAS,1.7); if(G.pg) return true; }      // un coup de serviette entre deux bouchées
  if(a.st==='eat'){ // fourchette : piquer, porter à la bouche, mâcher
   const c=gsFrac(T*.34+(a.ph||0)*.16+id*.17), pi=gsBosse(.04,.12,.18,.24,c), h=gsBosse(.24,.44,.54,.72,c), q=Math.sin(c*60)*.004*pi; D.mange=h>.75;
   gR(.055-.01*h+q,y+.075-.035*pi+(.575-y-.075)*h,.235-.03*h,[-.12-.05*h,-.85+1.15*h,.65-1.15*h],[-.75,-.35+.2*h,-.45],.9,0,[.85,-.75,.05]); D.R.mx=1.35; D.lean+=.07+.07*h; D.pit=.2-.1*h; return true; }
@@ -194,7 +195,9 @@ function gsAssis(a,o,G,D,dt,T,C){ const id=a.id||0, tb=!!(a.table&&a.seatGeo!==u
  if(a.lookAt&&a.st==='bill'){ gR(.09,y+.1,.27,[-.1,.1,1],IN,.65); D.outil='carte'; D.lean+=.08; return true; }
  if(a.lookAt){ D.pit=.02+Math.max(0,Math.sin(T*3.2+id))*.09; const c=gsFrac(T*.3+id*.2); if(c>.35&&c<.8) gR(.07,y+.09,.24,[-.2,.05,1],[-.6,-.75,0],.55); return true; }      // il montre un plat au serveur
  if(a.st==='wait'||a.st==='bill'||a.st==='order'||a.st==='host'){ if(a.pat<35){ D.pied=1; const q=T*7; gR(.07,y+Math.max(0,Math.sin(q))*.018,.215,[-.45,-.35,.85],BAS,.25+.2*Math.sin(q)); D.pit=-.02; return true; }
-  const c=(T*.045+id*.27)%1; if(c<.22){ gL(.05,.565,.165,[-.3,.9,-.2],[-.35,.1,-.9],.6,0,[.6,-1,.35]); D.L.mx=1.35; D.lean+=.11; D.rol=.13; D.yaw=Math.sin(T*.5+id)*.3; } else if(c>.5&&c<.62){ gR(.02,y+.004,.21,[-.75,-.1,.6],BAS,.5); gL(.02,y+.03,.205,[-.75,-.1,.6],BAS,.5); } else if(c>.8&&c<.93){ D.lean-=.09; D.pit=-.08; D.yaw=Math.sin(c*40)*.5; } }
+  if(G.pg){ gsPetit(a,o,G,D,dt,T,VI_ATTENTE,.9); return true; }
+  const c=(T*.045+id*.27)%1; if(c<.22){ gL(.05,.565,.165,[-.3,.9,-.2],[-.35,.1,-.9],.6,0,[.6,-1,.35]); D.L.mx=1.35; D.lean+=.11; D.rol=.13; D.yaw=Math.sin(T*.5+id)*.3; } else if(c>.5&&c<.62){ gR(.02,y+.004,.21,[-.75,-.1,.6],BAS,.5); gL(.02,y+.03,.205,[-.75,-.1,.6],BAS,.5); } else if(c>.8&&c<.93){ D.lean-=.09; D.pit=-.08; D.yaw=Math.sin(c*40)*.5; } else gsPetit(a,o,G,D,dt,T,VI_ATTENTE,.9); }
+ if(a.st==='done') gsPetit(a,o,G,D,dt,T,VI_FINI,.5);
  return true; }
 
 // ---------- la chaise : la tirer, la remettre, s'y poser ----------
@@ -229,9 +232,10 @@ function gsPose(a,o,G,D,dt,T,k,C){ const mv=C.mv, v=C.v, ph=C.ph, c1=Math.cos(ph
  // la marche : le bassin tourne avec la jambe qui avance, passe d'un appui à l'autre ; les épaules répondent à l'envers
  D.tw=-.24*Math.cos(ph*6.2832-.35)*mv; D.wb=.16*c1*mv; D.wr=-.055*c2*mv; D.bx=-.015*(1-.4*v1)*c2*mv; D.by=(-.012-.011*Math.cos(12.566*(ph-.03-.12*v1)))*mv-.004; D.rl=.04*c2*mv; D.lean=(.03+.07*v1)*mv+clamp(G.acc*.035,-.12,.14);
  D.rl+=clamp(G.om*v*.022,-.1,.1)*mv;                                      // il se penche dans le virage
+ viAllure(a,o,G,D,T,C);                                                     // chacun sa façon de se tenir et de marcher (src/vivant.js)
  if(o.S.px) pxMarche(a,o,G,D,T,C);                                          // les premium ont leur démarche (src/premium.js)
- const debout=!C.seated&&k<.35; let pris=false;
- if(C.seated) { pris=gsPorte(a,o,G,D,dt,T,C)||gsAssis(a,o,G,D,dt,T,C); G.pgT=Math.max(G.pgT,1.5); }
+ const debout=!C.seated&&k<.35; let pris=false; if(!!G.as!==!!C.seated){ G.as=C.seated?1:0; G.pg=null; G.pgT=Math.max(G.pgT,1.5); }      // assis ou debout, ce ne sont pas les mêmes petits gestes
+ if(C.seated) { pris=gsPorte(a,o,G,D,dt,T,C)||gsAssis(a,o,G,D,dt,T,C); }
  else if(debout||a.reachW>0){ if(gsPorte(a,o,G,D,dt,T,C)) pris=true; else if(a.s&&gsTravail(a,o,G,D,dt,T,C)) pris=true; else if(gsDebout(a,o,G,D,dt,T,C)) pris=true; }
  else { G.ob.k=null; if(a.seq||a.sitDir){ const e=Math.sin(k*Math.PI); gsSiege(a,o,D,k); D.lean+=.12*e; } }      // s'asseoir, se lever
  if(pris&&!C.seated) G.pg=null;
@@ -241,7 +245,7 @@ function gsPose(a,o,G,D,dt,T,k,C){ const mv=C.mv, v=C.v, ph=C.ph, c1=Math.cos(ph
    if(!a.s&&a.pat<35&&(a.st==='queue'||a.st==='wait')){ D.pied=1; GS_PETITS.hanches.f(D,.2,T); D.yaw=null; }
    else if(!(a.hop>0)&&!C.calme){ gsPetit(a,o,G,D,dt,T,o.S.px?GS_QUI[o.S.px]:a.s?GS_QUI[a.s.role]||GS_QUI.barman:a.st==='queue'||a.st==='enter'||a.st==='host'?GS_QUI.client:GS_QUI.rue,o.S.px?.55:1); if(D.outil||D.outil2) D.serv=false; } }
   else G.pg=null; }
- if(!C.still||pris) G.pgT=Math.max(G.pgT,1.2); }
+ if(!C.seated&&(!C.still||pris)) G.pgT=Math.max(G.pgT,1.2); }
 
 // ---------- poser le squelette ----------
 const _e=new THREE.Euler(), _qb=gsQ(), _qs=gsQ(), _qc=gsQ(), _qe=gsQ(), _qa=gsQ(), _qf=gsQ(), _qh=gsQ(), _q1=gsQ(), _q2=gsQ(), _qi=gsQ(), _pb=gsV(), _ps=gsV(), _pc=gsV(), _pe=gsV(), _pa=gsV(), _pf=gsV(), _ph=gsV(), _pt=gsV(), _pp=gsV(), _pm=gsV(), _fx=gsV(), _fy=gsV();
@@ -271,7 +275,7 @@ function gsJambe(o,G,D,k,s,F,T,tape){ const B=o.B, n=s<0?'R':'L', leg=B['leg'+n]
  const tl=G.tl||0; let pit=F.p+rl*.0-tape*.42+tl*.62, y=L.an+F.y+(tape>0?tape*.012:0)+Math.sin(tl*.62)*.052, z=F.z+rl*.022, or=F.o-tl*.55; _pt.set(s*(.071+.006*rl-.012*o.mv),y,z);
  _pp.set(s*(.12+.25*rl),0,1); let st=gsDeux(_pa,_pt,L.th,L.sh,_pp,1,1.16,_qa,_qf); let th=L.th*st, sh=L.sh*st;
  if(k>.001){ // assis : la cuisse à l'horizontale s'allonge jusqu'au bord du siège, le mollet pend
-  const e=k*k*(3-2*k); _e.set(-1.45,s*.06,0); _q1.setFromEuler(_e); _q2.copy(_qb).multiply(_q1); _qa.slerp(_q2,e); _e.set(-.06+tape*.0,0,0); _q1.setFromEuler(_e); _qf.slerp(_q1,e); th+=(L.th*1.42-th)*e; sh+=(L.sh*1.12-sh)*e; pit=pit*(1-e)+e*(.1-tape*.45); or*=1-e; }
+  const e=k*k*(3-2*k); _e.set(-1.45,s*.06,0); _q1.setFromEuler(_e); _q2.copy(_qb).multiply(_q1); _qa.slerp(_q2,e); _e.set(-.06+(D.bal?Math.sin(T*3.6+(s>0?2.6:0)+(o.S.w||1)*9)*.34:0),0,0); _q1.setFromEuler(_e); _qf.slerp(_q1,e); th+=(L.th*1.42-th)*e; sh+=(L.sh*1.12-sh)*e; pit=pit*(1-e)+e*(.1-tape*.45); or*=1-e; }
  gsPq(leg,_qi.copy(_qb).invert().multiply(_qa)); gsPq(shin,_qi.copy(_qa).invert().multiply(_qf)); shin.position.y=-th; foot.position.y=-sh;
  _e.set(pit,s*.1*(1-o.mv*.6),0); _q1.setFromEuler(_e); gsPq(foot,_qi.copy(_qf).invert().multiply(_q1)); _e.set(or,0,0); _q1.setFromEuler(_e); gsPq(ort,_q1); }
 const _F1={y:0,z:0,p:0,o:0}, _F2={y:0,z:0,p:0,o:0};
@@ -301,5 +305,5 @@ function hdLimbs(a,o,dt,T,k,sw,mv,sp,breathe,C){ const B=o.B, G=gsEtat(o), D=GSD
  const tape=C&&D.pied?Math.max(0,Math.sin(T*10+id)):0; Object.assign(_F1,gsPied(ph,v,mv,G.tour)); Object.assign(_F2,gsPied(gsFrac(ph+.5),v,mv,G.tour)); gsJambe(o,G,D,k,-1,_F1,T,G.app<0?0:tape); gsJambe(o,G,D,k,1,_F2,T,G.app<0?tape:0);
  if(C){ gsOutil(o,D.outil,'outil',B.handR,1); gsOutil(o,D.outil2,'outil2',B.handL,-1); gsServ(o,D.serv); } }
 // ---------- la tête : elle garde les yeux à l'horizontale pendant que le dos bouge ----------
-function gsTete(a,o,dt,T,hT,pit){ const G=gsEtat(o), D=GSD, id=a.id||0; if(D.yaw!==null) hT=D.yaw; if(D.pit!==null) pit=D.pit; const f=Math.min(1,dt*5.5); o.yaw+=(hT-o.yaw)*f; o.pit+=(pit-o.pit)*Math.min(1,dt*7); G.rol+=(D.rol-G.rol)*Math.min(1,dt*5);
+function gsTete(a,o,dt,T,hT,pit){ const G=gsEtat(o), D=GSD, id=a.id||0; hT+=clamp(G.om*.14,-.5,.5)*o.mv; hT=viRegard(a,o,dt,T,hT,pit,_gsc); G.rol+=(D.rol-G.rol)*Math.min(1,dt*5);
  const hoche=Math.sin((o.wph||0)*2-.6)*.018*o.mv; _e.set(o.pit+G.lean[0]*.3+hoche+Math.sin(T*.83+id)*.012,o.yaw,G.rol+Math.sin(T*.6+id)*.018-G.ap[0]*.03,'YXZ'); _q1.setFromEuler(_e); _e.order='XYZ'; _q2.copy(_qc).invert().multiply(_q1); _qi.identity().slerp(_q2,.4); gsPq(o.B.neck,_qi); gsPq(o.B.head,_qi.invert().multiply(_q2)); return hT; }

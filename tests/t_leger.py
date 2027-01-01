@@ -38,9 +38,9 @@ async def debut(p, lang, w, h):
         if lang != 'fr' and any(m in t for m in ('Pinson, de la banque', 'Déchirer', 'reprends', 'Odette est tomb', 'Rembourse')):
             fr.append(t[:120])
         # on compte les pages vues, pas les touchers : sur une machine lente, l'avis qui se déchire et la fin qui s'efface en prennent plus
-        s = await pg.evaluate("(document.querySelector('#prolog:not(.out) .inCap small')||{}).textContent||''")
+        # lire la page et toucher le bouton dans le même appel : sinon l'avis finit de se déchirer entre les deux, et « Mais… » passe sans être compté
+        s = await pg.evaluate("(()=>{ const s=(document.querySelector('#prolog:not(.out) .inCap small')||{}).textContent||''; document.querySelector('#prNext')?.click(); return s; })()"); n += 1
         if s and s not in pages: pages.append(s)
-        await pg.evaluate("document.querySelector('#prNext')?.click()"); n += 1
     R.ok('début de l’histoire en images (%s, %d×%d) : trois pages, tout est traduit' % (lang, w, h), len(pages) == 3 and n < 15 and not fr, (n, pages, fr)); await b.close()
 
 
