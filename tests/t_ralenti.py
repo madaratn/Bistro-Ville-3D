@@ -32,7 +32,15 @@ async def une(p, w, h, lg):
     await D("IM_VEILLE=60000; imS0={t:performance.now()-300000,e:state.earned-250}; 1"); await pg.mouse.click(w / 2, h * .44); await pg.wait_for_function("()=>__dit.some(t=>t.includes('250'))", timeout=20000); await pg.wait_for_timeout(150)
     L = await pg.evaluate("__dit"); mot = {'fr': 'Ton équipe', 'en': 'Your team', 'es': 'Tu equipo'}[lg]
     R.ok(T + 'au retour : ce que l’équipe a gagné', any('250' in t and '5 min' in t and mot in t for t in L), L)
-    await pg.wait_for_timeout(1000); R.ok(T + '… et la fenêtre qui attendait s’ouvre', await D("ui.panel==='custom'"))
+    # le toucher peut tomber sur un client ou une table, et une autre annonce peut passer devant : on ferme ce qui s'affiche, la nôtre (« Essai ») doit suivre
+    vu = False; suite = []
+    for _ in range(40):
+        await pg.wait_for_timeout(300); e = json.loads(await D("JSON.stringify([ui.panel||'',ui.panel==='custom'&&ui.custom?ui.custom().title||'':'',modalQ.length,!!scOn,!!rush])"))
+        if e not in suite: suite.append(e)
+        vu = e[1] == 'Essai'
+        if vu: break
+        if e[0] or e[3]: await D("(()=>{ if(scOn) scSkip(); else closeModal(); return 1; })()")
+    R.ok(T + '… et la fenêtre qui attendait s’ouvre', vu, suite)
     # l'appli en arrière-plan : 15 minutes au plus
     r = json.loads(await D("""(()=>{ closeModal(); modalQ.length=0; ev=null; const d=dayOf(); d.t=300; d.inc={food:600}; const L=[]; for(const s of [30,300,900,9000]){ d.t=300; d.inc={food:600}; const c=state.coins; imAbsence(s); L.push([state.coins-c,Math.round(d.t-300)]); } return JSON.stringify(L); })()"""))
     R.ok(T + 'en arrière-plan : la moitié du rythme de la journée, 15 minutes au plus, et l’horloge avance d’autant', r == [[0, 0], [300, 300], [840, 840], [840, 840]], r)
