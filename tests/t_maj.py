@@ -271,44 +271,44 @@ async def a_jour(p):
 
 
 async def nouvelle(p):
-    publier('v90', '0.99.90'); publier('v95', '0.99.95')
+    publier('v90', '7.99.90'); publier('v95', '7.99.95')
     b, pg = await telephone(p, 'v90')
-    await ouvrir(pg, '0.99.90')
+    await ouvrir(pg, '7.99.90')
     e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == TEL.base and 'mettre à jour' in e['toasts'])
     D = DD(pg)
-    R.ok('une version plus récente s’installe dès le lancement', e['v'] == '0.99.90', (e['v'], e['journal']))
-    R.ok('le fichier écrit sur le téléphone est celui du site, octet pour octet', TEL.fichiers.get('maj/0.99.90/index.html') == SITES['v90']['page'],
-         (len(TEL.fichiers.get('maj/0.99.90/index.html') or b''), len(SITES['v90']['page'])))
+    R.ok('une version plus récente s’installe dès le lancement', e['v'] == '7.99.90', (e['v'], e['journal']))
+    R.ok('le fichier écrit sur le téléphone est celui du site, octet pour octet', TEL.fichiers.get('maj/7.99.90/index.html') == SITES['v90']['page'],
+         (len(TEL.fichiers.get('maj/7.99.90/index.html') or b''), len(SITES['v90']['page'])))
     R.ok('il est écrit par morceaux', TEL.appels.count('Filesystem.appendFile') >= 5 and TEL.appels.count('Filesystem.writeFile') == 1, (TEL.appels.count('Filesystem.writeFile'), TEL.appels.count('Filesystem.appendFile')))
-    R.ok('le jeu est servi depuis le dossier téléchargé', TEL.base == DOSSIERS + '/maj/0.99.90', TEL.base)
-    R.ok('une fois démarrée, la nouvelle version est retenue par l’appli', TEL.retenu == DOSSIERS + '/maj/0.99.90' and not e['essai'] and 'essai' not in e['s'], (TEL.retenu, e['s']))
+    R.ok('le jeu est servi depuis le dossier téléchargé', TEL.base == DOSSIERS + '/maj/7.99.90', TEL.base)
+    R.ok('une fois démarrée, la nouvelle version est retenue par l’appli', TEL.retenu == DOSSIERS + '/maj/7.99.90' and not e['essai'] and 'essai' not in e['s'], (TEL.retenu, e['s']))
     R.ok('l’ancienne version n’a pas démarré son jeu avant de céder la place', V0 + ':rien' in e['pages'] and V0 + ':jeu' not in e['pages'], e['pages'])
     R.ok('le joueur est prévenu', 'mettre à jour' in e['toasts'], e['toasts'])
     niv = await D("state.level")
     R.ok('la partie est intacte', niv == NIV, niv)
     # relance : rien à refaire
     n = TEL.appels.count('Filesystem.writeFile')
-    await ouvrir(pg, '0.99.90')
+    await ouvrir(pg, '7.99.90')
     e = await attendre(pg, lambda e: e['res'] == 'ok')
-    R.ok('au lancement suivant : la même version, sans rien télécharger', e['v'] == '0.99.90' and e['res'] == 'ok' and TEL.appels.count('Filesystem.writeFile') == n and SITES['v90']['vu'].count('index.html') == 1, (e['res'], SITES['v90']['vu']))
+    R.ok('au lancement suivant : la même version, sans rien télécharger', e['v'] == '7.99.90' and e['res'] == 'ok' and TEL.appels.count('Filesystem.writeFile') == n and SITES['v90']['vu'].count('index.html') == 1, (e['res'], SITES['v90']['vu']))
     # la version téléchargée se met à jour à son tour (c'est son propre noyau qui travaille)
     await pg.evaluate("localStorage.setItem('__t_url',%s)" % json.dumps(SITE + '/v95/'))
-    await ouvrir(pg, '0.99.95')
-    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/0.99.95' and sorted(TEL.fichiers) == ['maj/0.99.95/index.html'])
-    R.ok('une version téléchargée sait se mettre à jour à son tour', e['v'] == '0.99.95' and TEL.retenu == DOSSIERS + '/maj/0.99.95', (e['v'], TEL.retenu, e['journal']))
-    R.ok('le dossier de la version dépassée est effacé', sorted(TEL.fichiers) == ['maj/0.99.95/index.html'], sorted(TEL.fichiers))
+    await ouvrir(pg, '7.99.95')
+    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/7.99.95' and sorted(TEL.fichiers) == ['maj/7.99.95/index.html'])
+    R.ok('une version téléchargée sait se mettre à jour à son tour', e['v'] == '7.99.95' and TEL.retenu == DOSSIERS + '/maj/7.99.95', (e['v'], TEL.retenu, e['journal']))
+    R.ok('le dossier de la version dépassée est effacé', sorted(TEL.fichiers) == ['maj/7.99.95/index.html'], sorted(TEL.fichiers))
     # un APK réinstallé (plus ancien que la version téléchargée) : la version téléchargée est reprise aussitôt, sans réseau
     await pg.evaluate("localStorage.setItem('__t_url',%s); sessionStorage.removeItem('__t_pages')" % json.dumps(MORT))
     TEL.reinstalle()
-    await pg.goto(APPLI + '/', wait_until='commit', timeout=120000); await pret(pg, '0.99.95')
-    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/0.99.95')
+    await pg.goto(APPLI + '/', wait_until='commit', timeout=120000); await pret(pg, '7.99.95')
+    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/7.99.95')
     R.ok('appli réinstallée : la version téléchargée est reprise sans réseau, avant que l’ancienne ne touche à la partie',
-         e['v'] == '0.99.95' and TEL.retenu == DOSSIERS + '/maj/0.99.95' and V0 + ':rien' in e['pages'] and V0 + ':jeu' not in e['pages'], (e['v'], TEL.retenu, e['pages']))
+         e['v'] == '7.99.95' and TEL.retenu == DOSSIERS + '/maj/7.99.95' and V0 + ':rien' in e['pages'] and V0 + ':jeu' not in e['pages'], (e['v'], TEL.retenu, e['pages']))
     await b.close()
 
 
 async def abimee(p):
-    publier('abime', '0.99.91', sha='0' * 64)
+    publier('abime', '7.99.91', sha='0' * 64)
     b, pg = await telephone(p, 'abime')
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['res'] == 'err')
@@ -318,19 +318,19 @@ async def abimee(p):
     await b.close()
 
 
-def rates(e, v='0.99.92'):
+def rates(e, v='7.99.92'):
     """Combien de démarrages ratés le noyau a comptés pour cette version."""
     return ((e.get('s') or {}).get('rate') or {}).get(v, 0)
 
 
 async def cassee(p):
-    publier('casse', '0.99.92', page=version('0.99.92', casse=True)); publier('v95', '0.99.95')
+    publier('casse', '7.99.92', page=version('7.99.92', casse=True)); publier('v95', '7.99.95')
     b, pg = await telephone(p, 'casse', regl={'gardeErr': 3, 'garde': 15}, erreurs=False)
     faute = []
     pg.on('pageerror', lambda x: None if 'version cassee' in str(x) else faute.append(str(x)[:200]))
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['v'] == V0 and 'WebView.setServerAssetPath' in TEL.appels and 'démarrer' in e['toasts'], 60)
-    R.ok('version qui ne démarre pas : l’appli revient d’elle-même à la précédente', e['v'] == V0 and TEL.base == 'public' and TEL.retenu == '' and '0.99.92:rien' in e['pages'], (e['v'], TEL.base, e['pages'], e['journal']))
+    R.ok('version qui ne démarre pas : l’appli revient d’elle-même à la précédente', e['v'] == V0 and TEL.base == 'public' and TEL.retenu == '' and '7.99.92:rien' in e['pages'], (e['v'], TEL.base, e['pages'], e['journal']))
     R.ok('… le raté est compté, et le joueur prévenu', rates(e) == 1 and 'essai' not in e['s'] and 'démarrer' in e['toasts'], (e['s'], e['toasts']))
     niv = await DD(pg)("state.level")
     R.ok('… la partie est intacte', niv == NIV, niv)
@@ -347,7 +347,7 @@ async def cassee(p):
     await pg.wait_for_timeout(1500)
     await pret(pg, V0)
     e = await attendre(pg, lambda e: e['v'] == V0 and rates(e) == 2, 60)
-    R.ok('« Installer » relance l’essai ; au second raté la version est laissée de côté', rates(e) == 2 and e['pret'] == '' and '0.99.92:rien' in e['pages'], (e['s'], e['pret'], e['pages']))
+    R.ok('« Installer » relance l’essai ; au second raté la version est laissée de côté', rates(e) == 2 and e['pret'] == '' and '7.99.92:rien' in e['pages'], (e['s'], e['pret'], e['pages']))
     n = TEL.appels.count('WebView.setServerBasePath')
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['res'] == 'rate')
@@ -359,18 +359,18 @@ async def cassee(p):
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['v'] == V0 and rates(e) >= 3, 90)       # le délai est ici de 1,5 s : une machine lente peut avoir le temps d'un essai de plus
     R.ok('… passé le délai de mise à l’écart, elle a droit à un nouvel essai (un plantage du téléphone n’est pas toujours sa faute)',
-         rates(e) >= 3 and TEL.appels.count('WebView.setServerBasePath') == n + rates(e) - 2 and '0.99.92:rien' in e['pages'], (e['s'].get('rate'), TEL.appels.count('WebView.setServerBasePath'), n, e['pages']))
+         rates(e) >= 3 and TEL.appels.count('WebView.setServerBasePath') == n + rates(e) - 2 and '7.99.92:rien' in e['pages'], (e['s'].get('rate'), TEL.appels.count('WebView.setServerBasePath'), n, e['pages']))
     # la version suivante, saine, s'installe
     await pg.evaluate("localStorage.setItem('__t_url',%s)" % json.dumps(SITE + '/v95/'))
-    await ouvrir(pg, '0.99.95')
-    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/0.99.95')
-    R.ok('… et la version suivante, saine, s’installe', e['v'] == '0.99.95' and TEL.retenu == DOSSIERS + '/maj/0.99.95', (e['v'], TEL.retenu, e['journal']))
+    await ouvrir(pg, '7.99.95')
+    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/7.99.95')
+    R.ok('… et la version suivante, saine, s’installe', e['v'] == '7.99.95' and TEL.retenu == DOSSIERS + '/maj/7.99.95', (e['v'], TEL.retenu, e['journal']))
     R.ok('aucune autre erreur JavaScript', not faute, faute[:3])
     await b.close()
 
 
 async def appli_ancienne(p):
-    publier('apk', '0.99.93', apk='9.0.0')
+    publier('apk', '7.99.93', apk='9.0.0')
     b, pg = await telephone(p, 'apk')
     await ouvrir(pg, V0)
     e = await attendre(pg, lambda e: e['res'] == 'apk')
@@ -381,7 +381,7 @@ async def appli_ancienne(p):
 
 async def lent(p):
     # le site ne répond pas : le jeu n'attend pas
-    publier('muet', '0.99.90', attente=40)
+    publier('muet', '7.99.90', attente=40)
     b, pg = await telephone(p, 'muet')
     t = time.time()
     await ouvrir(pg, V0)
@@ -392,13 +392,13 @@ async def lent(p):
     R.ok('… et Réglages parle de connexion', e['res'] == 'net' and 'Pas de connexion' in r['txt'], (e['res'], r['txt'][-300:]))
     await b.close()
     # téléchargement lent : le jeu démarre, la version arrive pendant qu'on joue, et s'installe au retour dans l'appli
-    publier('lourd', '0.99.90', attente_page=25)
+    publier('lourd', '7.99.90', attente_page=25)
     b, pg = await telephone(p, 'lourd', regl={'dlMax': 1500})
     await ouvrir(pg, V0)
     e = await etat(pg)
     R.ok('téléchargement lent : le jeu démarre pendant qu’il continue', e['v'] == V0 and e['etat'] in ('charge', 'installe') and TEL.base == 'public', (e['etat'], e['res']))
-    e = await attendre(pg, lambda e: e['pret'] == '0.99.90' and 'prête' in e['toasts'], 60)
-    R.ok('… la version arrive pendant qu’on joue : rien ne bouge, le joueur est prévenu', e['v'] == V0 and e['pret'] == '0.99.90' and TEL.base == 'public' and 'prête' in e['toasts'], (e['pret'], e['toasts'], e['journal']))
+    e = await attendre(pg, lambda e: e['pret'] == '7.99.90' and 'prête' in e['toasts'], 60)
+    R.ok('… la version arrive pendant qu’on joue : rien ne bouge, le joueur est prévenu', e['v'] == V0 and e['pret'] == '7.99.90' and TEL.base == 'public' and 'prête' in e['toasts'], (e['pret'], e['toasts'], e['journal']))
     D = DD(pg)
     await D(PASSER)
     await D("appPause(); appResume(); 1"); await pg.wait_for_timeout(1200)
@@ -406,23 +406,23 @@ async def lent(p):
     R.ok('… un aller-retour rapide hors de l’appli ne déclenche rien', e['v'] == V0 and TEL.base == 'public', e['v'])
     await D("state.coins=424242; appPause(); majT=Date.now()-130000; appResume(); 1")
     await pg.wait_for_timeout(1500)
-    await pret(pg, '0.99.90')
-    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/0.99.90')
+    await pret(pg, '7.99.90')
+    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/7.99.90')
     c = await DD(pg)("state.coins")
-    R.ok('… au retour après une vraie pause, elle s’installe, partie sauvegardée', e['v'] == '0.99.90' and TEL.retenu == DOSSIERS + '/maj/0.99.90' and c >= 424242, (e['v'], TEL.retenu, c))
+    R.ok('… au retour après une vraie pause, elle s’installe, partie sauvegardée', e['v'] == '7.99.90' and TEL.retenu == DOSSIERS + '/maj/7.99.90' and c >= 424242, (e['v'], TEL.retenu, c))
     await b.close()
 
 
 async def reseau_lent_puis_bon(p):
     # comme sur l'émulateur Android au premier lancement : la première demande n'aboutit pas à temps, la suivante oui
-    publier('reveil', '0.99.90', attentes=[9])
+    publier('reveil', '7.99.90', attentes=[9])
     b, pg = await telephone(p, 'reveil', regl={'delaiFiche': 2500, 'reprises': [2000, 2000, 2000]})
     await ouvrir(pg, V0)
-    e = await attendre(pg, lambda e: e['pret'] == '0.99.90' and 'prête' in e['toasts'], 60)
-    R.ok('premier essai trop lent : le jeu démarre, puis un nouvel essai trouve la version tout seul', e['v'] == V0 and e['pret'] == '0.99.90' and TEL.base == 'public' and any('réseau' in l for l in e['journal']), (e['pret'], e['journal']))
-    await ouvrir(pg, '0.99.90')
-    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/0.99.90')
-    R.ok('… et elle s’installe au lancement suivant, sans rien retélécharger', e['v'] == '0.99.90' and TEL.retenu == DOSSIERS + '/maj/0.99.90' and SITES['reveil']['vu'].count('index.html') == 1, (e['v'], TEL.retenu, SITES['reveil']['vu']))
+    e = await attendre(pg, lambda e: e['pret'] == '7.99.90' and 'prête' in e['toasts'], 60)
+    R.ok('premier essai trop lent : le jeu démarre, puis un nouvel essai trouve la version tout seul', e['v'] == V0 and e['pret'] == '7.99.90' and TEL.base == 'public' and any('réseau' in l for l in e['journal']), (e['pret'], e['journal']))
+    await ouvrir(pg, '7.99.90')
+    e = await attendre(pg, lambda e: not e['essai'] and TEL.retenu == DOSSIERS + '/maj/7.99.90')
+    R.ok('… et elle s’installe au lancement suivant, sans rien retélécharger', e['v'] == '7.99.90' and TEL.retenu == DOSSIERS + '/maj/7.99.90' and SITES['reveil']['vu'].count('index.html') == 1, (e['v'], TEL.retenu, SITES['reveil']['vu']))
     await b.close()
 
 
@@ -435,7 +435,7 @@ async def hors_ligne(p):
 
 
 async def sur_le_web(p):
-    publier('web', '0.99.90')
+    publier('web', '7.99.90')
     b, pg = await telephone(p, 'web', appli=False)
     await ouvrir(pg, V0)
     e = await etat(pg)

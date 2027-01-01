@@ -1,0 +1,15 @@
+X|Présence|Presencia
+X|Il ne manquait que ta présence pour l’or : donne quelques coups de main en salle, ou joue un coup du patron.|Para el oro solo faltaba tu presencia: echa una mano en la sala unas cuantas veces o usa un golpe del jefe.
+X|Je préfère jouer tranquille|Prefiero jugar con calma
+X|Tu peux changer quand tu veux : Réglages, Jeu, Difficulté.|Puedes cambiar cuando quieras: Ajustes, Juego, Dificultad.
+X|Mode Détente : des clients patients, aucun imprévu, et ton équipe tient la caisse.|Modo Relajado: clientes pacientes, ningún imprevisto, y tu equipo se ocupa de la caja.
+X|Une journée difficile|Un día difícil
+X|« Des clients sont repartis fâchés. Ça arrive à tout le monde ! Si tu veux souffler, on peut servir plus tranquillement. »|«Algunos clientes se han ido enfadados. ¡Le pasa a todo el mundo! Si quieres respirar, podemos servir con más calma.»
+X|En mode Détente, les clients sont patients, il n’y a aucun imprévu et ton équipe tient la caisse. L’histoire et les récompenses continuent.|En modo Relajado, los clientes son pacientes, no hay imprevistos y tu equipo se ocupa de la caja. La historia y las recompensas continúan.
+X|Passer en Détente|Pasar a Relajado
+X|Je garde le défi|Me quedo con el reto
+X|Des médailles plus justes|Medallas más justas
+X|L’or est plus facile au début, puis demande ta présence en salle à partir du niveau 6. Il rapporte deux fois plus.|El oro es más fácil al principio y luego pide tu presencia en la sala a partir del nivel 6. Da el doble.
+X|Envie de jouer tranquille ?|¿Te apetece jugar con calma?
+X|Le mode Détente est plus doux et donne aussi des médailles. Tu peux changer quand tu veux dans les réglages.|El modo Relajado es más suave y también da medallas. Puedes cambiar cuando quieras en los ajustes.
+X|Détente : aucun imprévu, des clients très patients, et ton équipe tient la caisse. Les médailles sont faciles, avec des primes plus petites. Idéal pour débuter ou jouer tranquille.|Relajado: ningún imprevisto, clientes muy pacientes, y tu equipo se ocupa de la caja. Las medallas son fáciles, con primas más pequeñas. Ideal para empezar o jugar con calma.

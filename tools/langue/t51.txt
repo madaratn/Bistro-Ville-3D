@@ -1,0 +1,15 @@
+X|Présence|Presence
+X|Il ne manquait que ta présence pour l’or : donne quelques coups de main en salle, ou joue un coup du patron.|Only your presence was missing for gold: lend a hand in the room a few times, or play a boss move.
+X|Je préfère jouer tranquille|I’d rather take it easy
+X|Tu peux changer quand tu veux : Réglages, Jeu, Difficulté.|You can change any time: Settings, Game, Difficulty.
+X|Mode Détente : des clients patients, aucun imprévu, et ton équipe tient la caisse.|Relaxed mode: patient customers, no incidents, and your team runs the register.
+X|Une journée difficile|A tough day
+X|« Des clients sont repartis fâchés. Ça arrive à tout le monde ! Si tu veux souffler, on peut servir plus tranquillement. »|“Some customers left angry. It happens to everyone! If you want a breather, we can take service more slowly.”
+X|En mode Détente, les clients sont patients, il n’y a aucun imprévu et ton équipe tient la caisse. L’histoire et les récompenses continuent.|In Relaxed mode, customers are patient, there are no incidents and your team runs the register. The story and rewards carry on.
+X|Passer en Détente|Switch to Relaxed
+X|Je garde le défi|I’ll keep the challenge
+X|Des médailles plus justes|Fairer medals
+X|L’or est plus facile au début, puis demande ta présence en salle à partir du niveau 6. Il rapporte deux fois plus.|Gold is easier at first, then needs your presence in the room from level 6. It pays twice as much.
+X|Envie de jouer tranquille ?|Feel like taking it easy?
+X|Le mode Détente est plus doux et donne aussi des médailles. Tu peux changer quand tu veux dans les réglages.|Relaxed mode is gentler and gives medals too. You can change any time in the settings.
+X|Détente : aucun imprévu, des clients très patients, et ton équipe tient la caisse. Les médailles sont faciles, avec des primes plus petites. Idéal pour débuter ou jouer tranquille.|Relaxed: no incidents, very patient customers, and your team runs the register. Medals are easy, with smaller bonuses. Ideal for beginners or for taking it easy.

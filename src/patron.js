@@ -20,7 +20,8 @@ const CP_K=[
  ['feu','Cuisine à fond','Plats deux fois plus rapides, payés plus cher.',()=>orders.filter(o=>!o.cancel&&(o.st==='wait'||o.st==='cooking')).length,n=>n+(n>1?' plats en attente':' plat en attente')],
  ['tour','Tournée générale','Tout le monde retrouve patience et sourire.',()=>custs.filter(c=>cpIci(c)&&['queue','menu','order','wait'].includes(c.st)&&c.pat<70).length,n=>n+(n>1?' clients impatients':' client impatient')],
  ['or','Pourboires en or','Chaque repas payé laisse un gros pourboire.',()=>custs.filter(c=>cpIci(c)&&c.sitting&&(c.st==='eat'||c.st==='bill')).length,n=>n+(n>1?' clients vont payer':' client va payer')]];
-const cpMax=()=>clamp(Math.round(seatCount()*1.9),14,60);      // une petite salle a moins de clients : sa jauge est plus courte
+// une petite salle a moins de clients : sa jauge est plus courte ; en Détente aussi, sans imprévu ni caisse pour la remplir
+const cpMax=()=>clamp(Math.round(seatCount()*(incDiff()===0?1.4:1.9)),12,60);
 function cpS(){ const s=state.cp; if(!s||typeof s!=='object') return state.cp={v:0,n:0}; if(!(s.v>=0)) s.v=0; if(!(s.n>=0)) s.n=0; return s; }
 const cpPlein=()=>cpS().v>=cpMax();
 let cpA=null, cpOn=false;
@@ -33,7 +34,7 @@ function cpPlus(n){ if(warming||cine||!state.tuto||TG.on||imEquipe()||cpA) retur
 { const f=incWin; incWin=function(){ const r=f.apply(this,arguments); cpPlus(2); return r; }; }      // + 1 par incGest
 { const f=evBonus; evBonus=function(c,d){ let b=f.apply(this,arguments); if(cpEst('or')){ const p=(d?dishPrice(d):0)+drinkPay(c), g=p?Math.max(1,Math.round(p*CP_TIP)):0; b+=g; cpA.g+=g; } if(d&&c.order&&c.order.cpF) b+=Math.max(1,Math.round(dishPrice(d)*CP_PLAT)); return b; }; }
 { const f=evSat; evSat=function(c){ return f.apply(this,arguments)+(c&&c.cpB?CP_SAT:0); }; }
-function cpJoue(k){ const K=CP_K.find(x=>x[0]===k); if(!K||!cpPlein()||cpA||mode!=='play') return false; const s=cpS(); s.v=0; s.n++; cpOuvre(false); sfx('level'); vib([15,30,15]);
+function cpJoue(k){ const K=CP_K.find(x=>x[0]===k); if(!K||!cpPlein()||cpA||mode!=='play') return false; const s=cpS(); s.v=0; s.n++; incGeste(INC_COUP); cpOuvre(false); sfx('level'); vib([15,30,15]);
  if(k==='tour'){ let i=0; for(const c of custs) if(cpIci(c)){ c.pat=Math.min(100,c.pat+CP_PAT); c.cpB=1; c.mood='happy'; if(i++<4){ c.say='Santé !'; c.sayT=1.6; } sparkle(c.fx,c.fy,3,'#ffd76a'); } }
  else { cpA={k,t:CP_T,g:0}; if(k==='feu') for(const a of crew) if(a.job&&a.job.s==='work'&&a.job.st&&a.job.o){ a.job.t/=CP_FEU; a.job.T/=CP_FEU; sparkle(a.fx,a.fy,6,'#ffb020'); } }
  toast(K[2]); save(); hud(); cpDraw(); return true; }

@@ -6,7 +6,7 @@
 
 const incDiff=()=>{ const v=optG('diff',1); return v===0||v===2?v:1; };
 function incP(){ const L=(state&&state.level)||1, D=incDiff(); return D===0?0:D===2?Math.min(1.4,.5+(L-1)*.08):clamp((L-2)/12,0,1); }
-const incPatMul=()=>{ const D=incDiff(); if(D===0) return 1; const p=Math.min(1,incP()); return D===2?1.45+.45*p:1.2+.5*p; };
+const incPatMul=()=>{ const D=incDiff(); if(D===0) return .7; const p=Math.min(1,incP()); return D===2?1.45+.45*p:1.2+.5*p; };
 // heures de pointe : midi pile et le début de soirée, les clients arrivent en masse
 const incPkOK=()=>incDiff()>0&&!!state.tuto&&dayOf().n>=3&&!dayOf().night&&!dayOf().closing;
 const incPeak=()=>{ if(!incPkOK()) return false; const h=gameHour(); return (h>=12&&h<13.5)||(h>=19.5&&h<21); };
@@ -82,7 +82,7 @@ const incEvOn=()=>incOn()&&dayOf().n>=3;
 // ---------- la boucle ----------
 function incTick(dt){
  if(warming) return;
- if(incDiff()===0){ if(incs.length) incClear(); return; }
+ if(incDiff()===0){ if(incs.length) incClear(); try{ incSvTick(); }catch(e){ console.warn(e); } return; }
  const on=incOn(), live=on&&incLive(), rt=dt/gameSpeed();
  if(on&&live&&isOpen()&&dayOf().n>=3&&!incS().intro&&!incS().intro2){ incS().intro=1; incS().intro2=1; incIntro('La salle a besoin de toi'); }
  else if(on&&live&&isOpen()&&incCash()&&!incS().intro2){ incS().intro2=1; incIntroCash(); }
@@ -292,7 +292,18 @@ function incMeal(c,price,sat){ if(warming||cine) return; incSvAdd('meal',sat);
 function incLost(c){ if(warming||cine) return; incSvAdd('lost'); rateHit(); incRepAdd(.035); if(c&&c.vip) c.vipDone=1; }
 
 // ---------- la médaille de chaque service ----------
-function incSvOn(){ return incDiff()>0&&!!state.tuto&&dayOf().n>=3&&!dayOf().night; }
+// v0.99.90. Mesuré avant : au niveau 10, l'or tombait à chaque service, même pour un joueur distrait ; au niveau 3, un joueur appliqué
+// restait à l'argent, parce que ses plats débutants ne plaisent pas encore à 75 %. C'était à l'envers.
+// - le régal demandé suit le niveau du bistrot (incRegal) ;
+// - à partir du niveau INC_PRES (et toujours en Chef), la présence compte : des petits gestes, un pour cinq repas (incPres) ;
+// - une médaille par critère manqué en moins : or, argent, bronze ;
+// - en Détente : l'accueil et le régal seulement, avec plus de marge, et des primes plus petites. Jamais moins que le bronze.
+const INC_PRES=6, INC_COUP=4, INC_RW=[0,1,2.5,8];
+const incRegal=()=>incDiff()===0?60:Math.min(80,62+2*(state.level||1));
+const incPres=s=>incDiff()===2||(incDiff()===1&&(state.level||1)>=INC_PRES)?clamp(Math.round(s.n*.2),4,12):0;
+function incGeste(n){ if(!incSvOn()) return; const s=incSvCur(); if(s&&!s.fin) s.g=(s.g||0)+n; }
+{ const f=dailyAdd; dailyAdd=function(k,n){ const r=f.apply(this,arguments); if((k==='gest'||k==='help')&&!warming) incGeste(n); return r; }; }
+function incSvOn(){ return !!state.tuto&&dayOf().n>=3&&!dayOf().night; }
 function incSvNew(k){ return {k,n:0,ss:0,lost:0,ok:0,ko:0,vip:0}; }
 function incSvCur(){ const d=dayOf(); if(d.night) return null; if(!d.sv) d.sv=incSvNew(svcNow().k); return d.sv; }
 function incSvAdd(k,v){ if(!incSvOn()) return; const s=incSvCur(); if(!s||s.fin) return; if(k==='meal'){ s.n++; s.ss+=v; } else s[k]=(s[k]||0)+1; }
@@ -300,11 +311,13 @@ function incSvTick(){ if(!incSvOn()) return; const d=dayOf(), s=incSvCur(); if(!
  if(d.closing){ s.fin=1; incSvEnd(s); return; }
  const k=svcNow().k; if(s.k!==k){ incSvEnd(s); d.sv=incSvNew(k); } }
 function incSvEnd(s){ const tot=s.n+s.lost; if(tot<4) return;
- const SV=SVC.find(x=>x.k===s.k)||SVC[0], avg=s.n?Math.round(s.ss/s.n):0, mx=Math.max(1,Math.round(tot*.06)), ni=s.ok+s.ko;
+ const SV=SVC.find(x=>x.k===s.k)||SVC[0], avg=s.n?Math.round(s.ss/s.n):0, mx=Math.max(1,Math.round(tot*(incDiff()===0?.15:.06))), ni=s.ok+s.ko;
  const C=[{ok:s.lost<=mx,t:'Accueil',s:s.lost?s.lost+' client'+(s.lost>1?'s':'')+' parti'+(s.lost>1?'s':'')+' fâché'+(s.lost>1?'s':''):'personne n’est parti fâché'},
           {ok:!ni||s.ko<=Math.max(1,Math.round(ni*.2)),t:'Réflexes',s:ni?s.ok+' imprévu'+(s.ok>1?'s':'')+' réglé'+(s.ok>1?'s':'')+' sur '+ni:'aucun imprévu'},
-          {ok:avg>=75,t:'Régal',s:'clients ravis à '+avg+' %'}];
- const n=C.filter(x=>x.ok).length, L=state.level||1, rw=Math.round([0,1,2,4][n]*(8+3*L)*(incDiff()===2?1.5:1)*DAYK);
+          {ok:avg>=incRegal(),t:'Régal',s:'clients ravis à '+avg+' %'}];
+ const D0=incDiff(), G=incPres(s), g=s.g||0; if(G) C.push({ok:g>=G,t:'Présence',s:g+' / '+G}); if(D0===0) C.splice(1,1);
+ const miss=C.filter(x=>!x.ok).length, n=Math.max(D0===0?1:0,3-miss), L=state.level||1, rw=Math.round(INC_RW[n]*(8+3*L)*(D0===2?1.5:D0===0?.6:1)*DAYK);
+ if(G&&miss===1&&g<G&&!incS().seen.pres){ incS().seen.pres=1; toast('Il ne manquait que ta présence pour l’or : donne quelques coups de main en salle, ou joue un coup du patron.'); }
  if(rw) earn(rw); if(n) addXP([0,2,4,8][n]);
  const D=incDay(), S2=incS(); if(n>=2) state.rep=Math.max(0,(state.rep||0)-(n===3?.25:.1)*DAYK); if(n===3){ D.o++; S2.gold++; S2.gs++; S2.gb=Math.max(S2.gb,S2.gs); dailyAdd('gold',1); } else { if(n===2) D.a++; else if(n===1) D.b++; S2.gs=0; }
  incReport={sv:SV.n,n,C,rw,gs:S2.gs,shown:false}; try{ achSv(s,n); }catch(e){} }
@@ -330,6 +343,14 @@ function incSfx(k){ if(!state.sound||!AC) return; try{
  else if(k==='fail'){ tone(262,0,.18,'sawtooth',.035); tone(196,.14,.28,'sawtooth',.035); }
 }catch(e){} }
 
+// ---------- jouer tranquille (v0.99.90) ----------
+// le mode Détente existait, au fond des réglages : on le propose là où la difficulté commence, après un soir difficile, et dans « Quoi de neuf ? »
+const incChoix=()=>`<p class="center sub">Tu peux changer quand tu veux : Réglages, Jeu, Difficulté.</p><p class="center"><button class="b green" data-a="close">C’est parti !</button>${incDiff()===1?' <button class="b sm alt" data-a="chill">Je préfère jouer tranquille</button>':''}</p>`;
+ACT.chill=()=>{ optS('diff',0); if(incs.length) incClear(); for(const c of custs) if(c.cashT!==undefined) incStaffPays(c); incS().dur=1; closeModal(); sfx('level'); toast('Mode Détente : des clients patients, aucun imprévu, et ton équipe tient la caisse.'); save(); hud(); };
+function incSoir(d){ const S2=incS(), l=d.lost||0; if(S2.dur||incDiff()!==1||(state.level||1)>8||d.n<3||l<4||l<(d.served||0)*.08) return; S2.dur=1;
+ setTimeout(()=>queueModal(()=>({title:'Une journée difficile',html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">« Des clients sont repartis fâchés. Ça arrive à tout le monde ! Si tu veux souffler, on peut servir plus tranquillement. »</div></div><p class="center">En mode Détente, les clients sont patients, il n’y a aucun imprévu et ton équipe tient la caisse. L’histoire et les récompenses continuent.</p><p class="center"><button class="b green" data-a="chill">Passer en Détente</button></p><p class="center"><button class="b sm alt" data-a="close">Je garde le défi</button></p>`})),50); }
+function incInit90(vieux){ if(state.dt90) return ''; state.dt90=1; if(!vieux) return ''; return `<div class="row"><div class="emo">🏅</div><div class="info"><div class="t">Des médailles plus justes</div><div class="sub">L’or est plus facile au début, puis demande ta présence en salle à partir du niveau 6. Il rapporte deux fois plus.</div></div></div><div class="row"><div class="emo">☕</div><div class="info"><div class="t">Envie de jouer tranquille ?</div><div class="sub">Le mode Détente est plus doux et donne aussi des médailles. Tu peux changer quand tu veux dans les réglages.</div>${incDiff()>0?'<button class="b sm" data-a="chill">Passer en Détente</button>':''}</div></div>`; }
+
 // ---------- la première fois : Odette prévient ----------
 function incIntro(T){ queueModal(()=>({title:T,html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT(incTx('bothQ'))}</div></div>
  <div class="incL"><div><span class="incI cash">${INC_SVG.cash}</span><p><b>La caisse.</b> ${incTx('cashP')}</p></div>
@@ -337,17 +358,17 @@ function incIntro(T){ queueModal(()=>({title:T,html:`<div class="dlg"><div class
  <div><span class="incI rep">★</span><p><b>Ta réputation.</b> Chaque client parti fâché, chaque imprévu raté fait baisser ta note. Elle remonte quand le service est bien tenu.</p></div>
  <div><span class="incI bday">${INC_SVG.bday}</span><p><b>Les demandes spéciales.</b> Un client allergique, une table qui change d’avis, un anniversaire : touche leur bulle pour prévenir la cuisine ou faire plaisir.</p></div>
  <div><span class="incI med">${INC_SVG.medal}</span><p><b>Heures de pointe</b> à midi et en début de soirée : les clients arrivent en masse. À la fin de chaque service, une médaille.</p></div></div>
- <p class="center sub">Trop dur, ou pas assez ? Réglages → Jeu → Difficulté.</p><p class="center"><button class="b green" data-a="close">C’est parti !</button></p>`})); }
+ ${incChoix()}`})); }
 
 function incIntroCash(){ queueModal(()=>({title:incTx('cashT'),html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT(incTx('cashQ'))}</div></div>
  <div class="incL"><div><span class="incI cash">${INC_SVG.cash}</span><p><b>La caisse.</b> ${incTx('cashP')}</p></div>
  <div><span class="incI rep">★</span><p><b>Ta réputation.</b> ${incTx('repP')}</p></div></div>
- <p class="center sub">Demain, la salle te réserve d’autres surprises…</p><p class="center"><button class="b green" data-a="close">C’est parti !</button></p>`})); }
+ <p class="center sub">Demain, la salle te réserve d’autres surprises…</p>${incChoix()}`})); }
 function incIntroEv(){ queueModal(()=>({title:'La salle a besoin de toi',html:`<div class="dlg"><div class="dlgA" style="width:64px;height:64px;border-color:${SAGA_WHO.o[1]}">${whoImg('o')}</div><div class="dlgT">${scT('« Un bistrot, {{N}}, ce n’est jamais tranquille : une poêle qui flambe, un verre renversé, un client qui râle… Ton équipe ne peut pas tout faire. »')}</div></div>
  <div class="incL"><div><span class="incI fire">${INC_SVG.fire}</span><p><b>Les imprévus.</b> ${incTx('evP')}</p></div>
  <div><span class="incI bday">${INC_SVG.bday}</span><p><b>Les demandes spéciales.</b> Un client allergique, une table qui change d’avis, un anniversaire : touche leur bulle pour prévenir la cuisine ou faire plaisir.</p></div>
  <div><span class="incI med">${INC_SVG.medal}</span><p><b>Heures de pointe</b> à midi et en début de soirée : les clients arrivent en masse. À la fin de chaque service, une médaille.</p></div></div>
- <p class="center sub">Trop dur, ou pas assez ? Réglages → Jeu → Difficulté.</p><p class="center"><button class="b green" data-a="close">C’est parti !</button></p>`})); }
+ ${incChoix()}`})); }
 
 // ---------- dessin : bulles, flèches vers les imprévus hors de l'écran, badges dorés ----------
 const incEls=new Map(); let incBox=null, incHud=null, incHudT=0;
@@ -426,4 +447,4 @@ function incFx(dt){ try{ incCakeFx(dt); }catch(e){}
 }
 
 // réglages → Jeu : la difficulté
-function incDiffHTML(){ const d=incDiff(); return `<h3>Difficulté</h3><div class="row col"><div class="info"><div class="t">Le rythme du service</div><div class="sub">${['Détente : pas d’imprévus, des clients patients. Ton équipe encaisse et gère tout, comme avant.','Normale : tu règles les imprévus d’un seul toucher et tu donnes un coup de main à la caisse (ton équipe encaisse si tu n’as pas le temps). Heures de pointe à midi et le soir. Ça se corse à mesure que le bistrot grandit.','Chef : c’est toi qui tiens la caisse, sinon les clients partent sans payer. Imprévus en rafale et en plusieurs coups, clients impatients, réputation fragile. Les médailles rapportent 50 % de plus.'][d]}</div></div>${oSeg('diff',[[0,'Détente'],[1,'Normale'],[2,'Chef']],d)}</div>`; }
+function incDiffHTML(){ const d=incDiff(); return `<h3>Difficulté</h3><div class="row col"><div class="info"><div class="t">Le rythme du service</div><div class="sub">${['Détente : aucun imprévu, des clients très patients, et ton équipe tient la caisse. Les médailles sont faciles, avec des primes plus petites. Idéal pour débuter ou jouer tranquille.','Normale : tu règles les imprévus d’un seul toucher et tu donnes un coup de main à la caisse (ton équipe encaisse si tu n’as pas le temps). Heures de pointe à midi et le soir. Ça se corse à mesure que le bistrot grandit.','Chef : c’est toi qui tiens la caisse, sinon les clients partent sans payer. Imprévus en rafale et en plusieurs coups, clients impatients, réputation fragile. Les médailles rapportent 50 % de plus.'][d]}</div></div>${oSeg('diff',[[0,'Détente'],[1,'Normale'],[2,'Chef']],d)}</div>`; }

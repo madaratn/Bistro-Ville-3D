@@ -187,7 +187,7 @@ function achCash(fast){ stAdd('cash'); if(fast) stAdd('cashF'); if(achWin('cash'
 function achIncWin(I){ if(I.k==='fire'&&I.T-I.t<1) achSecret('s_fire'); if(I.k==='dash'&&I.t<1) achSecret('s_dash'); if(I.k==='spill'&&achWin('spill',3,10)) achSecret('s_spill3'); if(achWin('inc',6,30)) achSecret('s_chaos'); }
 function achCombo(n){ stMax('comboMax',n); if(n>=60) achSecret('s_combo'); }
 function achSv(s,n){ if((s.vip||0)>=3) achSecret('s_vip3'); if(n===3&&incDiff()===2) achSecret('s_chef'); const D=dayOf().ix; if(D&&D.o>=4) achSecret('s_perfect'); }
-function achDay(d){ if(incDiff()>0&&(d.lost||0)===0&&(d.served||0)>=25) achSecret('s_zero'); }
+function achDay(d){ incSoir(d); if(incDiff()>0&&(d.lost||0)===0&&(d.served||0)>=25) achSecret('s_zero'); }
 
 // ---------- le menu et le panneau ----------
 ICONS.trophy='<path d="M7 4h10v3.500a5 5 0 0 1-10 0z"/><path d="M7 5.500H4.500v1a3.500 3.500 0 0 0 3.200 3.500M17 5.500h2.500v1a3.500 3.500 0 0 1-3.200 3.500"/><path d="M12 12.500V16"/><path d="M8.500 20h7M9.700 20l.600-4h3.400l.600 4"/>';

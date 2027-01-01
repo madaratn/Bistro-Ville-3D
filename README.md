@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.89
+# Chez Odette — prototype v0.99.90
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,6 +24,20 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.90 : des médailles plus justes, et un mode tranquille
+Demande de Sally (1er janvier) : « Oui je veux bien tu équilibre le jeu et que ça soit plus facile pour les joueurs débutants qui veulent rester dans un mode chill ».
+
+Mesuré avant (`tools/mesure_clics.py`, deux journées) : au niveau 10, l'or tombait à chaque service, même pour un joueur distrait, et l'argent sans rien toucher. Au niveau 3, un joueur appliqué restait le plus souvent à l'argent, parce que les plats débutants plaisent moins. C'était à l'envers.
+
+- **Le régal suit le niveau** (`incRegal`, `src/imprevus.js`) : 64 % au niveau 1, 80 % à partir du niveau 9 (75 % pour tous avant).
+- **La présence** (`incPres`) : à partir du niveau 6 en Normale, et toujours en Chef, l'or demande un petit geste pour cinq repas (de 4 à 12 par service). Un coup du patron en vaut 4. Un critère manqué, c'est une médaille de moins.
+- **L'or rapporte deux fois plus** (`INC_RW`).
+- **Mesuré après**, niveau 10 : or à tous les services pour l'appliqué, argent presque toujours pour le distrait, bronze pour qui ne touche à rien. Niveau 3, appliqué : or partout.
+- **Le mode Détente** : clients 30 % plus patients, médailles sur l'accueil et le régal seulement (jamais moins que le bronze, primes à 60 %), jauge du coup du patron plus courte. Toujours ni imprévu ni caisse à tenir. Mesuré au niveau 3 sans rien toucher : aucun client fâché, la journée reste bénéficiaire.
+- **On le trouve** : « Je préfère jouer tranquille » dans les fenêtres d'Odette des jours 2 et 3 ; une proposition, une seule fois, après un soir difficile (`incSoir`, jusqu'au niveau 8) ; un bouton dans « Quoi de neuf ? ». Réversible dans Réglages, Jeu.
+- **Sauvegardes** : `state.dt90`, `state.inc.dur` (déjà proposé), `state.inc.seen.pres`. Personne ne change de difficulté sans le choisir.
+
+Test : `tests/t_detente.py`.
 ### v0.99.89 : le coup du patron
 Demande de Sally (1er janvier) : « Tu peux revoir les mécanismes de jeu et les améliorer ».
 
