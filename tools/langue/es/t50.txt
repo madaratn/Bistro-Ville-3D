@@ -1,0 +1,11 @@
+X|Coup du patron|Golpe del jefe
+X|Cuisine à fond|Cocina a tope
+X|Plats deux fois plus rapides, payés plus cher.|Platos el doble de rápidos y mejor pagados.
+X|Tournée générale|Ronda para todos
+X|Tout le monde retrouve patience et sourire.|Todos recuperan la paciencia y la sonrisa.
+X|Pourboires en or|Propinas de oro
+X|Chaque repas payé laisse un gros pourboire.|Cada comida pagada deja una buena propina.
+X|Santé !|¡Salud!
+X|Ton coup du patron est prêt ! Touche l’étoile, à droite, au moment qui t’arrange.|¡Tu golpe del jefe está listo! Toca la estrella, a la derecha, cuando más te convenga.
+X|Le coup du patron|El golpe del jefe
+X|Une étoile se remplit à droite quand le service se passe bien. Pleine, elle t’offre un choix : la cuisine à fond, une tournée générale ou des pourboires en or. À toi de choisir le bon moment.|Una estrella se llena a la derecha cuando el servicio va bien. Llena, te da a elegir: la cocina a tope, una ronda para todos o propinas de oro. Tú decides el mejor momento.

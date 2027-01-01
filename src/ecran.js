@@ -7,7 +7,7 @@
      n'y comptent pas : elle resterait allumée toute la journée. Énergie presque vide : le bouton remue, comme « Jeux » avant ;
    - le tiroir se ferme dès qu'on choisit, qu'on touche la salle, ou avec le bouton retour du téléphone.
    v0.99.63 : Histoire et Missions quittent la colonne de droite et rejoignent le tiroir, avec leur nom écrit en toutes lettres.
-   À droite, il reste ce qui sert en plein service : l'énergie et la caméra.
+   À droite, il reste ce qui sert en plein service : l'énergie, le coup du patron (v0.99.89) et la caméra.
    Un nouveau bouton de côté qui n'est pas utile en plein service : l'ajouter à ECR_B.
    ========================================================= */
 const ECR_B=['sSto','sDay','sMg','sVille','sAch','sNoel','sFete'];

@@ -1,0 +1,11 @@
+X|Coup du patron|Boss move
+X|Cuisine à fond|Kitchen at full blast
+X|Plats deux fois plus rapides, payés plus cher.|Dishes twice as fast, sold for more.
+X|Tournée générale|Round on the house
+X|Tout le monde retrouve patience et sourire.|Everyone gets their patience and smile back.
+X|Pourboires en or|Golden tips
+X|Chaque repas payé laisse un gros pourboire.|Every paid meal leaves a big tip.
+X|Santé !|Cheers!
+X|Ton coup du patron est prêt ! Touche l’étoile, à droite, au moment qui t’arrange.|Your boss move is ready! Tap the star on the right whenever it suits you.
+X|Le coup du patron|The boss move
+X|Une étoile se remplit à droite quand le service se passe bien. Pleine, elle t’offre un choix : la cuisine à fond, une tournée générale ou des pourboires en or. À toi de choisir le bon moment.|A star fills up on the right when service goes well. Once full, it gives you a choice: kitchen at full blast, a round on the house or golden tips. Picking the right moment is up to you.

@@ -201,7 +201,7 @@ function incFail(I){ if(I.done) return; I.done=true; I.lost=true; incFinish(I);
  if(I.k==='fire'){ const a=I.a, j=a&&a.job; if(j&&j===I.j){ const o=j.o; stoveBusy.delete(j.st.id); a.job=null; a.carry=null; if(o&&!o.cancel){ o.st='wait'; o.chef=null; o.si=0; o.steps=null; } }
   incSmoke.push({f:I.f,t:10}); stoveBusy.add(I.f.id); floatAt(gx,gy,'Plat brûlé !','#e5484d');
   for(const c of custs) if(c.sitting&&['wait','order','menu','eat'].includes(c.st)) c.pat=Math.max(1,c.pat-8); const oc=I.j&&I.j.o&&I.j.o.c; if(oc&&custs.includes(oc)) oc.pat=Math.max(1,oc.pat-15); addSat(45); }
- else if(I.k==='broke'){ const cost=Math.round((20+5*(state.level||1))*(incDiff()===2?1.3:1)); state.coins-=cost; dayAdd('ing',cost); floatAt(gx,gy,'Dépanneur : −'+cost,'#e5484d'); const S3=incS(); S3.rp=(S3.rp||0)+1; if(S3.rp<=2) toast('Le dépanneur est passé : '+cost+' pièces. La prochaine fois, quatre petits coups de clé suffisent.'); }
+ else if(I.k==='broke'){ const cost=Math.round((20+5*(state.level||1))*(incDiff()===2?1.3:1)); state.coins-=cost; dayAdd('ing',cost); floatAt(gx,gy,'Dépanneur : −'+cost,'#e5484d'); const S3=incS(); S3.rp=(S3.rp||0)+1; if(S3.rp<=2) toast(incDiff()===2?'Le dépanneur est passé : '+cost+' pièces. La prochaine fois, quatre petits coups de clé suffisent.':'Le dépanneur est passé : '+cost+' pièces. La prochaine fois, touche la clé à temps.'); }
  else if(I.k==='spill'){ floatAt(gx,gy,'La flaque a séché','#5a8fb0'); }
  else if(I.k==='complain'){ const c=I.c; c.say='Je m’en vais !'; c.sayT=1.6; floatAt(gx,gy-.4,'Mauvais avis','#e5484d'); angry(c); }
  else if(I.k==='dash'){ const c=I.c, v=incPrice(c); D.dash++; if(c) c.order=null; floatAt(c?c.fx:DX,c?Math.min(c.fy,S-1):S-1,'Parti sans payer ! −'+v,'#e5484d'); }

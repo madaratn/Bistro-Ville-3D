@@ -24673,5 +24673,380 @@
 "Chaque employé et chaque personnage a sa garde-robe : hauts, tabliers, coiffes, couleurs et pièces premium. Ouvre Équipe, puis Habiller.",
 "Every employee and character has a wardrobe: tops, aprons, hats, colors and premium pieces. Open Team, then Dress.",
 "x:t44.txt"
+],
+[
+"Employé précédent",
+"Previous employee",
+"x:t49.txt"
+],
+[
+"Employé suivant",
+"Next employee",
+"x:t49.txt"
+],
+[
+"Humeur",
+"Mood",
+"x:t49.txt"
+],
+[
+"Vient de",
+"Comes from",
+"x:t49.txt"
+],
+[
+"Déteste",
+"Can’t stand",
+"x:t49.txt"
+],
+[
+"Son rêve",
+"Dream",
+"x:t49.txt"
+],
+[
+"Compétences apprises",
+"Skills learned",
+"x:t49.txt"
+],
+[
+"Aucune compétence apprise pour l’instant.",
+"No skills learned yet.",
+"x:t49.txt"
+],
+[
+"Au sommet de son métier",
+"At the top of the trade",
+"x:t49.txt"
+],
+[
+"# XP avant le niveau #",
+"# XP to level #",
+"x:t49.txt"
+],
+[
+"jours dans l’équipe",
+"days on the team",
+"x:t49.txt"
+],
+[
+"jour dans l’équipe",
+"day on the team",
+"x:t49.txt"
+],
+[
+"tâches faites",
+"tasks done",
+"x:t49.txt"
+],
+[
+"tâche faite",
+"task done",
+"x:t49.txt"
+],
+[
+"vitesse",
+"speed",
+"x:t49.txt"
+],
+[
+"pièces par jour",
+"coins per day",
+"x:t49.txt"
+],
+[
+"Nantes",
+"Nantes",
+"x:t49.txt"
+],
+[
+"Strasbourg",
+"Strasbourg",
+"x:t49.txt"
+],
+[
+"Toulouse",
+"Toulouse",
+"x:t49.txt"
+],
+[
+"Rennes",
+"Rennes",
+"x:t49.txt"
+],
+[
+"Montreuil",
+"Montreuil",
+"x:t49.txt"
+],
+[
+"Ajaccio",
+"Ajaccio",
+"x:t49.txt"
+],
+[
+"Grenoble",
+"Grenoble",
+"x:t49.txt"
+],
+[
+"Bruxelles",
+"Brussels",
+"x:t49.txt"
+],
+[
+"Dakar",
+"Dakar",
+"x:t49.txt"
+],
+[
+"le bruit d’une salle pleine",
+"the buzz of a full room",
+"x:t49.txt"
+],
+[
+"les vieux vinyles",
+"old vinyl records",
+"x:t49.txt"
+],
+[
+"les marchés du dimanche",
+"Sunday markets",
+"x:t49.txt"
+],
+[
+"les mots croisés",
+"crosswords",
+"x:t49.txt"
+],
+[
+"la pluie sur les vitres",
+"rain on the windows",
+"x:t49.txt"
+],
+[
+"les parties de pétanque",
+"games of pétanque",
+"x:t49.txt"
+],
+[
+"les romans policiers",
+"detective novels",
+"x:t49.txt"
+],
+[
+"le café très serré",
+"very strong espresso",
+"x:t49.txt"
+],
+[
+"danser dans la cuisine",
+"dancing in the kitchen",
+"x:t49.txt"
+],
+[
+"les trains de nuit",
+"night trains",
+"x:t49.txt"
+],
+[
+"les tartes encore tièdes",
+"pies still warm from the oven",
+"x:t49.txt"
+],
+[
+"les films en noir et blanc",
+"black-and-white films",
+"x:t49.txt"
+],
+[
+"les assiettes ébréchées",
+"chipped plates",
+"x:t49.txt"
+],
+[
+"le réveil du lundi",
+"Monday’s alarm clock",
+"x:t49.txt"
+],
+[
+"le café tiède",
+"lukewarm coffee",
+"x:t49.txt"
+],
+[
+"les chaises qui grincent",
+"squeaky chairs",
+"x:t49.txt"
+],
+[
+"partager une addition en neuf",
+"splitting a bill nine ways",
+"x:t49.txt"
+],
+[
+"les torchons mal pliés",
+"badly folded tea towels",
+"x:t49.txt"
+],
+[
+"les courants d’air",
+"draughts",
+"x:t49.txt"
+],
+[
+"les parapluies mouillés",
+"wet umbrellas",
+"x:t49.txt"
+],
+[
+"les couteaux mal aiguisés",
+"blunt knives",
+"x:t49.txt"
+],
+[
+"les téléphones à table",
+"phones at the table",
+"x:t49.txt"
+],
+[
+"les nappes de travers",
+"crooked tablecloths",
+"x:t49.txt"
+],
+[
+"la coriandre",
+"coriander",
+"x:t49.txt"
+],
+[
+"ouvrir une crêperie au bord de la mer",
+"to open a crêperie by the sea",
+"x:t49.txt"
+],
+[
+"faire le tour du monde en train",
+"to go around the world by train",
+"x:t49.txt"
+],
+[
+"inventer un dessert à son nom",
+"to have a dessert named in their honour",
+"x:t49.txt"
+],
+[
+"apprendre le piano",
+"to learn the piano",
+"x:t49.txt"
+],
+[
+"gagner un concours de tartes",
+"to win a pie contest",
+"x:t49.txt"
+],
+[
+"écrire un livre de cuisine",
+"to write a cookbook",
+"x:t49.txt"
+],
+[
+"adopter un très grand chien",
+"to adopt a very big dog",
+"x:t49.txt"
+],
+[
+"voir une aurore boréale",
+"to see the northern lights",
+"x:t49.txt"
+],
+[
+"chanter une fois au cabaret",
+"to sing at a cabaret, just once",
+"x:t49.txt"
+],
+[
+"avoir un potager sur les toits",
+"to have a rooftop vegetable garden",
+"x:t49.txt"
+],
+[
+"traverser l’Atlantique à la voile",
+"to sail across the Atlantic",
+"x:t49.txt"
+],
+[
+"cuisiner un jour pour Mamie Odette",
+"to cook for Grandma Odette one day",
+"x:t49.txt"
+],
+[
+"Chaque employé a son profil",
+"Every employee has a profile",
+"x:t49.txt"
+],
+[
+"Son histoire, son humeur, ses chiffres et ses compétences. Touche un employé en salle, ou ouvre Équipe puis « Profil ».",
+"Their story, mood, numbers and skills. Tap an employee in the room, or open Team and then “Profile”.",
+"x:t49.txt"
+],
+[
+"Chaque employé et chaque personnage a sa garde-robe : hauts, tabliers, coiffes, couleurs et pièces premium. Ouvre Équipe, puis Profil et Garde-robe.",
+"Every employee and character has a wardrobe: tops, aprons, hats, colors and premium pieces. Open Team, then Profile and Wardrobe.",
+"x:t49.txt"
+],
+[
+"Coup du patron",
+"Boss move",
+"x:t50.txt"
+],
+[
+"Cuisine à fond",
+"Kitchen at full blast",
+"x:t50.txt"
+],
+[
+"Plats deux fois plus rapides, payés plus cher.",
+"Dishes twice as fast, sold for more.",
+"x:t50.txt"
+],
+[
+"Tournée générale",
+"Round on the house",
+"x:t50.txt"
+],
+[
+"Tout le monde retrouve patience et sourire.",
+"Everyone gets their patience and smile back.",
+"x:t50.txt"
+],
+[
+"Pourboires en or",
+"Golden tips",
+"x:t50.txt"
+],
+[
+"Chaque repas payé laisse un gros pourboire.",
+"Every paid meal leaves a big tip.",
+"x:t50.txt"
+],
+[
+"Santé !",
+"Cheers!",
+"x:t50.txt"
+],
+[
+"Ton coup du patron est prêt ! Touche l’étoile, à droite, au moment qui t’arrange.",
+"Your boss move is ready! Tap the star on the right whenever it suits you.",
+"x:t50.txt"
+],
+[
+"Le coup du patron",
+"The boss move",
+"x:t50.txt"
+],
+[
+"Une étoile se remplit à droite quand le service se passe bien. Pleine, elle t’offre un choix : la cuisine à fond, une tournée générale ou des pourboires en or. À toi de choisir le bon moment.",
+"A star fills up on the right when service goes well. Once full, it gives you a choice: kitchen at full blast, a round on the house or golden tips. Picking the right moment is up to you.",
+"x:t50.txt"
 ]
 ]

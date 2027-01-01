@@ -7,6 +7,8 @@
 # « distrait » : il ne règle que les imprévus et ferme les fenêtres ; il n'encaisse pas, ne calme personne.
 # « tranquille » : comme l'appliqué, mais il ne passe à la caisse qu'une fois toutes les 11 secondes.
 #
+# COUP=0, 1 ou 2 : toujours le même coup du patron (cuisine, tournée, pourboires), pour comparer les trois ; sinon le plus utile.
+#
 # Sert à vérifier les réglages « moins de clics » (v0.99.32) avant et après un changement.
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tests'))
@@ -44,7 +46,11 @@ JOUEUR = r"""(()=>{
   for(const I of incs){ if(I.done) continue; if(vu('i'+I.id,2)){ const need=(I.need||1)-(I.n||0); for(let k=0;k<need;k++) incTap(I.id); add('imprévu',need); M.inc=(M.inc||0)+1; break; } }
   // les bulles : pourboires, client à calmer, cuisson, gâteau, disjoncteur, photo…
   if(!M.distrait) for(const m of moms.slice()){ if(vu('m'+m.id,2)){ momTap(m.id); add(m.k==='tip'?'pourboire':m.k==='calm'?'calmer':m.k==='cook'?'cuisson':'bulle d’événement'); break; } }
+  // le coup du patron : celui qui touche le plus de monde
+  if(!M.distrait&&typeof cpPlein==='function'&&cpPlein()&&!cpA){ const n=CP_K.map(K=>K[3]()), k=M.coup>=0?(n[M.coup]>=3?M.coup:-1):n[1]>=4?1:n[0]>=6&&n[0]>n[2]?0:n[2]>=4?2:-1; if(k>=0){ cpJoue(CP_K[k][0]); add('coup du patron',2); M.cp=(M.cp||[0,0,0]); M.cp[k]++; } }
  };
+ { const f=incSvEnd; incSvEnd=function(s){ const r=f.apply(this,arguments); if(incReport) (M.med=M.med||[]).push([s.k,incReport.n,incReport.rw,s.lost,s.ko]); return r; }; }
+ { const f=elBreak; elBreak=function(){ M.brk=(M.brk||0)+(elN()>=3?1:0); return f.apply(this,arguments); }; }
  const u0=incUnpaid; incUnpaid=function(c){ M.unp=(M.unp||0)+1; return u0(c); };
  return 1; })()"""
 
@@ -64,7 +70,7 @@ async def main():
         info = json.loads(await D("JSON.stringify({niveau:state.level,jour:dayOf().n,places:seatCount(),equipe:state.staff.length,diff:incDiff(),S,DAY_LEN})"))
         print('partie :', info)
         await D(JOUEUR)
-        await D("(()=>{ __M.distrait=%s; __M.rythme=%d; return 1; })()" % ('true' if DISTRAIT else 'false', RYTHME))
+        await D("(()=>{ __M.distrait=%s; __M.rythme=%d; __M.coup=%d; return 1; })()" % ('true' if DISTRAIT else 'false', RYTHME, int(os.environ.get('COUP', '-1'))))
         j0 = info['jour']; tot = {}
         while True:
             e = json.loads(await D("(%s)(3000)" % AVANCE))
@@ -72,7 +78,7 @@ async def main():
                 break
             if errs:
                 print('ERREUR', errs[:2]); break
-        M = json.loads(await D("JSON.stringify({g:__M.g,sec:__M.sec,unp:__M.unp||0,encG:__M.encG||0,encC:__M.encC||0,inc:__M.inc||0,hist:dayOf().hist.slice(-%d),tips:__M.tips||[]})" % JOURS))
+        M = json.loads(await D("JSON.stringify({g:__M.g,sec:__M.sec,unp:__M.unp||0,encG:__M.encG||0,encC:__M.encC||0,inc:__M.inc||0,med:__M.med||[],brk:__M.brk||0,cp:__M.cp||[],hist:dayOf().hist.slice(-%d),tips:__M.tips||[]})" % JOURS))
         cats = sorted({k for g in M['g'].values() for k in g})
         print('\n%-14s %6s %7s  %s' % ('service', 'min', 'gestes', '  '.join('%s' % c for c in cats)))
         T = 0; S = 0
@@ -81,6 +87,7 @@ async def main():
             print('%-14s %6.1f %7d  %s   → %.1f gestes/min' % (s, sec / 60, n, '  '.join('%*d' % (len(c), g.get(c, 0)) for c in cats), n / max(1, sec) * 60))
         print('%-14s %6.1f %7d  → %.1f gestes par minute de jeu' % ('total', S / 60, T, T / max(1, S) * 60))
         print('encaissements : %d gestes pour %d clients · partis sans payer : %d · imprévus : %d' % (M['encG'], M['encC'], M['unp'], M['inc']))
+        print('médailles [service, critères réussis, pièces, fâchés, ratés] :', M['med'], '· élans brisés :', M['brk'], '· coups du patron [cuisine, tournée, pourboires] :', M['cp'])
         for h in M['hist']:
             print('  jour %d : %d clients servis, recettes %d, dépenses %d, résultat %d' % (h['n'], h['served'], h['rev'], h['cost'], h['net']))
         if M['hist']:

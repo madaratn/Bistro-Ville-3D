@@ -13,6 +13,15 @@ const LG_PHRASES=[
  ['assiettes sales','dirty plates','platos sucios'],
  ['Aucune assiette','No plates yet','Aún ningún plato'],
  ['menu','menu','menú'],
+ // le coup du patron (src/patron.js)
+ ['{#1} plat‹s› en attente','{1} {1:dish|dishes} waiting','{1} {1:plato|platos} en espera'],
+ ['{#1} client‹s› impatient‹s›','{1} impatient {1:customer|customers}','{1} {1:cliente impaciente|clientes impacientes}'],
+ ['{#1} client va payer','{1} customer about to pay','{1} cliente a punto de pagar'],
+ ['{#1} clients vont payer','{1} customers about to pay','{1} clientes a punto de pagar'],
+ ['Pourboires en or : +{#1} pièces.','Golden tips: +{1} coins.','Propinas de oro: +{1} monedas.'],
+ ['Coup du patron en cours : encore {#1} s.','Boss move under way: {1} s left.','Golpe del jefe en curso: quedan {1} s.'],
+ ['Le coup du patron se remplit avec les clients contents, tes petits gestes et les imprévus réglés : {#1} %.','The boss move fills up with happy customers, your helping hands and solved incidents: {1}%.','El golpe del jefe se llena con los clientes contentos, tus pequeños gestos y los imprevistos resueltos: {1} %.'],
+ ['Le dépanneur est passé : {#1} pièces. La prochaine fois, touche la clé à temps.','The repairman came by: {1} coins. Next time, tap the wrench in time.','Ha venido el técnico: {1} monedas. La próxima vez, toca la llave a tiempo.'],
  // annonces et messages du service
  ['📦 {#1} objet‹s› rangé‹s› dans la réserve','📦 {1} {1:item|items} put in storage','📦 {1} {1:objeto guardado|objetos guardados} en la reserva'],
  ['📦 {1} rangé dans la réserve','📦 {1} put in storage','📦 {1}: guardado en la reserva'],

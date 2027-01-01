@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.88
+# Chez Odette — prototype v0.99.89
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -24,6 +24,23 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
 
+### v0.99.89 : le coup du patron
+Demande de Sally (1er janvier) : « Tu peux revoir les mécanismes de jeu et les améliorer ».
+
+Mesuré avant (`tools/mesure_clics.py`, niveau 10, 24 places, deux journées) : un joueur appliqué, 190 gestes, ne gagnait que 6 % de recettes de plus que celui qui ne règle que les imprévus, 80 gestes. Bien jouer ne se voyait pas, et aucun geste ne demandait de choisir.
+
+- **Une étoile à droite, sous l'énergie** (`src/patron.js`, `#sCp`) se remplit quand le service se passe bien : client content 1, petit geste 1, imprévu réglé 3. Il en faut 1,9 par place (`cpMax`), soit environ cinq coups par journée. Elle n'avance pas quand l'équipe tient la salle seule.
+- **Pleine, elle attend** : ni minuteur, ni perte. Le joueur choisit le moment, et l'un des trois coups, qui disent chacun qui ils toucheraient à cet instant :
+  - *Cuisine à fond* : 40 secondes de cuisine deux fois plus rapide, et les plats commandés se paient 35 % de plus ;
+  - *Tournée générale* : 45 de patience à tout le monde, et 6 de satisfaction ;
+  - *Pourboires en or* : pendant 40 secondes, chaque repas payé laisse 45 % de plus.
+- **Équilibre** : toujours le même coup, sur deux journées, les trois se valent (résultat par heure de jeu : 13 964, 14 185 et 14 591 ; 12 676 avant). La cuisine seule n'apportait rien, car ce sont les places qui limitent, pas les fourneaux : d'où le supplément sur les plats. Ces chiffres varient de quelques pour cent d'une partie à l'autre.
+- **Facultatif** : deux touchers par coup, une dizaine par journée. Celui qui n'y touche pas garde ses recettes d'avant.
+- **Corrigé au passage** : après une panne ratée en difficulté Normale, le message conseillait « quatre petits coups de clé », alors qu'un seul suffit depuis la v0.99.32.
+- **À savoir** : les médailles de service sont presque toujours en or dans ces mesures, même pour un joueur distrait ; elles ne départagent plus personne. Pas changé ici.
+- **Sauvegardes** : `state.cp={v,n}` et `state.cp89` (l'annonce est passée) ; absents, jauge vide. L'effet en cours n'est pas gardé.
+
+Test : `tests/t_patron.py`.
 ### v0.99.88 : le profil de chaque membre de l'équipe
 Demande de Sally (31 décembre) : « Je veux que on puisse voir le profil de tous les membres du staff ».
 

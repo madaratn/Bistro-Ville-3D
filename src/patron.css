@@ -1,0 +1,20 @@
+/* v0.99.89 : le coup du patron (src/patron.js). L'étoile sous l'énergie, et ses trois choix. Rien ne clignote : pleine, elle est dorée. */
+#side #sCp{width:44px;padding:0;border-radius:50%;background:conic-gradient(#f2b33d var(--p,0%),#e6d3ae 0)}
+#side #sCp i{width:31px;height:31px;border-radius:50%;background:#fffaf0;display:flex;align-items:center;justify-content:center;color:#b58a4a}
+#side #sCp svg{width:22px;height:22px}
+#side #sCp.pret{border-color:#8a5a0c;background:linear-gradient(180deg,#ffe08a,#f2a92c);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #8a5a0c,0 0 0 4px rgba(255,206,84,.45);animation:cpPret .6s cubic-bezier(.2,1.5,.4,1)}
+#side #sCp.pret i{background:none;color:#7a4a05}#side #sCp.pret svg{width:28px;height:28px}
+#side #sCp.act{background:conic-gradient(#e5642e var(--p,0%),#f6d2bd 0)}#side #sCp.act i{color:#d2501c}
+#side #sCp.hide{display:none}
+@keyframes cpPret{0%{transform:scale(.8)}60%{transform:scale(1.14)}100%{transform:none}}
+#cpT{position:fixed;z-index:9;display:none;flex-direction:column;gap:8px;width:min(246px,calc(100vw - 80px));padding:10px;border-radius:20px;border:2.5px solid var(--woodD,#5e3719);background:linear-gradient(180deg,#a26a3c,#633a1c);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 5px 0 rgba(62,34,16,.3)}
+#cpT.on{display:flex;animation:ecOuvre .18s ease-out}
+#cpT button{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:7px 10px;border:2px solid #d9bd8c;border-radius:14px;background:#fffaf0;color:#4a2c14;font-family:Fredoka,system-ui,sans-serif;text-align:left;cursor:pointer}
+#cpT button:active{transform:translateY(2px)}
+#cpT i{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+#cpT i svg{width:24px;height:24px}
+#cpT .cp-feu i{background:#d2501c}#cpT .cp-tour i{background:#b03a6e}#cpT .cp-or i{background:#a8740f}
+#cpT span{min-width:0;display:block}#cpT b{display:block;font-size:15px;line-height:1.15}#cpT small{display:block;font-size:12px;line-height:1.25;color:#6b4a2c}
+#cpT em{display:block;font-style:normal;font-weight:700;font-size:12px;line-height:1.3;color:#1f6e43}#cpT em.z{color:#7a6650;font-weight:500}
+body.watch #cpT,body.visit #cpT,body.showroom #cpT,body.cine #cpT,body.scn #cpT{display:none}
+@media (prefers-reduced-motion:reduce){#side #sCp.pret,#cpT.on{animation:none}}

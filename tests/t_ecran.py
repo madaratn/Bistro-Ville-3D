@@ -25,7 +25,7 @@ async def cas(b, langue, w, h, complet):
     g = await pg.evaluate(GAUCHE)
     R.ok(nom + ' : trois boutons à gauche au lieu de six', g == ['sRush', 'sSpd', 'sTous'], g)
     d = await pg.evaluate("()=>[...document.querySelectorAll('#side button')].filter(b=>b.getBoundingClientRect().width>4).map(b=>b.id)")
-    R.ok(nom + ' : à droite, l’énergie et la caméra', d == ['sEn', 'sCam'], d)
+    R.ok(nom + ' : à droite, l’énergie, le coup du patron et la caméra', d == ['sEn', 'sCp', 'sCam'], d)
     n = await D("(()=>{ const n=achUnclaimed()+noelTodo()+dailyReady()+(storyReady()?1:0), i=document.querySelector('#sTous i'); return i.textContent===(n>9?'9+':String(n))&&i.classList.contains('hide')===!n; })()")
     R.ok(nom + ' : la pastille additionne les récompenses', n)
     await pg.tap('#sTous'); await pg.wait_for_timeout(350)
