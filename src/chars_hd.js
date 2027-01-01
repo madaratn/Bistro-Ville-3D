@@ -251,7 +251,7 @@ function hdBuildGeo(items){ let nv=0, ni=0; for(const it of items){ nv+=it.t.n; 
 // Un os reçoit plusieurs angles par image, un par un : sa rotation n'est convertie qu'une fois, au moment de calculer sa position (v0.99.49).
 const _hdUM=THREE.Object3D.prototype.updateMatrix, hdOsUM=function(){ if(this.hdT){ this.hdT=false; this.quaternion.setFromEuler(this.rotation,false); } _hdUM.call(this); };
 function hdOs(b){ b.rotation._onChange(()=>{ b.hdT=true; }); b.updateMatrix=hdOsUM; }
-function hdRig(S){ const R=hdRest(S), bones=HDN.map(n=>{ const b=new THREE.Bone(); b.name=n; b.position.fromArray(R[n]); hdOs(b); return b; }); HDN.forEach((n,i)=>{ const p=HDPAR[n]; if(p) bones[HDI[p]].add(bones[i]); });
+function hdRig(S){ const R=teteOs(S,hdRest(S)), bones=HDN.map(n=>{ const b=new THREE.Bone(); b.name=n; b.position.fromArray(R[n]); hdOs(b); return b; }); HDN.forEach((n,i)=>{ const p=HDPAR[n]; if(p) bones[HDI[p]].add(bones[i]); });
  const E=.385; bones[HDI.eyeL].rotation.y=E; bones[HDI.eyeR].rotation.y=-E; bones[HDI.browL].rotation.y=E; bones[HDI.browR].rotation.y=-E; bones[HDI.head].scale.setScalar(S.kid?1.1:.95);
  const wp={}, ou=n=>{ if(wp[n]) return wp[n]; const p=HDPAR[n], q=R[n], b=p?ou(p):[0,0,0]; return wp[n]=[b[0]+q[0],b[1]+q[1],b[2]+q[2]]; }; HDN.forEach(ou); return {bones,wp,E}; }
 // matière unique : la « sorte » de surface (tissu, peau, cheveux, brillant, lumineux, métal) voyage dans le canal alpha des couleurs
@@ -309,7 +309,7 @@ function hdSpec(a){
  if(vest&&!S.sleeveC&&lap) S.sleeveC=vest;
  Object.assign(S,{fit,sl,bot,col,btn,vest,vlow,apron,apC,neckw,tail,belt,glove,lap,sock,neckl}); if(who&&WHO_LOOK[who].hd) Object.assign(S,WHO_LOOK[who].hd);      // la tenue propre à un personnage a le dernier mot
  if(L.hd) Object.assign(S,L.hd);
- S.eyeO=S.age===2?.84:1;
+ S.eyeO=S.age===2?.84:1; S.tete=L.tete||teteDe(S,id);
  S.trim=dark(S.top)?shade(S.top,.22):shade(S.top,-.14); S.sole=S.shoes==='#f2efe6'||S.shoes==='#ffffff'?'#d9d2c4':dark(S.shoes)?shade(S.shoes,.18):shade(S.shoes,-.4);
  return S; }
 
@@ -379,7 +379,7 @@ function hdItems(S,wp,E){ if(!HD_BM.T){ const I=HDI; Object.assign(HD_BM,{T:[I.b
  return it; }
 
 // ---------- création ----------
-function makeCharHD(a,q){ const q0=HD.q; let S,rig,geo; HD.q=q||q0; try{ S=hdSpec(a); rig=hdRig(S); geo=hdBuildGeo(hdItems(S,rig.wp,rig.E)); } finally{ HD.q=q0; } const mesh=new THREE.SkinnedMesh(geo,hdMat());
+function makeCharHD(a,q){ const q0=HD.q; let S,rig,geo; HD.q=q||q0; try{ S=hdSpec(a); rig=hdRig(S); geo=teteGeo(S,hdBuildGeo(hdItems(S,rig.wp,rig.E)),rig.wp); } finally{ HD.q=q0; } const mesh=new THREE.SkinnedMesh(geo,hdMat());
  mesh.castShadow=true; mesh.receiveShadow=true; mesh.userData.cg=1; mesh.add(rig.bones[0]); mesh.updateMatrixWorld(true); mesh.bind(new THREE.Skeleton(rig.bones)); mesh.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.53,0),.8);
  const root=new THREE.Group(), sc=S.kid?.8:1.1; root.scale.setScalar(sc); root.add(mesh);
  const B={}; HDN.forEach((n,i)=>B[n]=rig.bones[i]);

@@ -15,6 +15,10 @@ VISAGE = r"""(()=>{ window.__fr=frame; frame=function(){}; const dt=1/30, R={}, 
  { const k=i=>{ const c=neuf({},i), v=JSON.stringify(c.o.vi||(c.pas(1),c.o.vi.c)); c.fin(); return v; }; R.meme=k(501)===k(501); R.autres=new Set([501,502,503,504,505].map(k)).size; }
  { const fin=o=>{ for(const k in o.B){ const q=o.B[k].quaternion, p=o.B[k].position, s=o.B[k].scale; if(!Number.isFinite(q.x+q.y+q.z+q.w+p.x+p.y+p.z+s.x+s.y+s.z)) return false; } return true; }, L={};
    for(const g of [...VI_ATTENTE,...VI_FINI,...VI_REPAS]){ const c=neuf({st:VI_REPAS.includes(g)?'eat':VI_FINI.includes(g)?'done':'wait',t:9}); c.pas(30); const G=gsEtat(c.o); G.pg=g; G.pgu=0; let n=0, ok=true; while(G.pg===g&&n<300){ c.pas(1); n++; ok=ok&&fin(c.o); } L[g]=[n,ok&&G.pg!==g]; c.fin(); } R.gestes=L; }
+ // les formes de tête (v0.99.93, src/tetes.js) : le coin du crâne ressort, sans excès ; chacun garde la sienne, et yeux et bouche restent posés sur la peau
+ { const o=[], F={}; for(const k in TETES){ const T=TETES[k], u=Math.SQRT1_2, c=tetePt(T,HDH[0]*u,HDH[3]+HDH[1]*u,0,[]), w=tetePt(T,HDH[0],HDH[3],0,[])[0], h=tetePt(T,0,HDH[3]+HDH[1],0,[])[1]-HDH[3]; F[k]=+(Math.hypot(c[0]/w,(c[1]-HDH[3])/h)).toFixed(3); } R.formes=F;
+   const t=(i,l)=>{ const c=neuf({look:l||{}},i), v=c.o.S.tete, P=c.o.mesh.geometry.attributes.position.array, N=c.o.mesh.geometry.attributes.normal.array; let ok=true; for(const x of P) ok=ok&&Number.isFinite(x); for(let j=0;j<N.length;j+=3) ok=ok&&Math.abs(Math.hypot(N[j],N[j+1],N[j+2])-1)<.01; c.fin(); return ok?v:'faux'; };
+   const L=[]; for(let i=600;i<660;i++) L.push(t(i)); R.tetes=[...new Set(L)].sort(); R.tmeme=t(611)===L[11]&&t(1,{fit:WHO_LOOK.o.outfit})===t(2,{fit:WHO_LOOK.o.outfit}); }
  return JSON.stringify(R); })()"""
 
 # un vrai service : on se salue, on se regarde, et rien ne change pour la partie
@@ -40,6 +44,8 @@ async def essai(b, leger):
     R.ok(n + ' : celui qui écoute hoche la tête, celui qui parle articule', e['ecoute'] == 1 and e['parle'] >= 4, [e['ecoute'], e['parle']])
     R.ok(n + ' : chacun garde son caractère, différent des autres', e['meme'] and e['autres'] == 5, [e['meme'], e['autres']])
     R.ok(n + ' : chaque petit geste à table se joue et se termine', len(e['gestes']) == 6 and all(v[1] and v[0] > 30 for v in e['gestes'].values()), e['gestes'])
+    R.ok(n + ' : des têtes un peu plus carrées, pas trop', len(e['formes']) == 5 and all(1.05 < v < 1.16 for v in e['formes'].values()), e['formes'])
+    R.ok(n + ' : plusieurs formes de tête, et chacun garde la sienne', len(e['tetes']) == 5 and 'faux' not in e['tetes'] and e['tmeme'], [e['tetes'], e['tmeme']])
     e = json.loads(await D(SERVICE))
     R.ok(n + ' : en salle, on se regarde et on se salue', e['n'] > 1500 and .05 < e['vus'] < .6 and e['sal'] > 3, e)
     R.ok(n + ' : de petits gestes à table pendant le service', len(e['gestes']) >= 3, e['gestes'])
