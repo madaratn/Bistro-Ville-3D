@@ -236,3 +236,6 @@ a/nuit
 c/cuivre
 c/olivier
 c/nacre
+Il te manque # rubis.
+# rubis pour 1 €
+Garder pour toujours

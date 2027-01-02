@@ -138,7 +138,7 @@ function pkTic(){ const t=performance.now(); if(t-pkT<800||!pkAuto) return; cons
 function pkArrive(k){ const P=pkS(), p=PK[k]; P.vu[k]=dayNow(); let place=!!pkAt(k); if(!place){ if(pkLibre()){ pkEntre(k); place=true; } else P.r[k]=pkFiche(k); } save(); sfx('level'); vib(30);
  say(PK_DIT[k].in,'Nouveau personnage',()=>toast(place?p.nom+' rejoint l’équipe.':p.nom+' t’attend dans Équipe, puis Personnages.'),['★ '+p.nom+' rejoint ta collection']); }
 // un premium vient pour la journée : gratuit, hors limite, et son métier au mieux
-function pkInvite(k,avant){ const P=pkS(), p=PK[k]; if(!p||!p.pr||pkAt(k)||state.staff.some(s=>s.inv)) return; P.gd=dayNow(); if(!pkEntre(k,1)) return; sfx('level'); vib(30);
+function pkInvite(k,avant){ const P=pkS(), p=PK[k]; if(!p||!p.pr||P.o[k]||pkAt(k)||state.staff.some(s=>s.inv)) return; P.gd=dayNow(); if(!pkEntre(k,1)) return; sfx('level'); vib(30);
  if(!P.vu[k]){ P.vu[k]=dayNow(); say((avant||[]).concat(PK_DIT[k].in),'Invité du jour',avant?()=>toast(p.nom+' est là jusqu’à ce soir. Sa fiche : Équipe, puis Personnages.'):null,['★ '+p.nom+' est là jusqu’à ce soir']); } else toast(p.nom+' est là jusqu’à ce soir.'); save(); }
 const pkInvJ=()=>{ const P=pkS(); return P.gd===undefined?0:Math.max(0,P.gd+PK_PAUSE-dayNow()); };      // jours avant la prochaine invitation
 const pkTard=()=>{ const d=dayOf(); return !!(d.night||d.closing||gameHour()>=15); };      // trop tard pour aujourd'hui : il viendra demain matin
@@ -229,18 +229,18 @@ PICON.perso=['team','#ffd98a','#e5a03d','#a8691a'];
 function pkCarte(k){ const p=PK[k], P=pkS(), own=!!P.o[k], s=pkAt(k), q=own||p.pr?100:Math.min(100,Math.round(100*p.v()/p.n));
  return `<button class="pkC ${own?'ok':''} ${p.pr?'pr':''} ${s?'la':''} ${k===ui.pk?'sel':''}" data-a="pksel" data-v="${k}" aria-pressed="${k===ui.pk}" style="--c:${SAGA_WHO[k][1]};--q:${q}%"><span><img src="${foodThumbs['who:'+k]||''}" alt=""></span><b>${p.nom}</b></button>`; }
 function pkGeste(k){ const p=PK[k], P=pkS(), s=pkAt(k), own=!!P.o[k];
- if(p.pr){ if(s) return `<p class="pkN ok">${p.nom} travaille chez toi jusqu’à ce soir.</p>`; if(P.inv===k) return `<p class="pkN ok">${p.nom} arrive demain matin.</p>`;
+ if(p.pr&&(!own||s&&s.inv)){ if(s) return `<p class="pkN ok">${p.nom} travaille chez toi jusqu’à ce soir.</p>`; if(P.inv===k) return `<p class="pkN ok">${p.nom} arrive demain matin.</p>`;
   const j=pkInvJ(), occ=state.staff.some(x=>x.inv)||!!P.inv; return `${occ||j?`<button class="b" disabled>${occ?'Un invité à la fois':j>1?'Prochaine invitation dans '+j+' jours':'Prochaine invitation demain'}</button>`:`<button class="b green" data-a="pkinv" data-v="${k}">${pkTard()?'Inviter demain, gratuitement':'Inviter pour la journée, gratuitement'}</button>`}`; }
  if(!own) return `<div class="pkO"><b>${p.gl}</b><span class="bar"><i style="width:${Math.min(100,Math.round(100*p.v()/p.n))}%"></i></span><em>${pkOu(k)}</em></div>`;
  if(s) return `<div class="pkA"><button class="b sm ${evOpen(s)?'green':'alt'}" data-a="evo" data-v="${s.id}">Compétences${evOpen(s)?' · '+evPlu(evPts(s),'point'):''}</button><button class="b sm alt" data-a="pkout" data-v="${k}" ${state.staff.length>1?'':'disabled'}>Mettre au repos</button></div>`;
- const ok=pkLibre(); return `<button class="b green" data-a="pkin" data-v="${k}" ${ok?'':'disabled'}>Faire entrer dans l’équipe</button><p class="pkN">${ok?'Salaire : '+tierWage(PK_T[0])+' par jour.'+(state.staff.some(x=>pkDe(x)&&!x.inv)?'':' Ton premier personnage ne prend la place de personne.'):'Équipe complète : mets un autre personnage au repos, ou libère une place.'}</p>`; }
+ const ok=pkLibre(); return `<button class="b green" data-a="pkin" data-v="${k}" ${ok?'':'disabled'}>Faire entrer dans l’équipe</button><p class="pkN">${ok?'Salaire : '+tierWage(PK_T[p.pr?1:0])+' par jour.'+(state.staff.some(x=>pkDe(x)&&!x.inv)?'':' Ton premier personnage ne prend la place de personne.'):'Équipe complète : mets un autre personnage au repos, ou libère une place.'}</p>`; }
 const pkEtat=k=>{ const p=PK[k], P=pkS(), s=pkAt(k); return s?[s.inv?'Jusqu’à ce soir':'Dans l’équipe','la']:P.o[k]?['Au repos','']:P.inv===k?['Demain matin','la']:null; };
 PANELS.perso=function(){ const P=pkS(), K=pkVus(); if(!K.includes(ui.pk)) ui.pk=K.find(k=>pkAt(k))||K.filter(k=>!PK[k].pr&&!P.o[k]).sort((a,b)=>PK[b].v()/PK[b].n-PK[a].v()/PK[a].n)[0]||K[0]; const k=ui.pk, p=PK[k], c=SAGA_WHO[k][1], e=pkEtat(k), haut=state.level>=PK_NIVP;
  let h=`<p class="ergoR"><button class="b alt sm" data-a="evback">Toute l’équipe</button></p>
  <div class="pkG ${haut?K.filter(x=>!PK[x].pr).length>6?'g4':'':'un'}"><div><h4>À gagner en jouant</h4><div>${K.filter(x=>!PK[x].pr).map(pkCarte).join('')}</div></div>${haut?`<div class="pr"><h4>Premium</h4><div>${K.filter(x=>PK[x].pr).map(pkCarte).join('')}</div></div>`:''}</div>
  <div class="pkD ${p.pr?'pr':''}" style="--c:${c}"><div class="pkV"><img src="${foodThumbs['who:'+k]||''}" alt=""><canvas id="pkCv" aria-hidden="true"></canvas></div><div class="pkI"><b>${p.nom}</b><small>${p.m}</small><div class="pkEt">${p.pr?'<em class="pr">Premium</em>':''}${e?`<em class="${e[1]}">${e[0]}</em>`:''}</div><p>${p.b}</p></div>
  <div class="pkTal"><i>${evIc(p.ic)}</i><div><b>${p.tn}</b><span>${p.td}</span></div></div><div class="pkGe">${pkGeste(k)}</div></div>`;
- h+=haut?(p.pr?`<p class="sub">Les personnages premium sont les meilleurs de leur métier. Pour l’instant, ils viennent en invités : un tous les trois jours, gratuitement. Plus tard, tu pourras les acheter pour les garder. Rien n’est à payer aujourd’hui.</p>`:''):'';
+ h+=haut?(p.pr&&!P.o[k]?`<p class="sub">Les personnages premium sont les meilleurs de leur métier. Ils viennent en invités, gratuitement : un tous les trois jours. Tu peux aussi en acheter un avec des rubis, pour le garder.${RB_OUVERT?'':' Les achats ne sont pas encore ouverts : rien n’est à payer aujourd’hui.'}</p>`:''):'';
  const nx=Math.min(99,...PK_K.filter(k=>!pkMontre(k)).map(pkNv)); if(nx<99) h+=`<p class="sub">Un autre personnage se montre au niveau ${nx}.</p>`;
  return {title:'Personnages',html:h}; };
 ACT.pkopen=()=>{ ui.pk=null; openPanel('perso'); };
@@ -248,7 +248,7 @@ ACT.pkvoir=k=>{ ui.pk=k; openPanel('perso'); };
 ACT.pksel=k=>{ ui.pk=k; pkVue.joie=1.6; sfx('pop'); };
 ACT.pkin=k=>{ if(!pkS().o[k]||pkAt(k)||!pkLibre()) return; if(!pkEntre(k)) return; pkVue.joie=1.6; sfx('level'); vib(20); toast(PK[k].nom+' rejoint l’équipe.'); };
 ACT.pkout=k=>{ const s=pkAt(k); if(!s||s.inv||state.staff.length<2) return; pkSort(s,1); sfx('pop'); toast(PK[k].nom+' va se reposer. Ses compétences l’attendent.'); };
-ACT.pkinv=k=>{ const P=pkS(), p=PK[k]; if(!p||!p.pr||state.level<pkNv(k)||pkInvJ()||P.inv||state.staff.some(s=>s.inv)||pkAt(k)) return; pkVue.joie=1.6; sfx('level');
+ACT.pkinv=k=>{ const P=pkS(), p=PK[k]; if(!p||!p.pr||P.o[k]||state.level<pkNv(k)||pkInvJ()||P.inv||state.staff.some(s=>s.inv)||pkAt(k)) return; pkVue.joie=1.6; sfx('level');
  if(pkTard()){ P.inv=k; save(); return toast(p.nom+' arrive demain matin.'); } closeModal(); setTimeout(()=>pkInvite(k),250); };
 
 // ---------- le personnage en 3D, vivant, dans sa fiche (le moteur des grandes scènes, voir bust.js) ----------

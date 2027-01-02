@@ -1,4 +1,4 @@
-# La garde-robe de l'équipe (v0.99.87) : chacun s'habille à part, achats en pièces du jeu, exclusifs, sauvegardes, anciennes parties.
+# La garde-robe de l'équipe (v0.99.87) : chacun s'habille à part, achats en rubis, exclusifs, sauvegardes, anciennes parties.
 import asyncio, json, os
 from playwright.async_api import async_playwright
 from commun import Resultats, PASSER, jeu_debug, navigateur, partie, init_partie, D as DD, charger, SORTIE
@@ -37,18 +37,18 @@ async def jeu(b):
     R.ok('un exclusif ne va qu’à son personnage ; le vestiaire commun va à tous', e == [True, None, None, None, 'marin'], e)
 
     # 2) un employé, pas les autres ; une pièce gratuite tout de suite, une premium après l'achat
-    await D("(()=>{ state.level=10; state.coins=10000; openPanel('hab'); ACT.tnqui('s'+state.staff[0].id); return 1; })()")
+    await D("(()=>{ state.level=10; state.coins=10000; rbMet(200); openPanel('hab'); ACT.tnqui('s'+state.staff[0].id); return 1; })()")
     e = json.loads(await F("const o0=aObjs.get(crew.find(a=>a.s===state.staff[0])); ACT.tnz('h'); ACT.tnp('h:marin'); ACT.tnc('h:rouge'); return [state.staff[0].hab,state.staff.slice(1).some(s=>s.hab),state.coins,!!o0&&!aObjs.has(crew.find(a=>a.s===state.staff[0]))];"))
     R.ok('marinière rouge pour un seul employé, gratuite, changée en salle', e == [{'h': 'marin', 'hc': 'rouge'}, False, 10000, True], e)
-    e = json.loads(await F("ACT.tnp('h:officier'); const m=document.getElementById('mc').innerText; return [state.staff[0].hab.h,state.coins,m.includes('Acheter'),m.includes('Premium')];"))
-    R.ok('une pièce premium se regarde avant l’achat, sans rien dépenser', e == ['marin', 10000, True, True], e)
+    e = json.loads(await F("ACT.tnp('h:officier'); const m=document.getElementById('mc').innerText; return [state.staff[0].hab.h,rbN(),m.includes('Acheter'),m.includes('Premium')];"))
+    R.ok('une pièce premium se regarde avant l’achat, sans rien dépenser', e == ['marin', 200, True, True], e)
     await pg.tap('#mc [data-a=tnach]'); await pg.wait_for_timeout(300)
-    e = json.loads(await F("const c=state.coins; ACT.tnach(); ACT.tnqui('s'+state.staff[1].id); ACT.tnp('h:officier'); return [state.staff[0].hab.h,c,state.coins,state.staff[1].hab.h,state.tn.a];"))
-    R.ok('achetée une fois (4 200), portée par toute l’équipe', e == ['officier', 5800, 5800, 'officier', {'h:officier': 1}], e)
-    e = json.loads(await F("ACT.tnp('c:hdf'); ACT.tnach(); const a=[state.coins,state.staff[1].hab.c||0]; state.coins=100; ACT.tnp('t:satin'); const d=document.querySelector('[data-a=tnach]').disabled; ACT.tnach(); return [...a,d,state.coins,state.staff[1].hab.t||0];"))
-    R.ok('ni sous le niveau, ni sans assez de pièces', e == [5800, 0, True, 100, 0], e)
-    e = json.loads(await F("state.coins=9000; ACT.tnqui('kvicto'); ACT.tnz('x'); ACT.tnp('h:x1'); const a=[state.tn.p.victo.h,state.coins]; ACT.tnp('h:x2'); ACT.tnach(); a.push(state.tn.p.victo.h,state.coins,state.tn.a['victo:x2']); ACT.tnz('t'); a.push(document.querySelectorAll('#mc .tnG').length); ACT.tnz('h'); ACT.tnp('h:polo'); ACT.tnz('t'); a.push(document.querySelectorAll('#mc .tnG').length); return a;"))
-    R.ok('Victoire : premier exclusif offert, second à 4 000, et le vestiaire commun', e == ['x1', 9000, 'x2', 5000, 1, 0, 1], e)
+    e = json.loads(await F("const c=rbN(); ACT.tnach(); ACT.tnqui('s'+state.staff[1].id); ACT.tnp('h:officier'); return [state.staff[0].hab.h,c,rbN(),state.staff[1].hab.h,state.tn.a];"))
+    R.ok('achetée une fois (70), portée par toute l’équipe', e == ['officier', 130, 130, 'officier', {'h:officier': 1}], e)
+    e = json.loads(await F("ACT.tnp('c:hdf'); ACT.tnach(); const a=[rbN(),state.staff[1].hab.c||0]; rbMet(10); ACT.tnp('t:satin'); const d=document.querySelector('[data-a=tnach]').disabled; ACT.tnach(); return [...a,d,rbN(),state.staff[1].hab.t||0];"))
+    R.ok('ni sous le niveau, ni sans assez de rubis', e == [130, 0, True, 10, 0], e)
+    e = json.loads(await F("rbMet(150); ACT.tnqui('kvicto'); ACT.tnz('x'); ACT.tnp('h:x1'); const a=[state.tn.p.victo.h,rbN()]; ACT.tnp('h:x2'); ACT.tnach(); a.push(state.tn.p.victo.h,rbN(),state.tn.a['victo:x2']); ACT.tnz('t'); a.push(document.querySelectorAll('#mc .tnG').length); ACT.tnz('h'); ACT.tnp('h:polo'); ACT.tnz('t'); a.push(document.querySelectorAll('#mc .tnG').length); return a;"))
+    R.ok('Victoire : premier exclusif offert, second à 65, et le vestiaire commun', e == ['x1', 150, 'x2', 85, 1, 0, 1], e)
     e = json.loads(await F("ACT.tnraz(); ACT.tnz('h'); return [state.tn.p.victo===undefined,state.tn.a['victo:x2']];"))
     R.ok('la tenue d’origine revient, l’achat reste', e == [True, 1], e)
 

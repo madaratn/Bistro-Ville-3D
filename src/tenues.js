@@ -3,7 +3,7 @@
    Demandes de Sally (31 décembre) : « des habits premium pour le personnel », « que chaque personnage soit customizable sur les habits »,
    « les personnes premium ont des habits premium en plus de ce qui est disponible pour tous les autres ».
    - Chacun s'habille à part : haut, tablier, coiffe, cou, détail, couleur du bas. Une pièce « metier » veut dire : comme d'origine.
-   - TN_P : les pièces pour tout le monde. Les simples sont gratuites ; les premium (pr) s'achètent une fois en pièces du jeu, à partir
+   - TN_P : les pièces pour tout le monde. Les simples sont gratuites ; les premium (pr) s'achètent une fois en rubis (src/rubis.js), à partir
      d'un niveau du bistrot (nv), et toute l'équipe peut ensuite les porter. Purement décoratif : aucun bonus.
    - TN_X : les habits exclusifs des six personnages premium, taillés sur leur tenue (src/premium.js). Le premier est offert.
    - state.tn={a:{pièce:1}, p:{personnage:habits}} ; un employé ordinaire garde les siens dans sa fiche (s.hab). Absent : tenue
@@ -14,27 +14,27 @@ const TN_C={blanc:['Blanc','#fbf8f0'],gris:['Gris','#8d95a1'],noir:['Noir','#252
 const TN_S={h:'Haut',t:'Tablier',c:'Coiffe',n:'Cou',a:'Détail',b:'Bas'};
 const TN_P={
  h:{metier:{n:'D’origine'},marin:{n:'Marinière'},chemise:{n:'Chemise'},polo:{n:'Polo'},roule:{n:'Col roulé'},
-  brode:{n:'Gilet brodé',pr:2400,nv:6},soiree:{n:'Veste de soirée',pr:3200,nv:8},officier:{n:'Veste d’officier',pr:4200,nv:10},paillettes:{n:'Veste à paillettes',pr:5500,nv:13}},
- t:{metier:{n:'D’origine'},aucun:{n:'Sans tablier'},court:{n:'Court'},long:{n:'Long'},bavette:{n:'À bavette'},cuir:{n:'Cuir cousu',pr:1500,nv:5},satin:{n:'Satin brodé d’or',pr:2600,nv:9}},
+  brode:{n:'Gilet brodé',pr:40,nv:6},soiree:{n:'Veste de soirée',pr:55,nv:8},officier:{n:'Veste d’officier',pr:70,nv:10},paillettes:{n:'Veste à paillettes',pr:90,nv:13}},
+ t:{metier:{n:'D’origine'},aucun:{n:'Sans tablier'},court:{n:'Court'},long:{n:'Long'},bavette:{n:'À bavette'},cuir:{n:'Cuir cousu',pr:25,nv:5},satin:{n:'Satin brodé d’or',pr:45,nv:9}},
  c:{metier:{n:'D’origine'},aucun:{n:'Tête nue'},toque:{n:'Toque'},casquette:{n:'Casquette'},beret:{n:'Béret'},canotier:{n:'Canotier'},fichu:{n:'Fichu'},
-  borsa:{n:'Borsalino à plume',pr:1400,nv:5},fleurs:{n:'Couronne de fleurs',pr:1600,nv:7},grande:{n:'Grande toque d’or',pr:2200,nv:9},hdf:{n:'Haut-de-forme',pr:2800,nv:11}},
- n:{metier:{n:'D’origine'},aucun:{n:'Rien'},noeud:{n:'Nœud papillon'},cravate:{n:'Cravate'},echarpe:{n:'Écharpe'},soie:{n:'Foulard de soie',pr:900,nv:4},laval:{n:'Lavallière',pr:1300,nv:7}},
- a:{metier:{n:'Rien'},lunettes:{n:'Lunettes rondes'},rose:{n:'Rose au revers',pr:800,nv:4},etoile:{n:'Étoile d’or',pr:1200,nv:6},montre:{n:'Montre à gousset',pr:1800,nv:8},cape:{n:'Grande cape',pr:3000,nv:12}},
+  borsa:{n:'Borsalino à plume',pr:25,nv:5},fleurs:{n:'Couronne de fleurs',pr:25,nv:7},grande:{n:'Grande toque d’or',pr:35,nv:9},hdf:{n:'Haut-de-forme',pr:45,nv:11}},
+ n:{metier:{n:'D’origine'},aucun:{n:'Rien'},noeud:{n:'Nœud papillon'},cravate:{n:'Cravate'},echarpe:{n:'Écharpe'},soie:{n:'Foulard de soie',pr:15,nv:4},laval:{n:'Lavallière',pr:20,nv:7}},
+ a:{metier:{n:'Rien'},lunettes:{n:'Lunettes rondes'},rose:{n:'Rose au revers',pr:15,nv:4},etoile:{n:'Étoile d’or',pr:20,nv:6},montre:{n:'Montre à gousset',pr:30,nv:8},cape:{n:'Grande cape',pr:50,nv:12}},
 };
 // les habits exclusifs : pal remplace les couleurs de leur tenue d'origine, x ajoute des pièces
 const TN_X={
  victo:{x1:{n:'Blanche de gala',nv:5,pal:{'#262631':'#fbf6ea','#0e0e15':'#c9bfae','#8c2338':'#26396b','#5f1424':'#141f40','#17171f':'#26396b','#07070c':'#141f40'}},
-  x2:{n:'Nuit étoilée',pr:4000,nv:9,pal:{'#262631':'#2a3f86','#0e0e15':'#131d47','#8c2338':'#e9c25c','#5f1424':'#a57a1f','#17171f':'#1a2757','#07070c':'#0b1230','#ffffff':'#e6ebff','#b9bccb':'#93a0d6'},x:'astres'}},
+  x2:{n:'Nuit étoilée',pr:65,nv:9,pal:{'#262631':'#2a3f86','#0e0e15':'#131d47','#8c2338':'#e9c25c','#5f1424':'#a57a1f','#17171f':'#1a2757','#07070c':'#0b1230','#ffffff':'#e6ebff','#b9bccb':'#93a0d6'},x:'astres'}},
  dorian:{x1:{n:'Habit d’ivoire',nv:5,pal:{'#1b1c27':'#f6eedb','#0a0b12':'#cdbf9f','#34374c':'#d8c7a2','#fbf3df':'#7d2038','#d9cba8':'#4b1020','#e9dcbb':'#94304a','#3b4f96':'#7d2038'}},
-  x2:{n:'Velours émeraude',pr:4000,nv:9,pal:{'#1b1c27':'#17614a','#0a0b12':'#08291f','#34374c':'#0d3b2d','#3b4f96':'#e0b24a'},x:'cape'}},
+  x2:{n:'Velours émeraude',pr:65,nv:9,pal:{'#1b1c27':'#17614a','#0a0b12':'#08291f','#34374c':'#0d3b2d','#3b4f96':'#e0b24a'},x:'cape'}},
  nino:{x1:{n:'Soir de Broadway',nv:5,pal:{'#8e2740':'#23242f','#561325':'#0f1016','#6d1a30':'#50546a','#eaa93a':'#fbf8f0','#f2b94e':'#ffffff','#f4c063':'#ffffff','#b87c1e':'#c9c2b2','#2f7a5c':'#c92f3c','#174a36':'#6d101b','#6b4128':'#2b2d3a','#3f2415':'#14151d','#d8a765':'#b9bec9','#c08d52':'#8b90a0'}},
-  x2:{n:'Carnaval',pr:4000,nv:9,pal:{'#8e2740':'#1f9a96','#561325':'#c93a78','#6d1a30':'#f3c54a','#eaa93a':'#f07fa8','#f2b94e':'#ffd9e6','#f4c063':'#ffd9e6','#b87c1e':'#b34a76','#2f7a5c':'#f0a52e','#174a36':'#a5620c','#6b4128':'#5b3a96','#3f2415':'#331d5c','#d8a765':'#f3c54a','#c08d52':'#8b66cf'},x:'confettis'}},
+  x2:{n:'Carnaval',pr:65,nv:9,pal:{'#8e2740':'#1f9a96','#561325':'#c93a78','#6d1a30':'#f3c54a','#eaa93a':'#f07fa8','#f2b94e':'#ffd9e6','#f4c063':'#ffd9e6','#b87c1e':'#b34a76','#2f7a5c':'#f0a52e','#174a36':'#a5620c','#6b4128':'#5b3a96','#3f2415':'#331d5c','#d8a765':'#f3c54a','#c08d52':'#8b66cf'},x:'confettis'}},
  celes:{x1:{n:'Pistache',nv:8,pal:{'#f6a9c5':'#b4dba0','#d9769c':'#6fa45c','#8a3f63':'#4d7a45','#5a2340':'#294a26','#f3b9cd':'#dcefc9','#ec94b5':'#8fc27a','#b9557d':'#4d7a45','#ffdbe6':'#eef7e2','#e6b7c6':'#b9d3a6','#ffe3ec':'#eaf6df','#ffe9f0':'#f0f8e8','#e79dbb':'#9ec58a','#f48fb1':'#8fc27a','#f0709b':'#7fb868','#8a2f52':'#3d6637'}},
-  x2:{n:'Chocolat doré',pr:4000,nv:11,pal:{'#f6a9c5':'#7a4a30','#d9769c':'#d8a53a','#8a3f63':'#4a2918','#5a2340':'#22110a','#f3b9cd':'#e6bd55','#ec94b5':'#d8a53a','#b9557d':'#8f6614','#ffdbe6':'#f3dfc2','#e6b7c6':'#c9a679','#ffe3ec':'#5b3420','#ffe9f0':'#6b3f28','#e79dbb':'#3a1f12','#f48fb1':'#d8a53a','#f0709b':'#5b3420','#8a2f52':'#3a1f12'},x:'perles'}},
+  x2:{n:'Chocolat doré',pr:65,nv:11,pal:{'#f6a9c5':'#7a4a30','#d9769c':'#d8a53a','#8a3f63':'#4a2918','#5a2340':'#22110a','#f3b9cd':'#e6bd55','#ec94b5':'#d8a53a','#b9557d':'#8f6614','#ffdbe6':'#f3dfc2','#e6b7c6':'#c9a679','#ffe3ec':'#5b3420','#ffe9f0':'#6b3f28','#e79dbb':'#3a1f12','#f48fb1':'#d8a53a','#f0709b':'#5b3420','#8a2f52':'#3a1f12'},x:'perles'}},
  palom:{x1:{n:'Tango noir',nv:8,pal:{'#cf2836':'#2a2630','#7d0f22':'#0d0b11','#e23a47':'#3a3542','#8f1529':'#17141c','#ec4854':'#c92f3c','#1a151d':'#a81f30','#3a3040':'#5f0d1a','#050307':'#4d0914'}},
-  x2:{n:'Flamenca du soleil',pr:4000,nv:11,pal:{'#cf2836':'#f0a92c','#7d0f22':'#a8600e','#e23a47':'#f7c24a','#8f1529':'#c07a18','#ec4854':'#ffffff','#1a151d':'#1f6f86','#3a3040':'#0f3d4c','#050307':'#0b2f3b','#ff5a64':'#ffffff','#9c1226':'#f0a92c'},x:'pois'}},
+  x2:{n:'Flamenca du soleil',pr:65,nv:11,pal:{'#cf2836':'#f0a92c','#7d0f22':'#a8600e','#e23a47':'#f7c24a','#8f1529':'#c07a18','#ec4854':'#ffffff','#1a151d':'#1f6f86','#3a3040':'#0f3d4c','#050307':'#0b2f3b','#ff5a64':'#ffffff','#9c1226':'#f0a92c'},x:'pois'}},
  eloi:{x1:{n:'Laboratoire',nv:8,pal:{'#efe3c8':'#cfe6ea','#c9b78f':'#8fb4bb','#96592f':'#f4f1e8','#5b3217':'#c5bfae','#e2b87a':'#2aa39b','#4a2c1b':'#2b5f6b','#2f7f8a':'#e5792f','#184a52':'#9a4510','#fbf3de':'#ffffff'}},
-  x2:{n:'Aviateur',pr:4000,nv:11,pal:{'#efe3c8':'#8a5a34','#c9b78f':'#54331a','#96592f':'#38517f','#5b3217':'#1c2b4a','#e2b87a':'#e6bd55','#2f7f8a':'#fbf6ea','#184a52':'#c4b89d','#fbf3de':'#e9d9b4'},x:'ailes'}},
+  x2:{n:'Aviateur',pr:65,nv:11,pal:{'#efe3c8':'#8a5a34','#c9b78f':'#54331a','#96592f':'#38517f','#5b3217':'#1c2b4a','#e2b87a':'#e6bd55','#2f7f8a':'#fbf6ea','#184a52':'#c4b89d','#fbf3de':'#e9d9b4'},x:'ailes'}},
 };
 // ce que chaque métier porte quand on quitte une tenue taillée d'une pièce
 const TN_BASE={chef:{fit:'chef',apron:'short',apC:'#ece5d8'},waiter:{fit:'waiter',apron:'long',apC:'#22242c'},barman:{fit:'waiter',apron:'long',apC:'#22242c'},cleaner:{fit:'cleaner',apron:'bib',apC:'#1f7d80'}};
@@ -162,11 +162,11 @@ function tnListe(s,z){ if(z==='x') return [['metier',{n:'D’origine'}],...Objec
 PANELS.hab=()=>{ const L=tnTous(), q=tnQui(), s=q.s, Z=tnZones(s); if(ui.tnQ!==q.c){ ui.tnQ=q.c; ui.tnE=null; ui.tnZ=null; } if(!Z.includes(ui.tnZ)) ui.tnZ=Z[0]; const z=ui.tnZ, zp=z==='x'?'h':z, h=tnVu(s), H=tnBrut(s), une=tnUne(s,h), bloc=une&&(z==='t'||z==='n'), E=ui.tnE, pE=E&&tnPiece(E[0],E[1],s.pk), por=h[zp]||'metier', nom=s.pk?PK[s.pk].nom:s.name;
  let o=`<div class="tnQ" role="group" aria-label="Qui habiller ?">${L.map(x=>`<button class="${x.c===q.c?'on':''} ${x.s.pk&&PK[x.s.pk].pr?'pr':''}" data-a="tnqui" data-v="${x.c}" aria-pressed="${x.c===q.c}"><img src="${staffImg(x.s)}" alt=""><span>${x.s.pk?PK[x.s.pk].nom:x.s.name}</span></button>`).join('')}</div>`;
  o+=`<div class="tnH"><div class="tnV"><canvas id="tnCv" aria-hidden="true"></canvas></div><div class="tnI"><b>${nom}</b><small>${pkMet(s)}</small>`;
- if(pE){ const lv=state.level>=pE.nv, so=state.coins>=pE.pr; o+=`<em class="tnPr">Premium</em><p>${pE.n}</p>${lv?`<button class="b sm green" data-a="tnach" ${so?'':'disabled'}>Acheter · ${fmt(pE.pr)} 🪙</button>${so?'':`<p class="tnN">Il te manque ${fmt(pE.pr-state.coins)} pièces.</p>`}`:`<p class="tnN">🔒 Bistrot niveau ${pE.nv}</p>`}<button class="b sm alt" data-a="tnnon">Pas maintenant</button>`; }
+ if(pE){ const lv=state.level>=pE.nv, so=rbN()>=pE.pr; o+=`<em class="tnPr">Premium</em><p>${pE.n}</p>${lv?`<button class="b sm green" data-a="tnach" ${so?'':'disabled'}>Acheter · ${rbPx(pE.pr)}</button>${rbManque(pE.pr)}`:`<p class="tnN">🔒 Bistrot niveau ${pE.nv}</p>`}<button class="b sm alt" data-a="tnnon">Pas maintenant</button>`; }
  else o+=`<p class="tnN">${s.pk&&PK[s.pk].pr?'Ses habits exclusifs, et toute la garde-robe de l’équipe.':'Choisis une pièce : la tenue change tout de suite.'}</p>${Object.keys(H).length?'<button class="b sm alt" data-a="tnraz">Tenue d’origine</button>':''}${s.abs?'':`<button class="b sm alt" data-a="eqva" data-v="${s.id}">Profil</button>`}`;
  o+=`</div></div><div class="tnZ ${Z.length>6?'t7':''}" role="group" aria-label="Pièces">${Z.map(k=>`<button class="${k===z?'on':''} ${k==='x'?'pr':''}" data-a="tnz" data-v="${k}" aria-pressed="${k===z}">${k==='x'?'Exclusif':TN_S[k]}</button>`).join('')}</div>`;
  if(bloc) o+='<p class="tnB">Cette tenue est cousue d’une seule pièce. Pour changer le tablier et le cou, choisis d’abord un autre haut.</p>';
- else { const T=tnListe(s,z); if(T.length) o+=`<div class="tnG">${T.map(([k,p])=>{ const a=tnA1(zp,k,s.pk), on=k===por, lv=!p.pr||a||state.level>=p.nv, u=tnImg(s,zp,k); return `<button class="${on?'on':''} ${p.pr||z==='x'&&k!=='metier'?'pr':''} ${lv?'':'lk'}" data-a="tnp" data-v="${zp}:${k}" aria-pressed="${on}"><span class="tnT"><img ${u?`src="${u}"`:''} data-tn="${zp}:${k}" alt="">${p.pr?'<i>Premium</i>':''}</span><b>${z==='a'&&k==='metier'?'Rien':p.n}</b>${p.pr?a?'<small class="ok">À toi</small>':lv?`<small>${fmt(p.pr)} 🪙</small>`:`<small>🔒 Niveau ${p.nv}</small>`:z==='x'&&k!=='metier'?'<small class="ok">Offert</small>':''}</button>`; }).join('')}</div>`;
+ else { const T=tnListe(s,z); if(T.length) o+=`<div class="tnG">${T.map(([k,p])=>{ const a=tnA1(zp,k,s.pk), on=k===por, lv=!p.pr||a||state.level>=p.nv, u=tnImg(s,zp,k); return `<button class="${on?'on':''} ${p.pr||z==='x'&&k!=='metier'?'pr':''} ${lv?'':'lk'}" data-a="tnp" data-v="${zp}:${k}" aria-pressed="${on}"><span class="tnT"><img ${u?`src="${u}"`:''} data-tn="${zp}:${k}" alt="">${p.pr?'<i>Premium</i>':''}</span><b>${z==='a'&&k==='metier'?'Rien':p.n}</b>${p.pr?a?'<small class="ok">À toi</small>':lv?`<small>${rbPx(p.pr)}</small>`:`<small>🔒 Niveau ${p.nv}</small>`:z==='x'&&k!=='metier'?'<small class="ok">Offert</small>':''}</button>`; }).join('')}</div>`;
   const col=z==='x'?por==='metier':z==='b'?true:z==='h'?!(por[0]==='x'):z==='a'?['lunettes','cape'].includes(por):por!=='aucun'; if(col&&!(z==='b'&&une&&['celes','palom'].includes(s.pk))) o+=`<h3>${z==='b'?'Couleur du bas':'Couleur'}</h3><div class="tnC"><button class="or ${h[zp+'c']?'':'on'}" data-a="tnc" data-v="${zp}:" aria-pressed="${!h[zp+'c']}">D’origine</button>${Object.keys(TN_C).map(k=>`<button class="${h[zp+'c']===k?'on':''}" data-a="tnc" data-v="${zp}:${k}" aria-label="${TN_C[k][0]}" aria-pressed="${h[zp+'c']===k}"><i style="background:${TN_C[k][1]}"></i></button>`).join('')}</div>`; else if(z==='b') o+='<p class="tnB">Sa jupe fait partie de sa tenue : choisis un autre haut pour changer la couleur du bas.</p>'; }
  o+='<p class="sub">Les habits sont là pour le plaisir des yeux : ils ne changent pas le service. Une pièce premium achetée est à toi pour toujours, et toute l’équipe peut la porter. Un habit exclusif ne va qu’à son personnage.</p>';
  return {title:'Garde-robe',html:o}; };
@@ -179,7 +179,7 @@ ACT.tnp=v=>{ const [z,k]=v.split(':'), s=tnQui().s, p=tnPiece(z,k,s.pk); if(!p) 
 ACT.tnc=v=>{ const [z,k]=v.split(':'), s=tnQui().s, h=Object.assign({},tnBrut(s)); if(k&&!tnA(TN_C,k)) return; if(k) h[z+'c']=k; else delete h[z+'c']; tnGarde(s,h); sfx('pop'); tnRend(); };
 ACT.tnnon=()=>{ ui.tnE=null; sfx('pop'); tnRend(); };
 ACT.tnraz=()=>{ ui.tnE=null; tnGarde(tnQui().s,{}); sfx('pop'); tnRend(); };
-ACT.tnach=()=>{ const E=ui.tnE, s=tnQui().s, p=E&&tnPiece(E[0],E[1],s.pk); if(!p||!p.pr||tnA1(E[0],E[1],s.pk)||state.level<p.nv||state.coins<p.pr) return; state.coins-=p.pr; tnEt().a[tnCle(E[0],E[1],s.pk)]=1; tnMet(E[0],E[1]); sfx('level'); vib(20); hud(); toast(p.n+' : c’est à toi !'); tnRend(); };
+ACT.tnach=()=>{ const E=ui.tnE, s=tnQui().s, p=E&&tnPiece(E[0],E[1],s.pk); if(!p||!p.pr||tnA1(E[0],E[1],s.pk)||state.level<p.nv||!rbPaye(p.pr)) return; tnEt().a[tnCle(E[0],E[1],s.pk)]=1; tnMet(E[0],E[1]); sfx('level'); vib(20); hud(); toast(p.n+' : c’est à toi !'); tnRend(); };
 ACT.tnva=c=>{ ui.tnQ=c; ui.tnE=null; ui.tnZ=null; openPanel('hab'); };
 
 // ---------- le personnage en 3D, et une petite photo de chaque pièce portée par lui ----------

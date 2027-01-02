@@ -2,7 +2,7 @@
    LA VAISSELLE PREMIUM (v0.99.86)
    Demande de Sally (31 décembre) : « Tu peux faire assiette et couvert premium ? »
    - Deux rayons : les assiettes (VS_A) et les couverts (VS_C). On mélange comme on veut. Fenêtre : Plus, Boutique premium, onglet La vaisselle (src/boutique.js).
-   - Tout se paie en pièces du jeu, à partir d'un niveau du bistrot. C'est décoratif : ni bonus, ni prix des plats. Ce qui est acheté reste.
+   - Tout se paie en rubis (src/rubis.js), à partir d'un niveau du bistrot. C'est décoratif : ni bonus, ni prix des plats. Ce qui est acheté reste.
    - On les voit partout : sous les plats en salle et au passe, sur les tables dressées, dans la main des clients, sur le plateau du serveur,
      à la plonge, dans les restes, et sous les recettes inventées.
    - state.vs={o:[achetés], a:assiettes choisies, c:couverts choisis}. Absent : le service simple, exactement celui d'avant. Ne pas renommer
@@ -14,19 +14,19 @@ const VS_OR={metalness:.75,roughness:.24};
 const vsTour=(n,f)=>{ for(let i=0;i<n;i++) f(i/n*Math.PI*2,i); };
 const VS_A={
  simple:{n:'Service simple',nv:1,p:0,c:'#ffffff',b:'#e9e3d8'},
- bleuet:{n:'Bleuets des champs',nv:4,p:1200,c:'#fdfdfb',b:'#2f5fb3',f:'#f3f7ff',d:g=>vsTour(8,(a,i)=>{ vsPose(g,SP(.0085,10,6),_fm('#3f74d1',{roughness:.3}),a,.117,.4); for(const s of [-1,1]) vsPose(g,SP(.0058,8,5),_fm('#7fa6ea',{roughness:.3}),a+s*.13,.117,.4); vsPose(g,SP(.0034,6,4),_fm('#f2c94c',{roughness:.3}),a,.117,1.5); for(const s of [-1,1]) vsPose(g,SP(.0052,8,5),_fm('#5fa05a',{roughness:.4}),a+s*.27,.117,.3); })},
- gres:{n:'Grès du potier',nv:6,p:2200,c:'#7f9670',b:'#6e4426',f:'#9db08a',m:{roughness:.55},d:g=>{ vsTour(26,(a,i)=>vsPose(g,SP(.0026+(i%3)*.0007,5,4),_fm('#4a3524',{roughness:.7}),a+Math.sin(i*7.3)*.1,.104+((i*37)%11)*.0024,.5)); const t=fd(g,TO(.072,.0016),_fm('#6d8460',{roughness:.6}),0,.0105,0); t.rotation.x=Math.PI/2; }},
- rosier:{n:'Roseraie',nv:8,p:3800,c:'#fff6ea',b:'#dba93f',or:1,f:'#fffaf2',d:g=>vsTour(6,a=>{ vsPose(g,SP(.0115,12,7),_fm('#e8708c',{roughness:.35}),a,.117,.45); vsPose(g,SP(.0072,10,6),_fm('#f6a3b6',{roughness:.35}),a,.1175,1); vsPose(g,SP(.0036,7,5),_fm('#d24a6c',{roughness:.35}),a,.118,2.6); for(const s of [-1,1]){ vsPose(g,SP(.0068,8,5),_fm('#5f9f55',{roughness:.4}),a+s*.15,.117,.3); vsPose(g,SP(.0045,8,5),_fm('#f6a3b6',{roughness:.35}),a+s*.27,.117,.5); } })},
- nuit:{n:'Nuit étoilée',nv:11,p:6000,c:'#1f2f63',b:'#e8b93f',or:1,f:'#2a3d7c',m:{roughness:.16},d:g=>{ vsTour(9,(a,i)=>{ const s=vsPose(g,vsEtoile(),_fm('#f7cf5a',VS_OR),a,.1165,1); s.position.y+=.0016; s.scale.setScalar(i%3?.0075:.0125); }); vsTour(18,(a,i)=>vsPose(g,SP(.0019,5,4),_fm('#fff3c8'),a+.17,.106+((i*5)%4)*.007,1)); }},
- emeraude:{n:'Feuille d’émeraude',nv:14,p:9000,c:'#07563d',b:'#e2b243',or:1,f:'#0c7350',m:{roughness:.14},d:g=>{ vsTour(12,a=>{ const l=vsPose(g,SP(.019,12,7),_fm('#16906a',{roughness:.14}),a,.12,.2); l.scale.set(1,.2,.78); const v=vsPose(g,RB(.026,.0016,.0018,.0006),_fm('#e2b243',VS_OR),a,.12,1); v.position.y+=.0038; }); vsTour(12,a=>vsPose(g,SP(.0038,8,6),_fm('#f0c65a',VS_OR),a+Math.PI/12,.129,1)); }},
- soleil:{n:'Grand service doré',nv:18,p:15000,c:'#fffdf8',b:'#e6b33a',or:1,f:'#fffdf8',d:g=>{ const o=_fm('#e6b33a',VS_OR); fd(g,vsAile(.106,.131),o,0,.0008,0); vsTour(24,a=>vsPose(g,SP(.0046,9,6),_fm('#fffaf0',{roughness:.12}),a,.119,1)); const t=fd(g,TO(.082,.0022),o,0,.0105,0); t.rotation.x=Math.PI/2; vsTour(12,a=>{ const r=vsPose(g,RB(.013,.0014,.0022,.0006),o,a,.091,1); r.position.y=.0108; }); }} };
+ bleuet:{n:'Bleuets des champs',nv:4,p:20,c:'#fdfdfb',b:'#2f5fb3',f:'#f3f7ff',d:g=>vsTour(8,(a,i)=>{ vsPose(g,SP(.0085,10,6),_fm('#3f74d1',{roughness:.3}),a,.117,.4); for(const s of [-1,1]) vsPose(g,SP(.0058,8,5),_fm('#7fa6ea',{roughness:.3}),a+s*.13,.117,.4); vsPose(g,SP(.0034,6,4),_fm('#f2c94c',{roughness:.3}),a,.117,1.5); for(const s of [-1,1]) vsPose(g,SP(.0052,8,5),_fm('#5fa05a',{roughness:.4}),a+s*.27,.117,.3); })},
+ gres:{n:'Grès du potier',nv:6,p:35,c:'#7f9670',b:'#6e4426',f:'#9db08a',m:{roughness:.55},d:g=>{ vsTour(26,(a,i)=>vsPose(g,SP(.0026+(i%3)*.0007,5,4),_fm('#4a3524',{roughness:.7}),a+Math.sin(i*7.3)*.1,.104+((i*37)%11)*.0024,.5)); const t=fd(g,TO(.072,.0016),_fm('#6d8460',{roughness:.6}),0,.0105,0); t.rotation.x=Math.PI/2; }},
+ rosier:{n:'Roseraie',nv:8,p:65,c:'#fff6ea',b:'#dba93f',or:1,f:'#fffaf2',d:g=>vsTour(6,a=>{ vsPose(g,SP(.0115,12,7),_fm('#e8708c',{roughness:.35}),a,.117,.45); vsPose(g,SP(.0072,10,6),_fm('#f6a3b6',{roughness:.35}),a,.1175,1); vsPose(g,SP(.0036,7,5),_fm('#d24a6c',{roughness:.35}),a,.118,2.6); for(const s of [-1,1]){ vsPose(g,SP(.0068,8,5),_fm('#5f9f55',{roughness:.4}),a+s*.15,.117,.3); vsPose(g,SP(.0045,8,5),_fm('#f6a3b6',{roughness:.35}),a+s*.27,.117,.5); } })},
+ nuit:{n:'Nuit étoilée',nv:11,p:100,c:'#1f2f63',b:'#e8b93f',or:1,f:'#2a3d7c',m:{roughness:.16},d:g=>{ vsTour(9,(a,i)=>{ const s=vsPose(g,vsEtoile(),_fm('#f7cf5a',VS_OR),a,.1165,1); s.position.y+=.0016; s.scale.setScalar(i%3?.0075:.0125); }); vsTour(18,(a,i)=>vsPose(g,SP(.0019,5,4),_fm('#fff3c8'),a+.17,.106+((i*5)%4)*.007,1)); }},
+ emeraude:{n:'Feuille d’émeraude',nv:14,p:150,c:'#07563d',b:'#e2b243',or:1,f:'#0c7350',m:{roughness:.14},d:g=>{ vsTour(12,a=>{ const l=vsPose(g,SP(.019,12,7),_fm('#16906a',{roughness:.14}),a,.12,.2); l.scale.set(1,.2,.78); const v=vsPose(g,RB(.026,.0016,.0018,.0006),_fm('#e2b243',VS_OR),a,.12,1); v.position.y+=.0038; }); vsTour(12,a=>vsPose(g,SP(.0038,8,6),_fm('#f0c65a',VS_OR),a+Math.PI/12,.129,1)); }},
+ soleil:{n:'Grand service doré',nv:18,p:250,c:'#fffdf8',b:'#e6b33a',or:1,f:'#fffdf8',d:g=>{ const o=_fm('#e6b33a',VS_OR); fd(g,vsAile(.106,.131),o,0,.0008,0); vsTour(24,a=>vsPose(g,SP(.0046,9,6),_fm('#fffaf0',{roughness:.12}),a,.119,1)); const t=fd(g,TO(.082,.0022),o,0,.0105,0); t.rotation.x=Math.PI/2; vsTour(12,a=>{ const r=vsPose(g,RB(.013,.0014,.0022,.0006),o,a,.091,1); r.position.y=.0108; }); }} };
 // m le métal, h le manche (sinon tout en métal), v la virole entre les deux
 const VS_C={
  simple:{n:'Couverts simples',nv:1,p:0,m:'#d9dde3'},
- olivier:{n:'Bois d’olivier',nv:4,p:900,m:'#d9dde3',h:'#a8662c',mh:{roughness:.55},v:'#e3c078'},
- cuivre:{n:'Cuivre rosé',nv:7,p:1800,m:'#d97a55'},
- nacre:{n:'Manches de nacre',nv:10,p:4000,m:'#e4e8ee',h:'#fff3ee',mh:{roughness:.12},v:'#e6b33a'},
- dore:{n:'Couverts dorés',nv:16,p:10000,m:'#efb932',v:'#fff0b8',perle:1} };
+ olivier:{n:'Bois d’olivier',nv:4,p:15,m:'#d9dde3',h:'#a8662c',mh:{roughness:.55},v:'#e3c078'},
+ cuivre:{n:'Cuivre rosé',nv:7,p:30,m:'#d97a55'},
+ nacre:{n:'Manches de nacre',nv:10,p:65,m:'#e4e8ee',h:'#fff3ee',mh:{roughness:.12},v:'#e6b33a'},
+ dore:{n:'Couverts dorés',nv:16,p:165,m:'#efb932',v:'#fff0b8',perle:1} };
 const vsHas=(o,k)=>!!o&&typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 const vsS=()=>state&&!showBak&&state.vs&&typeof state.vs==='object'?state.vs:null;      // en visite, la vaisselle du voisin est la simple
 const vsAcquis=k=>k==='simple'||!!(state.vs&&Array.isArray(state.vs.o)&&state.vs.o.includes(k));
@@ -80,19 +80,19 @@ function vsTable(){ const a=vsA(), c=vsC(), d=DISHM[state.menu[0]], id='t'+a+c+(
  fd(n,RB(.05,.004,.12,.002),_fm('#c8553d',{roughness:.95}),0,-.012,0); n.position.x=-.168; g.add(n); const f=vsCouvert(c,'f'), k=vsCouvert(c,'k'); f.position.set(-.168,-.01,0); k.position.set(.165,-.014,0); f.scale.setScalar(1.15); k.scale.setScalar(1.15); g.add(f,k);
  const u=sgCliche(g,[.1,.86,.5],.68); if(u) VS_IM.set(id,u); return u; }
 function vsCarte(q,T,k){ const P=T[k], ici=(q==='a'?vsA():vsC())===k, eu=vsAcquis(k), haut=state.level>=P.nv;
- const bt=ici?'<span class="vsN ici">✓ Sur tes tables</span>':eu?`<button class="b sm alt" data-a="vsmet" data-v="${q}/${k}">Choisir</button>`:haut?`<button class="b sm green vsB" data-a="vsprend" data-v="${q}/${k}" ${state.coins<P.p?'disabled':''}><small>Acheter</small><b>${fmt(P.p)} 🪙</b></button>`:`<span class="vsN">🔒 Niveau ${P.nv}</span>`;
- return `<div data-vs="${q}/${k}" class="dCard vsC ${ici?'on':''} ${eu||haut?'':'lock'}"><div class="dPic"><img src="${vsImage(q,k)}" alt="">${P.p?'<span class="vsP">Premium</span>':''}${eu||haut?'':`<span class="dPrice">${fmt(P.p)} 🪙</span>`}</div><div class="dNm">${P.n}</div>${bt}</div>`; }
+ const bt=ici?'<span class="vsN ici">✓ Sur tes tables</span>':eu?`<button class="b sm alt" data-a="vsmet" data-v="${q}/${k}">Choisir</button>`:haut?`<button class="b sm green vsB" data-a="vsprend" data-v="${q}/${k}" ${rbN()<P.p?'disabled':''}><small>${rbAtt('v'+k)?'Confirmer':'Acheter'}</small><b>${rbPx(P.p)}</b></button>`:`<span class="vsN">🔒 Niveau ${P.nv}</span>`;
+ return `<div data-vs="${q}/${k}" class="dCard vsC ${ici?'on':''} ${eu||haut?'':'lock'}"><div class="dPic"><img src="${vsImage(q,k)}" alt="">${P.p?'<span class="vsP">Premium</span>':''}${eu||haut?'':`<span class="dPrice">${rbPx(P.p)}</span>`}</div><div class="dNm">${P.n}</div>${bt}</div>`; }
 const vsRayon=(n,q,T)=>`<div class="dHead"><i></i><b>${n}</b><i></i></div><div class="dGrid">${Object.keys(T).map(k=>vsCarte(q,T,k)).join('')}</div>`;
-PANELS.vais=()=>({title:'La vaisselle',html:`<div class="chH vsH"><img src="${vsTable()}" alt=""><div><p>Voilà ta table. Ce que tu choisis se voit tout de suite en salle.<b>C’est pour le plaisir des yeux : les prix des plats ne changent pas.</b></p></div></div>`+vsRayon('Assiettes','a',VS_A)+vsRayon('Couverts','c',VS_C)});
+PANELS.vais=()=>({title:'La vaisselle',html:rbBarre()+`<div class="chH vsH"><img src="${vsTable()}" alt=""><div><p>Voilà ta table. Ce que tu choisis se voit tout de suite en salle.<b>C’est pour le plaisir des yeux : les prix des plats ne changent pas.</b></p></div></div>`+vsRayon('Assiettes','a',VS_A)+vsRayon('Couverts','c',VS_C)});
 ICONS.vais='<circle cx="13.5" cy="12" r="7.5"/><circle cx="13.5" cy="12" r="3.6"/><path d="M3 4v5M3 9v11"/>';
 PICON.vais=['vais','#ffe08a','#d79a1e','#8a5a10'];
 // v : 'a/bleuet' ou 'c/olivier'
 const vsLit=v=>{ const [q,k]=String(v).split('/'), T=q==='a'?VS_A:q==='c'?VS_C:null; return T&&vsHas(T,k)?[q,k,T[k]]:null; };
 function vsMet(q,k){ if(!state.vs) state.vs={o:[]}; state.vs[q]=k; try{ sgSync(); SG_ID.forEach(sgVignette); }catch(e){ console.warn('vaisselle',e); } save(); }      // les recettes inventées se dressent dans la nouvelle assiette
 ACT.vsmet=v=>{ const L=vsLit(v); if(!L||!vsAcquis(L[1])) return; vsMet(L[0],L[1]); sfx('pop'); vib(10); };
-ACT.vsprend=v=>{ const L=vsLit(v); if(!L) return; const [q,k,P]=L; if(vsAcquis(k)||state.level<P.nv||state.coins<P.p) return; state.coins-=P.p; if(!state.vs) state.vs={}; if(!Array.isArray(state.vs.o)) state.vs.o=[]; state.vs.o.push(k); vsMet(q,k); sfx('coin'); vib(20); toast('C’est acheté, et déjà sur tes tables.'); };
+ACT.vsprend=v=>{ const L=vsLit(v); if(!L) return; const [q,k,P]=L; if(vsAcquis(k)||state.level<P.nv||rbN()<P.p||!rbSur('v'+k)||!rbPaye(P.p)) return; if(!state.vs) state.vs={}; if(!Array.isArray(state.vs.o)) state.vs.o=[]; state.vs.o.push(k); vsMet(q,k); sfx('coin'); vib(20); toast('C’est acheté, et déjà sur tes tables.'); };
 ACT.vsva=()=>{ if(ui.sg) sgGarde(); openPanel('vais'); if(ui.sg) toast('Ta recette t’attend dans Menu, puis Recettes.'); };
 const vsNiveau=L=>[...Object.values(VS_A),...Object.values(VS_C)].some(P=>P.p&&P.nv===L)?['🍽 '+(L<5?'De la vaisselle premium : ouvre Plus, Boutique premium':'De nouvelles pièces de vaisselle premium')]:[];
 // une partie lue : on écarte ce qui est abîmé. Ceux qui avaient déjà une partie ont une ligne dans « Quoi de neuf ? »
 function vsInit(vieux){ const s=state.vs; if(s!==undefined){ if(!s||typeof s!=='object'||Array.isArray(s)) delete state.vs; else s.o=Array.isArray(s.o)?[...new Set(s.o.filter(k=>k!=='simple'&&(vsHas(VS_A,k)||vsHas(VS_C,k))))]:[]; }
- if(state.vs86) return ''; state.vs86=1; return vieux?'<div class="row"><div class="emo">🍽</div><div class="info"><div class="t">De la vaisselle premium</div><div class="sub">Six services d’assiettes et quatre de couverts, à acheter avec les pièces du jeu. C’est dans Plus, Boutique premium, onglet La vaisselle.</div></div></div>':''; }
+ if(state.vs86) return ''; state.vs86=1; return vieux?'<div class="row"><div class="emo">🍽</div><div class="info"><div class="t">De la vaisselle premium</div><div class="sub">Six services d’assiettes et quatre de couverts, à acheter en rubis. C’est dans Plus, Boutique premium, onglet La vaisselle.</div></div></div>':''; }

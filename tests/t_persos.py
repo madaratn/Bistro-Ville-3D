@@ -70,7 +70,7 @@ async def main():
         if CAP: await pg.screenshot(path=os.path.join(CAP, 'basile.png'))
         await pg.tap('#mc [data-a=pksel][data-v=victo]'); await pg.wait_for_timeout(1500)
         e = json.loads(await J("Object.assign(%s,{txt:document.getElementById('mc').innerText})" % VUE))
-        R.ok('Victoire : premium, son talent, l’invitation gratuite, et le futur achat dit en toutes lettres', e['nom'] == 'Victoire' and e['bas'] <= 0 and all(x in e['txt'] for x in ('Premium', 'Plat de maître', 'gratuitement', 'acheter', 'Rien n’est à payer aujourd’hui')), e)
+        R.ok('Victoire : premium, son talent, l’invitation gratuite, et l’achat en rubis, pas encore ouvert, dit en toutes lettres', e['nom'] == 'Victoire' and e['bas'] <= 0 and all(x in e['txt'] for x in ('Premium', 'Plat de maître', 'gratuitement', 'acheter un avec des rubis', 'Garder pour toujours', 'rien n’est à payer aujourd’hui')), e)
         if CAP: await pg.screenshot(path=os.path.join(CAP, 'victoire.png'))
 
         for k in ('touss', 'celes', 'palom'):      # deuxième série : même place, même fiche

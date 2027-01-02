@@ -68,6 +68,7 @@ TESTS = [
     ('inventer sa recette', [PY, 't_recette.py'], False),      # accord, prix, coût, nom gardé tel quel, service en salle, sauvegarde abîmée : trois langues, plié et déplié
     ('assiettes et couverts', [PY, 't_vaisselle.py'], False),      # achat en pièces, niveau, choix, salle mise à jour, recettes, sauvegarde abîmée : trois langues, plié et déplié
     ('garde-robe', [PY, 't_tenues.py'], False),      # chacun à part, achats en pièces, exclusifs, portrait, sauvegarde abîmée : trois langues, plié et déplié, mode léger
+    ('rubis', [PY, 't_rubis.py'], False),      # monnaie premium : vente fermée, achat d'essai, échange, personnage gardé, sauvegardes abîmées : trois langues
     ('boutique premium', [PY, 't_boutique.py'], False),      # bandeau, rayons, essai puis achat, packs à durée limitée, anciennes parties : trois langues, plié et déplié
     ('profil des employés', [PY, 't_equipier.py'], False),      # chacun le sien, depuis l'équipe ou en salle, en 3D, chiffres justes : trois langues, plié et déplié
     ('coup du patron', [PY, 't_patron.py'], False),      # jauge, trois choix, effets en salle, rien sans le joueur, sauvegarde abîmée : trois langues, plié et déplié

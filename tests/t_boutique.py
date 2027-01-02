@@ -23,7 +23,7 @@ async def pret(pg, D):
 
 
 async def jeu(b):
-    p = json.loads(partie()); p['level'] = 8; p['coins'] = 9000; p['pr'] = [3]
+    p = json.loads(partie()); p['level'] = 8; p['coins'] = 9000; p['rb'] = {'n': 150}; p['pr'] = [3]
     ctx, pg, D = await ouvrir(b, {'width': 360, 'height': 840}, 'fr', p)
     J = lambda c: D('JSON.stringify(' + c + ')')
     texte = lambda: pg.evaluate("document.getElementById('mc').innerText.replace(/\\u00a0/g,' ')")
@@ -37,7 +37,9 @@ async def jeu(b):
     e = json.loads(await J("(()=>{ const f=prNow, o=[]; for(const [m,j] of [[1,1],[1,2],[1,17],[1,18],[12,31]]){ prNow=()=>new Date(2027,m-1,j,23,30); const P=prPack(); o.push([P?P.k:null,P?prReste(P):null,prSuivant().k]); } prNow=f; return o; })()"))
     R.ok('un pack ouvre et ferme au bon jour', e == [[None, None, 'hiver'], ['hiver', 15, 'coeur'], ['hiver', 0, 'coeur'], [None, None, 'coeur'], ['reveillon', 0, 'hiver']], e)
 
-    await D(JOUR % (2027, 1, 2)); await D("openPanel('more')"); await pg.wait_for_timeout(400)
+    await D(JOUR % (2027, 1, 2)); await D("openPanel('more')"); await pg.wait_for_timeout(300)
+    R.ok('vente fermée : le bandeau n’annonce pas de pack', await pg.evaluate("!document.querySelector('.bpM').innerText.includes('janvier')&&!document.querySelector('.bpM em')"))
+    await D("(()=>{ pubOn=true; openPanel('more'); return 1; })()"); await pg.wait_for_timeout(400)
     R.ok('menu Plus : le bandeau annonce le pack, tout tient sans défiler', await pg.evaluate("document.querySelector('.bpM').innerText.includes('17 janvier')&&!!document.querySelector('.bpM em')&&document.getElementById('mc').scrollHeight<=document.getElementById('mc').clientHeight+1"))
     await va('#mc [data-v=prem]'); R.ok('le bandeau ouvre la boutique, à la une', json.loads(await J("[ui.panel,ui.tab]")) == ['prem', 'une'])
     t = await texte(); R.ok('le pack dit sa fin, et ce qui se passe après', all(m in t for m in ('Jusqu’au 17 janvier', 'Encore 15 jours', 'reste en vente à son prix normal', 'Prochain pack : Saint-Valentin')), t[:400])
@@ -46,19 +48,19 @@ async def jeu(b):
     await va('#tabs [data-v=tenues]')
     await pg.wait_for_function("!document.querySelector('#mc img[data-pr]:not([src])')", timeout=90000); R.ok('chaque tenue a sa photo', await pg.evaluate("document.querySelectorAll('#mc img[data-pr]').length") == 16)
     await pg.evaluate("document.querySelector('#mc [data-v=\":c:borsa\"]').scrollIntoView({block:'center'})"); await va('#mc [data-v=":c:borsa"]')
-    R.ok('toucher une tenue : on l’essaie dans la garde-robe, rien n’est payé', json.loads(await J("[ui.panel,ui.tnE,state.coins]")) == ['hab', ['c', 'borsa'], 9000])
-    await va('#mc [data-a=tnach]'); R.ok('… on l’achète là', json.loads(await J("[state.coins,!!state.tn.a['c:borsa']]")) == [7600, True])
+    R.ok('toucher une tenue : on l’essaie dans la garde-robe, rien n’est payé', json.loads(await J("[ui.panel,ui.tnE,rbN()]")) == ['hab', ['c', 'borsa'], 150])
+    await D('(()=>{ state.coins=9000; return 1; })()'); await va('#mc [data-a=tnach]'); R.ok('… on l’achète là', json.loads(await J("[rbN(),!!state.tn.a['c:borsa'],state.coins]")) == [125, True, 9000])
     await va('#mc [data-a=prret]'); R.ok('… et l’on revient au même rayon', json.loads(await J("[ui.panel,ui.tab]")) == ['prem', 'tenues'])
     await D("(()=>{ ACT.tnva('s'+state.staff[0].id); return 1; })()"); R.ok('depuis l’équipe, pas de bouton de retour vers la boutique', not await pg.evaluate("!!document.querySelector('[data-a=prret]')"))
 
     # le pack : seulement ce qui manque, 30 % moins cher, une seule fois
     await D("openPanel('prem')"); await pg.wait_for_timeout(400)
-    R.ok('une pièce déjà à soi n’est pas repayée', json.loads(await J("[prCompte(prPack()).plein,prCompte(prPack()).p]")) == [4500, 3150])
-    await D("(()=>{ ACT.prpack('coeur'); ACT.prpack('constructor'); return 1; })()"); R.ok('un pack hors de ses dates ne s’achète pas', await D('state.coins') == 7600)
-    await D("(()=>{ state.level=7; ACT.prpack('hiver'); state.level=8; state.coins=100; ACT.prpack('hiver'); return 1; })()"); R.ok('ni sans le niveau, ni sans les pièces', await D('state.coins') == 100)
-    await D("(()=>{ state.coins=7600; renderPanel(); return 1; })()"); await va('#mc [data-a=prpack]')
-    e = json.loads(await J("[state.coins,['a:montre','n:soie','c:borsa'].every(k=>state.tn.a[k]),state.vs.o]")); R.ok('le pack acheté donne tout', e == [4450, True, ['cuivre']], e)
-    await D("ACT.prpack('hiver')"); R.ok('on ne le paie pas deux fois', await D('state.coins') == 4450 and 'Ce pack est à toi' in await texte())
+    R.ok('une pièce déjà à soi n’est pas repayée', json.loads(await J("[prCompte(prPack()).plein,prCompte(prPack()).p]")) == [75, 55])
+    await D("(()=>{ ACT.prpack('coeur'); ACT.prpack('constructor'); return 1; })()"); R.ok('un pack hors de ses dates ne s’achète pas', await D('rbN()') == 125)
+    await D("(()=>{ state.level=7; ACT.prpack('hiver'); state.level=8; rbMet(50); ACT.prpack('hiver'); ACT.prpack('hiver'); return 1; })()"); R.ok('ni sans le niveau, ni sans les rubis', await D('rbN()') == 50)
+    await D("(()=>{ rbMet(125); renderPanel(); return 1; })()"); await va('#mc [data-a=prpack]'); R.ok('un premier toucher demande confirmation', await D('rbN()') == 125 and 'Confirmer' in await texte()); await va('#mc [data-a=prpack]')
+    e = json.loads(await J("[rbN(),['a:montre','n:soie','c:borsa'].every(k=>state.tn.a[k]),state.vs.o]")); R.ok('le pack acheté donne tout', e == [70, True, ['cuivre']], e)
+    await D("ACT.prpack('hiver')"); R.ok('on ne le paie pas deux fois', await D('rbN()') == 70 and 'Ce pack est à toi' in await texte())
     await D(JOUR % (2027, 1, 18)); await D("openPanel('prem')"); R.ok('après la date, le pack n’est plus là, les pièces restent', not await pg.evaluate("!!document.querySelector('.bpK')") and await D("prDe('c/cuivre').own&&prDe('a:montre').own"))
 
     # la vaisselle, les personnages
@@ -91,4 +93,4 @@ async def main():
     R.fin()
 
 
-asyncio.run(main())
+if __name__ == '__main__': asyncio.run(main())

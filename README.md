@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.96
+# Chez Odette — prototype v0.99.97
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,20 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.97 : les rubis, la monnaie premium
+Demandes de Sally (2 janvier) : « un autre type de coin […] qui est juste fait pour acheter des choses premium », « une boutique où on peut acheter ces coins-là », « on peut juste les acheter qu'avec l'argent réel », « on peut aussi acheter de l'argent du jeu avec des coins premium ».
+
+- **Les rubis** (`src/rubis.js`) paient tout le premium : tenues, vaisselle, packs, et les personnages premium, qu'on peut garder pour de bon (300, `RB_PERSO`). Ils ne se gagnent pas en jouant.
+- **Aucun vrai paiement** : `RB_OUVERT=false`. La Boutique de rubis montre quatre lots (100 à 0,99 €, 320 à 2,99 €, 550 à 4,99 €, 1 200 à 9,99 €), boutons éteints, « Bientôt ». Prix et quantités sont des propositions.
+- **Essayer** : avec l'aperçu de la v0.99.96 (`?pubs`, ou cinq touchers sur le numéro de version), les boutons ajoutent des rubis d'essai sans payer. À retirer à l'ouverture de la vente (`state.rb.es` les compte).
+- **Échange** : 1 rubis = 100 pièces du jeu (`RB_TAUX`), dans ce sens seulement.
+- **Les prix premium** sont passés des pièces aux rubis (environ 60 pièces pour 1 rubis, arrondi à 5). Un achat direct demande deux touchers : « Confirmer ».
+- **Tant que la vente est fermée**, le bandeau du menu Plus n'annonce pas de pack et n'affiche pas « Nouveau ».
+- **Pour ouvrir la vente** : compte Google vérifié, Google Play branché dans `ACT.rbach` (créditer après confirmation), `privacy.html` et fiche du Store revus avec l'accord de Sally, phrases « rien n'est à payer aujourd'hui » retirées.
+- **Sauvegardes** : `state.rb={n,es}`, absent ou abîmé = zéro. Tout ce qui a été acheté en pièces reste acquis. Un personnage gardé va dans `state.pk.o`, comme ceux qu'on gagne.
+
+Test : `tests/t_rubis.py`.
 
 ### v0.99.96 : les emplacements de pub, en aperçu
 Demande de Sally (2 janvier) : « Ajoute des placeholder pour la pub et où on peut l'ajouter ».
