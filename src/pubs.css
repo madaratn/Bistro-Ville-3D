@@ -1,0 +1,12 @@
+/* v0.99.96 : les emplacements de pub, en aperçu (src/pubs.js). Pointillés : ce n'est pas encore une vraie pub. */
+.pubB{display:flex;align-items:center;gap:10px;margin:8px 0;padding:9px 11px;border:2px dashed #7a5bb0;border-radius:16px;background:#f6f0ff;color:#3d2a63}
+.pubB>i,.pubC>i{flex:none;display:flex;align-items:center;justify-content:center;color:#6a48a8}.pubB>i svg{width:30px;height:30px}
+.pubB>div{flex:1;min-width:0}.pubB b{display:block;font-size:15px;line-height:1.2}
+.pubB em,.pubH em{font-style:normal;font-weight:700;font-size:12px;line-height:1.3;color:#6a48a8}
+.pubB .b{flex:none}.pubG{font-size:28px}
+#pubV{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;gap:16px;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px);background:#231a35;color:#fff;font-family:Fredoka,system-ui,sans-serif;text-align:center}
+.pubH{display:flex;align-items:center;justify-content:space-between}.pubH em{padding:5px 12px;border-radius:99px;background:#fff;font-size:13px}
+.pubH button{width:48px;height:48px;padding:0;border:2px solid #fff;border-radius:50%;background:none;color:#fff;font:700 18px Fredoka,system-ui,sans-serif;display:flex;align-items:center;justify-content:center}.pubH button svg{width:24px;height:24px}
+.pubC{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:3px dashed #a78bd8;border-radius:24px}
+.pubC>i{color:#cdb6f5}.pubC>i svg{width:76px;height:76px}.pubC b{font-size:24px;line-height:1.15}.pubC p{margin:0;max-width:300px;font-size:16px;line-height:1.35;color:#e6dcf8}
+.pubF small{display:block;font-size:13px;color:#cdb6f5}.pubF b{font-size:18px}

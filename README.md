@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.95
+# Chez Odette — prototype v0.99.96
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,18 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.96 : les emplacements de pub, en aperçu
+Demande de Sally (2 janvier) : « Ajoute des placeholder pour la pub et où on peut l'ajouter ».
+
+- **Rien de réel** (`src/pubs.js`) : aucune régie, aucun envoi, aucun gain. Un écran fictif de cinq secondes montre où passerait la vidéo.
+- **Un joueur ne voit rien** : l'aperçu s'allume avec l'adresse du jeu suivie de `?pubs`, ou par cinq touchers sur le numéro de version (Réglages, Partie). Une ligne « Emplacements de pub » apparaît alors dans Réglages, Jeu : la liste des places, « Essayer », et « Masquer l'aperçu ».
+- **Cinq places** (`PUB_K`), à partir du niveau 5 (`PUB_NV`), toujours au choix du joueur et avec le gain annoncé : bilan du soir (pourboires doublés), retour après une absence (gains doublés), énergie (+10), coup de feu de plus quand les trois sont faits, 30 minutes de moins sur une amélioration de cuisine. Les gains et les fréquences sont des propositions.
+- **À éviter** : au lancement, en plein service, pendant l'histoire, en bandeau sur la salle.
+- **La stratégie ne change pas** : pas de pub à la sortie. Avant d'en brancher une vraie : écran de consentement, `privacy.html` et fiche du Store à revoir avec l'accord de Sally, acheteurs dispensés, nouvel APK.
+- **Sauvegardes** : rien. Le réglage est sur l'appareil (`bv_pubs`).
+
+Test : `tests/t_pubs.py`.
 
 ### v0.99.95 : la boutique premium et ses packs
 Demandes de Sally (2 janvier) : « fais-moi une boutique premium bien organisée », « des packs promotionnels qui sont dispo que dans une période limitée dans le temps ».

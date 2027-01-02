@@ -74,6 +74,7 @@ TESTS = [
     ('fin de chapitre', [PY, 't_fin.py'], False),      # la scène part et s'enchaîne seule, gains une seule fois, chapitre suivant ouvert, anciennes parties : trois langues, plié et déplié
     ('médailles et Détente', [PY, 't_detente.py'], False),      # seuils selon le niveau, présence, mode Détente proposé et choisi : trois langues, plié et déplié
     ('ingrédients spéciaux', [PY, 't_rares.py'], False),      # la récompense mène au boost, prix annoncé, carte, garde-manger, coffre : trois langues, plié et déplié
+    ('emplacements de pub', [PY, 't_pubs.py'], False),      # invisibles pour un joueur, cinq places en aperçu, aucun gain, aucun envoi : trois langues, plié et déplié
     ('terrasse', [PY, 't_terrasse.py'], False),
     ('mise en place', [PY, 't_mep.py'], False),
     ('saison 7', [PY, 't_histoire7.py'], False),
