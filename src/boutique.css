@@ -1,0 +1,24 @@
+/* ===================== v0.99.95 : la boutique premium et ses packs (src/boutique.js) ===================== */
+.pfR.bpM{position:relative;margin:7px 0 2px;border-color:#c98a1e;background:linear-gradient(120deg,#ffefb8,#f3c552);box-shadow:0 3px 0 #b97d16}.bpM i.ic{width:44px;height:44px;background:linear-gradient(180deg,#e0a52c,#8a5a10)}.bpM .ic svg{width:26px;height:26px}.bpM .ic svg path{fill:none;stroke:#fff;stroke-width:2}.bpM em{position:absolute;top:-7px;right:12px}.pfR.bpM small{color:#5c3a0c}
+.bpM em,.bpKp em{flex:none;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;background:#b3352a;border-radius:9px;padding:3px 8px}
+.bpC{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.bpC>div{min-width:0;padding:9px 12px;border-radius:15px;border:2px solid #ecd6ae;background:#fffaf0}
+.bpC small{display:block;font-size:13px;font-weight:600;color:#6b4a2a}.bpC b{display:block;font-size:18px;line-height:1.25;color:#3e2412}.bpC .bar{display:block;margin-top:4px}
+.bpK{margin:0 0 10px;padding:12px;border-radius:18px;border:2.5px solid #c98a1e;background:linear-gradient(180deg,#fff4cd,#ffe29a);box-shadow:0 3px 0 #c98a1e}
+.bpKh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}.bpKh b{font-size:20px;line-height:1.15;color:#3e2412}.bpKh em{font-style:normal;font-size:13.5px;font-weight:700;color:#fff;background:#b3352a;border-radius:10px;padding:4px 10px}
+#mc .bpKs{margin:3px 0 9px;font-size:14px;font-weight:600;color:#7a2a1c;text-align:left}
+.bpKp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 11px;margin:11px 0 8px}.bpKp s{font-size:15px;color:#6b4a2a}.bpKp b{font-size:21px;color:#3e2412}
+.bpK>.b{width:100%;min-height:48px}#mc .bpK .tnN{margin:8px 0 0;font-size:13.5px;line-height:1.35;color:#5a3a12;text-align:center}
+.bpN{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 10px;margin:0 0 10px;padding:9px 12px;border-radius:14px;border:2px dashed #d9b873;font-size:14px;line-height:1.3;color:#4a2e16;text-align:left}.bpN span{color:#6b4a2a}
+.bpI img{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #d9a441;background:#fff6e0;box-sizing:border-box}
+.bpG .tnT svg{position:absolute;inset:30%;width:40%;height:40%;stroke:#cdb183}.bpG .tnT img{position:relative}.bpG .tnT.vs{background:radial-gradient(circle at 50% 46%,#fffaf0 0,#f3dfb8 60%,#e3c68c 100%)}.bpG .tnT.vs img{object-fit:contain}
+.tnG.bpG button{border-color:#d9a441;background:linear-gradient(180deg,#fffaf0,#ffefc2)}.tnG.bpG button.on{border-color:#3f9f6a;box-shadow:none}.tnG.bpG small{margin-top:auto}.bpG small.ch{color:#8f5a3c}
+.bpK .tnG.bpG{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}.bpK .bpG b{font-size:12px;letter-spacing:-.25px;overflow-wrap:normal}.bpK .tnG.bpG button{padding:5px 2px 7px}.bpK .bpG .tnT{width:calc(100% - 6px)}
+.dHead u{text-decoration:none;font-size:13px;font-weight:600;color:#6b4a2a}
+#mc .bpE{margin:10px 0;padding:10px 12px;border-radius:14px;background:#f3e6c8;color:#4a2e16;font-size:14.5px;font-weight:600;line-height:1.3;text-align:center}#mc .bpE.ok{background:#dff3e5;color:#14603a}
+.bpL{display:grid;gap:10px}.bpP{display:flex;gap:11px;min-width:0;padding:10px;border-radius:17px;border:2px solid #d9a441;background:linear-gradient(180deg,#fffaf0,#fff0cb);text-align:left}
+.bpP>img{flex:none;width:76px;height:76px;border-radius:50%;border:3px solid var(--c);background:#fff6e0;box-sizing:border-box}.bpP>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.bpP b{font-size:18px;line-height:1.15;color:#3e2412}.bpP small{font-size:13.5px;font-weight:700;color:#6b4a2a}#mc .bpP p{margin:5px 0 8px;font-size:13.5px;line-height:1.32;color:#4a3524;text-align:left}.bpP strong{display:block;color:#3e2412}
+.bpB{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.bpB .b{min-height:44px;padding-left:13px;padding-right:13px}.bpP.lk>img{filter:grayscale(.8);opacity:.75}
+#mc .tnZ.bpZ{grid-template-columns:1fr 1fr}.bpX{display:flex;align-items:center;gap:9px;margin:13px 0 7px}.bpX img{width:38px;height:38px;border-radius:50%;border:2px solid #d9a441;background:#fff6e0}.bpX b{font-size:17px;color:#3e2412}
+.dCard.bpIci{box-shadow:0 0 0 3px #c98a1e}
+@media (min-width:560px){.bpL{grid-template-columns:1fr 1fr}.bpP>img{width:62px;height:62px}.bpB{flex-wrap:nowrap}.bpB .b{padding-left:11px;padding-right:11px}}

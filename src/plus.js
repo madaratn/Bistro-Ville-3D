@@ -17,7 +17,7 @@ const PG_G={
 };
 const PG_R=[['Le bistrot',['mat','shop','gestion']],['Le quartier',['garden','market','quiz']]];
 const PG_P=['photo','avis','tuto','quit'], PG_TIROIR=['story','daily','ville','succes','noel'];
-const pgGroupe=p=>Object.values(PG_G).find(g=>g.L.some(x=>x[0]===p));
+const pgGroupe=p=>ui.prR&&p==='hab'?undefined:Object.values(PG_G).find(g=>g.L.some(x=>x[0]===p));
 // les onglets de la fenêtre ouverte, ceux de ses voisines compris : [fenêtre, onglet ou '', nom]
 function pgOnglets(){ const p=ui.panel, g=pgGroupe(p), pr=q=>(TABS[q]||[]).map(t=>[q,t[0],t[1]]); if(!g) return pr(p);
  const L=g.L.flatMap(([q,n])=>TABS[q]?pr(q):[[q,'',n]]); return g.avant?[...L.filter(x=>!x[1]),...L.filter(x=>x[1])]:L; }
@@ -34,7 +34,7 @@ const pgIco=m=>`<i class="ic" style="--g1:${m[3]};--g2:${m[4]};--g3:${m[5]}">${s
 PANELS.more=()=>{ const M=k=>MORE.find(m=>m[0]===k), T=todo(), rangees=new Set([...PG_P,...PG_TIROIR,'profil']);
  const tuile=k=>{ const m=M(k); if(!m) return ''; const g=PG_G[k]; (g?g.L:[[k]]).forEach(x=>rangees.add(x[0])); const n=(g?g.L:[[k]]).reduce((s,x)=>s+(T[x[0]]||0),0);
   return `<button class="moreB" data-a="go" data-v="${k}">${pgIco(m)}<span>${g?g.n:m[1]}</span>${n?'<em>'+(n>9?'9+':n)+'</em>':''}</button>`; };
- let h=`<button class="pfR pgM" data-a="go" data-v="profil">${pfImg(pfIc())}<span><b translate="no">${mpEsc(state.name)}</b><small>Profil et réglages</small></span><u>›</u></button>`;
+ let h=`<button class="pfR pgM" data-a="go" data-v="profil">${pfImg(pfIc())}<span><b translate="no">${mpEsc(state.name)}</b><small>Profil et réglages</small></span><u>›</u></button>`+prBandeau();
  h+=PG_R.map(([n,L])=>`<h3>${n}</h3><div class="moreG">${L.map(tuile).join('')}</div>`).join('');
  const reste=MORE.filter(m=>!rangees.has(m[0])).map(m=>tuile(m[0])).join(''); if(reste) h+=`<div class="moreG pgA">${reste}</div>`;
  h+='<div class="pgP">'+PG_P.map(M).filter(Boolean).map(m=>`<button data-a="go" data-v="${m[0]}">${pgIco(m)}<span>${m[1]}</span></button>`).join('')+'</div>';

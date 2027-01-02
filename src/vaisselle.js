@@ -1,7 +1,7 @@
 /* =========================================================
    LA VAISSELLE PREMIUM (v0.99.86)
    Demande de Sally (31 décembre) : « Tu peux faire assiette et couvert premium ? »
-   - Deux rayons : les assiettes (VS_A) et les couverts (VS_C). On mélange comme on veut. Fenêtre : Plus, Boutique et styles, onglet La vaisselle.
+   - Deux rayons : les assiettes (VS_A) et les couverts (VS_C). On mélange comme on veut. Fenêtre : Plus, Boutique premium, onglet La vaisselle (src/boutique.js).
    - Tout se paie en pièces du jeu, à partir d'un niveau du bistrot. C'est décoratif : ni bonus, ni prix des plats. Ce qui est acheté reste.
    - On les voit partout : sous les plats en salle et au passe, sur les tables dressées, dans la main des clients, sur le plateau du serveur,
      à la plonge, dans les restes, et sous les recettes inventées.
@@ -81,19 +81,18 @@ function vsTable(){ const a=vsA(), c=vsC(), d=DISHM[state.menu[0]], id='t'+a+c+(
  const u=sgCliche(g,[.1,.86,.5],.68); if(u) VS_IM.set(id,u); return u; }
 function vsCarte(q,T,k){ const P=T[k], ici=(q==='a'?vsA():vsC())===k, eu=vsAcquis(k), haut=state.level>=P.nv;
  const bt=ici?'<span class="vsN ici">✓ Sur tes tables</span>':eu?`<button class="b sm alt" data-a="vsmet" data-v="${q}/${k}">Choisir</button>`:haut?`<button class="b sm green vsB" data-a="vsprend" data-v="${q}/${k}" ${state.coins<P.p?'disabled':''}><small>Acheter</small><b>${fmt(P.p)} 🪙</b></button>`:`<span class="vsN">🔒 Niveau ${P.nv}</span>`;
- return `<div class="dCard vsC ${ici?'on':''} ${eu||haut?'':'lock'}"><div class="dPic"><img src="${vsImage(q,k)}" alt="">${P.p?'<span class="vsP">Premium</span>':''}${eu||haut?'':`<span class="dPrice">${fmt(P.p)} 🪙</span>`}</div><div class="dNm">${P.n}</div>${bt}</div>`; }
+ return `<div data-vs="${q}/${k}" class="dCard vsC ${ici?'on':''} ${eu||haut?'':'lock'}"><div class="dPic"><img src="${vsImage(q,k)}" alt="">${P.p?'<span class="vsP">Premium</span>':''}${eu||haut?'':`<span class="dPrice">${fmt(P.p)} 🪙</span>`}</div><div class="dNm">${P.n}</div>${bt}</div>`; }
 const vsRayon=(n,q,T)=>`<div class="dHead"><i></i><b>${n}</b><i></i></div><div class="dGrid">${Object.keys(T).map(k=>vsCarte(q,T,k)).join('')}</div>`;
 PANELS.vais=()=>({title:'La vaisselle',html:`<div class="chH vsH"><img src="${vsTable()}" alt=""><div><p>Voilà ta table. Ce que tu choisis se voit tout de suite en salle.<b>C’est pour le plaisir des yeux : les prix des plats ne changent pas.</b></p></div></div>`+vsRayon('Assiettes','a',VS_A)+vsRayon('Couverts','c',VS_C)});
 ICONS.vais='<circle cx="13.5" cy="12" r="7.5"/><circle cx="13.5" cy="12" r="3.6"/><path d="M3 4v5M3 9v11"/>';
 PICON.vais=['vais','#ffe08a','#d79a1e','#8a5a10'];
-PG_G.shop.L.push(['vais','La vaisselle']);
 // v : 'a/bleuet' ou 'c/olivier'
 const vsLit=v=>{ const [q,k]=String(v).split('/'), T=q==='a'?VS_A:q==='c'?VS_C:null; return T&&vsHas(T,k)?[q,k,T[k]]:null; };
 function vsMet(q,k){ if(!state.vs) state.vs={o:[]}; state.vs[q]=k; try{ sgSync(); SG_ID.forEach(sgVignette); }catch(e){ console.warn('vaisselle',e); } save(); }      // les recettes inventées se dressent dans la nouvelle assiette
 ACT.vsmet=v=>{ const L=vsLit(v); if(!L||!vsAcquis(L[1])) return; vsMet(L[0],L[1]); sfx('pop'); vib(10); };
 ACT.vsprend=v=>{ const L=vsLit(v); if(!L) return; const [q,k,P]=L; if(vsAcquis(k)||state.level<P.nv||state.coins<P.p) return; state.coins-=P.p; if(!state.vs) state.vs={}; if(!Array.isArray(state.vs.o)) state.vs.o=[]; state.vs.o.push(k); vsMet(q,k); sfx('coin'); vib(20); toast('C’est acheté, et déjà sur tes tables.'); };
 ACT.vsva=()=>{ if(ui.sg) sgGarde(); openPanel('vais'); if(ui.sg) toast('Ta recette t’attend dans Menu, puis Recettes.'); };
-const vsNiveau=L=>[...Object.values(VS_A),...Object.values(VS_C)].some(P=>P.p&&P.nv===L)?['🍽 '+(L<5?'De la vaisselle premium : ouvre Plus, Boutique et styles':'De nouvelles pièces de vaisselle premium')]:[];
+const vsNiveau=L=>[...Object.values(VS_A),...Object.values(VS_C)].some(P=>P.p&&P.nv===L)?['🍽 '+(L<5?'De la vaisselle premium : ouvre Plus, Boutique premium':'De nouvelles pièces de vaisselle premium')]:[];
 // une partie lue : on écarte ce qui est abîmé. Ceux qui avaient déjà une partie ont une ligne dans « Quoi de neuf ? »
 function vsInit(vieux){ const s=state.vs; if(s!==undefined){ if(!s||typeof s!=='object'||Array.isArray(s)) delete state.vs; else s.o=Array.isArray(s.o)?[...new Set(s.o.filter(k=>k!=='simple'&&(vsHas(VS_A,k)||vsHas(VS_C,k))))]:[]; }
- if(state.vs86) return ''; state.vs86=1; return vieux?'<div class="row"><div class="emo">🍽</div><div class="info"><div class="t">De la vaisselle premium</div><div class="sub">Six services d’assiettes et quatre de couverts, à acheter avec les pièces du jeu. C’est dans Plus, Boutique et styles, onglet La vaisselle.</div></div></div>':''; }
+ if(state.vs86) return ''; state.vs86=1; return vieux?'<div class="row"><div class="emo">🍽</div><div class="info"><div class="t">De la vaisselle premium</div><div class="sub">Six services d’assiettes et quatre de couverts, à acheter avec les pièces du jeu. C’est dans Plus, Boutique premium, onglet La vaisselle.</div></div></div>':''; }

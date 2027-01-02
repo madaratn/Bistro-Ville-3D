@@ -1,6 +1,6 @@
 **Jouer en ligne : https://madaratn.github.io/Bistro-Ville-3D/**
 
-# Chez Odette — prototype v0.99.93
+# Chez Odette — prototype v0.99.95
 
 Jeu mobile de gestion de restaurant (Android + iOS), inspiré des mécaniques de Restaurant City,
 avec un nom, des graphismes et des personnages 100 % originaux.
@@ -23,6 +23,22 @@ avec un nom, des graphismes et des personnages 100 % originaux.
 | Quartier | Bar avec terrasse, cinéma, galerie marchande, immeubles (fenêtres éclairées la nuit). Passants qui vont au cinéma, au bar, font les boutiques ou traversent le trottoir d'en face ; les clients arrivent du quartier et y repartent |
 | Ambiance | Carnet de commandes compact et repliable, bulles discrètes, rien qui clignote, mode « Regarder » (interface masquée, caméra qui se promène) |
 | Divers | Sauvegarde automatique, sons, tutoriel, conseils au fil du jeu, réglages |
+
+### v0.99.95 : la boutique premium et ses packs
+Demandes de Sally (2 janvier) : « fais-moi une boutique premium bien organisée », « des packs promotionnels qui sont dispo que dans une période limitée dans le temps ».
+
+Avant, le premium était éparpillé : la vaisselle et les tenues au bout des onglets de « Boutique et styles », les personnages dans Équipe.
+
+- **Un seul endroit** (`src/boutique.js`) : Plus, bandeau doré « Boutique premium », à partir du niveau 4 (`PR_NIV`). Quatre rayons : À la une, Personnages, Tenues, La vaisselle.
+- **À la une** : la caisse, la collection (32 pièces), le pack du moment, l'invité gratuit du jour, trois pièces à ta portée et celles du prochain niveau.
+- **Tenues** : rangées par pièce (hauts, tabliers, coiffes, cou, détails), puis les habits exclusifs par personnage. Toucher une pièce l'essaie dans la garde-robe, où on l'achète ; un bouton ramène au rayon (`ui.prR`).
+- **Les packs** (`PR_PK`) : onze par an, environ deux semaines chacun, aux mêmes dates chaque année. Trois ou quatre pièces, 30 % moins cher que leur prix habituel ; on ne paie que celles qui manquent. Après la date, les pièces restent en vente à leur prix normal, et la fenêtre le dit : pas de fausse urgence. La date est celle du téléphone, pas l'aperçu des fêtes.
+- **Tout est en pièces du jeu.** Aucun prix en euros, aucun tirage au hasard.
+- **« Boutique et styles »** garde les meubles, les styles et la garde-robe. La vaisselle n'y est plus.
+- **Ajouter un pack** : une ligne dans `PR_PK`, sans chevaucher un autre, sans commencer ni finir un 1er.
+- **Sauvegardes** : les achats vont dans `state.tn` et `state.vs`, comme avant. `state.pr={vu}` (le dernier pack vu) et `state.pr95` (l'annonce est passée).
+
+Test : `tests/t_boutique.py`.
 
 ### v0.99.93 : des têtes un peu plus carrées
 Demande de Sally (1er janvier) : « tu peux travailler les types de tête qu'il soit un peu plus carré mais pas trop ».

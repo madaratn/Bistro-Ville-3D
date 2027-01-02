@@ -1,8 +1,8 @@
 /* le menu Plus rangé (v0.99.82, src/plus.js) */
 .pgM{margin:10px 0 4px}.pgM .pfI{flex:none;width:44px;height:44px}.pgM b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#mc .moreG+h3{margin-top:16px}.pgA{margin-top:12px}
+#mc .moreG+h3{margin-top:11px}.pgA{margin-top:12px}
 .moreB{line-height:1.2;overflow-wrap:break-word;min-width:0}
-.pgP{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 2px 6px;padding-top:14px;border-top:2px dashed #e6d2ac}
+.pgP{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 2px 4px;padding-top:11px;border-top:2px dashed #e6d2ac}
 .pgP button{display:flex;align-items:center;gap:9px;min-height:48px;min-width:0;padding:5px 9px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:600 13.5px/1.2 Fredoka,system-ui,sans-serif;text-align:left;cursor:pointer}
 .pgP button:active{transform:translateY(2px)}.pgP .ic{flex:none;width:30px;height:30px;border-radius:10px}.pgP .ic svg{width:18px;height:18px}
 /* quatre onglets (Jardin) : ils tiennent tous sur un téléphone plié, le compteur se pose sur le coin */

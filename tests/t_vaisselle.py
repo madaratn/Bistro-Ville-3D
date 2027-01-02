@@ -41,7 +41,7 @@ async def jeu(b):
     e = json.loads(await J("[%s,%s,custs.filter(c=>c.st==='eat').length]" % (TABLES, DESSINS))); R.ok('avant l’achat, la salle a la vaisselle simple', e[0][0] == 0 and e[0][1] > 0 and e[1] == '' and e[2] > 1, e)
 
     # l'achat, avec le doigt
-    await D("openPanel('shop')"); await pg.wait_for_timeout(500); await pg.tap('#tabs [data-v="vais/"]'); await pg.wait_for_timeout(900)
+    await D("openPanel('prem')"); await pg.wait_for_timeout(500); await pg.tap('#tabs [data-v="vais/"]'); await pg.wait_for_timeout(900)
     im = await pg.evaluate("[...document.querySelectorAll('#mc img')].filter(i=>!i.classList.contains('fi')).map(i=>i.src.length)")
     R.ok('la fenêtre montre une image de chaque service', len(im) == 13 and min(im) > 2000, im)
     e = json.loads(await J("[...document.querySelectorAll('#mc [data-a=vsprend]')].map(b=>b.dataset.v+(b.disabled?'-':''))"))
