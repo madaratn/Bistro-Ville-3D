@@ -82,7 +82,10 @@ async def main():
         r = await pg.evaluate(GLISSER, ['.mh', 150, y, 152, y + 26, 4]); await pg.wait_for_timeout(350)   # 26 px : trop court pour fermer, même d'un geste vif
         a = await D("ui.panel")
         y = await entete()
-        r2 = await pg.evaluate(GLISSER, ['.mh', 150, y, 155, y + 170, 8]); await pg.wait_for_timeout(450)
+        r2 = await pg.evaluate(GLISSER, ['.mh', 150, y, 155, y + 170, 8])
+        for _ in range(25):      # fermée après 165 ms ; une machine lente peut mettre plus longtemps à le faire
+            await pg.wait_for_timeout(200)
+            if await D("ui.panel===null&&!document.querySelector('#modal .sheet').style.transform"): break
         e = json.loads(await D("JSON.stringify({p:ui.panel, cache:document.querySelector('#modal').classList.contains('hide'), style:document.querySelector('#modal .sheet').style.transform})"))
         R.ok('tirer l’en-tête vers le bas ferme la fenêtre (un petit geste ne suffit pas)', r == 'ok' and a == 'staff' and e['p'] is None and e['cache'] and e['style'] == '', (r, r2, a, e))
         await D("(()=>{ openPanel('staff'); return 1; })()")
